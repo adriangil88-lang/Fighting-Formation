@@ -1,0 +1,7 @@
+Fighting Formations: 29th ID — edición digital (sin conexión)
+
+1) Más fácil: abre index.html con doble clic (Chrome/Edge/Firefox). Funciona sin internet.
+   Aviso: abierto así (file://) la IA corre en el hilo principal (la dificultad «Difícil» piensa menos) y no hay autoentrenamiento ni instalación como app.
+2) Mejor: sirve la carpeta con un servidor local, p. ej. en una terminal dentro de la carpeta:  python3 -m http.server 8000
+   y abre http://localhost:8000 . La primera vez se guarda todo en el navegador (se puede instalar como app) y después funciona sin conexión.
+Las partidas guardadas y lo que aprende la IA se guardan en el navegador.

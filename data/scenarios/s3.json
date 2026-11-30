@@ -1,0 +1,359 @@
+{
+ "id": 3,
+ "title": "Fire in the Fields",
+ "location": "Belle Fontaine, east of Saint-Lo, France",
+ "date": "11 July 1944",
+ "map": 3,
+ "turn": 9,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 10
+ },
+ "vpMarker": {
+  "side": "0",
+  "pos": 0
+ },
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 2
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    8,
+    10,
+    18,
+    25,
+    30
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    46,
+    53
+   ],
+   "random": 1
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "GE",
+  "US"
+ ],
+ "victory": {
+  "text": "The US player gains 8 VPs for each of the five objectives under their control (and loses 8 VPs if an objective reverts to German control). The German player gains 1 VP for each eliminated US infantry unit.",
+  "rules": {
+   "type": "vp",
+   "US": {
+    "perObjectiveControlled": 8,
+    "loseOnRevert": 8
+   },
+   "GE": {
+    "perEliminatedUSInfantryUnit": 1
+   },
+   "initialControl": "GE"
+  },
+  "elimVP": {
+   "US_infantry": 1
+  },
+  "exitVP": null,
+  "objectives": [
+   "D5",
+   "B4",
+   "G8",
+   "H4",
+   "L9"
+  ]
+ },
+ "forces": [
+  {
+   "side": "GE",
+   "group": "I & II Companies (I & II Co. / 9th Para. Rgt. / 3rd FJ Div.; Attached Heavy Weapons)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Para_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    },
+    {
+     "type": "Entrenchments",
+     "count": 6
+    },
+    {
+     "type": "Sighting",
+     "count": 22,
+     "note": "4 Wire, 6 Mines, 6 Hidden Unit, 6 False Sighting (rule A)"
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes not along a map edge."
+    },
+    "text": "Any hexes not along a map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Company A (Co. A / I Bn. / 115th Rgt.; Attached Heavy Weapons)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any green map edge hexes labeled US Entry A."
+    },
+    "text": "Any green map edge hexes labeled US Entry A."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Company B (Co. B / I Bn. / 115th Rgt.; Attached Heavy Weapons)",
+   "start": false,
+   "arrivalTurn": 10,
+   "circle": 10,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any green map edge hexes labeled US Entry B."
+    },
+    "text": "Any green map edge hexes labeled US Entry B."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Company C (Co. C / I Bn. / 115th Rgt.)",
+   "start": false,
+   "arrivalTurn": 11,
+   "circle": 11,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any green map edge hexes."
+    },
+    "text": "Any green map edge hexes."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Reinforcing Paras (Reinforcing Elements of III Co. / 9th Para. Rgt. / 3rd FJ Div.)",
+   "start": false,
+   "arrivalTurn": 11,
+   "circle": 11,
+   "units": [
+    {
+     "key": "GE_Para_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "roadHexes",
+     "edge": "W",
+     "hexes": null
+    },
+    "text": "Any road hex along the west map edge."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "text",
+   "text": "Green map edge hexes labeled US Entry A / US Entry B / any green map edge hex"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "4 Wire, 6 Mines, 6 Hidden Unit and 6 False Sighting.",
+   "machine": {
+    "wire": 4,
+    "mines": 6,
+    "hidden": 6,
+    "false": 6
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Pre-Registered Fire",
+   "text": "The German player may play the German Fighter and Fighter Bomber cards as if they were Heavy Battery asset cards instead. If so, the attack is an artillery barrage (no smoke), is automatically accurate (do not roll for accuracy), and the card is permanently removed from the game instead of discarded.",
+   "machine": {
+    "side": "GE",
+    "cards": [
+     "Fighter",
+     "Fighter Bomber"
+    ],
+    "playAs": "Heavy Battery",
+    "smoke": false,
+    "autoAccurate": true,
+    "removeFromGame": true
+   }
+  }
+ ],
+ "notes": "Objective hexes not in PDF text; ['D5','B4','G8','H4','L9'] from the VASSAL setup (German Control markers) in scenarios_raw.json['3'], unverified on the map image. Raw positions (D7-D9, E9 for GE; Q2-R3 for US) are one example layout only. PDF Deployment order: Objectives, I & II Companies (German, S), Company A (US, S), Company B (US, turn 10), Company C (US, turn 11), Reinforcing Paras (German, turn 11). The 'S' marker in the German forces box and the order of the setup box mean the German units are the starting group. In the US box the first row (Co. A) is 'S'; Co. B has circled 10 and Co. C circled 11. Co. A: Veteran 2, Rifle 1, M1919 MG 1, Command 2, M1917 MG 1, .50 cal MG 1. Co. B: Veteran 1, Rifle 1, Green 1, M1919 MG 1, Command 2, M1917 MG 1, .50 cal MG 1. Co. C: Veteran 1, Rifle 2, M1919 MG 1, Command 1. German: Para 6, MG 34 2, Command 2, Entrenchments 6 (counter reads '3 & 6 Cover'), Sighting 22 = 4+6+6+6, MG 42 2. German reinforcing group: Para 1, MG 34 1, Command 1. VP marker 'on 0' encoded as side '0' pos 0; no VP threshold for the game end is given (winner determination presumably by VPs at game end; PDF does not state who wins). Card numbers for 'German Fighter' / 'Fighter Bomber' are not given in the scenario text."
+}

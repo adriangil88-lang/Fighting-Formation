@@ -1,0 +1,444 @@
+{
+ "id": 7,
+ "title": "Hornet's Nest",
+ "location": "Keriolet, outside Brest, France",
+ "date": "27 August 1944",
+ "map": 7,
+ "turn": 8,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 7
+ },
+ "vpMarker": {
+  "side": "0",
+  "pos": 0
+ },
+ "orderCubes": [
+  1,
+  1,
+  1,
+  4,
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 2,
+  "GE": 1
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    20,
+    21,
+    32,
+    33,
+    34
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [],
+   "random": 1
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "Whenever the Time marker advances, if the game doesn't end due to a Sudden Death roll, each side gains 1 VP for every objective it controls. Each side gains 1 VP for each eliminated opposing unit.",
+  "rules": {
+   "type": "vpScore",
+   "trigger": "timeMarkerAdvances (unless game ends by Sudden Death roll)",
+   "both": {
+    "perObjectiveControlled": 1,
+    "perEliminatedOpposingUnit": 1
+   }
+  },
+  "elimVP": null,
+  "exitVP": null,
+  "objectives": [
+   "G7",
+   "H7",
+   "K7",
+   "J4",
+   "L5",
+   "L8"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Objectives (Control markers German side face-up)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Control (German side)",
+     "count": 6
+    }
+   ],
+   "setup": {
+    "type": "text",
+    "zone": null,
+    "text": "Place a Control marker German side face-up into each of the six objective hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. A / I Bn. / 116th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": "A2",
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": "A3",
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": "A4",
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    },
+    {
+     "type": "Comm Trench",
+     "count": 1,
+     "rule": "C"
+    }
+   ],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "A2, A3, A4 as printed under the counters (Rifle A2, Rifle A3, M1919 MG A4). Note: Company A had been reduced to about 60 men from its normal complement of 200."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. B / I Bn. / 116th Rgt. Diversion",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "D11",
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "E11",
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "F11",
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "D11, E11, F11. Note: Companies B and C were a diversionary force intended to pin down opposing forces on the flanks of town."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. C / I Bn. / 116th Rgt. Diversion",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "I1",
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "J1",
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "K1",
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "I1, J1, K1"
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Wire Perimeter",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Wire",
+     "count": 23,
+     "hexes": [
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10",
+      "H3",
+      "I3",
+      "J3",
+      "K4",
+      "L3",
+      "M4",
+      "M5",
+      "M6",
+      "L6",
+      "L7",
+      "K8",
+      "J8",
+      "I9",
+      "H9",
+      "H10",
+      "I11"
+     ]
+    }
+   ],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": {
+     "type": "hexList",
+     "hexes": [
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10",
+      "H3",
+      "I3",
+      "J3",
+      "K4",
+      "L3",
+      "M4",
+      "M5",
+      "M6",
+      "L6",
+      "L7",
+      "K8",
+      "J8",
+      "I9",
+      "H9",
+      "H10",
+      "I11"
+     ]
+    },
+    "text": "Hexes G4-10, H3, I3, J3, K4, L3, M4-6, L6-7, K8, J8, I9, H9-10 and I11."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "7th Company / 2nd Fallschirmjäger Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Para",
+     "count": 9,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any building or communication trench hexes east of the F7-H3 antitank ditch"
+    },
+    "text": "Any building or communication trench hexes east of the F7-H3 antitank ditch."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Supporting Elements of 146th Pz. Art. Rgt. / 116th Pz. Div.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_2cm_FlaK38_PL",
+     "count": 1,
+     "hex": "H5",
+     "facing": null
+    },
+    {
+     "key": "GE_2cm_FlaK38",
+     "count": 1,
+     "hex": "J5",
+     "facing": null
+    },
+    {
+     "key": "GE_2cm_FlaK38",
+     "count": 1,
+     "hex": "J6",
+     "facing": null
+    },
+    {
+     "key": "GE_2cm_FlaK38",
+     "count": 1,
+     "hex": "K6",
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "H5, J5, J6, K6"
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Fortifications",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Pillbox",
+     "count": 1,
+     "hex": "I7"
+    },
+    {
+     "type": "Entrenchments",
+     "count": 1,
+     "hex": "H5"
+    }
+   ],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "Pillbox I7, Entrenchments H5"
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "hexList",
+   "hexes": [
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "H3",
+    "I3",
+    "J3",
+    "K4",
+    "L3",
+    "M4",
+    "M5",
+    "M6",
+    "L6",
+    "L7",
+    "K8",
+    "J8",
+    "I9",
+    "H9",
+    "H10",
+    "I11"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "building or communication trench hexes east of the F7-H3 antitank ditch"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Stunned by the Thunderbolt Attack",
+   "text": "All German units are considered to have a printed range of \"1\". This restriction ends at the conclusion of the first German order.",
+   "machine": {
+    "side": "GE",
+    "printedRange": 1,
+    "until": "endOfFirstGermanOrder"
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Mulligan Cuts the Wire",
+   "text": "Once per game, at any time, the US player may discard a Command and Control asset to eliminate one Wire marker that is adjacent to a Rifle unit.",
+   "machine": {
+    "side": "US",
+    "oncePerGame": true,
+    "cost": "discard Command and Control asset",
+    "effect": "removeWireAdjacentToRifle"
+   }
+  },
+  {
+   "letter": "C",
+   "title": "Kimbrough Finds the Way In",
+   "text": "Once per game, at any time, the US player may discard a Command and Control asset to place the Comm Trench marker straddling two adjacent unconnected Communication Trench hexes, at least one of which must contain a Rifle unit. For the rest of the game, that hexside is a Communication Trench hexside [42.3 & 42.31].",
+   "machine": {
+    "side": "US",
+    "oncePerGame": true,
+    "cost": "discard Command and Control asset",
+    "effect": "placeCommTrenchMarker"
+   }
+  },
+  {
+   "letter": "D",
+   "title": "Keriolet Farmstead and the Dugouts",
+   "text": "If a US Rifle unit (only) enters an objective hex—regardless of the presence of enemy units—permanently flip the control marker to the US side. (It can never flip back.)",
+   "machine": {
+    "side": "US",
+    "unitKey": "US_Rifle",
+    "trigger": "entersObjectiveHex",
+    "effect": "flipControlToUS",
+    "permanent": true
+   }
+  }
+ ],
+ "notes": "Objective hexes (six) not listed in PDF text; from scenarios_raw.json German Control markers: G7, H7, K7, J4, L5, L8 (verify vs map art). Wire hex list matches raw (23 markers). US/German hexes for Co. A/B/C, FlaKs, pillbox, entrenchments match raw. Germany assets: only 'one random' (no fixed cards). 7th Company 9 Para, 3 Command markers. Initiative pawn 7 US side. Turn 8 / Sudden Death 13. Command marker counts: US 3 (Co. A), German 3 (7th Co.). The German 'Wire Perimeter' group is a fixed-hex placement of 23 Wire markers (map image on page 17 shows the layout). Co. A units have fixed hexes A2/A3/A4 per counter labels, the scenario page also shows the 3 US Green/Rifle sets with printed hexes. [Tamanos squad/PL corregidos segun PDF (Playbook-review).]"
+}

@@ -1,0 +1,518 @@
+{
+ "id": 12,
+ "title": "THE MOMENTOUS NOW",
+ "location": "Bourheim, outskirts of Jülich, Germany",
+ "date": "26 November 1944",
+ "map": 12,
+ "turn": 5,
+ "suddenDeath": 13,
+ "sniper": "US",
+ "initiative": {
+  "side": "GE",
+  "pos": 6
+ },
+ "vpMarker": null,
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 3
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    7,
+    8,
+    16,
+    18,
+    19,
+    27,
+    34
+   ],
+   "random": 4
+  },
+  "GE": {
+   "cards": [
+    38,
+    39,
+    54
+   ],
+   "random": 2
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "At game end, the German player wins if there are no fresh US units in any building hex containing an improved road (see Special Rule C, below). Any other result is a US victory.",
+  "rules": {
+   "type": "holdBuildingsOnImprovedRoad",
+   "winner": "GE",
+   "condition": "no fresh US units in any building hex containing an improved road at game end",
+   "otherwise": "US"
+  },
+  "elimVP": null,
+  "exitVP": null,
+  "objectives": null
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Concealed AT guns",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M1_57mm_AT_Gun",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "set aside; placed per Special Rule B"
+    },
+    "text": "Set these aside (they do not set up on map)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "A, B & C Cos. / I Bn. / 175th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "on or north of the Aldenhoven-Jülich road, not along a map edge"
+    },
+    "text": "I Bn / 175th - Any hexes on or north of the Aldenhoven-Jülich road not along a map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "D Co. / I Bn. / 175th Rgt",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "on or north of the Aldenhoven-Jülich road, not along a map edge"
+    },
+    "text": "I Bn / 175th - Any hexes on or north of the Aldenhoven-Jülich road not along a map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "I, K & L Cos. / III Bn. / 175th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "on or south of the Aldenhoven-Jülich road, not along a map edge"
+    },
+    "text": "III Bn / 175th - Any hexes on or south of the Aldenhoven-Jülich road not along a map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "M Co. / III Bn. / 175th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "on or south of the Aldenhoven-Jülich road, not along a map edge"
+    },
+    "text": "III Bn / 175th - Any hexes on or south of the Aldenhoven-Jülich road not along a map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Misc. Support",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M5A1_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_AA_Jeep",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not along a map edge"
+    },
+    "text": "Remaining US Forces - Any hexes not along a map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Elements of 821st Tank Destroyer Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M5_3-inch_Gun_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Entrenchments",
+     "count": 10
+    },
+    {
+     "type": "Sighting",
+     "count": 22
+    },
+    {
+     "type": "Command",
+     "count": 6
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not along a map edge"
+    },
+    "text": "Remaining US Forces - Any hexes not along a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Elements of 301st Heavy Pz. Abt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Mark_VI_Tiger",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": {
+     "type": "hexList",
+     "hexes": [
+      "O23",
+      "O24",
+      "P24"
+     ]
+    },
+    "text": "Hexes O23, O24, and P24."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "I & II Bn. / 694th Rgt. / 340th VG Div.",
+   "start": false,
+   "arrivalTurn": 7,
+   "circle": 7,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map edge hexes of Entry Area B"
+    },
+    "text": "Reinforcing units - Any map edge hexes of Entry Area B."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Reinforcing Elements of 301st Heavy Pz. Abt.",
+   "start": false,
+   "arrivalTurn": 7,
+   "circle": 7,
+   "units": [
+    {
+     "key": "GE_Mark_VI_Tiger",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map edge hexes of Entry Area B"
+    },
+    "text": "Reinforcing units - Any map edge hexes of Entry Area B."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "I & II Bn. / 695th Rgt. / 340th VG Div.",
+   "start": false,
+   "arrivalTurn": 9,
+   "circle": 9,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map edge hexes of Entry Area A"
+    },
+    "text": "Reinforcing units - Any map edge hexes of Entry Area A."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Reinforcing Elements of 341st Assault Gun Bde.",
+   "start": false,
+   "arrivalTurn": 9,
+   "circle": 9,
+   "units": [
+    {
+     "key": "GE_Stug_III_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map edge hexes of Entry Area A"
+    },
+    "text": "Reinforcing units - Any map edge hexes of Entry Area A."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "hexList",
+   "hexes": [
+    "O23",
+    "O24",
+    "P24"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Aldenhoven-Jülich road (north/south split); Entry Area A and B on map edge"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "8 Wire, 8 Hidden Unit and 6 False Sighting.",
+   "machine": {
+    "wire": 8,
+    "hidden": 8,
+    "falseSighting": 6
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Concealed AT Guns",
+   "text": "At any time during a German Assault or Move order, the US player may place a set-aside 57mm AT Gun into any building or woods hex. When placed, the Gun may immediately make up to three Op Fire attacks at the last enemy unit to have expended an MP (pay Initiative for these shots normally). During these three shots, the Gun cannot miss due to hindrance [34.142] and will not become spent [35.63] regardless of the dice rolls.",
+   "machine": {
+    "type": "concealedGuns",
+    "unit": "US_M1_57mm_AT_Gun",
+    "count": 3,
+    "placeIn": [
+     "building",
+     "woods"
+    ],
+    "opFireShots": 3,
+    "noHindranceMiss": true,
+    "neverSpent": true
+   }
+  },
+  {
+   "letter": "C",
+   "title": "Heavy Tanks & Improved Roads",
+   "text": "A Mk VI Tiger I may never stack with another Tiger. A Tiger may never enter a hex occupied by another vehicle In Column, and vice versa. If a Tiger crosses any hexside not also crossed by a gray-colored (improved) road, it must conduct a Bog Check as if it were a bocage hexside [42.11]. Note: The gray roads represent a wider, paved, well-maintained road network capable of accomodating the largest and heaviest tanks.",
+   "machine": {
+    "type": "heavyTank",
+    "unit": "GE_Mark_VI_Tiger",
+    "noStackWithTiger": true,
+    "bogCheckUnlessImprovedRoad": "42.11"
+   }
+  }
+ ],
+ "notes": "From PDF pp.26-27. Tiger counters (3 on map, 3 reinforcing on turn 7) carry superscript C. Tigers start in O23,O24,P24 (any assignment; scenarios_raw shows one each). 'Remaining US Forces' interpreted as Misc. Support and 821st TD Bn elements (and the markers). Command 6 and Entrenchments 10 / Sighting 22 listed at the right of the 821st box. Concealed AT guns have no hex. VP marker 'NA' -> null. 'Entry Area A/B' are map-defined, not in text. Counter reading: 3-inch gun 22-9 -> platoon key; M5A1 13-7 -> platoon key; StuG III G 22-9 -> GE_Stug_III_PL; 57mm AT counter 16-7 (squad key, only key). Sighting count 22 = 8+8+6. Interpretation of 'on or north of' road is not codable without road hex list. German 'L' printed on counters not coded."
+}

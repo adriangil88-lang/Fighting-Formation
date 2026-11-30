@@ -1,0 +1,2527 @@
+{
+ "map": 3,
+ "hexes": {
+  "A1": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A2": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A3": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "A4": {
+   "type": "building",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "A5": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A6": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A7": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A8": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A9": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A10": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A11": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A12": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B1": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B2": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B3": {
+   "type": "building",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B4": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": true,
+   "notes": ""
+  },
+  "B5": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B6": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B7": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B8": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B9": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B10": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B11": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B12": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C1": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C2": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C3": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "SW",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C4": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C5": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "C6": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE",
+    "SW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C7": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C8": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C9": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C10": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C11": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C12": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D1": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D2": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D3": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D4": {
+   "type": "building",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D5": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": true,
+   "notes": ""
+  },
+  "D6": {
+   "type": "building",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D7": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D8": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D9": {
+   "type": "field",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D10": {
+   "type": "field",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D11": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D12": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E1": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E2": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E3": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "E5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E7": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E8": {
+   "type": "field",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E9": {
+   "type": "field",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E10": {
+   "type": "field",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E11": {
+   "type": "field",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E12": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F1": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F2": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F7": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F8": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F9": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F10": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F11": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F12": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G1": {
+   "type": "open",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "NW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G2": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G3": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G4": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G6": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G7": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G8": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": true,
+   "notes": "objective hex with road and field stripes; no building art"
+  },
+  "G9": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G10": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G11": {
+   "type": "rough",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G12": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H1": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H2": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H3": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": true,
+   "notes": ""
+  },
+  "H5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H6": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H7": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H8": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H9": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H10": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H11": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H12": {
+   "type": "woods",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I1": {
+   "type": "open",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I2": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I3": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I5": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I6": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I7": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I8": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I9": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I10": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I11": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I12": {
+   "type": "woods",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J2": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J3": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J5": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J6": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J7": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J8": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J9": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J10": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J11": {
+   "type": "woods",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J12": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "K1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K2": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K5": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K8": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K9": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K10": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K11": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K12": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L8": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L9": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": true,
+   "notes": ""
+  },
+  "L10": {
+   "type": "rough",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L11": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L12": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M8": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "W",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M9": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M10": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M11": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M12": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N9": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N10": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N11": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N12": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O5": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O10": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O11": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O12": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P5": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "P9": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "blue-grey marsh/pond art; treated as rough"
+  },
+  "P10": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P11": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P12": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q4": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q5": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q6": {
+   "type": "field",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q7": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q8": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q9": {
+   "type": "rough",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q10": {
+   "type": "rough",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q11": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q12": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R1": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R2": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R3": {
+   "type": "field",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R4": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R5": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R8": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R9": {
+   "type": "rough",
+   "level": -1,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R10": {
+   "type": "rough",
+   "level": -1,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R11": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R12": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  }
+ },
+ "edges": {
+  "E12|F12": "stream",
+  "F3|G4": "bocage",
+  "F4|G5": "bocage",
+  "F5|G6": "bocage",
+  "F6|G6": "bocage",
+  "F6|G7": "bocage",
+  "F6|F7": "bocage",
+  "F8|G9": "bocage",
+  "F11|G12": "stream",
+  "F11|F12": "stream",
+  "G3|H2": "bocage",
+  "G3|G4": "bocage",
+  "G4|H3": "bocage",
+  "G4|G5": "bocage",
+  "G5|H4": "bocage",
+  "G5|H5": "bocage",
+  "G5|G6": "bocage",
+  "G7|H7": "bocage",
+  "G8|G9": "bocage",
+  "G9|H8": "bocage",
+  "G11|G12": "stream",
+  "H2|I2": "bocage",
+  "H2|H3": "bocage",
+  "H3|I3": "bocage",
+  "H3|I4": "bocage",
+  "H3|H4": "bocage",
+  "H6|H7": "bocage",
+  "H7|I7": "bocage",
+  "H8|I9": "bocage",
+  "H8|H9": "bocage",
+  "I2|I3": "bocage",
+  "I3|J2": "bocage",
+  "I3|J3": "bocage",
+  "I3|I4": "bocage",
+  "I4|J3": "bocage",
+  "I7|I8": "bocage",
+  "I8|J7": "bocage",
+  "I8|J8": "bocage",
+  "I8|I9": "bocage",
+  "J1|K1": "bocage",
+  "J2|K3": "bocage",
+  "J2|J3": "bocage",
+  "J3|K3": "bocage",
+  "J3|J4": "bocage",
+  "J4|K4": "bocage",
+  "J4|K5": "bocage",
+  "J5|K5": "bocage",
+  "J5|K6": "bocage",
+  "J6|K6": "bocage",
+  "J6|K7": "bocage",
+  "J7|K7": "bocage",
+  "J7|K8": "bocage",
+  "J7|J8": "bocage",
+  "J8|K8": "bocage",
+  "K1|K2": "bocage",
+  "K2|L1": "bocage",
+  "K2|L2": "bocage",
+  "K2|K3": "bocage",
+  "K3|L2": "bocage",
+  "K3|K4": "bocage",
+  "K4|L3": "bocage",
+  "K4|L4": "bocage",
+  "K4|K5": "bocage",
+  "K6|L6": "bocage",
+  "K6|K7": "bocage",
+  "K8|K9": "bocage",
+  "K9|L8": "bocage",
+  "L1|L2": "bocage",
+  "L2|M2": "bocage",
+  "L2|L3": "bocage",
+  "L3|M3": "bocage",
+  "L3|M4": "bocage",
+  "L3|L4": "bocage",
+  "L4|M4": "bocage",
+  "L5|L6": "bocage",
+  "L6|M6": "bocage",
+  "L6|M7": "bocage",
+  "L7|M7": "bocage",
+  "L7|M8": "bocage",
+  "L8|L9": "bocage",
+  "M1|N1": "bocage",
+  "M2|N1": "bocage",
+  "M2|N2": "bocage",
+  "M2|M3": "bocage",
+  "M3|N2": "bocage",
+  "M3|N3": "bocage",
+  "M3|M4": "bocage",
+  "M4|M5": "bocage",
+  "M5|N4": "bocage",
+  "M5|N5": "bocage",
+  "M6|N5": "bocage",
+  "M6|M7": "bocage",
+  "M7|N6": "bocage",
+  "M7|N7": "bocage",
+  "M8|N7": "bocage",
+  "M11|N11": "bocage",
+  "M11|M12": "bocage",
+  "N4|O5": "bocage",
+  "N4|N5": "bocage",
+  "N5|O6": "bocage",
+  "N5|N6": "bocage",
+  "N6|O7": "bocage",
+  "N6|N7": "bocage",
+  "N7|O7": "bocage",
+  "N10|N11": "bocage",
+  "N11|O11": "bocage",
+  "O2|P2": "bocage",
+  "O3|P2": "bocage",
+  "O3|P3": "bocage",
+  "O4|P3": "bocage",
+  "O4|P4": "bocage",
+  "O4|O5": "bocage",
+  "O5|P4": "bocage",
+  "O5|P5": "bocage",
+  "O5|O6": "bocage",
+  "O6|P5": "bocage",
+  "O6|P6": "bocage",
+  "O6|O7": "bocage",
+  "O7|P6": "bocage",
+  "O11|P10": "bocage",
+  "O11|P11": "bocage",
+  "O11|O12": "bocage",
+  "O12|P11": "bocage",
+  "O12|P12": "bocage",
+  "P1|Q1": "bocage",
+  "P1|Q2": "bocage",
+  "P1|P2": "bocage",
+  "P2|Q3": "bocage",
+  "P3|Q3": "bocage",
+  "P3|Q4": "bocage",
+  "P3|P4": "bocage",
+  "P5|Q6": "bocage",
+  "P5|P6": "bocage",
+  "P10|Q11": "bocage",
+  "P11|Q11": "bocage",
+  "P11|Q12": "bocage",
+  "P12|Q12": "bocage",
+  "Q1|R1": "bocage",
+  "Q2|R1": "bocage",
+  "Q2|R2": "bocage",
+  "Q2|Q3": "bocage",
+  "Q4|R4": "bocage",
+  "Q5|R4": "bocage",
+  "Q5|R5": "bocage",
+  "Q5|Q6": "bocage",
+  "R3|R4": "bocage"
+ },
+ "notes": "Level -1 assigned to green-tinted ground (depression) per colour; pale ground = 0. P9 blue-grey art treated as rough. No walls/tank obstacles/craters/trenches seen. Road sides auto-detected at hexside midpoints; fullArtworkSides omitted. Removed false bocage H12|I12, I12|J11 (tree strip).",
+ "fullArtworkSides": {}
+}

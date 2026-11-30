@@ -1,0 +1,298 @@
+{
+ "id": 10,
+ "title": "A Tenuous Cordon",
+ "location": "Würselen, outskirts of Aachen, Germany",
+ "date": "19 October 1944",
+ "map": 10,
+ "turn": 9,
+ "suddenDeath": 14,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 12
+ },
+ "vpMarker": {
+  "side": "0",
+  "pos": 0
+ },
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 2
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    16,
+    19,
+    22,
+    34
+   ],
+   "random": 4
+  },
+  "GE": {
+   "cards": [
+    48,
+    50
+   ],
+   "random": 2
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "GE",
+  "US"
+ ],
+ "victory": {
+  "text": "The US player gains 3 VPs for each fresh US platoon (1 VP for each fresh US squad) they exit off the south map edge.\n\nThe German player gains victory points for eliminated US units: 3 VPs per vehicle, 2 VPs per gun, and 1 VP per infantry.",
+  "rules": {
+   "type": "vp",
+   "US": {
+    "gainOn": "fresh US units exiting south map edge",
+    "platoon": 3,
+    "squad": 1
+   },
+   "GE": {
+    "gainOn": "eliminated US units",
+    "vehicle": 3,
+    "gun": 2,
+    "infantry": 1
+   }
+  },
+  "elimVP": {
+   "side": "GE",
+   "vehicle": 3,
+   "gun": 2,
+   "infantry": 1
+  },
+  "exitVP": {
+   "side": "US",
+   "edge": "S",
+   "platoon": 3,
+   "squad": 1,
+   "freshOnly": true
+  },
+  "objectives": null
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "A & B Cos. / I Bn. / 116th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes lettered A through B"
+    },
+    "text": "116th Rgt. and attached heavy weapons—Any hexes lettered A through B."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Attached Heavy Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1_57mm_AT_Gun_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes lettered A through B"
+    },
+    "text": "116th Rgt. and attached heavy weapons—Any hexes lettered A through B."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Supporting Armor – Elements of 66th Arm. Rgt. / 2nd Arm. Div.",
+   "start": false,
+   "arrivalTurn": 11,
+   "circle": 11,
+   "units": [
+    {
+     "key": "US_M4A3_E8_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "S"
+    },
+    "text": "US supporting armor—Any hexes along the south edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Bn. Elements of 689th Gren. Rgt. / 246th VG Div. and Attached Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_VG_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_7.5cm_IG18_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    },
+    {
+     "type": "Bunker",
+     "count": 2
+    },
+    {
+     "type": "Sighting",
+     "count": 20
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes lettered D through R"
+    },
+    "text": "689th Rgt.—Any hexes lettered D through R."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Supporting Armor – Elements of 24th Pz. Rgt. / 116th Pz Div.",
+   "start": false,
+   "arrivalTurn": 11,
+   "circle": 11,
+   "units": [
+    {
+     "key": "GE_Mark_V_Panther",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "N"
+    },
+    "text": "German supporting armor—Any hexes along the north edge."
+   }
+  }
+ ],
+ "zones": {
+  "usSetup": {
+   "type": "text",
+   "text": "Hexes lettered A through B"
+  },
+  "geSetup": {
+   "type": "text",
+   "text": "Hexes lettered D through R"
+  },
+  "southEdge": {
+   "type": "mapEdge",
+   "edge": "S"
+  },
+  "northEdge": {
+   "type": "mapEdge",
+   "edge": "N"
+  }
+ },
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "4 Roadblock, 8 Hidden Unit and 8 False Sighting.",
+   "machine": {
+    "Roadblock": 4,
+    "HiddenUnit": 8,
+    "FalseSighting": 8
+   }
+  }
+ ],
+ "notes": "Turn/SD '9 / 14'. VP marker 0. Circled 11 = reinforcements arriving turn 11 (US M4A3 E8 x2 with 2 Command; German Mk V Panther x1). The Panther card (29/13, ROF 4) matches the squad key GE_Mark_V_Panther (no _PL); the E8 (24/17, ROF 3) matches US_M4A3_E8_PL. Letters are map rows (A south ... R north in map10.json), so 'lettered A through B' = southernmost rows and 'D through R' = rest; letters C is not assigned to either side (gap) as printed. 'Along the south edge' for US armor and 'north edge' for German armor kept as map edges. Hex fixings not stated in the PDF; scenarios_raw positions for 10 are VASSAL pool hexes only. 7.5cm IG 18 is a 'H' (howitzer) gun, key GE_7.5cm_IG18_PL. Bunker x2 (8(11) Cover). 8 Hidden/8 False + 4 Roadblock = 20 Sighting markers."
+}

@@ -1,0 +1,105 @@
+{
+ "runs": [
+  {
+   "start": "2026-11-08T23:42:36.956Z",
+   "minutes": 13,
+   "pop": 6,
+   "games": 6,
+   "sigma": 0.15,
+   "level": "medium",
+   "from": 0
+  }
+ ],
+ "promotions": [
+  {
+   "gen": 3,
+   "vs": 0,
+   "winRate": 0.625,
+   "promoted": true,
+   "games": 20
+  },
+  {
+   "gen": 6,
+   "vs": 1,
+   "winRate": 0.7,
+   "promoted": true,
+   "games": 20
+  },
+  {
+   "gen": 11,
+   "vs": 2,
+   "winRate": 0.7,
+   "promoted": true,
+   "games": 20,
+   "final": true
+  }
+ ],
+ "generations": [
+  {
+   "gen": 1,
+   "base": 0.468,
+   "best": 0.654,
+   "baseWin": 0.417
+  },
+  {
+   "gen": 2,
+   "base": 0.598,
+   "best": 0.716,
+   "baseWin": 0.5
+  },
+  {
+   "gen": 3,
+   "base": 0.566,
+   "best": 0.605,
+   "baseWin": 0.417
+  },
+  {
+   "gen": 4,
+   "base": 0.66,
+   "best": 0.77,
+   "baseWin": 0.583
+  },
+  {
+   "gen": 5,
+   "base": 0.507,
+   "best": 0.618,
+   "baseWin": 0.417
+  },
+  {
+   "gen": 6,
+   "base": 0.222,
+   "best": 0.499,
+   "baseWin": 0.167
+  },
+  {
+   "gen": 7,
+   "base": 0.268,
+   "best": 0.385,
+   "baseWin": 0.167
+  },
+  {
+   "gen": 8,
+   "base": 0.646,
+   "best": 0.82,
+   "baseWin": 0.583
+  },
+  {
+   "gen": 9,
+   "base": 0.573,
+   "best": 0.601,
+   "baseWin": 0.5
+  },
+  {
+   "gen": 10,
+   "base": 0.582,
+   "best": 0.618,
+   "baseWin": 0.583
+  },
+  {
+   "gen": 11,
+   "base": 0.698,
+   "best": 0.815,
+   "baseWin": 0.667
+  }
+ ]
+}

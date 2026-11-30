@@ -1,0 +1,2890 @@
+Scenario 0
+Turn / Sudden Death Markers:
+For this introductory scenario, lay out map 0. Have the US
+player sit to the map’s west edge (as shown by the compass
+on the map) and the German player opposite him.
+M8 Armored Car
+198
+10 7
+2214
+2
+124
+3
+A2
+Green
+152
+4 11
+1 (German side of 0)
+US
+US – 4, 24 (Light Mortars & Bazooka)
+Germany – 49 (Panzerfaust)
+Fate Card:
+US
+Victory Conditions:
+When the game ends, the winner is the side in control of the
+most objectives.
+Deployment:
+S Objectives—Place a control marker US side up in hex A2;
+German side up in hex R4. The five remaining objectives
+begin the game uncontrolled by either side.
+S US Forces—Set up first in the hexes listed below.
+S German Forces—Set up last in the hexes listed below.
+Special Rules:
+None.
+StuG III G
+S
+1110
+15
+10 7 A
+B2
+Rifle
+163
+4 12
+Rifle
+163
+4 12
+Rifle
+163
+19 9
+10 7 A
+4 12
+.50 cal MG
+StuG III G
+23
+229
+A2
+128
+A6
+L
+9 6 3 12
+P3
+R3
+Rifle
+4
+2112
+137 A
+Available Box
+© 2024 GMT Games, LLC
+MG 34
+133 4 11
+MG 42
+L
+133 4 11
+118 2 12
+Q4
+R7
+Q4
+2 12
+A7
+2112
+StuG III G
+M1919 MG
+3 12
+4
+P3
+M1919 MG
+85
+Rifle
+19 9
+A5
+A1
+US 3; Germany 2
+Asset Cards:
+A4
+3 12
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+Air Support Marker:
+A3
+85
+NA
+German Forces
+M4A1
+176
+Initiative Pawn:
+Command Radius Markers:
+Because the Initiative pawn begins the game on the German
+side of the "0" space, the German player has the initiative
+and thus will get to perform the first order.
+S
+US
+Order Cubes:
+Set up the markers, cubes and pawn on the Track Display as
+listed to the right. Give cards 4 and 24 to the US player and
+card 49 to the German player. These will be your starting
+hands. Then shuffle the remaining cards of the two asset
+decks, forming separate draw piles. Give the Fate card to
+the US player.
+US Forces
+Sniper Marker:
+VP Marker:
+Note: You can keep all the player aids in the box; everything on
+the player aids that is relevant to this scenario is printed to either
+side of the map.
+Next, place control markers into the two objective hexes
+indicated in the “Deployment” box at right. After gathering
+up the pieces shown below from the countermix, the US
+player sets up their forces in the hexes indicated for each. The
+German player does the same for their units. Make sure the
+vehicles set up with defined front arcs. Note that the four
+Command markers will begin the game in the players’ respective “Available Command” boxes (on the Track Display);
+there’s no need to set them up on the map right away since
+they can be placed on the map at any time once play begins.
+12 / 16
+Rifle
+3
+R4
+2112
+L
+133 4 11
+R4
+Available Box
+3
+Scenario 1
+MARCH INTO AMBUSH
+La Cambe, southwest of Omaha Beach, France, 8 June 1944
+Map:
+Situation Report
+1
+By the morning of June 8th, the 29th Infantry Division had moved
+out of the Omaha beachhead with aggressive objectives. The 116th
+Regiment was tasked with moving west through Pointe du Hoc to
+Grandcamp to clear the coast, after which it would be designated
+as division reserve. The 115th Regiment was tasked with probing
+south toward Longueville to probe the flooded Aure river valley
+and provide flanking protection to the 175th Regiment.
+The 175th Regiment had the most challenging task in the center
+position: to move nearly nine miles from the beachhead to take
+Isigny near the mouth of the Aure river as it joined the Vire
+river. According to intelligence, the countryside along the way
+was overrun with Germans. To accomplish this task, the 175th
+departed from its beachhead assembly area on the night of June
+7th, marching in single column from the beachhead westward
+and then south along a gravel track in the night, led by platoons
+of Shermans from the supporting 747th Tank Battalion. The men
+were attacked in the night, but the attackers were driven off and
+they fitfully slept for a few hours.
+At 4am, the entire regiment continued to march in single-column
+until scouts located a hard-surface road, leading six miles west to
+Isigny. The highway was long and straight, and men at the head
+of the column expected it would be defended all the way to their
+objective. With Company A of the 1st Battalion leading the way
+with a platoon of tanks, the unit moved forward toward the first
+village, La Cambe, straight ahead.
+“Several French civilians standing in the fields on either side of the
+highway smiled and waved at the Yanks. One farmer even offered the
+Company A men some fresh milk.” 1
+Just outside La Cambe, the enemy was waiting with well-placed
+MG-42 machine gun nests in a group of farm buildings. As the
+battle developed suddenly, the companies of the 1st Battalion
+sought to maneuver around the buildings on either side of the
+highway to gain control of the situation to maintain the schedule
+for their objective. The tanks in support moved up close but the
+Germans knocked out a lead Sherman with a well-hidden “88.”
+The Germans suddenly pulled out and abandoned La Cambe, staying just long enough to delay the regimental movement forward.
+The 1st Battalion stopped to wait for the 2nd and 3rd Battalions
+to approach the village. A captured German order confirmed the
+reason for the pullout.
+“The order stated that German troops must not practice rigid defensive
+tactics. Instead, they were ordered to fight in delaying teams, forcing the
+American column to deploy and thereby giving time for other German
+troops to form a stronger defensive line somewhere to the rear.” 2
+1
+Page 168, Beyond the Beachhead, Joseph Balkoski
+2
+Page 169, Beyond the Beachhead, Joseph Balkoski
+4
+Turn / Sudden Death Markers:
+12 / 16
+Sniper Marker:
+Germany
+Initiative Pawn:
+4 (US side of 0)
+VP Marker:
+NA
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 3
+Air Support Marker:
+Asset Cards:
+US
+US – 6, 16, 31 + one random
+Germany – 53 + one random
+Fate Card:
+US
+Victory Conditions:
+At the end of the game, the US wins if they control all five
+objectives. Any other result is a German win.
+Deployment:
+S Objectives—Place a Control marker German side face-up
+into each of the five objective hexes.
+S Company A and tanks of the 747th—In one or more of road
+hexes M8, N8, O8, P8, Q8 and R8.
+S 916th Regt. and attached weapons—Any hexes with positive
+cover or hexes with zero cover but not in LOS of a US unit.
+S Concealed AT gun—Set this aside (it does not set up on map).
+13 Company B—Any hexes along the east map edge.
+14 Company C—Any hexes along the east map edge.
+Special Rules:
+A. Sighting Markers: 6 Hidden Unit and 4 False Sighting.
+B. Concealed Anti-Tank Gun: At any time during a US
+Assault or Move order, the German player may place the
+8.8cm PaK 43 into any building or woods hex. When
+placed, it may immediately make up to three Op Fire
+attacks at the last enemy unit to have expended a MP (pay
+Initiative for these shots normally). During these three
+shots, the '88' cannot miss due to hindrance [34.142] and
+will not become spent [35.63] regardless of the dice rolls.
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Co. A / I Bn. / 115th Rgt.
+Rifle
+Green
+Elements of 747th Tank Bn.
+M1919 MG
+M4A3
+198
+176
+S
+163 4 12
+152 4 11
+135 2 12
+1
+2
+1
+2
+2014
+2
+2
+Co. B / I Bn. / 115th Rgt.
+Rifle
+Green
+M1919 MG
+13
+163 4 12
+152 4 11
+135 2 12
+1
+2
+1
+1
+Co. C / I Bn. / 115th Rgt.
+Rifle
+Green
+M1919 MG
+14
+163 4 12
+152 4 11
+135 2 12
+1
+2
+1
+1
+German Forces
+6th & 7th Co. / II Bn. / 916th Inf. Regt. / 352nd Inf. Div.
+Veteran
+S
+MG 34
+133
+146
+4 12
+6
+Sighting
+2 12
+2
+MG 42
+?
+L
+13
+2
+Attached Heavy Weapons
+10A
+178 1 12
+1
+Concealed Anti-Tank Gun
+8.8cm PaK 43
+3410
+117
+3
+12
+1B
+© 2024 GMT Games, LLC
+5
+Scenario 2
+Situation Report
+PURPLE HEART HILL
+Le Mesnil-Rouxelin, north of Saint-Lô, France, 18 June 1944
+Map:
+2
+The 29th attained their initial objectives after landing and
+progressing inland, moving to and south of the Elle River
+which flows into the Vire River. However, the link between
+the Omaha and Utah beachheads was considered tenuous
+enough that Gen. Gerhardt was ordered to dig in and await
+the fresh 30th Infantry Division to land and deploy. Various
+patrol actions were ordered during the second week of June as
+the 29th continued probing southwards toward St. Lô.
+The 29th was unexpectedly ordered to resume its attack against
+St. Lô on June 16th. A complex plan was developed to have
+the 116th execute a flanking maneuver on the left, in support
+of the 175th bearing the main brunt of the attack. At first,
+the offensive appeared to be working perfectly. As the breakthrough developed, the Germans heavily reinforced the 352nd
+Infantry Division with elements of the 353rd Infantry Division,
+the 3rd FJ Division, and KG Böhm. Despite progress on the
+16th, the offensive ground to a halt by the 17th.
+“The biggest problem, of course, was the Germans. The enemy, nearly
+invisible in the bocage, contested almost every hedgerow, and the
+29ers were paying a demoralizing price for every foot of ground
+they gained. If the division’s infantry units continued to suffer
+casualties at the rate they had on June 16 and 17, they would run
+out of men long before they reached S. Lô.” — Page 212, Beyond
+the Beachhead, Joseph Balkoski
+Advance elements of the 1st Battalion of the 175th had reached
+as far south as the village of Le Mesnil-Rouxelin, only two
+miles north of St. Lô, having secured Hill 108, which seemed
+important from the military maps. Unfortunately, hedgerows
+blocked observation in every direction.
+On June 18th, the Germans delivered a shocking bombardment of the hill prior to launching a fierce counterattack with
+combined forces of the 352nd and 353rd under the leadership
+of Gen. Böhm. It was not a subtle battle, with antagonists
+battling each other from opposite sides of the same hedgerow,
+using hand grenades as much as any other weapon.
+The battle raged back and forth, including German taunting
+and American profanity during the lulls, with the 1st Battalion
+barely hanging onto Hill 108 by late afternoon. Supporting
+fire from the 224th Artillery Battalion finally stemmed the
+tide and the enemy attacks abated.
+By the next day, the 2nd Battalion was rotated into the line to
+relieve the heavily reduced 1st Battalion. Both sides, however,
+were too exhausted for the battle to continue.
+Turn / Sudden Death Markers:
+5 / 13
+Sniper Marker:
+US
+Initiative Pawn:
+12 (German side of 0)
+VP Marker:
+NA
+Order Cubes:
+1, 1, 1, R, R, R, R, R, R, R
+Command Radius Markers:
+Air Support Marker:
+Asset Cards:
+US
+US – 16, 20, 22, 31, 34 + one random
+Germany – three randomB
+Fate Card:
+Germany
+Victory Conditions:
+At the end of the game, the Germans win if they control at
+least three of the five objectives. Any other result is a US win.
+Deployment:
+S Objectives—Place a Control marker US side face up into each
+of the five objective hexes.
+S I Bn. and attached heavy weapons—Any hexes not along a
+map edge that are within 5 hexes of any objective(s).
+S 914th Regt. and attached assault guns—Divide all starting
+German units into three groups of at least one unit each.
+One group sets up in any hexes along the west map edge, the
+second group in any south edge hexes, and the third group
+in any east edge hexes.
+7 Cannon Co. & Co. D—Any hexes along the north edge.
+8 941st Regt. and attached heavy weapons—Any hexes along
+the south edge.
+Special Rules:
+A. Sighting Markers: 6 Wire, 2 Mines, 6 Hidden Unit and
+4 False Sighting.
+B. Hammering the Hill: Take the eight artillery assets out
+of the German deck (cards 38-45). Shuffle these eight
+cards together then randomly draw three for the German
+hand. Shuffle the other five artillery cards back into the
+German deck. The German player must begin the game
+by conducting three Asset orders in a row.
+NOTE: It is not recommended to play this scenario with the optional
+events as there are insufficient Command markers available. If
+desired, players could use coins with " heads" as Mission Command
+and "tails" as Tactical.
+6
+US 3; Germany 3
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Co. A – C / I Bn. / 175th Rgt.
+Veteran
+Rifle
+Green
+M1919 MG
+?
+S
+163
+4 12
+163
+152
+4 12
+3
+3
+4 11
+135
+3
+Sighting
+2 12
+13
+3
+18
+4
+10
+A
+Attached Heavy Weapons
+Engineer
+.50 cal MG
+M1919 MG
+S
+162
+4 12
+135
+1
+53
+188 1 12
+2 12
+1
+M3 105mm Howitzer
+53
+117
+167 H
+1
+12
+1
+1
+Co. D / I Bn. / 175th Regt.
+.50 cal MG
+188 1 12
+19 7
+10 6 A
+1
+Cannon Co. / 175th Regt.
+7
+M1 57mm AT Gun
+12
+3
+Engineer
+M1917 MG
+162 4 12
+156 1 12
+2
+2
+1
+2
+German Forces
+1st – 8th Co. / I & II Bn. / 914th Inf. Regt. / 352nd Inf. Div.
+S
+Veteran
+Rifle
+VG
+L
+L
+L
+133
+133
+132
+4 12
+6
+4 11
+8
+MG 34
+4 11
+4
+146
+Elements of I Bn. / 941st Gren. Regt. / KG Böhm
+8
+Veteran
+Rifle
+VG
+L
+L
+L
+133
+133
+132
+4 12
+1
+4 11
+4
+Marder II
+MG 42
+2 12
+6
+Attached Assault Guns
+178
+229
+13 3 A
+1 12
+4
+6
+3
+10 6
+1512
+2
+Attached Heavy Weapons
+7.5cm PaK 40
+229
+137 A
+4 11
+4
+2
+2
+12
+1
+© 2024 GMT Games, LLC
+7
+Scenario 3
+Situation Report
+FIRE IN THE FIELDS
+Belle Fontaine, east of Saint-Lô, France, 11 July 1944
+Map:
+3
+By the end of June the 29th was fully exhausted. Every infantry
+battalion got the chance for a full rest behind the front through
+the first week of July, which included time to drill newcomers
+into the ranks and develop new hedgerow tactics. So far, the
+hastily improvised techniques for dealing with bocage were
+rarely successful. A division training center was established
+behind the lines near Couvains so that riflemen could watch
+demonstrations of the new tactics, summarized by a simple
+slogan from Gen. Gerhardt – “one squad, one tank, one field.”
+Tanks equipped with prongs drove two deep holes into a
+hedgerow bank, into which explosives were placed and blown;
+then the tanks with covering infantry would immediately
+enter the field with guns blasting, to cover another tank and
+infantry formation moving forward to take the next hedgerow.
+On July 11th, the renewed offensive to take St. Lô commenced,
+with the 116th taking the lead to press southwards to take the
+Bayeux – St. Lô road while the 175th remained in reserved.
+The 115th was tasked with a supporting role to the primary
+attack by the 116th. The plan was to attack in echelon, with
+each battalion jumping off at different times of the day. The
+objective was to reach the village of Luzerne via the smaller
+village of Belle Fontaine.
+Because the attack was secondary, apparently no armor was
+available to support the 115th. They had to struggle through
+the hedgerows alone. Moreover, communications and intelligence for the 115th was very confused and the initial attack
+was nearly six hours late.
+“The enemy gave up their first hedgerow without much of a fight.
+Every hedgerow beyond it, however, was a death trap. One platoon
+in Company A managed to seize a sunken road, but its success was
+short-lived. Having earlier registered their mortars on the road, the
+Germans could blast it with uncanny accuracy. The 29ers had no
+foxholes in which to take cover, and the platoon was virtually annihilated.” — Page 245, Beyond the Beachhead, Joseph Balkoski
+Even without armor support, a more coordinated attack of
+the regiment’s battalions could have had a stronger effect. The
+Battalion Commander remembered that “defeat hung in the air
+like a palpable thing.” Even after the 3rd and 2nd Battalions
+joined later in the day, again, each attacking individually, both
+outfits got nowhere. The next day, July 12th, the 1st and 3rd
+Battalions managed to get past Belle Fontaine and Luzerne
+respectively at a heavy cost.
+Turn / Sudden Death Markers:
+Sniper Marker:
+Germany
+Initiative Pawn:
+10 (US side of 0)
+VP Marker:
+0
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 2
+Air Support Marker:
+Asset Cards:
+US
+US – 8, 10, 18, 25, 30 + one random
+Germany – 46, 53 + one random
+Fate Card:
+US
+Victory Conditions:
+The US player gains 8 VPs for each of the five objectives
+under their control (and loses 8 VPs if an objective reverts to
+German control).
+The German player gains 1 VP for each eliminated US infantry unit.
+Deployment:
+S Objectives—Place a Control marker German side face-up
+into each of the five objective hexes.
+S I & II Companies—Any hexes not along a map edge.
+S Company A—Any green map edge hexes labeled US Entry A.
+10 Company B—Any green map edge hexes labeled US Entry B.
+11 Company C—Any green map edge hexes.
+11 Reinforcing Paras—Any road hex along the west map edge.
+Special Rules:
+A. Sighting Markers: 4 Wire, 6 Mines, 6 Hidden Unit and
+6 False Sighting.
+B. Pre-Registered Fire: The German player may play the
+German Fighter and Fighter Bomber cards as if they were
+Heavy Battery asset cards instead. If so, the attack is an
+artillery barrage (no smoke), is automatically accurate (do
+not roll for accuracy), and the card is permanently removed
+from the game instead of discarded.
+At this point, the 115th had all three battalions in the line
+holding a front of two-and-a-half miles without any reserves.
+Progress by the 115th toward St. Lô ground to a halt.
+8
+9 / 13
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Co. A / I Bn. / 115th Rgt.
+Veteran
+Rifle
+Attached Heavy Weapons
+M1919 MG
+M1917 MG
+S
+163
+4 12
+163
+2
+4 12
+135
+1
+156
+2 12
+1
+2
+1 12
+Rifle
+53
+188 1 12
+1
+1
+Co. B / I Bn. / 115th Rgt.
+Veteran
+.50 cal MG
+Attached Heavy Weapons
+Green
+M1919 MG
+M1917 MG
+10
+163
+4 12
+163
+1
+4 12
+1
+152
+4 11
+1
+135
+2 12
+1
+156
+2
+1 12
+1
+.50 cal MG
+53
+188 1 12
+1
+Co. C / I Bn. / 115th Rgt.
+Veteran
+Rifle
+M1919 MG
+11
+163 4 12
+163 4 12
+135 2 12
+1
+2
+1
+1
+German Forces
+I & II Co. / 9th Para. Rgt. / 3rd FJ Div.
+Para
+S
+Attached Heavy Weapons
+MG 34
+?
+L
+152
+3 12
+6
+146
+Sighting
+2 12
+2
+MG 42
+13
+2
+6
+22A
+178 1 12
+2
+Reinforcing Elements of III Co. / 9th Para. Rgt. / 3rd FJ Div.
+Para
+11
+MG 34
+L
+152 3 12
+146 2 12
+1
+1
+1
+© 2024 GMT Games, LLC
+9
+Scenario 4
+Situation Report
+ON THE ROAD TO ST LÔ
+La Boulaye, east of Saint-Lô, France, 12 July 1944
+Map:
+4
+While the 115th was stuck in front of Luzerne on the division’s right flank, the 116th and 175th had made substantial
+progress along the Martinville Ridge to the east of St. Lô,
+moving forward and poised to move below the ridge to take
+possession of the Bayeux road. An impatient Gen. Gerhardt
+insisted on the 116th continuing to attack forward to take La
+Madeleine on the way to the city, in concert with an attack
+by the 175th.
+Uncle Charlie, as the General was known, had every expectation of taking St. Lô that very day. He committed some of his
+armor strength—platoons of the 747th attached to the division—in support of the 116th, who could now anticipate the
+benefit of the bocage-busting Sherman tanks. In addition, the
+2nd Infantry Division, whose division boundary adjoined that
+of the 29th, was making progress against a critical defensive
+position to the west of the 29th, Hill 192, from which direct
+artillery fire was raining down accurately. This had the effect
+of shutting down very heavy barrages in the 29th’s sector.
+“The 116th first felt the wrath of German artillery on the morning
+of July 12. German observers to the south could clearly see American
+movement on Martinville Ridge, and each time the Stonewallers
+attempted to advance, a cascade of enemy shells promptly crashed
+on their heads. Since the regiment had occupied the ridge only the
+previous evening, the G.I.’s had not had time to dig shrapnel-proof
+entrenchments. The dismayed Stonewallers also discovered that the
+German paratroopers defending St. Lô were hardly on the verge of
+disintegration, as the optimistic reports of July 11 had first indicated.” — Page 246, Beyond the Beachhead, Joseph Balkoski
+Nothing went right on July 12th for the entire division. The
+116th had to fight hard for every hedgerow, and was stymied
+by effective German defense, including the use of hidden 88’s.
+They only advanced some 600 yards, suffering great casualties.
+As it turned out, July 12th was the last day of armor support
+for the 116th since Gen. Gerhardt reassigned the 747th to support the 175th for their attacks. Unfortunately, fuel shortage
+was so acute by July 13th that the tanks could not support the
+29ers at all. The 116th remained stalled in a vulnerable position
+and would face an armored counterattack on the 16th. Entire
+progress toward the city ground to a halt and Gen. Gerhardt
+declared two full days of rest for the troops and time for the
+staff to figure out better ways to attack the city.
+Turn / Sudden Death Markers:
+9 / 13
+Sniper Marker:
+Germany
+Initiative Pawn:
+10 (US side of 0)
+VP Marker:
+0
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 3
+Air Support Marker:
+Asset Cards:
+US
+US – 10, 18, 19, 22, 29 + one random
+Germany – 44, 45, 47, 50, 54 + one random
+Fate Card:
+US
+Victory Conditions:
+The US player gains 8 VPs for each of the five objectives
+under their control (and loses 8 VPs if an objective reverts to
+German control).
+The German player gains victory points for elimination of US
+units: 3 VPs per vehicle; 2 VPs per gun; 1 VP per infantry.
+Deployment:
+S Objectives—Place a Control marker German side face-up
+into each of the five objective hexes.
+S German Forces—Any hexes not along a map edge.
+S Companies A & B, attachments, and 747th Armor—Any
+green map edge hexes labeled US Entry A.
+11 Company C—Any green map edge hexes labeled US Entry B.
+Special Rules:
+A. Sighting Markers: 2 Roadblock, 4 Wire, 8 Mines, 6 Hidden
+Unit and 6 False Sighting.
+B. Elusive Tank Destroyers: Whenever the US player
+announces their intention to perform a Return Fire attack
+against a Direct Firing German 8.8cm PaK 43, the German
+player may discard any Battery asset card from their hand. If
+they do, the US player’s Return Fire attack is immediately
+cancelled with no effect (no Initiative is spent by the US and
+no other Return Fire attempt may be made against that shot).
+If the German player uses this option, they may then relocate
+the unit up to 2 hexes away from its current position, but no
+closer to any on-map US unit.
+C. Suppression of Hill 192 Artillery: Whenever the German
+player announces a Heavy Battery asset order, the US player
+may play a Fighter Bomber asset from their hand as if it were
+a Counterbattery Fire card.
+10
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Co. A / I Bn. / 116th Rgt.
+Co. B / I Bn. / 116th Rgt.
+Rifle
+Veteran
+M1919 MG
+Veteran
+Rifle
+M1919 MG
+S
+163 4 12
+163 4 12
+135 2 12
+163 4 12
+163 4 12
+135 2 12
+2
+1
+1
+1
+2
+1
+Attached Engineers
+Attached Heavy Weapons
+Engineer
+M1917 MG
+S
+162
+156
+4 12
+2
+1 12
+Tank Support from 747th Arm. Bn.
+.50 cal MG
+M4A3
+53
+188 1 12
+198
+176
+1
+4
+1
+2014
+2
+2
+Co. C / I Bn. / 116th Rgt.
+Rifle
+Veteran
+M1919 MG
+11
+163 4 12
+163 4 12
+135 2 12
+1
+2
+1
+German Forces
+Elements of 5th Para. Rgt. / 3rd FJ Div. Elements of 8th Para. Rgt. / 3rd FJ Div.
+S
+Para
+Veteran
+L
+L
+152
+133
+3 12
+2
+4 12
+MG 34
+146
+1
+Elements of 3rd Anti-Tank Bn.
+8.8cm PaK 43
+S
+3710
+147
+2
+1
+2 12
+Para
+Veteran
+L
+L
+152
+133
+1
+3 12
+2
+4 12
+1
+MG 34
+146
+?
+Sighting
+2 12
+1
+13
+3
+4
+26
+A
+Attached Heavy Weapons
+MG 42
+12
+178 1 12
+2
+© 2024 GMT Games, LLC
+11
+Scenario 5
+Situation Report
+STUCK IN THE VALLEY
+Percy, well southwest of Saint-Lô, France, 30 July 1944
+Map:
+5
+After the city of St. Lô was captured by the 18th of July (having
+been utterly destroyed by bombardment), the 29th was taken out
+of the line for eight days to rest and rebuild. Its next role would
+be in Operation Cobra, the great offensive aimed at breaking
+out of Normandy, into Brittany, and turning the German flank.
+Starting on July 24th, the division entered into entirely new, more
+difficult terrain—the hedgerow jig-saw puzzle now spread across
+the dominating high ground of the Normandy hills, making for
+superior defensive terrain.
+From July 24th through July 30th, the division drove aggressively
+southwest of the Vire River, generally constrained by the sparse
+road network as the primary avenue of advance, looking to gain
+and control critical crossroads. Bitter actions occurred, especially at
+Villebaudon, which punished the 175th. Sustaining the momentum,
+the 115th pressed forward toward Percy. In so doing, the 29th’s
+situation map began to show large gaps between each infantry
+battalion—the 29th was pressing out to the limit. Nevertheless,
+this same dangerous stretching was affecting the Germans—their
+lines were about to break, even as they had two major panzer divisions near the 29th’s zone.
+Late in the evening of July 29th, the 115th passed through the
+175th at Villebaudon to proceed onwards to Percy, the important
+next crossroads. Under constant artillery fire from the dominating
+hills, the 1st Battalion approached the town from the northwest...
+and promptly ran into enemy tanks hiding in the hedgerows. In a
+matter of minutes, four supporting tank destroyers from the 803rd
+Tank Destroyer Battalion lay burning.
+Additional support quickly came from the 3rd Battalion, but
+elements of the 116th Panzer Grenadier Division also reinforced,
+turning the battle into a ferocious hedgerow-by-hedgerow affair
+with armor on both sides. American artillery support was not
+available because Percy was in a valley that blocked line of sight
+radio communications with the supporting artillery. Col. Cooper
+of the 110th Field Artillery Battalion, visiting the action to ensure
+the physical phone line connection, described the action as follows:
+“The enemy tanks were ramming the opposite side of our hedgerow and
+then backing off about fifty feet, shooting tank rounds at the top of the
+hedgerow and killing many men behind it with fragments. They also
+were saturating the field behind us with machine gun bullets. I was never
+more terrified throughout the war than at that moment, for a German
+tank trying to drive over the hedgerow was hovering at a crazy angle
+over my head, and had it made it over I would have been crushed.” —
+Page 288, Beyond the Beachhead, Joseph Balkoski
+Once that telephone line was connected to the 110th fire direction center, a crushing artillery barrage was called down upon the
+German tanks. Within the hour, the Germans armor retreated,
+although Percy itself was not abandoned by the Germans. The
+devastated 29th however, had lost nearly 1700 casualties from July
+29th to August 1st. This sector of the widening front, nevertheless,
+would remain bitterly contested for another ten days.
+12
+Turn / Sudden Death Markers:
+9 / 13
+Sniper Marker:
+Germany
+Initiative Pawn:
+4 A (US side of 0)
+VP Marker:
+0
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 3
+Air Support Marker:
+Asset Cards:
+US
+US – 7, 10, 16, 22, 28 + one randomC
+Germany – 38, 50, 54 + one random
+Fate Card:
+Germany
+Victory Conditions:
+The US player gains 8 VPs for each of the five objectives under their
+control (and loses 8 VPs if an objective reverts to German control).
+The German player gains victory points for elimination of US
+units: 3 VPs per vehicle and 1 VP per infantry.
+Deployment:
+S Objectives—Place a Control marker German side face-up into
+each of the five objective hexes.
+S Hidden SP guns—Set these aside (they do not set up on map).
+S I Bn. and Tank Destroyers—Any green map edge hexes labeled
+US Entry A.
+10 III Bn.—Any green map edge hexes labeled US Entry B.
+10 Attached heavy weapons—Any green map edge hexes.
+10 156th PGR—Any gray map edge hexes.
+11 Supporting tanks—Any gray map edge hexes.
+Special Rules:
+A. Move to Contact: As long as no German unit is on the map,
+the US player can only perform Move orders but spends no
+initiative for cube removal and for unit activation.
+B. Hidden Self-Propelled Guns: At any time after the first
+MP of the game has been spent, the German player may
+place one of the set-aside JagdPz IV into any hex within
+LOS of a US unit if that LOS crosses a Bocage hexside of
+the placement hex. If placed during a US Move or Assault
+order, the JagdPz IV may immediately make up to three Op
+Fire attacks at the last US unit to have expended MPs (pay
+Initiative for these shots normally). During these three shots,
+the JagdPz IV cannot miss due to hindrance [34.142] and
+will not become spent [35.63] regardless of the dice rolls.
+C. No LOS From Observation Post: The US player cannot
+play an asset for an artillery or smoke barrage during turn 9.
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Cos. A & B / I Bn. / 115th Rgt.
+Rifle
+Veteran
+Supporting Tank Destroyers, Co. A, 803rd TD Bn.
+M10 GMC
+M1919 MG
+S
+163
+163
+4 12
+4 12
+135
+4
+2
+239
+15 6 A
+2 12
+2
+2
+2
+2112
+15
+2
+Cos. A & B / III Bn. / 115th Rgt.
+Rifle
+Veteran
+M1919 MG
+10
+163 4 12
+163 4 12
+135 2 12
+2
+4
+2
+2
+Attached Heavy Weapons
+M1917 MG
+.50 cal MG
+156 1 12
+53
+188 1 12
+2
+2
+10
+German Forces
+Hidden SP Guns, II Bn. / Pz. Rgt. 16 / 116th Pz. Div.
+JagdPz IV
+S
+19 9
+113 A
+4
+2513
+3B
+1
+Bn. Elements of 156th Pz. Gren. Rgt. / 116th Pz. Div.
+Veteran
+10
+MG 34
+MG 42
+L
+133 4 12
+146 2 12
+178 1 12
+6
+2
+2
+2
+Supporting Tanks, II Bn. / Pz. Rgt. 16 / 116th Pz. Div.
+Pz IV H
+11
+24 9
+176 A
+3
+1
+1812
+1
+© 2024 GMT Games, LLC
+13
+Scenario 6
+Situation Report
+ZERO HILL
+La Lande-Vaumont, south of Vire, France, 10 August 1944
+Map:
+6
+The German resistance began to pivot to a more southeasterly
+direction from the Percy area with a fallback to Vire, another
+small city like St. Lô with critical crossroads to defend. The
+29ers began to detect signs of the enemy beginning to crack,
+with continued retreats fronted by delaying teams. Each farmhouse was defended, then bypassed, only to come upon another
+one. Moreover, mines and booby traps were strewn everywhere.
+The division, led by the 116th, made an unexpected move to
+take Vire, only to encounter a prepared defense based on two
+hills south of the city: Hill 203 and Hill 251. On August 8th,
+the 116th led the attack against the positions and took them in
+a decisive victory. Meanwhile, the 115th and 175th had made
+a flanking move to the south across the Varenne River and
+pursued deeper into the hilly upland countryside.
+At the same time, German plans called for a major counteroffensive using three panzer divisions to cut westward across
+the American lines toward Avranches on the coast in hopes of
+sealing off the huge gaps in the German lines due to Operation Cobra. As it turned out, the southerly move by the 115th
+had entered the northern fringe of that counteroffensive, and
+suddenly they found themselves in a hornet’s nest.
+The 115th had just taken the village of St. Germain on August
+8th, losing men at the unsustainable daily rate of 100 casualties
+(and they expected the German daily loss rate was even higher).
+Having just achieved this objective, Uncle Charlie decided to
+give the 115th yet another objective, high ground, observable
+from St. Germain a few miles away. Immediately so ordered
+on August 9th, the 115th moved forward and upward to the
+foothills adjacent to the tiny village of La Lande-Vaumont.
+According the 1st Battalion commander, Col. Johns:
+“We ran over light resistance without slowing down. Our objective
+was a high hill, and we had to occupy both the forward slope and
+the crest…. It was obvious that our position on the hill would be
+open to enemy observation from the high ground to our front, so we
+were instructed to dig, dig deep and dig fast – and then stay put.
+We did.” — Page 298, Beyond the Beachhead, Joseph Balkoski
+Turn / Sudden Death Markers:
+Sniper Marker:
+US
+Initiative Pawn:
+10 (German side of 0)
+VP Marker:
+0
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 3
+Air Support Marker:
+Asset Cards:
+US
+US – 27, 28, 34 + one random
+Germany – 43, 48, 53 + three random
+Fate Card:
+Germany
+Victory Conditions:
+The German player gains 6 VPs for each of the four objectives
+under their control (and loses 6 VPs if an objective reverts
+to US control).
+The US player gains victory points for elimination of German
+units: 3 VPs per vehicle; 2 VPs per gun; 1 VP per infantry.
+Deployment:
+S Objectives—Place a Control marker US side face-up into
+each of the four objective hexes.
+S US Forces—Any hexes not along a map edge.
+S German Forces—Divide all German units into three groups
+of at least one unit each. One group sets up in any hexes along
+the west map edge, the second group in any south edge hexes,
+and the third group in any east edge hexes.
+Special Rules:
+A. Sighting Markers: 4 Wire, 6 Hidden Unit and 4 False
+Sighting.
+The regiment was so far out in front of the division on August
+9th that it would have to fight alone. It was indeed a “lonely,
+swirling combat,” with German forces previously bypassed
+appearing suddenly from all directions, infiltrating into the
+positions of each company on the hill. It seemed that so many
+German howitzers and mortars zeroed their fire so accurately
+that the position became known as “Zero Hill” in regimental
+lore. The 115th held and the attack eventually dissipated. The
+next day, they were successfully relieved by the 175th.
+14
+9 / 13
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Cos. A – C / I Bn. / 115th Rgt.
+Rifle
+Veteran
+M1919 MG
+?
+S
+163
+163
+4 12
+3
+135
+4 12
+3
+Sighting
+2 12
+13
+3
+3
+8
+14
+A
+Attached Heavy Weapons
+.50 cal MG
+M1917 MG
+156
+53
+188 1 12
+1 12
+1
+M1 57mm AT Gun
+19 7
+10 6 A
+1
+1
+12
+1
+German Forces
+Bn. Elements of 60th Pz. Gren. Rgt. / 116th Pz. Div.
+Veteran
+S
+Rifle
+VG
+MG 34
+MG 42
+L
+L
+L
+133 4 12
+133 4 11
+132 4 11
+146 2 12
+178 1 12
+3
+3
+3
+2
+2
+4
+Supporting Elements of 146th Pz. Art. Rgt. / 116th Pz. Div.
+15cm IG 33
+Sd Kfz 124 Wespe
+117
+16 6 H
+5
+1
+10 6
+1512
+20 7
+187 H
+4
+12
+1
+© 2024 GMT Games, LLC
+15
+Scenario 7
+Situation Report
+HORNET'S NEST
+Keriolet, outside Brest, France, 27 August 1944
+Map:
+7
+By the third week of August 1944, the 29th was poised to
+close out the German garrison of Brest, at least in the minds
+of leadership, based on rapid advances so far. The three regiments of the division were deployed by General Gerhardt to
+form a hinge (the 115th) from which a swinging door (the
+116th and the 175th) would sweep rapidly to enclose and
+vanquish the defenders.
+On August 26th, the 3rd and 1st Battalions advanced from
+their starting positions against little opposition up to the town
+of Lezvingant; however, beyond that town, resistance became
+progressively more stubborn. The 1st Battalion advanced far
+enough to reach halfway between Lezvignant and Keriolet
+before stopping for the night. But the night was terrifying…
+“…for once darkness fell, such a cacophony of enemy fire, mostly of the
+antiaircraft variety, erupted beyond the 29ers’ frontline hedgerows
+from the high ground around Keriolet that the GI’s realized they
+had stumbled into a hornet’s nest.”1
+In the morning, August 27th, the nature of the prepared
+defenses became clear – these were the strongest defenses the
+116th had encountered since Omaha Beach, with wide-open
+fields of fire, gaps in hedgerows to deny protection, and a formidable anti-tank barrier stitched together with profuse bands
+of barbed wire. On top of these field preparations, there were
+several heavy antiaircraft guns positions and a few concrete
+pillboxes and underground shelters.
+The fundamental tactical issue was how to take this position
+without a frontal assault. The 1st Battalion commander, Maj.
+James Morris, ordered feints and flanking attempts, which were
+anticipated by the defenders. In the end, he was compelled
+to order a deadly frontal assault — a dreadful choice. He
+requested a bombardment by the powerful P-47 Thunderbolt
+fighter-bombers, which took most of the day to coordinate.
+Although the results seemed inconclusive to the pilots and
+the observers, the attack had stunned the German defenders
+sufficiently enough that the desperate charge by Company A
+made it mostly across the killing ground to reach the wire.
+“To do the job, audacity would be required, and that trait was
+promptly supplied by Sgt. Daniel Mulligan, who grabbed a pair
+of wire cutters, bounded out of the antitank ditch, dashed across a
+small belt of open ground, and flopped down next to the wire.”2
+Sgt. Mulligan was mortally wounded, but not before clearing
+the path. Company A surged forward, even though outnumbered, and a desperate fight ensued with both sides controlling
+the position and ceding it multiple times into the evening.
+1
+2
+16
+Page 43, From Beachhead to Brittany, Joseph Balkoski
+Pages 47-48, From Beachhead to Brittany, Joseph Balkoski
+Turn / Sudden Death Markers:
+8 / 13
+Sniper Marker:
+Germany
+Initiative Pawn:
+7 (US side of 0)
+VP Marker:
+0
+Order Cubes:
+1, 1, 1, 4, R, R, R, R, R, R
+Command Radius Markers:
+US 2; Germany 1
+Air Support Marker:
+Asset Cards:
+US
+US – 20, 21, 32, 33, 34 + one random
+Germany – one random
+Fate Card:
+US
+Victory Conditions:
+Whenever the Time marker advances, if the game doesn't end
+due to a Sudden Death roll, each side gains 1 VP for every
+objective it controls.
+Each side gains 1 VP for each eliminated opposing unit.
+Deployment:
+S Objectives—Place a Control marker German side face-up
+into each of the six objective hexes.
+S US Forces - See facing page.
+S Wire Perimeter—Hexes G4-10, H3, I3, J3, K4, L3, M4-6,
+L6-7, K8, J8, I9, H9-10 and I11.
+S 7th Company—Any building or communication trench hexes
+east of the F7-H3 antitank ditch.
+Special Rules:
+A. Stunned by the Thunderbolt Attack: All German units
+are considered to have a printed range of “1”. This restriction ends at the conclusion of the first German order.
+B. Mulligan Cuts the Wire: Once per game, at any time,
+the US player may discard a Command and Control asset
+to eliminate one Wire marker that is adjacent to a Rifle
+unit.
+C. Kimbrough Finds the Way In: Once per game, at any
+time, the US player may discard a Command and Control
+asset to place the Comm Trench marker straddling two
+adjacent unconnected Communication Trench hexes, at
+least one of which must contain a Rifle unit. For the rest
+of the game, that hexside is a Communication Trench
+hexside [42.3 & 42.31].
+D. Keriolet Farmstead and the Dugouts: If a US Rifle unit
+(only) enters an objective hex—regardless of the presence
+of enemy units—permanently flip the control marker to
+the US side. (It can never flip back.)
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Co. A / I Bn. / 116th Rgt.
+Rifle
+Rifle
+M1919 MG
+S
+163
+163
+4 12
+A2
+4 12
+135
+A3
+Note: Company A had been reduced to about
+60 men from its normal complement of 200.
+2 12
+A4
+3
+1C
+Co. B / I Bn. / 116th Rgt. Diversion
+Green
+Green
+Green
+S
+152 4 11
+152 4 11
+152 4 11
+D11
+E11
+F11
+Note: Companies B and C were a diversionary force
+intended to pin down opposing forces on the flanks of town.
+Co. C / I Bn. / 116th Rgt. Diversion
+Green
+Green
+Green
+S
+152 4 11
+152 4 11
+152 4 11
+I1
+J1
+K1
+7
+fighting formations: 29 th infantry division
+to Guil
+ers 
+C/116
+German Forces
+A/116
+7th Co. / 2nd Fallschirmjäger Rgt.
+Para
+L
+WIRE
+4 12
+WIRE
+9
+3
+2cm FlaK 38
+2cm FlaK 38
+65
+15 5
+35
+ant
+ezving
+125  to 3L
+12
+2
+12
+H5
+2cm FlaK 38
+35
+35
+3
+12
+J6
+125
+3
+WIRE
+Ad x2
+WIRE
+Ad x2
+WIRE
+Ad x2
+WIRE
+WIRE
+WIRE
+Ad x2
+Ad x2
+WIRE
+WIRE
+Wire Perimeter (see image at right)
+WIRE
+WIRE
+Ad x2
+Ad x2
+Tr
+ini
+té
+map art by Chad Jensen
+Keriolet
+WIRE
+WIRE
+Ad x2
+to
+La
+23
+Ad x2
+Ad x2
+Ad x2
+B/116
+H5
+WIRE
+Ad x2
+Ad x2
+Ad x2
+Ad x2
+WIRE
+12
+WIRE
+Ad x2
+WIRE
+WIRE
+I7
+Ad x2
+Ad x2
+Ad x2
+S
+WIRE
+Ad x2
+K6
+Fortifications
+WIRE
+WIRE
+J5
+2cm FlaK 38
+125
+Ad x2
+Ad x2
+Ad x2
+Supporting Elements of 146th Pz. Art. Rgt. / 116th Pz. Div.
+S
+WIRE
+© 2024 GMT Games, LLC
+
+92
+ant
+ita
+nk
+di
+tch
+S
+WIRE
+Ad x2
+17
+©
+FORT MONTBAREY
+
+
+#####
+Scenario 8
+Turn / Sudden Death Markers:
+After only four days out of the line from operations near
+the Vire, on August 21st, the 29th was ordered to reach
+Plouguin, a town north of Brest, by August 24th to join up
+with the 2nd and 8th Infantry Divisions to prepare for the
+final reduction of the German forces at and around Brest.
+The 29ers started on the right flank, moving south upon
+the outer German defense line on August 25th, with a
+complex challenge: not only were the defenses set in depth
+around massive fortifications, with seasoned parachute
+troops led by the highly capable Gen. Ramcke, it was
+not known how many enemy were still further out on the
+peninsula to the west, placing the 29th’s rear in danger as
+they moved forward. Gen. Gerhardt sent a special detachment, Task Force Sugar, to do the work of protecting the
+division’s rear, and then directed the main regiments to
+attack and reduce each of the fortification points they
+met, tightening the ring as the division made progress.
+The progress, while aided by massive bombardments by
+artillery and air, was slow and difficult. From the 25th
+through September 12th, progress along the closing front
+was no more than half-a-mile a day, and less the closer
+to the inner defensive ring they got. On the 12th, the
+division approached the formidable old fortress, Fort
+Montbarey, to the west of the main city. Gen. Middleton
+sent a deputation under white flag to demand surrender
+from Gen. Ramcke, who declined.
+A formidable bombardment of the Fort was delivered
+without cease, leaving all amazed that any defenders
+could or would remain. In the meantime, a plan to take
+over the Fort was devised, with a request to the British
+141st Regimental Royal Armoured Corps, known as
+“The Buffs,” who employed Churchill Crocodiles, the
+frightful flamethrower tanks. Since the Americans were
+not sufficiently experienced with combined arms, the
+British prepared training sessions for the 29ers to learn
+how to cooperate effectively, infantry and armor, as they
+assaulted the fort.
+With the 1st Battalion of the 116th advancing under protection of tank destroyers, the assault commenced. They
+had to cross the minefield and anti-tank barriers, navigate
+through large craters, and take out armed pillboxes, all
+while under a sustained fire from the fort. The assault
+made little progress and, later in the day, the Crocodiles
+set forth on their mission.
+One Crocodile commander, Lt. Tony Ward, directed his
+driver, Trooper George Clare, to dash adroitly through
+the dangerous landscape “scything his burning track of death
+through the rich harvest of machine guns and light antiaircraft
+guns and antitank guns.” They singularly helped secure an
+exceptional tactical success against the fort.
+“Right up to the sunken road on the north side [of the fort],
+from where he flamed and shot the infantry in the German
+positions along the whole length of the wood surrounding the
+fort. Then over to the left and around the corner, flaming and
+blasting until the doughboys were in possession of the eastern
+wooded fringe as well – drill working famously, infantry right
+up behind and cashing in one hundred percent.” — Page 232,
+From Beachhead to Brittany, Joseph Balkoski
+18
+5 / 13
+Sniper Marker:
+Germany
+Initiative Pawn:
+12 (US side of 0)
+VP Marker:
+NA
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 2
+Air Support Marker:
+Asset Cards:
+US
+US – 10, 12, 16, 18, 19, 23, 33 + one random
+Germany – 44, 45, 49, 51, 54 + one random
+Fate Card:
+US
+Victory Conditions:
+The US player wins immediately if at any time a fresh US infantry unit occupies
+the objective hex. The east portal.
+At the end of the game, the US player wins if a fresh US infantry unit occupies
+one of the ten Fort hexes and no German unit is in that hex. If not, the German
+player wins.
+Deployment:
+S German Forces—Any hexes east of the anti-vehicular minefield, excluding map
+edge hexes. The Pillboxes must set up a minimum of 3 hexes away from any
+Fort hex.
+S US Forces—Any hexes west of the anti-vehicular minefield, excluding map edge
+hexes.
+S Obstacle Breach markers—Place across any two tank obstacle hexsides.
+8 B Squadron & attached engineers—Any hexes along the west map edge.
+Special Rules:
+A. Sighting Markers: 4 Wire, 8 Mines, 8 Hidden Unit and 8 False Sighting.
+B. Observer Difficulty: German artillery and smoke barrages must subtract
+the hindrance (between the Command marker and the Sighting marker) from
+the Accuracy roll.
+C. See facing page.
+D. Trenchlines: Any infantry unit moving from inside one Entrenchment or
+Pillbox to inside another Entrenchment or Pillbox in an adjacent hex pays a
+maximum of 1 MP to do so (regardless of terrain) and cannot be the target of
+Op Fire. This rule does not apply if the unit crosses a crest line or if it enters
+or leaves a Fort hex.
+E. Naval AA Gun Emplacements: Once placed, the FlaKvierling units are static:
+they may never move, advance or pivot. Whenever a FlaKvierling makes a
+direct fire attack (only), the German player rolls the dice twice, selecting one
+result to use and ignoring the other.
+F. Anti-Vehicular Minefield: Every hex within the red dashed line is an antivehicular minefield. If a vehicle enters an AV minefield, it is immediately
+subject to a 20 FP AP attack against its flank defense rating unless: (a) it used
+Combined Arms Movement [35.3] to enter the hex and (b) the US player chose
+to pay double the MP cost. The Mack Truck may not enter the minefield.
+G. Set the Inside Crater markers near the map for possible use [42.42].
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Cos. B & C / I Bn. / 116th Rgt.
+Attached Heavy Weapons
+M1919 MG
+Veteran
+S
+163
+135
+4 12
+6
+.50 cal MG
+M1917 MG
+156
+2 12
+2
+1 12
+4
+Co. C / 644th Tank Destroyer Bn.
+Mack Truck [M1 Howitzer]
+M1 57mm AT Gun
+19 7
+53
+188 1 12
+2
+Battery, 333rd Field Art. Bn.
+10 6 A
+1
+9
+12
+1
+2
+1
+Elements of Co. B / 121st Engineer Combat Bn.
+M10 GMC
+Engineer
+239
+15 6 A
+2112
+15
+2
+162 4 12
+2
+1
+Obstacle Breaches
+Note: Many of the mines surrounding Fort Montbarey were buried artillery shells fitted
+with pressure igniters, including some 300 lb. (136 kg) naval shells. Engineers of the 121st
+ECB worked under cover of the night sky to prepare two 8-yard pathways through the large
+minefield and anti-tank obstacle before the fort. The mines were difficult and dangerous to
+find. Prior to the assault on the 14th, the mines were blown up and the resulting craters filled.
+2
+Elements B Squadron / 141st Rgt. Royal Armoured Corps w/attached Engineers, Co. B / 121st Engineer Combat Bn.
+8
+Churchill Crocodile
+Churchill VII
+198
+198
+16 6
+3024
+3
+F
+176
+Engineer
+3
+1
+3024
+Reminder: Special Action "F" denotes
+the flamethrower ability [44.2].
+162 4 12
+1
+2
+2
+German Forces
+Elements of Fortress Grenadier Rgt. / 343rd Inf. Div.
+S
+VG
+Conscripts
+L
+L
+132
+132
+4 11
+3
+4 8
+3
+MG 34
+146
+MG 42
+2 12
+178
+2
+?
+Sighting
+1 12
+2
+13
+4
+8
+12
+D
+28
+D
+A
+Attached AA and AT Weapons
+2cm FlaKvierling 38
+7.5cm PaK 40
+65
+16 5
+229
+137 A
+3
+3E
+12
+2
+Fort hexesC
+the east portal
+12
+S
+1C
+S
+C. Fort Montbarey: The Fort consists of the ten hexes
+shown at right. Fort hexes are buildings in every respect
+except that they have the cover of a Bunker [43.12].
+Vehicle setup or entry into a Fort hex is prohibited. If
+a gun sets up in the Fort, it cannot fire into or through
+another Fort hex and it must maintain its original
+facing and location (it may never move, advance or pivot).
+S
+S
+S
+S
+S
+EP
+S
+S
+© 2024 GMT Games, LLC
+19
+Scenario 9
+Situation Report
+CAVALRY IN THE MUCK
+Havert, Germany, adjacent to Sittard, Holland, 3 October 1944
+Map:
+9
+After nearly five days transit from Brest to Paris packed in
+40-man/8-horse railcars, and by truck convoy to Valkenburg,
+Holland, the 29ers readied themselves to be part of the assault
+on the Siegfried Line. The division was assigned to attack and
+hold a stretch of the line to the northwest of Geilenkirchen, just
+across the border in Germany. Regiments were separated from one
+another and a new unit was temporarily attached to the division:
+the 113th Cavalry Group.
+Ever anxious for action, Gen. Gerhardt thought he had the measure of his man in Col. Biddle, commander of the 113th—meaning
+the infantry general did not think highly of an overly defensiveminded reconnaissance unit. To the colonel’s astonishment, the
+general announced that the 113th would not only be part of an
+immediate offensive, it would do so without infantry support.
+Unfortunately for the colonel, he recommended that an infantry
+battalion needed to be attached. The “recommendation” did not
+sit well, and no such support was given.
+The 113th consisted of only two fighting squadrons, the 113th
+and the 125th Cavalry Reconnaissance Squadrons, each of which
+was highly mobile but smaller than a standard battalion. In addition, various troops were already detached to other duties. As
+compensation, Col. Biddle received two tank companies from
+the 744th Tank Battalion—equipped with M5 Stuarts—and a
+tank company from the 747th Tank Battalion—equipped with
+M4 Shermans, which turned out to be nearly useless due to
+mechanical difficulties.
+The problem posed for Col. Biddle was to attack across a welldefended stream, the Saeffeler Bach, and take the village of Havert
+with light armored vehicles ill-suited to the task. To meet this
+challenge he deployed much of his 113th Squadron dismounted,
+backed up by remaining M8 and M5 troops, and at the last minute
+a loan of engineers from the 82nd ECB (attached to the 29th).
+They launched their attack; at first, all seemed to go well as they
+approached the stream, but they quickly stalled.
+“The bleak pasturelands bordering Saeffeler Creek were covered by
+a deadly crossfire of German machine guns, and if the Americans
+wished to move across that lethal ground and attain their objectives
+on the stream’s far side, they would need much more than just a few
+hundred dismounted cavalrymen.” — Page 130, From Brittany to
+the Reich, Joseph Balkoski
+The American vehicles were severely outgunned by the German
+antitank gunners. Moreover, the ground was well-covered in
+mines, making a rapid end maneuver a poor decision. Even so,
+many of the squadron’s vehicles were impacted by the mines. In the
+end, the force made it across the stream in a few spots, although
+bridge building was problematic under direct fire from the village.
+Turn / Sudden Death Markers:
+Sniper Marker:
+Germany
+Initiative Pawn:
+8 (US side of 0)
+VP Marker:
+0
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 2
+Air Support Marker:
+Asset Cards:
+US
+US – 5, 9, 17, 19, 25 + one random
+Germany – 45, 50, 53 + one random
+Fate Card:
+US
+Victory Conditions:
+The German player gains victory points for elimination of
+US units: 3 VPs per vehicle and 1 VP per infantry. If the
+German player ever has 33 or more VPs, they immediately
+win the game.
+At the end of the game, the US player earns victory points
+for each US unit north of the stream as follows:
+● 9 VPs per vehicle platoon
+● 3 VPs per vehicle squad
+● 3 VPs per infantry platoon
+● 1 VP per infantry squad
+Deployment:
+S 183rd and attached units—Any hexes except hex row 12.
+S US Forces—Any hexes along the south edge.
+Special Rules:
+A. Sighting Markers: 4 Wire, 4 Mines, 4 Hidden Unit and
+4 False Sighting.
+B. Bridgehead: As long as an Engineer unit occupies a hex
+with a "B" hexside, that B hexside is considered to be open
+ground instead of stream.
+Gerhardt angrily ordered Biddle to renew his attack in the morning, but at 11:30pm the German counterattack started. The
+troopers were pushed back across the stream, leading to a temporary stalemate.
+20
+9 / 13
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Dismounted Troops 113th Cav. Recce.
+Recon
+S
+122 4 11
+6
+4
+Mounted Troops 113th Cav. Recce.
+M8 Armored Car
+137
+15 4
+2
+M5A1
+1110
+15
+137
+13 4
+3
+2
+1713
+2
+B Co. / 82nd Eng. Combat Bn.
+Engineer
+M1919 MG
+162 4 12
+135 2 12
+3B
+1
+German Forces
+Elements of 183rd VG Div.
+Veteran
+S
+MG 34
+MG 42
+?
+L
+133
+146
+4 12
+4
+178
+2 12
+2
+Sighting
+1 12
+13
+1
+3
+4
+16
+A
+Attached Heavy Weapons
+S
+StuG III G
+5cm PaK 38
+229
+137 A
+157
+96 A
+3
+1
+2112
+1
+12
+1
+© 2024 GMT Games, LLC
+21
+Scenario 10
+Situation Report
+A TENUOUS CORDON
+Würselen, outskirts of Aachen, Germany, 19 October 1944
+Map:
+10
+Turn / Sudden Death Markers:
+9 / 14
+In October, the regiments of the 29th continued to be assigned
+to different parts of the line near the city of Aachen, a very
+desirable objective. Even as the German army continued
+to suffer heavy losses, it continued to reorganize partially
+destroyed divisions into more compactly organized and reasonably powerful divisions, directly supported by some of the
+most powerful remaining armor divisions.
+Sniper Marker:
+Germany
+Initiative Pawn:
+12 (US side of 0)
+During the middle of October, the 29ers of the 116th Regiment were tasked with closing the gap between the 30th and
+the 1st Infantry Divisions to the north of Aachen. They were
+also supported by Sherman tanks from companies of the 66th
+Armor Division. The 30th had the lead to take the city, but it
+continued to come up against an immovable wall, requiring
+the use of urban street fighting to get anywhere.
+Asset Cards:
+Two battalions of the 116th were detailed to join the attack on
+the large town of Würselen, just adjacent to Aachen, starting
+October 13th. The 2nd Battalion took the lead but by the 18th
+it was nearly exhausted. The 1st Battalion was then directed to
+take up the task, shifting the point of attack to the east side of
+the town preceded by an intense artillery barrage.
+As soon as the 29ers began to climb out of the cellars and took
+to the streets, the predictable defensive response occurred,
+with intense machine gun fire. A PFC John Barnes described
+the fighting:
+“Not open street fighting, but house-to-house, or rather cellar-tocellar fighting. Often the enemy was just across the street or in the
+cellar of an adjacent house. Our guys had to fire out cellar windows,
+or sometimes blast a hole in the cellar wall to gain access to the next
+cellar, advancing room by room below ground at all times. It did
+not go very well.” — Page 243, From Brittany to the Reich,
+Joseph Balkoski
+VP Marker:
+0
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 2
+Air Support Marker:
+US
+US – 16, 19, 22, 34 + four random
+Germany – 48, 50 + two random
+Fate Card:
+Victory Conditions:
+The US player gains 3 VPs for each fresh US platoon (1 VP
+for each fresh US squad) they exit off the south map edge.
+The German player gains victory points for eliminated US
+units: 3 VPs per vehicle, 2 VPs per gun, and 1 VP per infantry.
+Deployment:
+S 689th Rgt.—Any hexes lettered D through R.
+S 116th Rgt. and attached heavy weapons—Any hexes lettered
+A through B.
+11 German supporting armor—Any hexes along the north edge.
+11 US supporting armor—Any hexes along the south edge.
+Special Rules:
+A. Sighting Markers: 4 Roadblock, 8 Hidden Unit and 8
+False Sighting.
+Large caliber self-propelled guns were brought up outside the
+town to shell the 29ers in their positions. In addition, Panther
+tanks were spotted roaming the streets, firing at will. American
+artillery fire and Shermans from the 66th chased them off.
+At the end of the day, the town was still not completely under
+the 116th’s control. Additional battalions, the 3rd Battalion
+of the 120th Infantry and the 99th Battalion, were assigned
+with the 1st and 2nd Battalions of the 116th to continue the
+attack and face the counterattack until they were pulled out
+of the line on October 23rd.
+22
+US
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+A & B Cos. / I Bn. / 116th Rgt.
+Veteran
+M1919 MG
+163 4 12
+135 2 12
+6
+2
+S
+3
+Attached Heavy Weapons
+.50 cal MG
+M1917 MG
+156
+53
+188 1 12
+1 12
+1
+M1 57mm AT Gun
+19 7
+10 6 A
+1
+1
+12
+1
+Supporting Armor – Elements of 66th Arm. Rgt. / 2nd Arm. Div.
+M4A3 E8
+11
+24 9
+176 A
+3
+2315
+2
+2
+German Forces
+Bn. Elements of 689th Gren. Rgt. / 246th VG Div. and Attached Weapons
+VG
+S
+MG 34
+MG 42
+L
+132
+146
+4 11
+4
+2 12
+2
+178
+1 12
+1
+7.5cm IG 18
+67
+137
+H
+2
+?
+Sighting
+12
+1
+13
+3
+2
+20
+A
+Supporting Armor – Elements of 24th Pz. Rgt. / 116th Pz Div.
+Mk V Panther
+11
+2910
+136
+4
+3316
+1
+© 2024 GMT Games, LLC
+23
+Scenario 11
+CLEAR, VISIBILITY GOOD
+Siersdorf, Germany, 18 November 1944
+Turn / Sudden Death Markers:
+Situation Report
+Map:
+11
+On November 6th, after the action at Aachen, the 29th was
+assigned to a narrow sector of the front between two nondescript Rhineland mining villages. Unlike the previous hilly
+terrain that they were used to, the Roer River plain was as flat
+and featureless as a prairie. The planned offensive boundaries
+aimed them toward the city of Jülich directly across the Roer
+River. Between them and their main objective lay mining
+villages separated by wide stretches of open field filled with
+beets and cabbages, all providing no cover and nothing but
+sloppy going.
+Between November 16th and November 18th, the 29th fought
+major actions at nearby towns of Siersdorf, Setterich, and Bettendorf, which proved to be serious tests. Gen. Gerhardt had
+come to see that a pure infantry-led attack was going to come
+at far too high a cost in American lives. Multiple attempts at
+taking these villages failed. He focused on Siersdorf as the
+key tactical objective and was determined to use supporting
+tanks as the means to eliminate the many well-placed enemy
+resistance points.
+After the failed assault attempts punctuated by heavy rains
+on the 16th and 17th, Gen. Gerhardt observed that his commanders were not releasing the assigned armor to support the
+advance. However, he found his man in Col. Purnell.
+…Purnell displayed even further proof that, despite the setbacks
+of the first two days, he had most assuredly not lost heart. “I’ve got
+some business cooked up for tomorrow,” he declared to Gerhardt.
+“The thing to do is to take the tanks we’ve got and shoot the works.
+We’re going to clean up that little town tomorrow." — Page 37,
+Our Tortured Souls, Joseph Balkoski
+Early on the 18th, the weather cleared and units of the 115th
+and the 175th Battalions advanced in a coordinated front from
+the west upon the flanks of the town, interspersed with a strong
+contingent of tanks of the 747th. Although the defense began
+to collapse quickly, the timing of the offensive required that
+the 29th secure the entire objective immediately. Weakened
+German defenders still maintained careful defensive discipline,
+however, and advances were still met with surprising enfilades
+from machine guns and mortars.
+NOTE: It is not recommended to play this scenario with the optional
+events as there are insufficient Command markers available. If
+desired, players could use coins with " heads" as Mission Command
+and "tails" as Tactical.
+24
+5 / 13
+Sniper Marker:
+Germany
+Initiative Pawn:
+2 (US side of 0)
+VP Marker:
+12 (German side of 0)
+Order Cubes:
+3, 3, 7, 7, 7, 7, R, R, R, R
+Command Radius Markers:
+US 3; Germany 2
+Air Support Marker:
+Asset Cards:
+US
+US – 1, 11, 31 + one random
+Germany – 49 + one random
+Fate Card:
+US
+Victory Conditions:
+The US player gains 3 VPs for each of the six objectives under their
+control (and loses 3 VPs if an objective reverts to German control).
+The German player gains victory points for elimination of US units:
+3 VPs per vehicle and 1 VP per infantry.
+Deployment:
+S Objectives—Place a Control marker German side face-up into
+each of the six objectives.
+S German—All units and Sighting markers are freely placed (a)
+in or within the area circumscribed by the Communication
+Trench on the map - clockwise, from N11 to G23 and continuing from G23 to N11 and/or (b) within two hexes of objective
+hexes I1 and O2.
+Note: Each unit in the US forces list maps to a marked entry area
+along the west map edge.
+S US Forces—Any map edge hexes marked 175th Infantry, 115th
+Infantry, A/747, and C/747.
+2 US Forces—Any map edge hexes marked 115th Infantry.
+3 US Forces—Any map edge hexes marked 175th Infantry and
+115th Infantry.
+5 US Forces—Any map edge hexes marked 115th Infantry.
+7 US Forces—Any map edge hexes marked Lt. Shaw.
+Special Rules:
+A. Sighting Markers: 12 Hidden Unit and 8 False Sighting.
+B. Fields of Fire: While the German player controls the Haystacks (Obj. I1), they may conduct one Op Fire using the
+MG row of the Melee Fire table against an acting US unit's
+hex during a Move or Assault order within 10 hexes of the
+RÖttgen Farm (H0). Only one such Op Fire per activity
+involving US MP expenditure is allowed; initiative is spent as
+normal. This capability is in addition to any Op Fire declared
+by an on-map German unit.
+C. Clear Skies: If a US artillery or smoke barrage uses a spotter
+occupying either the Castle (I14) or the Church (K14), add
+12 to the accuracy roll.
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+G Co. / 175th Rgt.
+Rifle
+Veteran
+K Co. / 115th Rgt.
+M1919 MG
+Green
+M1919 MG
+S
+163 4 12
+163 4 12
+135 2 12
+152 4 11
+135 2 12
+1
+2
+1
+3
+1
+A Co. / 747th Tk. Bn.
+S
+8
+C Co. / 747th Tk. Bn.
+M4A3
+M4A3 (105)
+M4A3
+M4A1
+198
+176
+98
+16 6 H
+198
+176
+168
+14 6
+2
+2014
+2
+5
+2315
+1
+1
+I Co. / 115th Rgt.
+Rifle
+2014
+2
+2214
+3
+2
+E & F Cos. / 175th Rgt.
+Green
+M1919 MG
+Rifle
+Veteran
+2
+L Co. / 115th Rgt.
+M1919 MG
+Rifle
+M1919 MG
+3
+163
+152
+4 12
+2
+4 11
+1
+135
+2 12
+Green
+163 4 12
+135 2 12
+163 4 12
+135 2 12
+2
+4
+2
+3
+1
+1
+F & G Cos. / 115th Rgt.
+Rifle
+163 4 12
+Lt. Shaw's Platoon
+M1919 MG
+5
+7
+163 4 12
+152 4 11
+135 2 12
+4
+2
+2
+M4A3 E8
+M4A3 E8
+24 9
+219
+14 6 A
+176
+A
+3
+2315
+1
+4
+2315
+2
+German Forces
+[town defenders]
+Rifle
+S
+MG 34
+?
+L
+133 4 11
+146 2 12
+9
+3
+Sighting
+13
+1
+2
+20
+A
+Lone Tank
+Pz IV H
+S
+219
+14 6 A
+4
+1812
+R21
+© 2024 GMT Games, LLC
+25
+THE MOMENTOUS NOW
+
+
+#####
+Scenario 12
+Turn / Sudden Death Markers:
+5 / 13
+From November 16th through the remainder of the month,
+Sniper Marker:
+US
+Initiative Pawn:
+6 (German side of 0)
+Bettendorf, followed by Schleiden, Dürboslar, Alden-
+VP Marker:
+the 29th fought major actions at Siersdorf, Setterich, and
+hoven, and finally Bourheim. Bourheim was the last major
+village before the river, poised between a defensive baseline
+of the villages of Koslar and Kirchberg. After that, it was
+on to the Roer River and the city of Jülich.
+Bourheim was initially taken by the 175th on the 21st, but
+NA
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 3
+Air Support Marker:
+Asset Cards:
+US
+US – 7, 8, 16, 18, 19, 27, 34 + four random
+Germany – 38, 39, 54 + two random
+they misunderstood the German force that was there and
+Fate Card:
+retook the village on the 22nd and faced a large counterat-
+Victory Conditions:
+the Germans took place on the 25th, which also failed.
+At this point, German command of another attack was
+At game end, the German player wins if there are no fresh US units
+in any building hex containing an improved road (see Special Rule C,
+below). Any other result is a US victory.
+“Tolsdorf the Mad”), who took over to organize an even
+Deployment:
+had to escape from the village. The 175th attacked and
+tack on the 24th, which failed. An even larger attack by
+given to the famous Col. Tolsdorf (supposedly nicknamed
+greater attack, with his best troops and Tiger tanks. The
+attack began on the 26th.
+As the Tiger tanks slowly moved out of Kirchberg, a
+Technical Sergeant of 3rd Battalion’s Antitank Platoon,
+Joe Farinholt, had a hunch that they were not repositioning
+northwards but rather that they would turn ominously and
+come down the road to lead the attack on Bourheim again.
+He placed his three 57-mm antitank guns in an arc covering the approaches to the northeastern quadrant of the
+defensive perimeter, himself staying with the center gun.
+It was the momentous now. As the Tigers came on, as
+Farinholt knew they would, he stood with the gunner and
+crew waiting for agonizing minutes, waiting for the chance
+to send a shell to the correct spot to disable the lead tank.
+The first shot missed! The lead Tiger reacted swiftly,
+sweeping the position with machine gun fire and shelling
+it, apparently putting it out of action by killing the gunner
+and disabling the crew. Farinholt survived. He crept up to
+the gun, which had already been loaded with a new shell,
+and gently aimed it at the even nearer Tiger, waiting for
+the correct moment.
+He slammed the trigger. The aim was true. The Tiger
+was immobilized.
+26
+US
+S Concealed AT guns—Set these aside (they do not set up on map).
+S I Bn / 175th—Any hexes on or north of the Aldenhoven–Jülich road
+not along a map edge.
+S III Bn / 175th—Any hexes on or south of the Aldenhoven–Jülich road
+not along a map edge.
+S Remaining US Forces—Any hexes not along a map edge.
+S Tigers—Hexes O23, O24, and P24.
+7 Reinforcing units—Any map edge hexes of Entry Area B.
+9 Reinforcing units—Any map edge hexes of Entry Area A.
+Special Rules:
+A. Sighting Markers: 8 Wire, 8 Hidden Unit and 6 False Sighting.
+B. Concealed AT Guns: At any time during a German Assault or
+Move order, the US player may place a set-aside 57mm AT Gun
+into any building or woods hex. When placed, the Gun may immediately make up to three Op Fire attacks at the last enemy unit
+to have expended an MP (pay Initiative for these shots normally).
+During these three shots, the Gun cannot miss due to hindrance
+[34.142] and will not become spent [35.63] regardless of the dice
+rolls.
+C. Heavy Tanks & Improved Roads: A Mk VI Tiger I may never
+stack with another Tiger. A Tiger may never enter a hex occupied
+by another vehicle In Column, and vice versa. If a Tiger crosses
+any hexside not also crossed by a gray-colored (improved) road, it
+must conduct a Bog Check as if it were a bocage hexside [42.11].
+Note: The gray roads represent a wider, paved, well-maintained road
+network capable of accomodating the largest and heaviest tanks.
+Fighting Formations: 29th Infantry Division — Scenarios
+US Forces
+Concealed AT Guns
+M1 57mm AT Gun
+S
+167
+76
+12
+2
+A
+3B
+“The 57 is not going to knock out a tank if it’s coming straight at
+you. You had to pick your spot, and the only [effective] spot would
+be a side view, a rear view, or an angle view – and an angle view
+is what I had.” — Page 231, Our Tortured Souls, Joseph Balkoski
+A, B & C Cos. / I Bn. / 175th Rgt.
+Rifle
+Veteran
+163
+163
+4 12
+3
+4 12
+D Co. / I Bn. / 175th Rgt
+M1919 MG
+135
+3
+156
+2 12
+2
+Rifle
+1 12
+53
+188 1 12
+1
+I, K & L Cos. / III Bn. / 175th Rgt.
+Veteran
+.50 cal MG
+M1917 MG
+1
+M Co. / III Bn. / 175th Rgt.
+M1919 MG
+M1917 MG
+.50 cal MG
+163 4 12
+163 4 12
+135 2 12
+156 1 12
+53
+188 1 12
+3
+3
+2
+1
+1
+Misc. Support
+Elements of 821st Tank Destroyer Bn.
+M5A1
+137
+13 4
+1713
+3
+1
+AA Jeep
+M5 3-inch Gun
+84
+229
+127 A
+3 9
+3
+?
+Sighting
+12
+3
+13
+1
+10
+22
+A
+6
+German Forces
+Elements of 301st Heavy Pz. Abt.
+Mk VI Tiger I
+S
+24 9
+14 6
+29 21
+4
+3C
+1
+I & II Bn. / 694th Rgt. / 340th VG Div.
+7
+MG 34
+Reinforcing Elements of 301st Heavy Pz. Abt.
+Mk VI Tiger I
+Veteran
+Rifle
+MG 42
+L
+L
+133 4 12
+133 4 11
+146 2 12
+178 1 12
+3
+3
+2
+1
+9
+4
+29 21
+3C
+I & II Bn. / 695th Rgt. / 340th VG Div.
+MG 34
+24 9
+14 6
+3
+Reinforcing Elements of 341st Assault Gun Bde.
+StuG III G
+Veteran
+Rifle
+MG 42
+L
+L
+133 4 12
+133 4 11
+146 2 12
+178 1 12
+3
+3
+2
+1
+229
+137 A
+3
+2112
+1
+© 2024 GMT Games, LLC
+2
+27
+Scenario 13
+Situation Report
+HEDGEROW HELL
+somewhere in Normandy, France, July 1944
+Map:
+13
+During 2015, when Chad and I discussed the definition of
+scenarios for this volume, he mentioned that he wanted a
+scenario with a large map as a sandbox for the players to use
+to focus on tactics in the bocage country of Normandy (1).
+When I saw his map, I realized it was a freelance blending of
+two very interesting maps published by the Center for Military
+History (2) (3). However, he never made a working definition
+for his sandbox scenario using this map.
+I decided (in his spirit) to design a variable setup method with
+typical battalion forces, permitting the US player to dictate
+a diagonally-oriented axis of advance, while giving to both
+players the problems of taking or holding the central transiting
+road via frontal or flanking methods. I hope that players can
+examine and experience some of the problems and solutions
+fighting infantry forces faced in the “hedgerow hell” of the
+Norman countryside (4).
+Turn / Sudden Death Markers:
+3 / 13
+Sniper Marker:
+Germany
+Initiative Pawn:
+5 (US side of 0)
+VP Marker:
+14 (German side of 0)
+Order Cubes:
+all random
+Command Radius Markers:
+US 3; Germany 3
+Air Support Marker:
+Asset Cards:
+US
+US – 16, 19, + four random
+Germany – 49 + two random
+Fate Card:
+US
+Victory Conditions:
+The US player gains 7 VPs for each of the seven objectives
+under their control (and loses 7 VPs if an objective reverts to
+German control).
+The US player gains 3 VPs for each fresh US platoon (1 VP
+for each fresh US squad) they exit off the designated exit map
+edge area.
+For the US player, these include include coordinating supporting fires (including artillery and smoke barrages) with infantry
+advance, coordinating tank-infantry-engineer teams to breach
+key hedgerow locations to suppress defenders, and protecting
+the advancing teams and scouts for the next hedgerows. For
+the German player, these include selecting strongpoints with
+interlocking fires, identification of alternative positions and
+support positions in the rear to maintain an elastic defense,
+and developing well-mapped mortar and artillery fire plans.
+S Objectives—Place a Control marker German side face-up into
+1 – Chapters 8-10 of Beyond the Beachhead, by Joseph Balkoski
+S US Forces—The US player designates the Axis of Advance (B),
+2 – CMH Publication 100-13 St Lô, Map #11 – “23rd Infantry
+at Hill 193”
+S German Forces—The German player designates the Axis of
+3 – CMH Publication 100-13 St Lô, Map #16 – “German Positions on La Mare – Le Carillon Nose”
+4 – CMH Publication 100-13 St Lô, pages 59 through 62 illustrate the tactical solutions used by each force
+The German player gains VPs for elimination of US units: 3 VPs
+per vehicle, 2 VPs per gun, 1 VP per infantry.
+Deployment:
+each of the seven objective hexes.
+then secretly selects the units entering at start and those entering
+as reinforcements (D).
+Defense (C), then selects the units starting on map and those
+entering as reinforcements (E), and finally places starting units
+and deployment resources on map in any hexes not within two
+hexes of a map edge.
+S US deployment—The US player reveals and places their starting
+units along the designated US entry area.
+? Reinforcing units (F)—Any hexes along the designated US
+Entry Area (B).
+? Reinforcing units (F)—Any hexes along the designated German
+Entry Area (C).
+NOTE: It is not recommended to play this scenario with the optional
+events as there are insufficient Command markers available. If
+desired, players could use coins with " heads" as Mission Command
+and "tails" as Tactical.
+28
+Fighting Formations: 29th Infantry Division — Scenarios
+Special Rules:
+A. Sighting Markers: 4 Roadblock, 7 Mine, 6 Hidden Unit and
+3 False Sighting.
+B. Axis of Advance: Select one of the four map corner hexes (A1,
+R1, R24, A25) as the center of the US entry area. The two
+map edges connecting to this corner hex form the designated
+US entry area. The diagonally opposite corner hex (along with
+any map edge hex within 6 hexes of that corner hex) form the
+designated US exit area.
+C. Axis of Defense: The corner hex designated as the US exit area
+is the center of the German entry area. The two map edges connecting to this corner hex form the designated German entry
+area. The diagonally opposite corner hex (along with any map
+edge hex within 6 hexes of that corner hex) form the designated
+German exit area.
+D. US Deployment: See below.
+E. German Deployment: See following page.
+F. Reinforcements: During Game Turn Advancement (21.12e),
+each player with reinforcement units available must make a
+random 2d10 die roll to determine whether they may receive
+their designated reinforcements (D) and (E). If the result is less
+than the game turn, that player may elect to receive all their
+available reinforcements (German player rolls and decides first).
+US Forces
+D. US Deployment: Separate the entire force into two
+groups: (1) units at start (entering from the designated
+entry area) and (2) reinforcements (F). At least one
+Infantry Company must be included in the reinforcement group. Assign available Command to each group
+as desired.
+S
+Battalion Infantry Companies
+Co. B
+Co. A
+Veteran
+Rifle
+Green
+M1919 MG
+Veteran
+Rifle
+Green
+M1919 MG
+163 4 12
+163 4 12
+152 4 11
+135 2 12
+163 4 12
+163 4 12
+152 4 11
+135 2 12
+1
+1
+1
+1
+1
+1
+1
+1
+Co. C
+Veteran
+Co. D
+Rifle
+Green
+M1919 MG
+Engineer
+M1917 MG
+163 4 12
+163 4 12
+152 4 11
+135 2 12
+162 4 12
+156 1 12
+1
+1
+1
+1
+2
+2
+Regimental Attachments
+Heavy Weapons
+M1919 MG
+.50 cal MG
+135 2 12
+53
+188 1 12
+1
+1
+Divisional Attachments
+Cannon Co .
+Elements of Tank Bn.
+M5A1
+137
+13 4
+3
+1
+4
+1713
+AA Jeep
+M4A3
+84 3 9
+198
+176
+3
+2
+2
+2014
+2
+2
+© 2024 GMT Games, LLC
+29
+German Forces
+E. German Deployment: Separate the entire force into
+two groups: (1) units and deployment resources on
+map at start, and (2) reinforcements (F). At least one
+Infantry Company must be included in the reinforcement group. Assign available Command to each group
+as desired.
+Deployment Resources
+S
+?
+Sighting
+13
+7
+20
+A
+Battalion Infantry Companies
+1st Co. (Reduced)
+Rifle
+Veteran
+2nd Co. (Reduced)
+MG 34
+Veteran
+L
+L
+Rifle
+MG 34
+L
+L
+133 4 12
+133 4 11
+146 2 12
+133 4 12
+133 4 11
+146 2 12
+1
+1
+1
+1
+1
+1
+3rd Co. (Reduced)
+Veteran
+VG
+L
+L
+133
+132
+4 12
+4th Co. (Reduced)
+MG 34
+146
+4 11
+1
+1
+2 12
+Rifle
+VG
+L
+L
+133
+1
+4 11
+2
+132 4 11
+1
+Regimental Attachments
+Heavy Weapons
+7.5cm PaK 40
+19 9
+10 7 A
+3
+MG 42
+12
+178 1 12
+2
+3C
+1
+Divisional Attachments
+Assault Guns
+StuG III G
+19 9
+10 7 A
+4
+1
+30
+2112
+1
+Fighting Formations: 29th Infantry Division — Scenarios
+4
+© 2024 GMT Games, LLC
+31
+SUMMARY OF ORDERS
+ALL [30]
+Costs 2 Initiative to activate any unit that is Out of Command; 1 if under Tactical Command; 0 if under Mission Command [30.1].
+Flip activated units to their reverse (white stripe) side. Flip them back (“unactivate” them) after each has performed its activities.
+A turn ends at the conclusion of any order in which no cubes remain on the Order Matrix [21.12].
+ADVANCE [31]
+Infantry are the only unit type that may enter/exit melee during an Advance order.
+Activated units may move a maximum of 1 hex. Guns/vehicles can pivot once (before, after or instead of advancing). MPs are ignored.
+Friendly Command may accompany advancing units. Units with a hit marker attached containing a circled M can’t advance or pivot.
+ASSAULT [32] – Op Fire is allowed (see bottom of page)
+Vehicles are the only unit type that may enter/exit melee during an Assault order.
+Activated units have their printed Speed halved. Activated units spend MPs as if for a Move order. Each activated unit may fire
+once by spending 1 MP, suffering –1D (unless in melee). Friendly Command may accompany assaulting units.
+ASSET [33]
+Play up to one Asset order from your hand.
+FIRE [34]
+Units with a hit marker attached containing a circled F can’t fire. Units with a hit marker attached containing a circled M can’t pivot.
+DIRECT: Activated units may each make one f ire attack outside their own hex. See the Player Aid for detailed
+procedure.
+MELEE: Activated units may each make one f ire attack at a unit in their own hex. See the Melee Tables for
+detailed procedure.
+RETURN FIRE [34.3]
+Inactive player only: Up to one unspent unit may Return Fire at an activated unit that just completed its Fire order. Lose 2 Initiative to Return Fire with a unit that is Out of Command; lose 1 Initiative to Return Fire with a unit under Tactical Command;
+units under Mission Command Return Fire for free. If either attack die is less than or equal to the Return Firing unit’s ROF,
+place a Spent marker on it. Remove all Spent markers at the end of the order.
+MOVE [35] – Op Fire is allowed (see bottom of page)
+Guns are the only unit type that may enter/exit melee during a Move order.
+Activated units move from hex to hex, expending MPs as they go. Friendly Command may accompany moving units. Units with
+a hit marker attached containing a circled M can’t expend MPs.
+RALLY [36]
+Attempt to remove hit markers from activated units. Rolls greater than or equal to a hit marker’s rally number are successful. A
+failed attempt with a red-colored rally number eliminates the unit; otherwise, a fail has no effect.
+Start with 2d10: –2D if rallying unit is in melee; +1D if stacked with a friendly Command; +1D if rallying unit has Cover of 1 or
+more.
+SNIPER [37]
+Flip the Sniper marker so that your side is face up. Then perform any one order that lies below your side’s Sniper order.
+SUPPORT [38]
+Draw X asset cards (as indicated on the Order Matrix).
+OPPORTUNITY (OP) FIRE [35.6]
+Inactive player only: Any number of unspent units may Op Fire—one at a time—at an activated unit(s) that just expended any
+number of MPs during a Move or Assault order. Lose 2 Initiative to Op Fire with a unit that is Out of Command; lose 1 Initiative to Op Fire with a unit under Tactical Command; units under Mission Command Op Fire for free. Op Fire using AP incurs
+a -1D penalty. If either attack die is less than or equal to the Op Firing unit’s ROF, place a Spent marker on it. Remove all Spent
+markers at the end of the order.
+© 2024 GMT Games, LLC
+

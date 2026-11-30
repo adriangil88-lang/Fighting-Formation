@@ -1,0 +1,330 @@
+{
+ "id": 1,
+ "title": "March into Ambush",
+ "location": "La Cambe, southwest of Omaha Beach, France",
+ "date": "8 June 1944",
+ "map": 1,
+ "turn": 12,
+ "suddenDeath": 16,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 4
+ },
+ "vpMarker": null,
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 3
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    6,
+    16,
+    31
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    53
+   ],
+   "random": 1
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "At the end of the game, the US wins if they control all five objectives. Any other result is a German win.",
+  "rules": {
+   "type": "objectives",
+   "side": "US",
+   "needAll": true,
+   "count": 5,
+   "otherwise": "GE win",
+   "initialControl": "GE"
+  },
+  "elimVP": null,
+  "exitVP": null,
+  "objectives": [
+   "B7",
+   "D7",
+   "G8",
+   "J8",
+   "L8"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Company A and tanks of the 747th (Co. A / I Bn. / 115th Rgt.; Elements of 747th Tank Bn.)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M4A3_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "roadHexes",
+     "hexes": [
+      "M8",
+      "N8",
+      "O8",
+      "P8",
+      "Q8",
+      "R8"
+     ],
+     "min": 1
+    },
+    "text": "In one or more of road hexes M8, N8, O8, P8, Q8 and R8."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "916th Regt. and attached weapons (6th & 7th Co. / II Bn. / 916th Inf. Regt. / 352nd Inf. Div.; Attached Heavy Weapons)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    },
+    {
+     "type": "Sighting",
+     "count": 10,
+     "note": "6 Hidden Unit and 4 False Sighting (rule A)"
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes with positive cover or hexes with zero cover but not in LOS of a US unit."
+    },
+    "text": "Any hexes with positive cover or hexes with zero cover but not in LOS of a US unit."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Concealed Anti-Tank Gun",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_8.8cm_PaK43",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Set this aside (it does not set up on map). See special rule B."
+    },
+    "text": "Set this aside (it does not set up on map). See special rule B."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Company B (Co. B / I Bn. / 115th Rgt.)",
+   "start": false,
+   "arrivalTurn": 13,
+   "circle": 13,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "E"
+    },
+    "text": "Any hexes along the east map edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Company C (Co. C / I Bn. / 115th Rgt.)",
+   "start": false,
+   "arrivalTurn": 14,
+   "circle": 14,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "E"
+    },
+    "text": "Any hexes along the east map edge."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "roadHexes",
+   "hexes": [
+    "M8",
+    "N8",
+    "O8",
+    "P8",
+    "Q8",
+    "R8"
+   ]
+  },
+  {
+   "type": "mapEdge",
+   "edge": "E"
+  },
+  {
+   "type": "text",
+   "text": "Positive cover hexes, or zero-cover hexes not in LOS of a US unit"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "6 Hidden Unit and 4 False Sighting.",
+   "machine": {
+    "hidden": 6,
+    "false": 4
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Concealed Anti-Tank Gun",
+   "text": "At any time during a US Assault or Move order, the German player may place the 8.8cm PaK 43 into any building or woods hex. When placed, it may immediately make up to three Op Fire attacks at the last enemy unit to have expended a MP (pay Initiative for these shots normally). During these three shots, the '88' cannot miss due to hindrance [34.142] and will not become spent [35.63] regardless of the dice rolls.",
+   "machine": {
+    "unit": "GE_8.8cm_PaK43",
+    "placeWhen": "US Assault or Move order",
+    "placeIn": [
+     "building",
+     "woods"
+    ],
+    "opFireShots": 3,
+    "target": "last enemy unit to have expended a MP",
+    "noHindranceMiss": true,
+    "neverSpent": true,
+    "payInitiative": true
+   }
+  }
+ ],
+ "notes": "Objective hexes are not stated in the PDF text (printed on map 1); ['B7','D7','G8','J8','L8'] taken from the VASSAL setup in scenarios_raw.json['1'] (the five 'German Control' markers) - unverified against the map image. Raw VASSAL unit positions (C10/D10/C11/B10 for GE; M8-R8 for US) are one example layout only; PDF fixes no hexes except road hexes M8-R8 for the US. Company A group: PDF shows Rifle x1, Green x2, M1919 MG x1, Command x2, and M4A3 x2 (M4A3 19/8 17/6 rof 2 = US_M4A3_PL). Counts for Co. B and Co. C: Rifle 1, Green 2, M1919 1, Command 1 each. Reinforcing Command markers (Co. B/C) do not count for deployment (60.51). Sighting counter shows '13'; 10 Sighting markers = 6 Hidden + 4 False. Concealed AT gun PaK 43 shown as 34/10, 11/7, rof 3 = GE_8.8cm_PaK43 (squad). Turn marker 12 with SD 16; Co. B arrives turn 13, Co. C turn 14. Orders cubes 'all random'."
+}

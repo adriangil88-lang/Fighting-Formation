@@ -1,0 +1,2700 @@
+{
+ "map": 10,
+ "hexes": {
+  "A1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A2": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: arte de edificio apenas entra en el hex"
+  },
+  "A9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A10": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "A11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "A12": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "B1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B2": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "B5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "B6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex"
+  },
+  "B11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "B12": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "C1": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C2": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C9": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: arte de edificio apenas entra en el hex"
+  },
+  "C11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "C12": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "D1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D2": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "D4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "D10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "D11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "D12": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E2": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E3": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex"
+  },
+  "E7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E9": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "E12": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F2": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "F8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: arte de edificio apenas entra en el hex"
+  },
+  "F9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "F10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "F11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "tambien arte de bosque parcial; edificio prevalece"
+  },
+  "F12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "G1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G2": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G3": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: arte de edificio apenas entra en el hex; tambien arte de bosque parcial; edificio prevalece"
+  },
+  "G5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G8": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G9": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "G10": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "G11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex; tambien arte de bosque parcial; edificio prevalece"
+  },
+  "G12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "H1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H2": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H3": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "tambien arte de bosque parcial; edificio prevalece"
+  },
+  "H5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "H11": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "H12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "I1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I2": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I3": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "I4": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "I5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I9": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "I10": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "I11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex; tambien arte de bosque parcial; edificio prevalece"
+  },
+  "I12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "J1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J2": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "J3": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "J4": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "J9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "J11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "tambien arte de bosque parcial; edificio prevalece"
+  },
+  "J12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "K1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K2": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K3": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "K4": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "K10": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "K11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "K12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "L1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L2": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L3": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex"
+  },
+  "L4": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "L7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "L9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "L11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "tambien arte de bosque parcial; edificio prevalece"
+  },
+  "L12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "M1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M2": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M3": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "M4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M5": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M6": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "M9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "M10": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "M11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "M12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "N1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N2": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "SW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "carretera corta N-S a lo largo de x=757 y vertices; se modela N2 SW/SE"
+  },
+  "N3": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "N10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "N11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "tambien arte de bosque parcial; edificio prevalece"
+  },
+  "N12": {
+   "type": "woods",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "O1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O2": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "W",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "carretera corta N-S a lo largo de x=757 y vertices; se modela N2 SW/SE"
+  },
+  "O3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "carretera corta N-S a lo largo de x=757 y vertices; se modela N2 SW/SE"
+  },
+  "O4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O9": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "O12": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P2": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P3": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P5": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P6": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "P7": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex"
+  },
+  "P8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "P9": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "P10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "SW",
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "P11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "P12": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "Q1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q2": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "SW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q4": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "Q6": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SW",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q7": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q8": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "Q9": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q10": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SW",
+    "W",
+    "NW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q11": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "SE",
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "Q12": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E",
+    "W"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R1": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R2": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "NW"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": "borde: solo una parte pequena del arte de edificio entra en el hex"
+  },
+  "R3": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "W",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "R4": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "E"
+   ],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "R5": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R6": {
+   "type": "open",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "SE",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R7": {
+   "type": "open",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R8": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  },
+  "R9": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R10": {
+   "type": "building",
+   "level": 0,
+   "road": true,
+   "roadSides": [
+    "NW",
+    "NE"
+   ],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R11": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": false,
+   "objective": false,
+   "notes": ""
+  },
+  "R12": {
+   "type": "building",
+   "level": 0,
+   "road": false,
+   "roadSides": [],
+   "craters": false,
+   "centerOnArtwork": true,
+   "objective": false,
+   "notes": ""
+  }
+ },
+ "edges": {},
+ "fullArtworkSides": {
+  "A8": [
+   "SW"
+  ],
+  "B8": [
+   "NE"
+  ],
+  "A11": [
+   "W"
+  ],
+  "A12": [
+   "E"
+  ],
+  "B3": [
+   "W"
+  ],
+  "B4": [
+   "E"
+  ],
+  "C8": [
+   "SE",
+   "SW"
+  ],
+  "D7": [
+   "NW"
+  ],
+  "D8": [
+   "NE"
+  ],
+  "E3": [
+   "SE"
+  ],
+  "F2": [
+   "NW"
+  ],
+  "E4": [
+   "W"
+  ],
+  "E5": [
+   "E",
+   "SE"
+  ],
+  "F4": [
+   "E",
+   "W",
+   "NW"
+  ],
+  "E10": [
+   "SE"
+  ],
+  "F9": [
+   "NW"
+  ],
+  "F3": [
+   "W"
+  ],
+  "F5": [
+   "E",
+   "SE"
+  ],
+  "G5": [
+   "NW"
+  ],
+  "F12": [
+   "SE"
+  ],
+  "G12": [
+   "SE",
+   "SW",
+   "NW"
+  ],
+  "G6": [
+   "SE"
+  ],
+  "H5": [
+   "W",
+   "NW"
+  ],
+  "H11": [
+   "SW",
+   "W",
+   "NW"
+  ],
+  "H12": [
+   "E",
+   "SE",
+   "NE"
+  ],
+  "H2": [
+   "SW"
+  ],
+  "I3": [
+   "NW",
+   "NE"
+  ],
+  "H3": [
+   "SE",
+   "SW",
+   "W"
+  ],
+  "I4": [
+   "NE"
+  ],
+  "H4": [
+   "E"
+  ],
+  "H6": [
+   "E"
+  ],
+  "H9": [
+   "W"
+  ],
+  "H10": [
+   "E"
+  ],
+  "I12": [
+   "SW",
+   "NW",
+   "NE"
+  ],
+  "J12": [
+   "E",
+   "SE",
+   "NE"
+  ],
+  "J6": [
+   "W",
+   "NW"
+  ],
+  "J7": [
+   "E",
+   "SE"
+  ],
+  "I7": [
+   "SE"
+  ],
+  "K7": [
+   "NW"
+  ],
+  "J9": [
+   "W"
+  ],
+  "J10": [
+   "E",
+   "W"
+  ],
+  "J11": [
+   "E",
+   "W"
+  ],
+  "K12": [
+   "SW",
+   "NW"
+  ],
+  "K8": [
+   "W"
+  ],
+  "K9": [
+   "E"
+  ],
+  "L12": [
+   "E",
+   "SE",
+   "NE"
+  ],
+  "L8": [
+   "SE"
+  ],
+  "M8": [
+   "SE",
+   "NW"
+  ],
+  "L9": [
+   "W"
+  ],
+  "L10": [
+   "E",
+   "W"
+  ],
+  "L11": [
+   "E",
+   "W"
+  ],
+  "M12": [
+   "SW",
+   "NW"
+  ],
+  "M4": [
+   "SE"
+  ],
+  "N3": [
+   "E",
+   "NW"
+  ],
+  "N7": [
+   "W",
+   "NW"
+  ],
+  "N12": [
+   "NE"
+  ],
+  "N2": [
+   "W"
+  ],
+  "N8": [
+   "E",
+   "W"
+  ],
+  "N9": [
+   "E",
+   "SE",
+   "SW",
+   "W"
+  ],
+  "O9": [
+   "SE",
+   "NW"
+  ],
+  "O10": [
+   "NE"
+  ],
+  "N10": [
+   "E",
+   "W"
+  ],
+  "N11": [
+   "E"
+  ],
+  "O3": [
+   "SW"
+  ],
+  "P3": [
+   "NW",
+   "NE"
+  ],
+  "O4": [
+   "SE",
+   "SW"
+  ],
+  "P4": [
+   "NW",
+   "NE"
+  ],
+  "O5": [
+   "SE"
+  ],
+  "P8": [
+   "NW"
+  ],
+  "P5": [
+   "SE"
+  ],
+  "Q5": [
+   "NW"
+  ],
+  "P6": [
+   "SE",
+   "SW"
+  ],
+  "Q6": [
+   "NW"
+  ],
+  "Q7": [
+   "NE"
+  ],
+  "P10": [
+   "W"
+  ],
+  "P11": [
+   "E"
+  ],
+  "Q11": [
+   "SW"
+  ],
+  "R11": [
+   "NW",
+   "NE"
+  ],
+  "Q12": [
+   "SE",
+   "SW"
+  ],
+  "R12": [
+   "NE"
+  ]
+ },
+ "notes": "Mapa urbano plano (nivel 0, sin colinas ni campos/rough/crateres/objetivos visibles). edgesAuto de bocage son falsos positivos (lineas de hex verdes dentro del arte de bosque): no hay bocage/wall/stream/tankObstacle/trench en el mapa. Ferrocarril sin efecto (42.6). Caminos de tierra y asfalto tratados como road. Hexes con solo una intrusion minima de edificio marcados building segun regla de cualquier parte."
+}

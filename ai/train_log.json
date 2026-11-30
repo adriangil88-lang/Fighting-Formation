@@ -1,0 +1,1009 @@
+{
+ "runs": [
+  {
+   "start": "2026-11-09T00:38:46.006Z",
+   "minutes": 90,
+   "pop": 8,
+   "games": 14,
+   "sigma": 0.12,
+   "level": "medium",
+   "opp": "random",
+   "from": 10
+  },
+  {
+   "start": "2026-11-09T02:37:53.062Z",
+   "minutes": 70,
+   "pop": 8,
+   "games": 14,
+   "sigma": 0.08,
+   "level": "medium",
+   "opp": "random",
+   "from": 13
+  },
+  {
+   "start": "2026-11-09T11:42:49.863Z",
+   "minutes": 16,
+   "pop": 8,
+   "games": 14,
+   "sigma": 0.12,
+   "level": "medium",
+   "opp": "random",
+   "from": 18
+  },
+  {
+   "start": "2026-11-30T02:37:04.566Z",
+   "minutes": 80,
+   "pop": 8,
+   "games": 14,
+   "sigma": 0.12,
+   "level": "medium",
+   "opp": "random",
+   "from": 18
+  },
+  {
+   "start": "2026-11-30T04:03:56.489Z",
+   "minutes": 60,
+   "pop": 8,
+   "games": 14,
+   "sigma": 0.12,
+   "level": "medium",
+   "opp": "random",
+   "from": 18
+  }
+ ],
+ "promotions": [
+  {
+   "gen": 5,
+   "vs": 10,
+   "winRate": 0.6785714285714286,
+   "champRate": 0.6547619047619048,
+   "z": 0.5322372125005845,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 10,
+   "vs": 10,
+   "winRate": 0.6785714285714286,
+   "champRate": 0.6547619047619048,
+   "z": 0.5750454683273007,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 15,
+   "vs": 10,
+   "winRate": 0.7261904761904762,
+   "champRate": 0.6547619047619048,
+   "z": 1.6189665315356094,
+   "promoted": true,
+   "games": 84
+  },
+  {
+   "gen": 20,
+   "vs": 11,
+   "winRate": 0.7261904761904762,
+   "champRate": 0.7261904761904762,
+   "z": 0,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 25,
+   "vs": 11,
+   "winRate": 0.7023809523809523,
+   "champRate": 0.7261904761904762,
+   "z": -0.630181867657796,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 30,
+   "vs": 11,
+   "winRate": 0.7738095238095238,
+   "champRate": 0.7261904761904762,
+   "z": 1.42281068385613,
+   "promoted": true,
+   "games": 84
+  },
+  {
+   "gen": 35,
+   "vs": 12,
+   "winRate": 0.7857142857142857,
+   "champRate": 0.7738095238095238,
+   "z": 0.37602783596351713,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 40,
+   "vs": 12,
+   "winRate": 0.7380952380952381,
+   "champRate": 0.7738095238095238,
+   "z": -1.1358500953512929,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 43,
+   "vs": 12,
+   "winRate": 0.7380952380952381,
+   "champRate": 0.7738095238095238,
+   "z": -0.830512307041734,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 44,
+   "vs": 12,
+   "winRate": 0.7619047619047619,
+   "champRate": 0.7738095238095238,
+   "z": -0.299873573843442,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 6,
+   "vs": 13,
+   "winRate": 0.7857142857142857,
+   "champRate": 0.7142857142857143,
+   "z": 2.027587509282513,
+   "promoted": true,
+   "games": 112
+  },
+  {
+   "gen": 12,
+   "vs": 14,
+   "winRate": 0.7410714285714286,
+   "champRate": 0.7857142857142857,
+   "z": -1.2948888595976766,
+   "promoted": false,
+   "games": 112
+  },
+  {
+   "gen": 18,
+   "vs": 14,
+   "winRate": 0.7142857142857143,
+   "champRate": 0.7857142857142857,
+   "z": -2.5936986560513366,
+   "promoted": false,
+   "games": 112
+  },
+  {
+   "gen": 3,
+   "vs": 18,
+   "winRate": 0.8571428571428571,
+   "champRate": 0.8452380952380952,
+   "z": 0.44507380494388593,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 6,
+   "vs": 18,
+   "winRate": 0.8571428571428571,
+   "champRate": 0.8452380952380952,
+   "z": 0.3760278359635172,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 7,
+   "vs": 18,
+   "winRate": 0.8571428571428571,
+   "champRate": 0.8452380952380952,
+   "z": 0.25675929883615345,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 6,
+   "vs": 18,
+   "winRate": 0.8214285714285714,
+   "champRate": 0.8452380952380952,
+   "z": -0.49775615909958026,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 12,
+   "vs": 18,
+   "winRate": 0.8095238095238095,
+   "champRate": 0.8452380952380952,
+   "z": -0.7727368904606112,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 18,
+   "vs": 18,
+   "winRate": 0.7857142857142857,
+   "champRate": 0.8452380952380952,
+   "z": -1.3945267221136097,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 24,
+   "vs": 18,
+   "winRate": 0.8095238095238095,
+   "champRate": 0.8452380952380952,
+   "z": -0.8305123070417341,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 27,
+   "vs": 18,
+   "winRate": 0.8333333333333334,
+   "champRate": 0.8452380952380952,
+   "z": -0.2411720969651039,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 28,
+   "vs": 18,
+   "winRate": 0.8333333333333334,
+   "champRate": 0.8452380952380952,
+   "z": -0.2758205821599069,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 6,
+   "vs": 18,
+   "winRate": 0.75,
+   "champRate": 0.7857142857142857,
+   "z": -0.903544930869748,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 12,
+   "vs": 18,
+   "winRate": 0.7857142857142857,
+   "champRate": 0.7857142857142857,
+   "z": 0,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 18,
+   "vs": 18,
+   "winRate": 0.8095238095238095,
+   "champRate": 0.7857142857142857,
+   "z": 0.5750454683273009,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 20,
+   "vs": 18,
+   "winRate": 0.7976190476190477,
+   "champRate": 0.7857142857142857,
+   "z": 0.299873573843442,
+   "promoted": false,
+   "games": 84
+  },
+  {
+   "gen": 21,
+   "vs": 18,
+   "winRate": 0.8333333333333334,
+   "champRate": 0.7857142857142857,
+   "z": 1.1570262212365894,
+   "promoted": false,
+   "games": 84
+  }
+ ],
+ "generations": [
+  {
+   "gen": 1,
+   "base": 0.641,
+   "best": 0.751,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 2,
+   "base": 0.699,
+   "best": 0.716,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 3,
+   "base": 0.753,
+   "best": 0.776,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 4,
+   "base": 0.671,
+   "best": 0.779,
+   "baseWin": 0.5
+  },
+  {
+   "gen": 5,
+   "base": 0.745,
+   "best": 0.857,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 6,
+   "base": 0.689,
+   "best": 0.79,
+   "baseWin": 0.429
+  },
+  {
+   "gen": 7,
+   "base": 0.718,
+   "best": 0.788,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 8,
+   "base": 0.751,
+   "best": 0.84,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 9,
+   "base": 0.712,
+   "best": 0.74,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 10,
+   "base": 0.821,
+   "best": 0.84,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 11,
+   "base": 0.811,
+   "best": 0.84,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 12,
+   "base": 0.759,
+   "best": 0.792,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 13,
+   "base": 0.779,
+   "best": 0.861,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 14,
+   "base": 0.747,
+   "best": 0.821,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 15,
+   "base": 0.858,
+   "best": 0.853,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 16,
+   "base": 0.74,
+   "best": 0.799,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 17,
+   "base": 0.75,
+   "best": 0.821,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 18,
+   "base": 0.74,
+   "best": 0.916,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 19,
+   "base": 0.596,
+   "best": 0.773,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 20,
+   "base": 0.802,
+   "best": 0.821,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 21,
+   "base": 0.929,
+   "best": 1,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 22,
+   "base": 0.697,
+   "best": 0.749,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 23,
+   "base": 0.788,
+   "best": 0.816,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 24,
+   "base": 0.841,
+   "best": 0.935,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 25,
+   "base": 0.678,
+   "best": 0.857,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 26,
+   "base": 0.894,
+   "best": 0.901,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 27,
+   "base": 0.785,
+   "best": 0.996,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 28,
+   "base": 0.66,
+   "best": 0.778,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 29,
+   "base": 0.738,
+   "best": 0.702,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 30,
+   "base": 0.88,
+   "best": 0.963,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 31,
+   "base": 0.828,
+   "best": 0.868,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 32,
+   "base": 0.799,
+   "best": 0.878,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 33,
+   "base": 0.637,
+   "best": 0.706,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 34,
+   "base": 0.673,
+   "best": 0.712,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 35,
+   "base": 0.783,
+   "best": 0.821,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 36,
+   "base": 0.706,
+   "best": 0.818,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 37,
+   "base": 0.838,
+   "best": 0.928,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 38,
+   "base": 0.748,
+   "best": 0.853,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 39,
+   "base": 0.892,
+   "best": 0.892,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 40,
+   "base": 0.891,
+   "best": 0.876,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 41,
+   "base": 0.797,
+   "best": 0.924,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 42,
+   "base": 0.892,
+   "best": 0.886,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 43,
+   "base": 0.647,
+   "best": 0.727,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 44,
+   "base": 0.753,
+   "best": 0.855,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 1,
+   "base": 0.619,
+   "best": 0.824,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 2,
+   "base": 0.805,
+   "best": 0.853,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 3,
+   "base": 0.843,
+   "best": 0.82,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 4,
+   "base": 0.695,
+   "best": 0.736,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 5,
+   "base": 0.778,
+   "best": 0.82,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 6,
+   "base": 0.927,
+   "best": 0.963,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 7,
+   "base": 0.801,
+   "best": 0.888,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 8,
+   "base": 0.846,
+   "best": 0.891,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 9,
+   "base": 0.773,
+   "best": 0.859,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 10,
+   "base": 0.82,
+   "best": 0.88,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 11,
+   "base": 0.792,
+   "best": 0.811,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 12,
+   "base": 0.884,
+   "best": 0.852,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 13,
+   "base": 0.785,
+   "best": 0.861,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 14,
+   "base": 0.715,
+   "best": 0.773,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 15,
+   "base": 0.895,
+   "best": 0.964,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 16,
+   "base": 0.889,
+   "best": 0.962,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 17,
+   "base": 0.633,
+   "best": 0.742,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 18,
+   "base": 0.798,
+   "best": 0.963,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 1,
+   "base": 0.713,
+   "best": 0.877,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 2,
+   "base": 0.825,
+   "best": 0.928,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 3,
+   "base": 0.723,
+   "best": 0.787,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 4,
+   "base": 0.958,
+   "best": 0.991,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 5,
+   "base": 1,
+   "best": 0.911,
+   "baseWin": 1
+  },
+  {
+   "gen": 6,
+   "base": 0.732,
+   "best": 0.72,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 7,
+   "base": 0.762,
+   "best": 0.925,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 1,
+   "base": 0.853,
+   "best": 0.931,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 2,
+   "base": 0.653,
+   "best": 0.865,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 3,
+   "base": 0.89,
+   "best": 0.873,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 4,
+   "base": 0.912,
+   "best": 0.883,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 5,
+   "base": 0.887,
+   "best": 0.927,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 6,
+   "base": 0.846,
+   "best": 0.91,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 7,
+   "base": 0.881,
+   "best": 0.984,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 8,
+   "base": 0.861,
+   "best": 0.925,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 9,
+   "base": 0.675,
+   "best": 0.828,
+   "baseWin": 0.571
+  },
+  {
+   "gen": 10,
+   "base": 0.953,
+   "best": 0.962,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 11,
+   "base": 0.854,
+   "best": 0.791,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 12,
+   "base": 0.733,
+   "best": 0.818,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 13,
+   "base": 0.567,
+   "best": 0.8,
+   "baseWin": 0.429
+  },
+  {
+   "gen": 14,
+   "base": 0.81,
+   "best": 0.945,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 15,
+   "base": 0.828,
+   "best": 0.925,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 16,
+   "base": 0.796,
+   "best": 0.817,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 17,
+   "base": 0.856,
+   "best": 1,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 18,
+   "base": 0.873,
+   "best": 0.919,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 19,
+   "base": 0.926,
+   "best": 0.906,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 20,
+   "base": 0.908,
+   "best": 0.92,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 21,
+   "base": 0.707,
+   "best": 0.86,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 22,
+   "base": 0.903,
+   "best": 0.928,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 23,
+   "base": 0.712,
+   "best": 0.789,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 24,
+   "base": 0.84,
+   "best": 0.839,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 25,
+   "base": 0.963,
+   "best": 0.993,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 26,
+   "base": 0.747,
+   "best": 0.855,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 27,
+   "base": 0.848,
+   "best": 0.953,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 28,
+   "base": 0.962,
+   "best": 0.963,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 1,
+   "base": 0.826,
+   "best": 1,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 2,
+   "base": 0.893,
+   "best": 0.896,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 3,
+   "base": 0.769,
+   "best": 0.811,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 4,
+   "base": 0.828,
+   "best": 0.902,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 5,
+   "base": 0.924,
+   "best": 0.985,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 6,
+   "base": 0.904,
+   "best": 0.987,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 7,
+   "base": 0.734,
+   "best": 0.766,
+   "baseWin": 0.714
+  },
+  {
+   "gen": 8,
+   "base": 0.821,
+   "best": 0.838,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 9,
+   "base": 0.837,
+   "best": 0.959,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 10,
+   "base": 0.96,
+   "best": 0.959,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 11,
+   "base": 0.843,
+   "best": 0.903,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 12,
+   "base": 0.713,
+   "best": 0.857,
+   "baseWin": 0.643
+  },
+  {
+   "gen": 13,
+   "base": 0.857,
+   "best": 0.956,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 14,
+   "base": 0.927,
+   "best": 0.927,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 15,
+   "base": 0.928,
+   "best": 0.96,
+   "baseWin": 0.929
+  },
+  {
+   "gen": 16,
+   "base": 0.792,
+   "best": 0.752,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 17,
+   "base": 0.789,
+   "best": 0.924,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 18,
+   "base": 0.826,
+   "best": 0.885,
+   "baseWin": 0.786
+  },
+  {
+   "gen": 19,
+   "base": 0.868,
+   "best": 0.962,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 20,
+   "base": 0.928,
+   "best": 1,
+   "baseWin": 0.857
+  },
+  {
+   "gen": 21,
+   "base": 0.993,
+   "best": 0.962,
+   "baseWin": 1
+  }
+ ]
+}

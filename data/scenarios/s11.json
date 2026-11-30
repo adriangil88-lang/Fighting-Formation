@@ -1,0 +1,509 @@
+{
+ "id": 11,
+ "title": "CLEAR, VISIBILITY GOOD",
+ "location": "Siersdorf, Germany",
+ "date": "18 November 1944",
+ "map": 11,
+ "turn": 5,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 2
+ },
+ "vpMarker": {
+  "side": "GE",
+  "pos": 12
+ },
+ "orderCubes": [
+  3,
+  3,
+  7,
+  7,
+  7,
+  7,
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 2
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    1,
+    11,
+    31
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    49
+   ],
+   "random": 1
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "GE",
+  "US"
+ ],
+ "victory": {
+  "text": "The US player gains 3 VPs for each of the six objectives under their control (and loses 3 VPs if an objective reverts to German control). The German player gains victory points for elimination of US units: 3 VPs per vehicle and 1 VP per infantry.",
+  "rules": {
+   "type": "objectives",
+   "side": "US",
+   "vpPerObjective": 3,
+   "revertLosesVP": 3,
+   "count": 6,
+   "initialControl": "GE"
+  },
+  "elimVP": {
+   "side": "GE",
+   "vehicle": 3,
+   "infantry": 1
+  },
+  "exitVP": null,
+  "objectives": [
+   "G22",
+   "N17",
+   "I14",
+   "K14",
+   "I1",
+   "O2"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "G Co. / 175th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "marked map-edge entry areas: 175th Infantry, 115th Infantry, A/747, C/747 (west edge)"
+    },
+    "text": "Any map edge hexes marked 175th Infantry, 115th Infantry, A/747, and C/747."
+   }
+  },
+  {
+   "side": "US",
+   "group": "K Co. / 115th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Green_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 8
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "marked map-edge entry areas: 175th Infantry, 115th Infantry, A/747, C/747 (west edge)"
+    },
+    "text": "Any map edge hexes marked 175th Infantry, 115th Infantry, A/747, and C/747."
+   }
+  },
+  {
+   "side": "US",
+   "group": "A Co. / 747th Tk. Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M4A3_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M4A3_105",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "marked map-edge entry areas: 175th Infantry, 115th Infantry, A/747, C/747 (west edge)"
+    },
+    "text": "Any map edge hexes marked 175th Infantry, 115th Infantry, A/747, and C/747."
+   }
+  },
+  {
+   "side": "US",
+   "group": "C Co. / 747th Tk. Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M4A3_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M4A1",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "marked map-edge entry areas: 175th Infantry, 115th Infantry, A/747, C/747 (west edge)"
+    },
+    "text": "Any map edge hexes marked 175th Infantry, 115th Infantry, A/747, and C/747."
+   }
+  },
+  {
+   "side": "US",
+   "group": "I Co. / 115th Rgt.",
+   "start": false,
+   "arrivalTurn": 7,
+   "circle": 2,
+   "circleRelativeTo": 5,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map-edge entry hexes marked 115th Infantry"
+    },
+    "text": "Any map edge hexes marked 115th Infantry."
+   }
+  },
+  {
+   "side": "US",
+   "group": "E & F Cos. / 175th Rgt.",
+   "start": false,
+   "arrivalTurn": 8,
+   "circle": 3,
+   "circleRelativeTo": 5,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map-edge entry hexes marked 175th Infantry and 115th Infantry"
+    },
+    "text": "Any map edge hexes marked 175th Infantry and 115th Infantry."
+   }
+  },
+  {
+   "side": "US",
+   "group": "L Co. / 115th Rgt.",
+   "start": false,
+   "arrivalTurn": 8,
+   "circle": 3,
+   "circleRelativeTo": 5,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map-edge entry hexes marked 175th Infantry and 115th Infantry"
+    },
+    "text": "Any map edge hexes marked 175th Infantry and 115th Infantry."
+   }
+  },
+  {
+   "side": "US",
+   "group": "F & G Cos. / 115th Rgt.",
+   "start": false,
+   "arrivalTurn": 10,
+   "circle": 5,
+   "circleRelativeTo": 5,
+   "units": [
+    {
+     "key": "US_Rifle_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map-edge entry hexes marked 115th Infantry"
+    },
+    "text": "Any map edge hexes marked 115th Infantry."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Lt. Shaw's Platoon",
+   "start": false,
+   "arrivalTurn": 12,
+   "circle": 7,
+   "circleRelativeTo": 5,
+   "units": [
+    {
+     "key": "US_M4A3_E8_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M4A3_E8",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "map-edge entry hexes marked Lt. Shaw"
+    },
+    "text": "Any map edge hexes marked Lt. Shaw."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "[town defenders]",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Rifle_PL",
+     "count": 9,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    },
+    {
+     "type": "Entrenchments",
+     "count": 2
+    },
+    {
+     "type": "Sighting",
+     "count": 20
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "(a) in/within Communication Trench area N11->G23->N11, and/or (b) within 2 hexes of I1 and O2"
+    },
+    "text": "All units and Sighting markers are freely placed (a) in or within the area circumscribed by the Communication Trench on the map - clockwise, from N11 to G23 and continuing from G23 to N11 and/or (b) within two hexes of objective hexes I1 and O2."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Lone Tank",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Pz_IV_H",
+     "count": 1,
+     "hex": "R21",
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": {
+     "type": "hexList",
+     "hexes": [
+      "R21"
+     ]
+    },
+    "text": "R21"
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "text",
+   "text": "Communication Trench area, clockwise N11 to G23 and G23 to N11"
+  },
+  {
+   "type": "withinOf",
+   "dist": 2,
+   "of": [
+    "I1",
+    "O2"
+   ]
+  },
+  {
+   "type": "hexList",
+   "hexes": [
+    "R21"
+   ]
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "12 Hidden Unit and 8 False Sighting.",
+   "machine": {
+    "hidden": 12,
+    "falseSighting": 8
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Fields of Fire",
+   "text": "While the German player controls the Haystacks (Obj. I1), they may conduct one Op Fire using the MG row of the Melee Fire table against an acting US unit's hex during a Move or Assault order within 10 hexes of the Röttgen Farm (H0). Only one such Op Fire per activity involving US MP expenditure is allowed; initiative is spent as normal. This capability is in addition to any Op Fire declared by an on-map German unit.",
+   "machine": {
+    "type": "extraOpFire",
+    "condition": "GE controls I1",
+    "table": "MG",
+    "range": 10,
+    "of": "H0",
+    "perActivity": 1
+   }
+  },
+  {
+   "letter": "C",
+   "title": "Clear Skies",
+   "text": "If a US artillery or smoke barrage uses a spotter occupying either the Castle (I14) or the Church (K14), add 12 to the accuracy roll.",
+   "machine": {
+    "type": "accuracyBonus",
+    "side": "US",
+    "spotterHexes": [
+     "I14",
+     "K14"
+    ],
+    "bonus": 12
+   }
+  }
+ ],
+ "notes": "[CORREGIDO] Los circulos 2/3/5/7 del PDF son turnos DESPUES del inicio (inicio = turno 5): llegan en los turnos 7/8/10/12, como los marcadores de refuerzo del VASSAL (x=447,500,553/243,553/390 de la pista = turnos 7,8,10,12). Dates/forces transcribed from PDF pp.24-25. All counters shown are platoon-size except M4A3_105, M4A1, Pz IV H and the two Lt. Shaw M4A3 E8 with ratings 21/9 (squad keys; no PL key exists for M4A3_105). Lt. Shaw: counter 24-9 -> US_M4A3_E8_PL x1, counter 21-9 -> US_M4A3_E8 x2 (matched by printed ratings). 'L' beneath German Rifle/MG counters is printed on the counter (unit trait); not coded. Six objectives: PDF names only I1 (Haystacks), I14 (Castle), K14 (Church) and O2 plus mentions in map; scenarios_raw has Control hexes G22, N17, I14, K14, I1 (5 only); O2 taken from deployment text (within two hexes of I1 and O2) - G22, N17 not named in PDF text, verify against map. 'Röttgen Farm (H0)': H0 is not a hex in map11.json (row 0?); verify. The 8 Command markers appear on the K Co. row (could be shared US pool). Initial German VP marker 12 on German side. Entry-area marking per unit is on the map (not text). Setup of the Entrenchments (2) and Sighting (20) with German units. Scenario text says optional events not recommended (insufficient Command markers). German setup fixed hexes in scenarios_raw (K12, K11, K10) are just one sample layout."
+}

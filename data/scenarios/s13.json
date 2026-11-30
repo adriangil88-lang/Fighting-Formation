@@ -1,0 +1,648 @@
+{
+ "id": 13,
+ "title": "HEDGEROW HELL",
+ "location": "somewhere in Normandy, France",
+ "date": "July 1944",
+ "map": 13,
+ "turn": 3,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 5
+ },
+ "vpMarker": {
+  "side": "GE",
+  "pos": 14
+ },
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 3
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    16,
+    19
+   ],
+   "random": 4
+  },
+  "GE": {
+   "cards": [
+    49
+   ],
+   "random": 2
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "The US player gains 7 VPs for each of the seven objectives under their control (and loses 7 VPs if an objective reverts to German control). The US player gains 3 VPs for each fresh US platoon (1 VP for each fresh US squad) they exit off the designated exit map edge area. The German player gains VPs for elimination of US units: 3 VPs per vehicle, 2 VPs per gun, 1 VP per infantry.",
+  "rules": {
+   "type": "objectivesAndExit",
+   "side": "US",
+   "vpPerObjective": 7,
+   "revertLosesVP": 7,
+   "count": 7,
+   "initialControl": "GE",
+   "exit": {
+    "platoonVP": 3,
+    "squadVP": 1,
+    "area": "designated US exit area (rule B)"
+   }
+  },
+  "elimVP": {
+   "side": "GE",
+   "vehicle": 3,
+   "gun": 2,
+   "infantry": 1
+  },
+  "exitVP": {
+   "side": "US",
+   "platoon": 3,
+   "squad": 1
+  },
+  "objectives": [
+   "J9",
+   "I8",
+   "I5",
+   "H19",
+   "G22",
+   "I17",
+   "I14"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Co. A (Battalion Infantry Companies)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. B (Battalion Infantry Companies)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. C (Battalion Infantry Companies)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. D (Battalion Infantry Companies)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Engineer_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Regimental Attachments - Heavy Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Regimental Attachments - Cannon Co.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M5A1_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_AA_Jeep",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Divisional Attachments - Elements of Tank Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M4A3_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "along the designated US Entry Area (two map edges adjacent to chosen corner A1/R1/A25/R24)"
+    },
+    "text": "The US player reveals and places their starting units along the designated US entry area (Axis of Advance, rule B)."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Deployment Resources",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Entrenchments",
+     "count": 7
+    },
+    {
+     "type": "Sighting",
+     "count": 20
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "1st Co. (Reduced)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "2nd Co. (Reduced)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "3rd Co. (Reduced)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_VG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "4th Co. (Reduced)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Rifle_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_VG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Regimental Attachments - Heavy Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_7.5cm_PaK40",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Divisional Attachments - Assault Guns",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Stug_III",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any hexes not within two hexes of a map edge"
+    },
+    "text": "German Forces - the German player designates the Axis of Defense, selects units starting on map and reinforcements (E), then places starting units and deployment resources on map in any hexes not within two hexes of a map edge."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "text",
+   "text": "US entry area: the two map edges connecting the chosen corner hex (A1, R1, A25 or R24); US exit area: diagonally opposite corner plus map edge hexes within 6 hexes; German entry area = US exit corner area; German exit = US entry corner area"
+  },
+  {
+   "type": "text",
+   "text": "German starting units/resources: any hexes not within two hexes of a map edge"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "4 Roadblock, 7 Mine, 6 Hidden Unit and 3 False Sighting.",
+   "machine": {
+    "roadblock": 4,
+    "mine": 7,
+    "hidden": 6,
+    "falseSighting": 3
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Axis of Advance",
+   "text": "Select one of the four map corner hexes (A1, R1, R24, A25) as the center of the US entry area. The two map edges connecting to this corner hex form the designated US entry area. The diagonally opposite corner hex (along with any map edge hex within 6 hexes of that corner hex) form the designated US exit area.",
+   "machine": {
+    "type": "axisOfAdvance",
+    "corners": [
+     "A1",
+     "R1",
+     "R24",
+     "A25"
+    ],
+    "exitRadius": 6
+   }
+  },
+  {
+   "letter": "C",
+   "title": "Axis of Defense",
+   "text": "The corner hex designated as the US exit area is the center of the German entry area. The two map edges connecting this corner hex form the designated German entry area. The diagonally opposite corner hex (along with any map edge hex within 6 hexes of that corner hex) form the designated German exit area.",
+   "machine": {
+    "type": "axisOfDefense",
+    "exitRadius": 6
+   }
+  },
+  {
+   "letter": "D",
+   "title": "US Deployment",
+   "text": "See below. Separate the entire force into two groups: (1) units at start (entering from the designated entry area) and (2) reinforcements (F). At least one Infantry Company must be included in the reinforcement group. Assign available Command to each group as desired.",
+   "machine": {
+    "type": "splitForce",
+    "reinforcementMinInfantryCompanies": 1
+   }
+  },
+  {
+   "letter": "E",
+   "title": "German Deployment",
+   "text": "See following page. Separate the entire force into two groups: (1) units and deployment resources on map at start, and (2) reinforcements (F). At least one Infantry Company must be included in the reinforcement group. Assign available Command to each group as desired.",
+   "machine": {
+    "type": "splitForce",
+    "reinforcementMinInfantryCompanies": 1
+   }
+  },
+  {
+   "letter": "F",
+   "title": "Reinforcements",
+   "text": "During Game Turn Advancement (21.12e), each player with reinforcement units available must make a random 2d10 die roll to determine whether they may receive their designated reinforcements (D) and (E). If the result is less than the game turn, that player may elect to receive all their available reinforcements (German player rolls and decides first).",
+   "machine": {
+    "type": "reinforcementRoll",
+    "dice": "2d10",
+    "receiveIf": "result < game turn",
+    "allOrNothing": true,
+    "order": [
+     "GE",
+     "US"
+    ]
+   }
+  }
+ ],
+ "notes": "From PDF pp.28-30. Force groups are player-selected: the 'S' tag is printed on the force list but the PDF lets each player split units into start vs reinforcements (D)/(E); all groups transcribed with start:true as the full pool, arrivalTurn null; reinforcements enter at the Entry Area per F (any hexes along the designated entry area B / C). US Entry Area/Exit area depend on corner chosen. 7 objective hexes are not listed in the PDF text; taken from scenarios_raw['13'] (German Control J9, I8, I5, H19, G22, I17, I14) - verify against map. German 3 PaK 40 and StuG III counters: PaK40 19-9 -> squad key GE_7.5cm_PaK40; StuG III G 19-9 -> GE_Stug_III squad (no PL). PaK40 carries superscript C although rule C here is Axis of Defense (likely carry-over from scen. 12). MG42 counter reads 17 6 1 12 in the image (resolution); mapped to GE_MG42_PL (17/8 in units.json) - verify. German Sighting 20 = 4+7+6+3; Entrenchments 7. German starting hex restriction 'not within two hexes of a map edge' is a literal reading of 'not within two hexes of a map edge'. Optional events not recommended (insufficient Command markers). Command marker counts: US 4+2+2=8, GE 4+1+1=6. Game start turn 3 / sudden death 13."
+}

@@ -1,0 +1,294 @@
+{
+ "id": 9,
+ "title": "Cavalry in the Muck",
+ "location": "Havert, Germany, adjacent to Sittard, Holland",
+ "date": "3 October 1944",
+ "map": 9,
+ "turn": 9,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 8
+ },
+ "vpMarker": {
+  "side": "0",
+  "pos": 0
+ },
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 2
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    5,
+    9,
+    17,
+    19,
+    25
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    45,
+    50,
+    53
+   ],
+   "random": 1
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "GE",
+  "US"
+ ],
+ "victory": {
+  "text": "The German player gains victory points for elimination of US units: 3 VPs per vehicle and 1 VP per infantry. If the German player ever has 33 or more VPs, they immediately win the game.\n\nAt the end of the game, the US player earns victory points for each US unit north of the stream as follows:\n- 9 VPs per vehicle platoon\n- 3 VPs per vehicle squad\n- 3 VPs per infantry platoon\n- 1 VP per infantry squad",
+  "rules": {
+   "type": "vp",
+   "GE": {
+    "immediateWinAtVP": 33,
+    "gainOn": "elimination of US units"
+   },
+   "US": {
+    "gainAt": "end of game",
+    "for": "US units north of the stream"
+   }
+  },
+  "elimVP": {
+   "vehicle": 3,
+   "infantry": 1,
+   "side": "GE",
+   "note": "3 per vehicle, 1 per infantry (not size-dependent)"
+  },
+  "exitVP": null,
+  "objectives": null,
+  "endVP": {
+   "side": "US",
+   "condition": "unit north of the stream at end of game",
+   "vehiclePlatoon": 9,
+   "vehicleSquad": 3,
+   "infantryPlatoon": 3,
+   "infantrySquad": 1
+  }
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Dismounted Troops 113th Cav. Recce.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Recon_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "S"
+    },
+    "text": "US Forces—Any hexes along the south edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Mounted Troops 113th Cav. Recce.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M8_Armored_Car_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M5A1_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "S"
+    },
+    "text": "US Forces—Any hexes along the south edge."
+   }
+  },
+  {
+   "side": "US",
+   "group": "B Co. / 82nd Eng. Combat Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Engineer_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "S"
+    },
+    "text": "US Forces—Any hexes along the south edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Elements of 183rd VG Div.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    },
+    {
+     "type": "Entrenchments",
+     "count": 4
+    },
+    {
+     "type": "Sighting",
+     "count": 16
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes except hex row 12"
+    },
+    "text": "183rd and attached units—Any hexes except hex row 12."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Attached Heavy Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Stug_III_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_5cm_PaK38_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes except hex row 12"
+    },
+    "text": "183rd and attached units—Any hexes except hex row 12."
+   }
+  }
+ ],
+ "zones": {
+  "southEdge": {
+   "type": "mapEdge",
+   "edge": "S"
+  },
+  "germanSetup": {
+   "type": "text",
+   "text": "Any hexes except hex row 12"
+  },
+  "northOfStream": {
+   "type": "text",
+   "text": "North of the stream (Saeffeler Bach), for end-of-game US VP"
+  }
+ },
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "4 Wire, 4 Mines, 4 Hidden Unit and 4 False Sighting.",
+   "machine": {
+    "Wire": 4,
+    "Mines": 4,
+    "HiddenUnit": 4,
+    "FalseSighting": 4
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Bridgehead",
+   "text": "As long as an Engineer unit occupies a hex with a \"B\" hexside, that B hexside is considered to be open ground instead of stream.",
+   "machine": {
+    "unit": "US_Engineer",
+    "hexsideMarker": "B",
+    "treatAs": "open ground",
+    "whileOccupiedByEngineer": true
+   }
+  }
+ ],
+ "notes": "Turn/SD 9/13, VP marker 0 (stored as side '0', pos 0). Units matched to _PL keys by printed stats. Engineers count carries superscript B (special rule B); the M1919 MG (1) has none. 'Hex row 12' is ambiguous: map09.json hexes are letter+number (letters = rows, numbers = columns), PDF does not say which; kept literal. The stream, the B hexsides and 'north of the stream' are map features, not enumerated. 'L' on the German Veteran card is part of the printed counter. Positions in scenarios_raw for 9 are VASSAL pool hexes, not setup, so unused."
+}

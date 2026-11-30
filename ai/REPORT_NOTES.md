@@ -1,0 +1,7 @@
+## Resumen frente a los objetivos y límites
+- easy vs random 56,4% (objetivo 55-60%): cumplido. medium vs random 75,7% (objetivo >= 75%): cumplido (IC 68-82%). medium vs easy 69,3%.
+- hard (150 ms/decisión) vs random 81,0% (objetivo >= 85%) y vs medium 58,3% (objetivo >= 65%, IC 48-68%): NO alcanzados. Con 250 ms y rollouts en todas las decisiones tácticas hard sólo igualaba a medium (14/28), así que los rollouts se restringieron a órdenes y fuego. Medido sólo a 150 ms (84 partidas por enfrentamiento, ~20 min en 2 núcleos); no se midió a 1-2 s.
+- Causa principal: el resultado depende sobre todo de escenario+bando. s1, s7 y s11 como US y s6, s9 y s12 como GE se pierden casi siempre contra random por cualquier nivel (ver tabla por escenario); la búsqueda no corrige eso porque la evaluación y la política de rollout no capturan bien el ataque a posiciones fortificadas.
+- Mejora frente al informe anterior (v3: medium 63%, hard 67%/50% en 12 partidas): las ganancias vinieron de las heurísticas (reparto de metas, anti-apilamiento, EV de disparo), no de la búsqueda.
+- Entrenamiento: ~2 ejecuciones de ES (≈50 generaciones, 2 núcleos); pesos guardados sólo si el z pareado en validación fija (semillas 9000+) supera 1,28. Tras la v14 las validaciones siguientes no mejoraron (deriva), por lo que se detuvo. La validación fija se usó para elegir pesos: las tasas del informe usan semillas 50000+ no vistas.
+- Las versiones anteriores de pesos están en ai/weights_history_old/ (incompatibles con la nueva estructura de prior).

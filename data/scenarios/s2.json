@@ -1,0 +1,381 @@
+{
+ "id": 2,
+ "title": "Purple Heart Hill",
+ "location": "Le Mesnil-Rouxelin, north of Saint-Lo, France",
+ "date": "18 June 1944",
+ "map": 2,
+ "turn": 5,
+ "suddenDeath": 13,
+ "sniper": "US",
+ "initiative": {
+  "side": "GE",
+  "pos": 12
+ },
+ "vpMarker": null,
+ "orderCubes": [
+  1,
+  1,
+  1,
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 3
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    16,
+    20,
+    22,
+    31,
+    34
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [],
+   "random": 3,
+   "randomRule": "B"
+  }
+ },
+ "fate": "GE",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "At the end of the game, the Germans win if they control at least three of the five objectives. Any other result is a US win.",
+  "rules": {
+   "type": "objectives",
+   "side": "GE",
+   "needAtLeast": 3,
+   "count": 5,
+   "otherwise": "US win",
+   "initialControl": "US"
+  },
+  "elimVP": null,
+  "exitVP": null,
+  "objectives": [
+   "L8",
+   "G8",
+   "D20",
+   "M20",
+   "K15"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "I Bn. and attached heavy weapons (Co. A - C / I Bn. / 175th Rgt.; Attached Heavy Weapons)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Engineer_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1_57mm_AT_Gun_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    },
+    {
+     "type": "Sighting",
+     "count": 18,
+     "note": "6 Wire, 2 Mines, 6 Hidden Unit, 4 False Sighting (rule A)"
+    },
+    {
+     "type": "Entrenchments",
+     "count": 10
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "withinOf",
+     "dist": 5,
+     "of": "objectives",
+     "excludeMapEdge": true
+    },
+    "text": "Any hexes not along a map edge that are within 5 hexes of any objective(s)."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "914th Regt. and attached assault guns (1st - 8th Co. / I & II Bn. / 914th Inf. Regt. / 352nd Inf. Div.; Attached Assault Guns)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 8,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_VG_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Marder_II_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 6
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "threeGroups",
+     "groups": [
+      {
+       "edge": "W"
+      },
+      {
+       "edge": "S"
+      },
+      {
+       "edge": "E"
+      }
+     ],
+     "minUnitsPerGroup": 1
+    },
+    "text": "Divide all starting German units into three groups of at least one unit each. One group sets up in any hexes along the west map edge, the second group in any south edge hexes, and the third group in any east edge hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Cannon Co. & Co. D (Cannon Co. / 175th Regt.; Co. D / I Bn. / 175th Regt.)",
+   "start": false,
+   "arrivalTurn": 7,
+   "circle": 7,
+   "units": [
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M3_105mm_Howitzer_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Engineer_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "N"
+    },
+    "text": "Any hexes along the north edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "941st Regt. and attached heavy weapons (Elements of I Bn. / 941st Gren. Regt. / KG Boehm; Attached Heavy Weapons)",
+   "start": false,
+   "arrivalTurn": 8,
+   "circle": 8,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_VG_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_7.5cm_PaK40_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "S"
+    },
+    "text": "Any hexes along the south edge."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "withinOf",
+   "dist": 5,
+   "of": "objectives",
+   "excludeMapEdge": true
+  },
+  {
+   "type": "mapEdge",
+   "edge": "W"
+  },
+  {
+   "type": "mapEdge",
+   "edge": "S"
+  },
+  {
+   "type": "mapEdge",
+   "edge": "E"
+  },
+  {
+   "type": "mapEdge",
+   "edge": "N"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "6 Wire, 2 Mines, 6 Hidden Unit and 4 False Sighting.",
+   "machine": {
+    "wire": 6,
+    "mines": 2,
+    "hidden": 6,
+    "false": 4
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Hammering the Hill",
+   "text": "Take the eight artillery assets out of the German deck (cards 38-45). Shuffle these eight cards together then randomly draw three for the German hand. Shuffle the other five artillery cards back into the German deck. The German player must begin the game by conducting three Asset orders in a row.",
+   "machine": {
+    "gePool": [
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45
+    ],
+    "drawToHand": 3,
+    "shuffleRestIntoDeck": true,
+    "mustBeginWith": {
+     "order": "Asset",
+     "count": 3
+    }
+   }
+  }
+ ],
+ "notes": "Printed NOTE: not recommended with optional events (insufficient Command markers); could use coins heads=Mission Command, tails=Tactical. Objective hexes not in the PDF text; ['L8','G8','D20','M20','K15'] from the VASSAL setup (US Control markers) in scenarios_raw.json['2'], unverified on the map image. Raw positions (I11-I14 US, Q9-Q13 GE, R11 Marder) are only an example layout. Counts as printed: US I Bn (Veteran 3, Rifle 3, Green 3, M1919 MG 3, Command 4, Sighting 18, Entrenchments 10 [counter reads '3 & Cover']); attached heavy weapons: Engineer 1, M1919 MG 1, .50 cal MG 1, M1 57mm AT gun 1 (these are the second 'S' group, set up at the start). Cannon Co. (.50 cal 1, M3 105mm 1) and Co. D (Engineer 2, M1917 MG 2, Command 2) arrive turn 7; the German 941st (Veteran 1, Rifle 4, VG 4, Command 2, 7.5cm PaK 40 1) arrives turn 8. The PDF text lists the circled 7 and 8 as the reinforcement turns of those groups, and the 'S' groups are set up in top-down order. 18 Sighting = 6+2+6+4. Entrenchments are allotted for the US only. 'GE assets: three random' is subject to rule B (draw from cards 38-45). Unit keys: Engineer 16/2 = US_Engineer_PL; M1919 13/5 rof 2 = PL; .50 cal 5/3 18/8 rof 1 = PL; M1 57mm 19/7 10/6 rof 1 = PL; M3 105 = PL; Marder II 22/9 13/3 rof 3 = PL; PaK 40 22/9 13/7 rof 2 = PL. Group split among 'S' (second) heavy weapons group has no separate setup text; assumed to set up with I Bn. (heading 'I Bn. and attached heavy weapons')."
+}

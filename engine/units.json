@@ -1,0 +1,3002 @@
+{
+ "BR_Churchill_Croc": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    13,
+    6
+   ],
+   "rof": 4,
+   "armor": [
+    30,
+    24
+   ],
+   "morale": null,
+   "sp": "F"
+  },
+  "back": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    13,
+    6
+   ],
+   "speed": 6,
+   "mode": "track",
+   "armor": [
+    28,
+    22
+   ],
+   "morale": null,
+   "sp": "FS"
+  },
+  "size": "squad"
+ },
+ "BR_Churchill_VII": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "rof": 4,
+   "armor": [
+    30,
+    24
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "speed": 7,
+   "mode": "track",
+   "armor": [
+    28,
+    22
+   ],
+   "morale": null,
+   "sp": "S"
+  },
+  "size": "squad"
+ },
+ "GE_15cm_IG33": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    17,
+    7
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 12,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    19,
+    7
+   ],
+   "he": [
+    17,
+    7
+   ],
+   "speed": 1,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "HS"
+  },
+  "size": "squad"
+ },
+ "GE_2cm_FlaK38": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    3,
+    5
+   ],
+   "he": [
+    12,
+    5
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    3,
+    5
+   ],
+   "he": [
+    12,
+    5
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_2cm_FlaKvierling": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    6,
+    5
+   ],
+   "he": [
+    16,
+    5
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    6,
+    5
+   ],
+   "he": [
+    16,
+    5
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_5cm_PaK38": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    12,
+    7
+   ],
+   "he": [
+    6,
+    6
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    14,
+    7
+   ],
+   "he": [
+    8,
+    6
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "A"
+  },
+  "size": "squad"
+ },
+ "GE_7.5cm_IG18": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    3,
+    7
+   ],
+   "he": [
+    10,
+    7
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    5,
+    7
+   ],
+   "he": [
+    12,
+    7
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "H"
+  },
+  "size": "squad"
+ },
+ "GE_7.5cm_PaK40": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    19,
+    9
+   ],
+   "he": [
+    10,
+    7
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    12,
+    7
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "GE_8.8cm_PaK43": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    34,
+    10
+   ],
+   "he": [
+    11,
+    7
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    36,
+    10
+   ],
+   "he": [
+    13,
+    7
+   ],
+   "speed": 1,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_Conscripts": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    8,
+    2
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 8,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    8,
+    1
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 8,
+   "sp": "L"
+  },
+  "size": "squad"
+ },
+ "GE_Crew": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    4,
+    1
+   ],
+   "rof": 6,
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    4,
+    1
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_JagdPz_IV": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    19,
+    9
+   ],
+   "he": [
+    11,
+    3
+   ],
+   "rof": 4,
+   "armor": [
+    25,
+    13
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    13,
+    3
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    26,
+    14
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "GE_MG34": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    9,
+    6
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    9,
+    6
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_MG42": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    11,
+    8
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    11,
+    8
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_Marder_II": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    19,
+    9
+   ],
+   "he": [
+    10,
+    3
+   ],
+   "rof": 4,
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    12,
+    3
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "GE_Mark_VI_Tiger": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "rof": 4,
+   "armor": [
+    29,
+    21
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    25,
+    9
+   ],
+   "he": [
+    15,
+    6
+   ],
+   "speed": 10,
+   "mode": "track",
+   "armor": [
+    27,
+    19
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_Mark_V_Panther": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    29,
+    10
+   ],
+   "he": [
+    13,
+    6
+   ],
+   "rof": 4,
+   "armor": [
+    33,
+    16
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    30,
+    10
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "speed": 13,
+   "mode": "track",
+   "armor": [
+    32,
+    15
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "GE_Para": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    9,
+    2
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    9,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "size": "squad"
+ },
+ "GE_Pz_IV_H": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "rof": 4,
+   "armor": [
+    18,
+    12
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    18,
+    12
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "GE_Rifle": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    8,
+    3
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 11,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    8,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": "L"
+  },
+  "size": "squad"
+ },
+ "GE_SdKfz_124_Wespe": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    8,
+    7
+   ],
+   "he": [
+    13,
+    6
+   ],
+   "rof": 6,
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    10,
+    7
+   ],
+   "he": [
+    15,
+    6
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "HS"
+  },
+  "size": "squad"
+ },
+ "GE_Stug_III": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    19,
+    9
+   ],
+   "he": [
+    10,
+    7
+   ],
+   "rof": 4,
+   "armor": [
+    21,
+    12
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    12,
+    7
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    22,
+    13
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "GE_VG": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    8,
+    2
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 11,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    8,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": "L"
+  },
+  "size": "squad"
+ },
+ "GE_Veteran": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    8,
+    3
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    8,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "size": "squad"
+ },
+ "US_.50cal_MG": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": [
+    2,
+    3
+   ],
+   "he": [
+    12,
+    8
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    2,
+    3
+   ],
+   "he": [
+    12,
+    8
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_AA_Jeep": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": null,
+   "he": [
+    8,
+    4
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    8,
+    4
+   ],
+   "speed": 20,
+   "mode": "wheel",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_Crew": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    4,
+    1
+   ],
+   "rof": 6,
+   "armor": null,
+   "morale": 10,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    4,
+    1
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_Engineer": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    10,
+    2
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    12,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "S"
+  },
+  "size": "squad"
+ },
+ "US_Green": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    9,
+    2
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    9,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 8,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_M10_GMC": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    20,
+    9
+   ],
+   "he": [
+    12,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    21,
+    12
+   ],
+   "morale": 15,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    13,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    22,
+    13
+   ],
+   "morale": 13,
+   "sp": "A"
+  },
+  "size": "squad"
+ },
+ "US_M1917_MG": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    10,
+    6
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    10,
+    6
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_M1919_MG": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    8,
+    5
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    8,
+    5
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_M1_155mm_Howitzer": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    17,
+    8
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    7
+   ],
+   "speed": 0,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "S"
+  },
+  "size": "squad"
+ },
+ "US_M1_57mm_AT_Gun": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    16,
+    7
+   ],
+   "he": [
+    7,
+    6
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    18,
+    7
+   ],
+   "he": [
+    9,
+    6
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "A"
+  },
+  "size": "squad"
+ },
+ "US_M3_105mm_Howitzer": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    8,
+    7
+   ],
+   "he": [
+    13,
+    7
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    10,
+    7
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "HS"
+  },
+  "size": "squad"
+ },
+ "US_M4A1": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    22,
+    14
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    21,
+    13
+   ],
+   "morale": null,
+   "sp": "S"
+  },
+  "size": "squad"
+ },
+ "US_M4A3_105": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    9,
+    8
+   ],
+   "he": [
+    16,
+    6
+   ],
+   "rof": 5,
+   "armor": [
+    23,
+    15
+   ],
+   "morale": null,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    10,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    22,
+    14
+   ],
+   "morale": null,
+   "sp": "HS"
+  },
+  "size": "squad"
+ },
+ "US_M4A3_E8": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "rof": 4,
+   "armor": [
+    23,
+    15
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    22,
+    14
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "US_M4A3": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    20,
+    14
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    16,
+    8
+   ],
+   "he": [
+    14,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    19,
+    13
+   ],
+   "morale": null,
+   "sp": "S"
+  },
+  "size": "squad"
+ },
+ "US_M5A1": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    10,
+    7
+   ],
+   "he": [
+    10,
+    4
+   ],
+   "rof": 4,
+   "armor": [
+    17,
+    13
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    11,
+    7
+   ],
+   "he": [
+    11,
+    4
+   ],
+   "speed": 16,
+   "mode": "track",
+   "armor": [
+    19,
+    15
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_M5_3-inch_Gun": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    19,
+    9
+   ],
+   "he": [
+    10,
+    7
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    9
+   ],
+   "he": [
+    12,
+    7
+   ],
+   "speed": 1,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "AS"
+  },
+  "size": "squad"
+ },
+ "US_M8_Armored_Car": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    10,
+    7
+   ],
+   "he": [
+    12,
+    4
+   ],
+   "rof": 3,
+   "armor": [
+    11,
+    10
+   ],
+   "morale": 15,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    11,
+    7
+   ],
+   "he": [
+    13,
+    4
+   ],
+   "speed": 19,
+   "mode": "wheel",
+   "armor": [
+    13,
+    12
+   ],
+   "morale": 13,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_Mack_Truck": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": null,
+   "he": null,
+   "rof": null,
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": null,
+   "speed": 10,
+   "mode": "wheel",
+   "armor": null,
+   "morale": 9,
+   "sp": "U"
+  },
+  "unhook": "US_M1_155mm_Howitzer",
+  "size": "squad"
+ },
+ "US_Recon": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    7,
+    2
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    7,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_Rifle": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    10,
+    3
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    10,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "US_Veteran": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    10,
+    3
+   ],
+   "rof": 5,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    10,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": ""
+  },
+  "size": "squad"
+ },
+ "BR_Churchill_Croc_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    16,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    30,
+    24
+   ],
+   "morale": null,
+   "sp": "F"
+  },
+  "back": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    16,
+    6
+   ],
+   "speed": 6,
+   "mode": "track",
+   "armor": [
+    28,
+    22
+   ],
+   "morale": null,
+   "sp": "FS"
+  },
+  "size": "platoon"
+ },
+ "BR_Churchill_VII_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    30,
+    24
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 7,
+   "mode": "track",
+   "armor": [
+    28,
+    22
+   ],
+   "morale": null,
+   "sp": "S"
+  },
+  "size": "platoon"
+ },
+ "GE_15cm_IG33_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    20,
+    7
+   ],
+   "he": [
+    18,
+    7
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    22,
+    7
+   ],
+   "he": [
+    20,
+    7
+   ],
+   "speed": 1,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "HS"
+  },
+  "size": "platoon"
+ },
+ "GE_2cm_FlaK38_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    6,
+    5
+   ],
+   "he": [
+    15,
+    5
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    6,
+    5
+   ],
+   "he": [
+    15,
+    5
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "GE_2cm_FlaKvierling_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    9,
+    5
+   ],
+   "he": [
+    19,
+    5
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    9,
+    5
+   ],
+   "he": [
+    19,
+    5
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "GE_5cm_PaK38_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    15,
+    7
+   ],
+   "he": [
+    9,
+    6
+   ],
+   "rof": 1,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    17,
+    7
+   ],
+   "he": [
+    11,
+    6
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "A"
+  },
+  "size": "platoon"
+ },
+ "GE_7.5cm_IG18_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    6,
+    7
+   ],
+   "he": [
+    13,
+    7
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    8,
+    7
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "H"
+  },
+  "size": "platoon"
+ },
+ "GE_7.5cm_PaK40_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    22,
+    9
+   ],
+   "he": [
+    13,
+    7
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "AS"
+  },
+  "size": "platoon"
+ },
+ "GE_8.8cm_PaK43_PL": {
+  "side": "GE",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    37,
+    10
+   ],
+   "he": [
+    14,
+    7
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    39,
+    10
+   ],
+   "he": [
+    16,
+    7
+   ],
+   "speed": 1,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "GE_Conscripts_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    13,
+    2
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 8,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    13,
+    1
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 8,
+   "sp": "L"
+  },
+  "size": "platoon"
+ },
+ "GE_MG34_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    14,
+    6
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    14,
+    6
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "GE_MG42_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    17,
+    8
+   ],
+   "rof": 1,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    17,
+    8
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "GE_Marder_II_PL": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    22,
+    9
+   ],
+   "he": [
+    13,
+    3
+   ],
+   "rof": 3,
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    15,
+    3
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "AS"
+  },
+  "size": "platoon"
+ },
+ "GE_Mark_V_Panther_PL": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    32,
+    10
+   ],
+   "he": [
+    16,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    33,
+    16
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    33,
+    10
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 13,
+   "mode": "track",
+   "armor": [
+    32,
+    15
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "GE_Para_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    15,
+    2
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    15,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "size": "platoon"
+ },
+ "GE_Pz_IV_H_PL": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    18,
+    12
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    18,
+    12
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "platoon"
+ },
+ "GE_Rifle_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    13,
+    3
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 11,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    13,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": "L"
+  },
+  "size": "platoon"
+ },
+ "GE_SdKfz_124_Wespe_PL": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    11,
+    7
+   ],
+   "he": [
+    16,
+    6
+   ],
+   "rof": 5,
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    13,
+    7
+   ],
+   "he": [
+    18,
+    6
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    10,
+    6
+   ],
+   "morale": [
+    15,
+    12
+   ],
+   "sp": "HS"
+  },
+  "size": "platoon"
+ },
+ "GE_Stug_III_PL": {
+  "side": "GE",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    22,
+    9
+   ],
+   "he": [
+    13,
+    7
+   ],
+   "rof": 3,
+   "armor": [
+    21,
+    12
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    22,
+    13
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "platoon"
+ },
+ "GE_VG_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    13,
+    2
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 11,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    13,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": "L"
+  },
+  "size": "platoon"
+ },
+ "GE_Veteran_PL": {
+  "side": "GE",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    13,
+    3
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    13,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 12,
+   "sp": "L"
+  },
+  "size": "platoon"
+ },
+ "US_.50cal_MG_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": [
+    5,
+    3
+   ],
+   "he": [
+    18,
+    8
+   ],
+   "rof": 1,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    5,
+    3
+   ],
+   "he": [
+    18,
+    8
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_Engineer_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    16,
+    2
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    18,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 11,
+   "sp": "S"
+  },
+  "size": "platoon"
+ },
+ "US_Green_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    15,
+    2
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    15,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 8,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_M10_GMC_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    23,
+    9
+   ],
+   "he": [
+    15,
+    6
+   ],
+   "rof": 2,
+   "armor": [
+    21,
+    12
+   ],
+   "morale": 15,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    16,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    22,
+    13
+   ],
+   "morale": 13,
+   "sp": "A"
+  },
+  "size": "platoon"
+ },
+ "US_M1917_MG_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    15,
+    6
+   ],
+   "rof": 1,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    15,
+    6
+   ],
+   "speed": 5,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_M1919_MG_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    13,
+    5
+   ],
+   "rof": 2,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    13,
+    5
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_M1_155mm_Howitzer_PL": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    20,
+    8
+   ],
+   "he": [
+    18,
+    7
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    22,
+    8
+   ],
+   "he": [
+    20,
+    7
+   ],
+   "speed": 0,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "S"
+  },
+  "size": "platoon"
+ },
+ "US_M1_57mm_AT_Gun_PL": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    19,
+    7
+   ],
+   "he": [
+    10,
+    6
+   ],
+   "rof": 1,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    21,
+    7
+   ],
+   "he": [
+    12,
+    6
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "A"
+  },
+  "size": "platoon"
+ },
+ "US_M3_105mm_Howitzer_PL": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    11,
+    7
+   ],
+   "he": [
+    16,
+    7
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": "H"
+  },
+  "back": {
+   "ap": [
+    13,
+    7
+   ],
+   "he": [
+    18,
+    7
+   ],
+   "speed": 2,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "HS"
+  },
+  "size": "platoon"
+ },
+ "US_M4A1_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "rof": 2,
+   "armor": [
+    22,
+    14
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 12,
+   "mode": "track",
+   "armor": [
+    21,
+    13
+   ],
+   "morale": null,
+   "sp": "S"
+  },
+  "size": "platoon"
+ },
+ "US_M4A3_E8_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "rof": 3,
+   "armor": [
+    23,
+    15
+   ],
+   "morale": null,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    22,
+    14
+   ],
+   "morale": null,
+   "sp": "AS"
+  },
+  "size": "platoon"
+ },
+ "US_M4A3_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "rof": 2,
+   "armor": [
+    20,
+    14
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    19,
+    8
+   ],
+   "he": [
+    17,
+    6
+   ],
+   "speed": 14,
+   "mode": "track",
+   "armor": [
+    19,
+    13
+   ],
+   "morale": null,
+   "sp": "S"
+  },
+  "size": "platoon"
+ },
+ "US_M5A1_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    13,
+    7
+   ],
+   "he": [
+    13,
+    4
+   ],
+   "rof": 3,
+   "armor": [
+    17,
+    13
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    11,
+    7
+   ],
+   "he": [
+    11,
+    4
+   ],
+   "speed": 16,
+   "mode": "track",
+   "armor": [
+    19,
+    15
+   ],
+   "morale": null,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_M5_3-inch_Gun_PL": {
+  "side": "US",
+  "kind": "gun",
+  "arc": "strict",
+  "front": {
+   "ap": [
+    22,
+    9
+   ],
+   "he": [
+    12,
+    7
+   ],
+   "rof": 3,
+   "armor": null,
+   "morale": 12,
+   "sp": "A"
+  },
+  "back": {
+   "ap": [
+    24,
+    9
+   ],
+   "he": [
+    15,
+    7
+   ],
+   "speed": 1,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": "AS"
+  },
+  "size": "platoon"
+ },
+ "US_M8_Armored_Car_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "loose",
+  "front": {
+   "ap": [
+    13,
+    7
+   ],
+   "he": [
+    15,
+    4
+   ],
+   "rof": 2,
+   "armor": [
+    11,
+    10
+   ],
+   "morale": 15,
+   "sp": ""
+  },
+  "back": {
+   "ap": [
+    14,
+    7
+   ],
+   "he": [
+    16,
+    4
+   ],
+   "speed": 19,
+   "mode": "wheel",
+   "armor": [
+    13,
+    12
+   ],
+   "morale": 13,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_Mack_Truck_PL": {
+  "side": "US",
+  "kind": "veh",
+  "arc": "strict",
+  "front": {
+   "ap": null,
+   "he": null,
+   "rof": null,
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": null,
+   "speed": 10,
+   "mode": "wheel",
+   "armor": null,
+   "morale": 9,
+   "sp": "U"
+  },
+  "unhook": "US_M1_155mm_Howitzer",
+  "size": "platoon"
+ },
+ "US_Recon_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    12,
+    2
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 11,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    12,
+    2
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_Rifle_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    16,
+    3
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    16,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 9,
+   "sp": ""
+  },
+  "size": "platoon"
+ },
+ "US_Veteran_PL": {
+  "side": "US",
+  "kind": "inf",
+  "arc": null,
+  "front": {
+   "ap": null,
+   "he": [
+    16,
+    3
+   ],
+   "rof": 4,
+   "armor": null,
+   "morale": 12,
+   "sp": ""
+  },
+  "back": {
+   "ap": null,
+   "he": [
+    16,
+    3
+   ],
+   "speed": 6,
+   "mode": "leg",
+   "armor": null,
+   "morale": 10,
+   "sp": ""
+  },
+  "size": "platoon"
+ }
+}

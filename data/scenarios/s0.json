@@ -1,0 +1,215 @@
+{
+ "id": 0,
+ "title": "Introductory Scenario",
+ "location": "somewhere in France, 1944",
+ "date": "1944",
+ "map": 0,
+ "turn": 12,
+ "suddenDeath": 16,
+ "sniper": "US",
+ "initiative": {
+  "side": "GE",
+  "pos": 1
+ },
+ "vpMarker": null,
+ "orderCubes": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 2
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    4,
+    24
+   ],
+   "random": 0
+  },
+  "GE": {
+   "cards": [
+    49
+   ],
+   "random": 0
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "When the game ends, the winner is the side in control of the most objectives.",
+  "rules": {
+   "type": "objectives",
+   "compare": "mostControlled"
+  },
+  "elimVP": null,
+  "exitVP": null,
+  "objectives": [
+   "A2",
+   "F5",
+   "H7",
+   "K11",
+   "K7",
+   "M1",
+   "R4"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "US Forces",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M4A1_PL",
+     "count": 1,
+     "hex": "A2",
+     "facing": null
+    },
+    {
+     "key": "US_M8_Armored_Car",
+     "count": 1,
+     "hex": "B2",
+     "facing": null
+    },
+    {
+     "key": "US_Green_PL",
+     "count": 1,
+     "hex": "A3",
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": "A4",
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": "A5",
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 1,
+     "hex": "A6",
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG",
+     "count": 1,
+     "hex": "A1",
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG",
+     "count": 1,
+     "hex": "A2",
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG",
+     "count": 1,
+     "hex": "A7",
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "Set up first in the hexes listed below. Command markers begin in the Available Command box."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "German Forces",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Stug_III",
+     "count": 1,
+     "hex": "P3",
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 1,
+     "hex": "P3",
+     "facing": null
+    },
+    {
+     "key": "GE_MG34",
+     "count": 1,
+     "hex": "R3",
+     "facing": null
+    },
+    {
+     "key": "GE_Stug_III",
+     "count": 1,
+     "hex": "Q4",
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 1,
+     "hex": "Q4",
+     "facing": null
+    },
+    {
+     "key": "GE_MG42",
+     "count": 1,
+     "hex": "R7",
+     "facing": null
+    },
+    {
+     "key": "GE_Stug_III_PL",
+     "count": 1,
+     "hex": "R4",
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 1,
+     "hex": "R4",
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "fixedHexes",
+    "zone": null,
+    "text": "Set up last in the hexes listed below. Command markers begin in the Available Command box."
+   }
+  }
+ ],
+ "zones": [],
+ "specialRules": [],
+ "notes": "Special Rules: None. Objectives: control marker US side up in A2, German side up in R4; 'The five remaining objectives begin the game uncontrolled by either side' (7 objectives total) - their hexes are printed on map 0 and are not given in the PDF text, so 'objectives' lists only A2 and R4. Facing: PDF says vehicles set up with defined front arcs but gives no facings (facing=null). Unit keys: the three German StuG III G counters differ: P3 and Q4 show 19/9 10/7 rof 4 (= GE_Stug_III, squad stats); R4 shows 22/9 13/7 rof 3 (= GE_Stug_III_PL). M4A1 is the 19/8 17/6 rof 2 platoon counter (US_M4A1_PL); M8 is 10/7 12/4 rof 3 (squad). MG 34 (R3) and MG 42 (R7) show squad stats (9/6 rof 3; 11/8 rof 2); M1919 MG 8/5 rof 3 and .50 cal 12/8 rof 2 are squad counters. German 'Rifle' counters are 13/3 rof 4 morale 11 = GE_Rifle_PL. Hexes verified against scenarios_raw.json['0'] (all match; raw also has GE_Rifle at R4 & German Control at R4). Both sides have 2 Mission Command markers (text: 'four Command markers')."
+}

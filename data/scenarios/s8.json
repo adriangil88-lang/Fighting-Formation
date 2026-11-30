@@ -1,0 +1,519 @@
+{
+ "id": 8,
+ "title": "Fort Montbarey",
+ "location": "Brest, France",
+ "date": "14 September 1944",
+ "map": 8,
+ "turn": 5,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 12
+ },
+ "vpMarker": null,
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 2
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    10,
+    12,
+    16,
+    18,
+    19,
+    23,
+    33
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    44,
+    45,
+    49,
+    51,
+    54
+   ],
+   "random": 1
+  }
+ },
+ "fate": "US",
+ "setupOrder": [
+  "GE",
+  "US"
+ ],
+ "victory": {
+  "text": "The US player wins immediately if at any time a fresh US infantry unit occupies the objective hex. The east portal.\n\nAt the end of the game, the US player wins if a fresh US infantry unit occupies one of the ten Fort hexes and no German unit is in that hex. If not, the German player wins.",
+  "rules": {
+   "type": "objectives",
+   "side": "US",
+   "immediate": {
+    "condition": "fresh US infantry unit occupies the east portal (objective hex)",
+    "hexes": [
+     "L16"
+    ]
+   },
+   "endOfGame": {
+    "condition": "fresh US infantry unit occupies one of the ten Fort hexes and no German unit is in that hex",
+    "hexes": [
+     "J15",
+     "J16",
+     "K15",
+     "K16",
+     "K17",
+     "L14",
+     "L15",
+     "L16",
+     "M15",
+     "M16"
+    ],
+    "otherwiseWinner": "GE"
+   }
+  },
+  "elimVP": null,
+  "exitVP": null,
+  "objectives": [
+   "L16"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Cos. B & C / I Bn. / 116th Rgt.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes west of the anti-vehicular minefield, excluding map edge hexes"
+    },
+    "text": "US Forces—Any hexes west of the anti-vehicular minefield, excluding map edge hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Attached Heavy Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1_57mm_AT_Gun_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes west of the anti-vehicular minefield, excluding map edge hexes"
+    },
+    "text": "US Forces—Any hexes west of the anti-vehicular minefield, excluding map edge hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Battery, 333rd Field Art. Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Mack_Truck_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes west of the anti-vehicular minefield, excluding map edge hexes"
+    },
+    "text": "US Forces—Any hexes west of the anti-vehicular minefield, excluding map edge hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Co. C / 644th Tank Destroyer Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_M10_GMC_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes west of the anti-vehicular minefield, excluding map edge hexes"
+    },
+    "text": "US Forces—Any hexes west of the anti-vehicular minefield, excluding map edge hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Elements of Co. B / 121st Engineer Combat Bn.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Engineer_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes west of the anti-vehicular minefield, excluding map edge hexes"
+    },
+    "text": "US Forces—Any hexes west of the anti-vehicular minefield, excluding map edge hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Obstacle Breaches",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Obstacle Breach",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Across any two tank obstacle hexsides"
+    },
+    "text": "Obstacle Breach markers—Place across any two tank obstacle hexsides."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Elements B Squadron / 141st Rgt. Royal Armoured Corps w/attached Engineers, Co. B / 121st Engineer Combat Bn.",
+   "start": false,
+   "arrivalTurn": 8,
+   "circle": 8,
+   "units": [
+    {
+     "key": "BR_Churchill_Croc_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "BR_Churchill_VII_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Engineer_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "mapEdge",
+     "edge": "W"
+    },
+    "text": "8 B Squadron & attached engineers—Any hexes along the west map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Elements of Fortress Grenadier Rgt. / 343rd Inf. Div.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_VG_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Conscripts_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    },
+    {
+     "type": "Pillbox",
+     "count": 8
+    },
+    {
+     "type": "Entrenchments",
+     "count": 12
+    },
+    {
+     "type": "Sighting",
+     "count": 28
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes east of the anti-vehicular minefield, excluding map edge hexes; Pillboxes min. 3 hexes from any Fort hex"
+    },
+    "text": "German Forces—Any hexes east of the anti-vehicular minefield, excluding map edge hexes. The Pillboxes must set up a minimum of 3 hexes away from any Fort hex."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Attached AA and AT Weapons",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_2cm_FlaKvierling",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_7.5cm_PaK40_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "Any hexes east of the anti-vehicular minefield, excluding map edge hexes"
+    },
+    "text": "German Forces—Any hexes east of the anti-vehicular minefield, excluding map edge hexes. The Pillboxes must set up a minimum of 3 hexes away from any Fort hex."
+   }
+  }
+ ],
+ "zones": {
+  "fortHexes": {
+   "type": "hexList",
+   "hexes": [
+    "J15",
+    "J16",
+    "K15",
+    "K16",
+    "K17",
+    "L14",
+    "L15",
+    "L16",
+    "M15",
+    "M16"
+   ]
+  },
+  "eastPortal": {
+   "type": "hexList",
+   "hexes": [
+    "L16"
+   ]
+  },
+  "westOfMinefield": {
+   "type": "text",
+   "text": "Hexes west of the anti-vehicular minefield (red dashed line on map), excluding map edge hexes"
+  },
+  "eastOfMinefield": {
+   "type": "text",
+   "text": "Hexes east of the anti-vehicular minefield (red dashed line on map), excluding map edge hexes"
+  },
+  "avMinefield": {
+   "type": "text",
+   "text": "Every hex within the red dashed line on the map"
+  },
+  "westEdge": {
+   "type": "mapEdge",
+   "edge": "W"
+  }
+ },
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "4 Wire, 8 Mines, 8 Hidden Unit and 8 False Sighting.",
+   "machine": {
+    "Wire": 4,
+    "Mines": 8,
+    "HiddenUnit": 8,
+    "FalseSighting": 8
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Observer Difficulty",
+   "text": "German artillery and smoke barrages must subtract the hindrance (between the Command marker and the Sighting marker) from the Accuracy roll.",
+   "machine": {
+    "side": "GE",
+    "artilleryAndSmokeAccuracyMinus": "hindrance between Command marker and Sighting marker"
+   }
+  },
+  {
+   "letter": "C",
+   "title": "Fort Montbarey",
+   "text": "The Fort consists of the ten hexes shown at right. Fort hexes are buildings in every respect except that they have the cover of a Bunker [43.12]. Vehicle setup or entry into a Fort hex is prohibited. If a gun sets up in the Fort, it cannot fire into or through another Fort hex and it must maintain its original facing and location (it may never move, advance or pivot).",
+   "machine": {
+    "hexes": [
+     "J15",
+     "J16",
+     "K15",
+     "K16",
+     "K17",
+     "L14",
+     "L15",
+     "L16",
+     "M15",
+     "M16"
+    ],
+    "terrain": "building",
+    "cover": "bunker 43.12",
+    "vehiclesProhibited": true,
+    "gunsInFort": {
+     "noFireIntoOrThroughOtherFortHex": true,
+     "fixedFacingAndLocation": true
+    }
+   }
+  },
+  {
+   "letter": "D",
+   "title": "Trenchlines",
+   "text": "Any infantry unit moving from inside one Entrenchment or Pillbox to inside another Entrenchment or Pillbox in an adjacent hex pays a maximum of 1 MP to do so (regardless of terrain) and cannot be the target of Op Fire. This rule does not apply if the unit crosses a crest line or if it enters or leaves a Fort hex.",
+   "machine": {
+    "maxMP": 1,
+    "noOpFireTarget": true,
+    "exceptCrestLine": true,
+    "exceptFortHex": true
+   }
+  },
+  {
+   "letter": "E",
+   "title": "Naval AA Gun Emplacements",
+   "text": "Once placed, the FlaKvierling units are static: they may never move, advance or pivot. Whenever a FlaKvierling makes a direct fire attack (only), the German player rolls the dice twice, selecting one result to use and ignoring the other.",
+   "machine": {
+    "unit": "GE_2cm_FlaKvierling",
+    "static": true,
+    "directFireRollTwiceChooseOne": true
+   }
+  },
+  {
+   "letter": "F",
+   "title": "Anti-Vehicular Minefield",
+   "text": "Every hex within the red dashed line is an anti-vehicular minefield. If a vehicle enters an AV minefield, it is immediately subject to a 20 FP AP attack against its flank defense rating unless: (a) it used Combined Arms Movement [35.3] to enter the hex and (b) the US player chose to pay double the MP cost. The Mack Truck may not enter the minefield.",
+   "machine": {
+    "attackFP": 20,
+    "attackType": "AP",
+    "vsRating": "flank",
+    "exemptIf": [
+     "Combined Arms Movement [35.3]",
+     "US pays double MP cost"
+    ],
+    "forbidden": [
+     "US_Mack_Truck_PL"
+    ]
+   }
+  },
+  {
+   "letter": "G",
+   "title": "Inside Crater markers",
+   "text": "Set the Inside Crater markers near the map for possible use [42.42].",
+   "machine": {
+    "markers": "Inside Crater",
+    "placement": "near map, not on it"
+   }
+  }
+ ],
+ "notes": "Hexes of the ten Fort hexes and the east portal (L16, 'EP') were derived by detecting the red dots on the PDF fort diagram and matching them to map08.json coordinates (the diagram is the map rotated 90 deg); each fit within 6 units, but verify against the physical map. L16 shows EP over a dot; ten dots counted = J15,J16,K15,K16,K17,L14,L15,L16,M15,M16. Unit-key sizing was matched by printed stats: infantry/MG/guns/M10/Mack Truck/Churchills/PaK40 are *_PL; 2cm FlaKvierling 38 (6/16, ROF 3) matches the non-PL key GE_2cm_FlaKvierling. Mack Truck shows no combat stats; _PL chosen because scenarios_raw uses 'US Mack Truck [Platoon]'. Mack Truck [M1 Howitzer] has unhook key US_M1_155mm_Howitzer in units.json. The British tanks use BR_* keys with side US. Obstacle Breach and Inside Crater are markers, not unit keys. 'S' groups set up in zones (text), no fixed hexes: scenarios_raw positions for 8 are just VASSAL pool hexes (H2..J16 etc.), not setup, so not used. Anti-vehicular minefield boundary is a red dashed line on the map (not codified as hexes). Fortress Grenadier Pillboxes 3 hexes away from Fort hex. Obstacle Breach: tank obstacle hexsides not enumerated. Reinforcement circle '8' = turn 8 arrival; Special Rule C is on the facing page (p.19). The GE 7.5cm PaK40 counter carries superscript C (setup/fort rule) and FlaKvierling superscript E."
+}

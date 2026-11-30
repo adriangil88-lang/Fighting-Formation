@@ -1,0 +1,390 @@
+{
+ "id": 5,
+ "title": "Stuck in the Valley",
+ "location": "Percy, well southwest of Saint-Lô, France",
+ "date": "30 July 1944",
+ "map": 5,
+ "turn": 9,
+ "suddenDeath": 13,
+ "sniper": "GE",
+ "initiative": {
+  "side": "US",
+  "pos": 4
+ },
+ "vpMarker": {
+  "side": "0",
+  "pos": 0
+ },
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 3
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    7,
+    10,
+    16,
+    22,
+    28
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    38,
+    50,
+    54
+   ],
+   "random": 1
+  }
+ },
+ "fate": "GE",
+ "setupOrder": [
+  "GE",
+  "US"
+ ],
+ "victory": {
+  "text": "The US player gains 8 VPs for each of the five objectives under their control (and loses 8 VPs if an objective reverts to German control). The German player gains victory points for elimination of US units: 3 VPs per vehicle and 1 VP per infantry.",
+  "rules": {
+   "type": "vpScore",
+   "US": {
+    "perObjectiveControlled": 8,
+    "loseIfRevertsToGerman": 8
+   },
+   "GE": {
+    "perEliminated": {
+     "vehicle": 3,
+     "infantry": 1
+    }
+   }
+  },
+  "elimVP": {
+   "US_M10_GMC_PL": 3,
+   "US_Veteran_PL": 1,
+   "US_Rifle_PL": 1,
+   "US_M1919_MG_PL": 1,
+   "US_M1917_MG_PL": 1,
+   "US_.50cal_MG_PL": 1
+  },
+  "exitVP": null,
+  "objectives": [
+   "C10",
+   "D5",
+   "L4",
+   "K11",
+   "G10"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Objectives (Control markers German side face-up)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Control (German side)",
+     "count": 5
+    }
+   ],
+   "setup": {
+    "type": "text",
+    "zone": null,
+    "text": "Place a Control marker German side face-up into each of the five objective hexes."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Hidden SP guns, II Bn. / Pz. Rgt. 16 / 116th Pz. Div.",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_JagdPz_IV",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "text",
+    "zone": null,
+    "text": "Set these aside (they do not set up on map)."
+   }
+  },
+  {
+   "side": "US",
+   "group": "I Bn. and Tank Destroyers (Cos. A & B / I Bn. / 115th Rgt.; Supporting TDs, Co. A, 803rd TD Bn.)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M10_GMC_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "green map edge hexes labeled US Entry A"
+    },
+    "text": "Any green map edge hexes labeled US Entry A."
+   }
+  },
+  {
+   "side": "US",
+   "group": "III Bn. (Cos. A & B / III Bn. / 115th Rgt.)",
+   "start": false,
+   "arrivalTurn": 10,
+   "circle": 10,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 4,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "green map edge hexes labeled US Entry B"
+    },
+    "text": "Any green map edge hexes labeled US Entry B."
+   }
+  },
+  {
+   "side": "US",
+   "group": "Attached heavy weapons",
+   "start": false,
+   "arrivalTurn": 10,
+   "circle": 10,
+   "units": [
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any green map edge hexes"
+    },
+    "text": "Any green map edge hexes."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "156th PGR (Bn. Elements of 156th Pz. Gren. Rgt. / 116th Pz. Div.)",
+   "start": false,
+   "arrivalTurn": 10,
+   "circle": 10,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 6,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 2
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any gray map edge hexes"
+    },
+    "text": "Any gray map edge hexes."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "Supporting tanks (II Bn. / Pz. Rgt. 16 / 116th Pz. Div.)",
+   "start": false,
+   "arrivalTurn": 11,
+   "circle": 11,
+   "units": [
+    {
+     "key": "GE_Pz_IV_H_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 1
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "text",
+     "text": "any gray map edge hexes"
+    },
+    "text": "Any gray map edge hexes."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "text",
+   "text": "green map edge hexes labeled US Entry A"
+  },
+  {
+   "type": "text",
+   "text": "green map edge hexes labeled US Entry B"
+  },
+  {
+   "type": "text",
+   "text": "any green map edge hexes"
+  },
+  {
+   "type": "text",
+   "text": "any gray map edge hexes"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Move to Contact",
+   "text": "As long as no German unit is on the map, the US player can only perform Move orders but spends no initiative for cube removal and for unit activation.",
+   "machine": {
+    "condition": "noGEUnitOnMap",
+    "US": {
+     "onlyOrders": [
+      "Move"
+     ],
+     "initiativeCost": {
+      "cubeRemoval": 0,
+      "unitActivation": 0
+     }
+    }
+   }
+  },
+  {
+   "letter": "B",
+   "title": "Hidden Self-Propelled Guns",
+   "text": "At any time after the first MP of the game has been spent, the German player may place one of the set-aside JagdPz IV into any hex within LOS of a US unit if that LOS crosses a Bocage hexside of the placement hex. If placed during a US Move or Assault order, the JagdPz IV may immediately make up to three Op Fire attacks at the last US unit to have expended MPs (pay Initiative for these shots normally). During these three shots, the JagdPz IV cannot miss due to hindrance [34.142] and will not become spent [35.63] regardless of the dice rolls.",
+   "machine": {
+    "unit": "GE_JagdPz_IV",
+    "count": 3,
+    "placeAfter": "firstMPSpent",
+    "placement": "anyHexInLOSOfUSUnitCrossingBocageHexsideOfPlacementHex",
+    "opFireShots": 3,
+    "opFireTarget": "lastUSUnitToExpendMP",
+    "noHindranceMiss": true,
+    "neverSpent": true
+   }
+  },
+  {
+   "letter": "C",
+   "title": "No LOS From Observation Post",
+   "text": "The US player cannot play an asset for an artillery or smoke barrage during turn 9.",
+   "machine": {
+    "side": "US",
+    "turn": 9,
+    "forbid": [
+     "artilleryBarrageAsset",
+     "smokeBarrageAsset"
+    ]
+   }
+  }
+ ],
+ "notes": "Objective hexes taken from scenarios_raw.json German Control markers (C10, D5, L4, K11, G10); PDF does not state them. Initiative pawn printed as '4 A' (superscript A = Move to Contact rule), US side of 0. Superscript C on the US 'one random' asset card (rule C, no artillery/smoke barrage in turn 9; the random card is unaffected otherwise). Hidden SP guns group is 'S' but set aside off-map; JagdPz IV count shows '3B'. German Mission Command marker 1 sits with the JagdPz row. Special rule B references [34.142], [35.63]. GE_Veteran units are marked 'L' (leader/light?) in the PDF; kept as GE_Veteran. [Tamanos squad/PL corregidos segun PDF (Playbook-review).]"
+}

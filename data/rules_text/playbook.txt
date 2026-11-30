@@ -1,0 +1,3475 @@
+Fighting Formations
+
+29th Infantry Division
+“Blue and Gray”
+
+Playbook
+game design by Chad Jensen
+
+© 2024 GMT Games LLC
+P.O. Box 1308, Hanford, CA 93232
+www.GMTGames.com
+
+GMT_2420
+
+2
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+TABLE OF CONTENTS
+
+INTRODUCTION
+“I am pleased to welcome you as a member of the 29th Infantry Division. You are about to enter combat. It is for this that you have spent
+weeks, and perhaps many months, of hard training. Face the enemy with
+confidence in yourself and in your weapon. You are a better man than he,
+and your weapon is the best of its type that can be made. The primary
+requirements of a combat soldier, which you must always remember, are
+that he be able to SHOOT, MARCH AND OBEY. We of the 29th Infantry
+Division are proud of the record it has made in combat. I am confident
+that you, too, will be proud to be a member of this division. I welcome
+you with confidence in your ability and determination to do your part as a
+member of this division in bringing about the early defeat of the enemy."
+—C.H. Gerhardt, Major General, US Army, Commanding
+
+In this second volume of Fighting Formations, we feature
+the US 29th Infantry Division - "Blue and Gray" - as it
+fought from just after D-Day in June of 1944 to the end
+of the year. In each scenario, one player will take command of elements of this bloodied but stalwart American
+formation while the other assumes control of the opposing
+German forces.
+
+Game Components................................................ 2
+Exclusive Rules.................................................... 3
+
+41. General Rules....................................................................3
+42. Terrain...............................................................................4
+43. Fortifications.....................................................................7
+44. Special Actions..................................................................8
+45. Assets.............................................................................10
+
+Optional Rule..................................................... 14
+
+50. Events..............................................................................14
+
+Order of Battle.................................................... 16
+
+Attached units.......................................................................19
+
+Historical Notes................................................... 20
+Scenario Design.................................................. 26
+Sources & Suggested Reading ................................ 29
+Credits............................................................. 29
+Index............................................................... 30
+Summary of Orders.............................................. 32
+
+"29, Let's Go!"
+Throughout this booklet you will see paragraphs such
+as this one set in gray text. These sections are filled
+with clarifications, play hints, design notes, and other
+assorted wisdom to help ease you along.
+Rules found within this booklet are the “Exclusive Rules” for
+this game. Rules within the accompanying series rulebook are
+termed the “Core Rules.” Whenever a conflict arises between
+Core Rules and Exclusive Rules, the Exclusive Rules always
+take precedence.
+Like the core rulebook, this Playbook contains numbers within
+brackets—e.g. [3.2]—which indicate to the reader an important reference to another rule. These references may be ignored
+when reading through the rules for the first time, as their
+main use is to aid the reader in finding a specific related rule
+during play.
+
+GAME COMPONENTS
+Your copy of FF: 29th Infantry Division should include:
+● three back-printed 22˝ x 34˝ mapsheets
+● four back-printed 17˝ x 22˝ mapsheets
+● six sheets of die-cut counters
+● 55 cards
+
+● a 28-page Series Rulebook
+● this 32-page Playbook
+
+● a 32-page Scenarios booklet
+
+● a 20-page Example of Play booklet
+● one back-printed Track Display
+
+● two back-printed player aid cards
+
+● ten dice (two each of 6-, 8-, 10-, 12-, and 20-sided)
+● ten wooden cubes and a wooden pawn
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+daytime, every move the Germans made on or near the
+front line was observed. The Allies' near complete air
+supremacy at this point in the war meant that the Cubs
+could loiter virtually unopposed save for sporadic antiaircraft fire from the ground.
+
+EXCLUSIVE RULES
+41. GENERAL RULES
+41.1 COMPONENTS
+
+All other Core Rule mechanics [20–26] function in this game
+without modification.
+
+41.11 Comm Trench Markers
+
+This game has two Comm Trench markers, used
+only in scenario 7. Rules for their use can be found
+within the scenario's special rules.
+
+41.12 Inside Crater Markers
+
+This game has twelve Inside Crater markers, used
+only in scenario 8. Rules for their use can be found
+on page 5 of this booklet [42.42].
+
+41.3 ORDERS
+41.31 Support
+
+Inside
+Crater
+
+(no LOS)
+
+41.13 Breach Markers
+
+This game has two types of Breach
+marker. Rules for their use can be
+found within the appropriate terrain
+rules on pages 4 (breaching bocage)
+and 6 (breaching tank obstacles) of this booklet.
+
+41.2 MECHANICS
+SMOKE
+
+SMOKE
+
+Whenever the US player would place
+5
+2
+a "5" Smoke marker in a hex (whether
+by play of an Asset card or use of a
+Special Action), they have the option of placing a "2" Smoke
+marker instead. If they do, they make an immediate 11-FP HE
+attack in that hex. No cover or die modifiers of any kind apply
+to this attack.
+Design Note: White phosphorus (WP) was common within
+the US Army, being both an effective incendiary and
+smoke-producing munition. At the start of the Normandy
+campaign, it was estimated that fully 20% of all American
+81mm mortar rounds were WP. WP was widely credited
+by Allied soldiers for breaking up German infantry attacks
+and creating havoc among enemy troop concentrations
+during the latter part of the war.
+
+41.22 Piper Cubs
+
+Whenever the US player plays any "Battery" Asset
+card, if the Air Support marker is on the US side
+they may place the Spotting Round marker into
+any hex of the map (instead of the hex having to
+be within LOS of a friendly Command marker).
+
+This game includes three different Support orders, which provide
+differing amounts of Asset cards for each side: “Division” (giving
+4 assets to the US player and 3 assets to the German player),
+“Regiment” (giving 3 and 2 assets, respectively), and “Battalion”
+(giving 2 and 1 assets, respectively).
+Other orders in this game function without modification as per
+the Core Rules [30-38].
+
+Other components in this game function as per the Core Rules
+[1–10].
+
+41.21 White Phosphorus
+
+3
+
+Air
+Support
+
+Design Note: Each US artillery battalion had two Piper
+Cub observation aircraft, or "Air Observation Posts." In
+
+Design Notes: In World War II the astounding preponderance
+of US material in the form of fuel, food and ammunition
+is well documented. This excess extended all the way from
+theater to division and so on down to the individual fighting
+man.
+Also a key factor was American combat communication. As
+explained by Joe Balkoski in Beyond the Beachhead (p.105):
+"Other armies used radios and telephones, but no one used them
+with the frequency and skill of the Americans.... With only a
+few words into a radio or telephone, a platoon leader could get
+fire support in a matter of seconds from his company's 60mm
+mortars, heavier 81mm mortar fire from his battalion CO,
+and deadly 105mm howitzer fire from the artillery." As such,
+it is both easier and more lucrative for the American player to
+acquire asset cards.
+The positioning of the various other orders on the US side of
+the Order Matrix also differs from that of the German side.
+This was done to emphasize (or de-emphasize, as the case
+might be) certain combat proclivities of the two sides.
+For example, being an infantry unit with only limited
+numbers of attached armor, 29ers were not well trained at
+coordinated fire and movement with accompanying tanks—in
+one instance the British prepared training sessions for the
+29ers to learn how to cooperate effectively with their Churchill
+tanks prior to the assault on Fort Montbarey [see scenario 8].
+Thus the US Assault order costs more initiative than Move or
+Advance.
+Unlike German tendencies, the Americans were more cautious
+and less likely to move aggressively on the enemy. As quoted
+by Sgt. Helmut Gunther of the 17th SS Panzergrenadiers: "It
+wasn't that the [Americans] were cowardly, they just didn't
+
+© 2024 GMT Games, LLC
+
+4
+
+Fighting Formations: 29th Infantry Division — Playbook
+need to take chances. Slow? They were careful." Thus it costs a
+bit more initiative for the American player to Move.
+
+Also, due to the fighting G.I.'s tendency to go to ground quickly
+but then recover and 'get on with the fight' just as fast, the US
+Rally order is easier to give than it is for the German player.
+As to the last two points, this is also reflected in US units
+generally having slightly lower morale on their activated
+side—and/or higher when unactivated—compared to
+comparable enemy units. The added vulnerability of a US
+infantry unit activated to fire can also be seen in the difference
+in munitions; according to Joe Balkoski: "When an [American]
+M1, BAR, machine gun, or howitzer opened fire, the gun
+emitted a puff of light blue smoke and a tiny flash that
+promptly betrayed the firer's position.... Meanwhile, because
+the enemy used smokeless and flashless powder, American
+infantrymen found it difficult to pinpoint German firing
+positions."
+Another design decision was to assign US infantry units a
+higher firepower than their contemporaries. This is mainly
+due to the Browning Automatic Rifle inherent in every
+squad as well as the semi-automatic M1 Garand carried
+by every rifleman. As explained by Balkoski: "The M1 was
+revolutionary for its day. A soldier armed with an M1 had
+more firepower than any rifleman in the history of warfare.
+US Army tacticians had boundless confidence in the weapon."
+and: "After D-Day, the 29ers had an amazing knack for
+acquiring extra, unofficial weapons. The infantryman
+especially liked to get their hands on extra BARs... [It] was so
+widespread that a second BAR eventually became an official
+part of the rifle squad."
+The above generalizations weren’t always true, of course, but
+exist in order to give the players a better feel for the differing
+mind-sets and general tactical capabilities of this game’s
+adversaries.
+
+42. TERRAIN
+The specific terrain found in FF:29 is described in detail
+below. The following information is also shown graphically
+on the Terrain Chart for quick reference during play.
+
+42.1 BOCAGE
+"Norman terrain was not what the 29ers had expected
+it to be. The most astonishing feature of the countryside was the ubiquitous hedgerows. Their presence
+was no surprise, for they had appeared on aerial photos. Their physical structure, however, was a shock."
+—page 159, Beyond the Beachhead, Joseph Balkoski
+
+Leg Move Cost: +2 to cross
+
+Track Move Cost: +6 and a Bog Check to cross (see below)
+Wheel Move Cost: impassable (except along a road)
+
+Cover: none; or 4 if a direct fire attack crosses a bocage hexside
+as it enters the target hex
+
+LOS: 5 hindrance (but only if the hexside is not one of the six
+hexsides comprising the sighter’s or the target’s hex)
+
+42.11 Bog Check
+
+Whenever a tracked vehicle crosses a bocage hexside (including
+during an Advance order), its owner must immediately—before
+any Op Fire or other reaction is made in the hex it would be
+entering—draw at random one hit marker from the cup:
+
+● If it shows “Immobilized” on its vehicle side, place it on that
+vehicle in the hex it was attempting to leave, where it must end
+its movement. If this was during a Move or Assault order,
+the MPs were considered to have been spent so Op Fire by
+the opponent is allowed.
+● If "Immobilized" is not drawn, put the hit marker back in
+the cup. The vehicle successfully crosses the bocage into the
+intended hex.
+
+Hexside Terrain—Bocage defines the terrain along one or
+more hexsides, rather than the hex itself.
+
+42.12 Breaching Bocage
+
+During a Move order (only), the active player
+may discard an asset card. If they do, an activated tracked vehicle may spend all of its available
+movement points (exception: it may spend 1 MP
+to first pivot in place) to cross a Bocage hexside. If the vehicle
+isn't immobilized due to the Bog Check (above), place a Bocage
+Breach marker onto the hexside crossed. For the rest of the game,
+that hexside is considered to be clear instead of bocage for all
+movement (but not LOS or cover) purposes.
+Design Note: The discarding of an asset card represents
+the availability of a Culin hedgerow device or similar
+apparatus affixed to the moving tank.
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+42.2 BRIDGE
+
+A unit underneath an Inside Crater marker has no LOS to any
+hex other than its own (and vice versa) and is unaffected by all
+direct fire attacks into its hex.
+
+Bridges have no game effect. They are decoration used to indicate where a road crosses
+difficult terrain.
+
+Design Note: This terrain represents a concentration of
+large craters created by bombs and heavy US artillery fire.
+
+42.3 COMMUNICATION TRENCH
+Leg Move Cost: 2 (but see below)
+
+Track Move Cost: impassable
+
+42.5 FIELD
+
+Wheel Move Cost: impassable
+Cover: 3; or 6 versus barrages
+LOS: clear
+
+42.31 Connected Trenches
+
+A leg unit may move along a trench—that is, cross a hexside
+containing a trench—by paying only 1 MP (instead of 2) and
+ignoring any Mines, Roadblock or Wire in both hexes as well
+as any other terrain along that hexside.
+Design Note: This terrain represents an extensive system of
+wide defensive trenches and revetments.
+
+"The first and most obvious trait about the
+landscape the 29ers picked up was that no
+one could survive in daylight in the open
+pastureland. It consisted mostly of low crops,
+such as beets, turnips, and cabbage, and
+almost every foot of the fields was observable
+by the unseen enemy...."
+—page 70, From Brittany to the Reich, Joseph
+Balkoski
+
+Leg Move Cost: 1½
+
+Track Move Cost: 1
+
+Wheel Move Cost: 2½
+Cover: 0
+
+LOS: 3 hindrance
+
+42.4 CRATERS
+
+Leg Move Cost: 1
+
+Design Note: This terrain represents the various planted
+cropland found throughout northwest Europe.
+
+Track Move Cost: 2 and a Bog
+Check (see below)
+
+Wheel Move Cost: 3 and a Bog
+Check (see below)
+
+42.6 RAILWAY
+
+Cover: 0; or -1 (negative one) if the
+unit is currently activated for a Move or Assault order
+LOS: clear (but see 42.42, below)
+
+Railways have no game effect. They are
+decorative features only.
+
+42.7 STREAM
+
+42.41 Bog Check
+
+Whenever a vehicle enters a craters hex (including during an
+Advance order, and even if traveling along a road), its owner
+must immediately—before any Op Fire or other reaction is
+made in the hex—draw one hit marker at random from the cup:
+● If it shows “Immobilized” on its vehicle side, place it on that
+vehicle in the crater hex, where it must end its movement.
+● If "Immobilized" is not drawn, put the hit marker back in
+the cup. The vehicle successfully navigates the level ground
+around the craters.
+
+42.42 Inside A Crater
+
+5
+
+If activated for a Move or Assault order, an InfanInside
+Crater
+try unit (only) in a crater hex may spend 2 MPs to
+(no LOS)
+physically enter or leave crater cover. An infantry
+unit activated for an Advance order may freely
+enter or leave crater cover: it cannot do both in the same order.
+If a unit enters crater cover in this manner, place an Inside Crater
+marker atop it; if leaving crater cover, remove the Inside Crater
+marker from atop it.
+
+"Hulse's men would not find Saeffeler Creek much of a
+barrier, as a soldier could in most places traverse that
+modest stream in one leap without getting wet.... [B]ut
+it certainly was an impediment to vehicles."
+—page 128, From Brittany to the Reich, Joseph
+Balkoski
+
+Leg Move Cost: +3 to cross
+
+Track Move Cost: +6 to cross
+
+Wheel Move Cost: +9 to cross
+Cover: none
+LOS: clear
+
+Hexside Terrain—A stream defines the terrain along one or
+more hexsides, rather than the hex itself.
+
+© 2024 GMT Games, LLC
+
+6
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+42.8 TANK OBSTACLE
+
+42.9 WOODS
+
+Leg Move Cost: +1 to cross
+
+Leg Move Cost: 2
+
+Track Move Cost: impassable
+
+Track Move Cost: impassable if the
+hex’s center dot lies atop woods artwork (unless entering/exiting along a
+road [24.8]); otherwise 2 if the hex’s
+center dot is not on woods artwork
+
+Wheel Move Cost: impassable
+
+Cover: none; or 1 if a direct fire attack
+crosses a tank obstacle hexside as it enters
+the target hex
+
+LOS: 2 hindrance (but only if the hexside is not one of the six
+hexsides comprising the sighter’s or the target’s hex)
+Hexside Terrain—A tank obstacle defines the terrain along
+one or more hexsides, rather than the hex itself.
+Design Note: Tank obstacles model rows of pyramidal
+concrete " dragon's teeth" designed to impede vehicles,
+tracked or otherwise. These long barriers were sometimes
+interspersed with mines or barbed wire to slow infantry
+movement as well. This terrain could also include a ditch,
+moat, or other cut too deep and too wide for motor vehicles
+to traverse.
+
+42.81 Breaching Tank Obstacles
+
+During a Move order (only), the active player
+may discard an asset card. If they do, an activated
+tracked vehicle or Engineer infantry may spend
+all of its available movement points (exception:
+the vehicle may spend 1 MP to first pivot in place) to place an
+Obstacle Breach marker onto a tank obstacle hexside of its hex.
+For the rest of the game, that hexside is considered to be clear
+instead of a tank obstacle for all movement (but not LOS or
+cover) purposes.
+Design Note: The discarding of an asset card represents the
+the use of demolitions by the engineers or the availability
+of a bulldozer blade or similar apparatus affixed to the
+moving tank.
+
+Wheel Move Cost: impassable if the hex’s center dot lies atop
+woods artwork (unless entering/exiting along a road [24.8]);
+otherwise 3 if the hex’s center dot is not on woods artwork
+The woods hex shown above would be impassable to vehicles.
+Cover: 2
+
+LOS: obstacle; creates one blind hex
+
+42.91 Air Bursts
+
+The target number of any artillery barrage (only – never an
+aircraft barrage) against a woods hex is decreased by 2. This is
+true even if one or more units in the targeted hex will be using
+an alternate means of cover (a Pillbox, for example).
+Example: A US Light Mortar barrage into a woods hex
+containing a German Rifle squad (morale 11) would have
+a target number of 24 (24; +2 woods cover; –2 air burst).
+If that squad occupied a Pillbox the target number would
+instead be 30 (24; +8 Pillbox; –2 air burst).
+
+42.92 Vehicles & Woods
+
+Vehicles cannot cross any hexside that is entirely covered by
+woods artwork (for example, the bottom of the woods hex pictured above). Vehicles must always be placed In Column while
+occupying any woods hex, however briefly [24.10].
+
+© 2024 GMT Games, LLC
+
+7
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+43. FORTIFICATIONS
+
+43.3 MINES
+
+The specific fortifications found in FF:29 are described in
+detail below. The information is also shown graphically on
+the player aid.
+
+43.1 BUNKER
+43.11 Stacking
+
+No more than 1 platoon or 3 same-nationality
+squads can occupy (be stacked beneath) a
+Bunker. Vehicles may never occupy a Bunker – infantry and
+guns only. Units may freely enter a Bunker within their hex only
+during setup or if activated for an Advance, Assault or Move
+order. Units inside a Bunker may leave it at any time. Units
+sharing a hex with a Bunker marker but not physically stacked
+underneath it derive no benefit from that Bunker.
+
+MINES
+
+Mines markers are found on the back of Sighting
+markers. When a Mines marker is revealed, the
+owning player may keep it in the original Sighting
+marker’s hex or place it into any of the six adjacent hexes.
+
+Design Note: The “shifting” of Mines out of the Sighting
+marker’s hex represents the fact that a minefield would generally
+remain hidden until stumbled into, with its exact location
+only guessed at until revealed. When mines are assigned to
+one side in a scenario, each Sighting marker represents the
+opposing commander’s best estimate as to the possible location
+of a minefield—thus the opposing player would do well to
+remember that mines could realistically be in any one of the
+seven immediate hexes centered on each Sighting marker.
+
+A Bunker gives its occupants an alternate cover of “8” (“11”
+instead vs barrages or vs direct fire attacks from its flank fire
+arc). As usual, this is not cumulative with other cover in the hex.
+Melee fire attacks vs a unit inside a Bunker suffer –1D.
+
+Once revealed, each Mines marker will attack every unit (enemy
+or friendly) that moves or advances into or out of its hex. This
+includes the moving/advancing units that caused the Mines to
+be revealed initially. Since this attack will always occur within
+the same hex, a mine attack uses the procedure for that of a
+melee fire attack [34.2]. Units that were already in a Mines hex
+at the moment another unit enters/exits the hex are immune to
+that mine attack.
+
+43.13 Apertures
+
+Hindrances (default included) are ignored for all mine attacks.
+
+43.12 Cover
+
+A Bunker has a front fire arc (similar to that for vehicles) as
+defined by its three green arrows. All hexes outside this arc are
+in the Bunker’s flank fire arc. A Bunker must always be placed on
+the map so that each of its six sides clearly faces a hexside of the
+hex it occupies. Once oriented, a Bunker cannot change facing.
+Effects—Units inside a Bunker do not have LOS to any hex
+outside their front fire arc. Units in a Bunker’s flank fire arc do,
+however, have LOS to the Bunker (if not directly to the occupants
+themselves). Such units making direct HE fire attacks against
+the Bunker’s hex will affect the occupants of the Bunker, who
+will benefit from the Bunker’s higher (parenthetical) cover value.
+
+43.2 ENTRENCHMENTS
+
+ENTRENCHMENTS
+
+43.21 Stacking
+
+3(6) Cover
+No more than 1 platoon or 3 same-nationality squads can occupy (be stacked beneath)
+Entrenchments. Vehicles may never occupy Entrenchments:
+infantry and guns only. Units may freely enter Entrenchments
+within their hex only during setup or if activated for an Advance,
+Assault or Move order. Units inside Entrenchments may leave
+them at any time. Units sharing a hex with an Entrenchments
+marker but not physically stacked underneath it derive no benefit
+from those Entrenchments.
+
+43.22 Cover
+
+An Entrenchments gives its occupants an alternate cover of
+“3” (“6” instead vs barrages). As usual, this is not cumulative
+with other cover in the hex. Melee fire attacks vs a unit inside
+Entrenchments suffer –1D.
+
+If a platoon is eliminated as it leaves a mined hex, its two resulting
+squads are still placed in the hex it was entering. A fresh unit that
+becomes hit while leaving a mined hex is still placed in the hex
+it was entering. It made it but now has a casualty to contend with.
+
+43.4 PILLBOX
+
+Pillboxes use all the same rules as for Bunkers
+except that a Pillbox’s normal cover is “5” and
+its barrage/flank fire cover is “8.”
+
+43.5 ROADBLOCK
+
+Roadblock markers are found on the back of Sighting markers. Once revealed, a hex containing a
+Roadblock has the following effects on move costs:
+
+ROADBLOCK
+
+x2 Ad
+
+● Leg—doubled when entering the hex.
+
+● Track—not applicable: tracked vehicles may only Advance
+into or out of a hex containing a Roadblock.
+● Wheel—impassable.
+
+43.6 WIRE
+
+Wire markers are found on the back of Sighting
+markers. Once revealed, a hex containing Wire
+has the following effects on move costs:
+
+WIRE
+
+Ad x2
+
+● Leg—not applicable: such units may only Advance into or
+out of a hex containing Wire.
+● Track—doubled when entering the hex.
+● Wheel—impassable.
+
+© 2024 GMT Games, LLC
+
+8
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+44. SPECIAL ACTIONS
+The special actions used in FF:29 are described in detail
+below and presented in alphabetical order for ease of
+reference. The information is also shown in condensed form
+on the player aid card for quick reference during play.
+
+44.1 APCR MUNITIONS
+
+This special action is denoted on a unit by the capital letter “A”.
+Prerequisite—For a unit to use its
+M10 GMC
+APCR special action, the owning
+209
+2112
+player must discard one asset from
+6
+A
+3
+12
+15
+their hand during step 2 of a direct
+fire attack by that unit. The unit
+must be fresh and must be firing AP
+at a range of 8 or less. APCR may only be used once per attack.
+Effect—For that shot (only) the firing unit’s FP is increased
+based on the range to the target hex:
+
++8
+
++7
+
++6
+
++5
+
++4
+
++3
+
++2
+
++1
+
+Design Note: Attached to 29th ID during the battle of Brest
+were fifteen British Churchill Crocodile tanks belonging
+to B Squadron, 141st Regiment, Royal Armoured Corps
+("The Buffs"). The Crocodile's flamethrower was perhaps
+the most powerful of its kind to see action in WWII, aided
+by the fact that it towed an enormous amount of flame fuel
+in a jettisonable armored trailer. Pressurization gave the
+thrower a range of well over 100 meters. Another key aspect
+was that the flamethrower nozzle replaced the hull-mounted
+Bren machinegun rather than the main armament, as was
+customary in other armored flamethrower vehicles; this
+allowed the Crocodile to still function as a regular gun tank.
+
+44.3 HEAT MUNITIONS
+
+This special action is denoted on a unit by the capital letter “H”.
+Prerequisite—For a unit to use its
+M4A3 (105)
+HEAT special action, the owning
+98
+player must discard one asset of
+16 6 H 5 2315
+their choice from their hand during
+step 2 of a direct fire attack by that
+unit. The unit must be fresh and
+must be firing AP. HEAT may only be used once per attack.
+Effect—The firing unit’s FP is increased by 8 for that shot (only).
+
+So +8 FP at range 1, +7 FP at range 2, etc.
+Design Note: An APCR (armor-piercing composite rigid)
+projectile had a core of dense hard material (tungsten)
+surrounded by a lighter shell (aluminum alloy). The overall
+lighter weight allowed for a higher velocity. The kinetic
+energy of the shot was then concentrated in the core and
+hence on a smaller impact area, improving penetration of
+the target’s armor.
+
+44.2 FLAMETHROWER
+
+This special action is denoted on a unit by the capital letter “F”.
+Prerequisite—For a unit to use its
+Churchill Crocodile
+Flamethrower special action, it must
+198
+be fresh and the US player must dis16 6 FS 6 2822
+card one asset of their choice from
+their hand at the start of a fire attack
+(direct or melee) by that unit. If the US player gives up possession
+of the Fate card to their opponent, they put the asset card back in
+their hand rather than putting it in their discard pile—this decision must be made at the time the Flamethrower special action
+is announced. Flamethrower may only be used once per attack.
+Effect—The US player immediately chooses any one enemy unit
+or Sighting marker in the same or an adjacent hex:
+
+● If it's a fresh unit, it is hit—draw a random hit marker for it;
+● If it's a hit unit, it is eliminated [3.31].
+
+● If it's a Sighting Marker, reveal it [6.4].
+The US player then proceeds with the fire attack as normal.
+
+Design Note: HEAT rounds are a munition made of an
+explosive shaped charge that creates a very high-velocity
+partial stream of metal in a state of superplasticity, used
+to penetrate thick vehicular armor. After first being used
+as rifle grenade and light anti-tank weapon ammunition
+by the British and Americans, in mid-1940 Germany
+introduced the first high-explosive anti-tank (HEAT)
+warhead round to be fired by a large-caliber gun.
+
+44.4 LIGHT MACHINE GUNS (LMG)
+
+This special action is denoted on a unit by the capital letter “L”.
+Prerequisite—For a unit to use its LMG
+Rifle
+special action, it must be fresh and the owning
+player must discard one asset of their choice
+L
+from their hand during step 2 of a direct fire
+133 4 11
+attack by that unit. If the player gives up possession of the Fate card to their opponent, they
+put the asset card back in their hand rather than putting it in
+their discard pile—this decision must be made at the time the
+LMG special action is announced. LMG may only be used
+once per attack.
+Effect—The firing unit’s printed range is increased by one for
+that shot (only).
+Example: A German Rifle unit would temporarily be
+raised to a base range of 4 instead of 3 (with concurrent long
+range of 8 and extreme range of 12).
+
+© 2024 GMT Games, LLC
+
+9
+
+Fighting Formations: 29th Infantry Division — Playbook
+Design Note: The US didn't utilize a " light" machine-gun,
+per se, electing instead to arm each of its infantry squads
+with one Browning Automatic Rifle (BAR). The BAR was
+used in a similar role as a light machine-gun, albeit with
+less overall firepower, and is already factored into American
+infantry's slightly higher firepower rating.
+For Germany this special action represents concentrated use
+of a rifle squad’s inherent machine gun, usually with only
+a bipod mount. (In contrast, the MG 34 and MG 42 units
+represent the same weaponry enhanced with a stabilizing
+tripod mount, traverse and elevation gear, optical sights,
+spare barrels, abundant ammunition, etc.).
+
+This special action is denoted on a unit by the capital letter “S”.
+
+Prerequisite—For a unit to use its
+Smoke special action, the owning
+player must discard one asset from
+their hand during step 2 of a direct
+fire attack (never melee) by that unit
+and announce “smoke” instead of AP
+or HE. The unit must be fresh. Smoke
+may only be used once per attack.
+
+M1 155mm Howitzer
+
+228
+20 7 S 0
+
+9
+
+M4A1
+
+198
+176 S 12
+
+2113
+
+Engineer
+
+S
+
+182
+
+44.6 UNHOOK
+
+This special action is denoted on a unit by the capital letter “U”.
+Prerequisite—For a unit to use its Unhook special action, it
+must be fresh and must expend 6 MPs while activated for a
+Move or Assault order. This MP expenditure cannot be combined
+with another expenditure and can elicit Op Fire from the
+opponent.
+Mack Truck [M1 Howitzer]
+
+44.5 SMOKE MUNITIONS
+
+Note that this capability only ever
+appears on a unit’s activated side—
+smoke is not available during Op
+Fire or Return Fire.
+
+the target hex and the fire attack ends with no further effect
+(exception: White Phosphorus [41.21]).
+
+6 11
+
+Effect—The active player determines, then rolls, attack dice
+for the attack as normal. If the shot misses due to hindrance,
+there is no effect. Otherwise, a “5” Smoke marker is placed in
+
+U
+
+10
+
+9
+
+M1 155mm Howitzer
+
+228
+20 7 S 0
+
+9
+
+Effect—The vehicle unit is immediately (before any Op Fire)
+removed from the map and replaced in the same hex with whatever gun unit is listed in brackets on the removed counter (an
+“M1 155mm Howitzer” platoon in the above example). The replacement unit must be the same size as the removed unit (platoon
+or squad). The replacement unit must be placed so as to have a
+fire arc opposite that of the removed transport. The replacement
+unit is still considered activated for the current order and to
+have already spent as many MPs as that of the removed unit.
+Design Note: The transport unit itself “ disappears” from
+the map as it is assumed to beat a hasty retreat—the enemy’s
+attention ostensibly focused on the new threat that has just
+been dispensed onto the battlefield.
+As some guns have 0 MPs, be careful how you orient the
+unit they unhook from or the gun will have to Advance in a
+later activation in order to pivot to a new facing.
+
+“Remember: A unit must be fresh (no hit
+marker attached) in order to perform any
+special action.”
+—Management
+
+© 2024 GMT Games, LLC
+
+10
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+45. ASSETS
+The assets found in FF:29 are described in detail below and
+are presented in alphabetical order for ease of reference. As
+most assets are self-explanatory on the cards themselves,
+players need not read this section prior to beginning play.
+These rules are mainly used for clarifications should the
+need arise during play. Historical commentary is included
+wherever it was thought to be of interest.
+
+Design Note: Each rifle company was allotted five 2.36inch M9 bazookas, with a battalion's HQ and heavy
+weapons companies allotted another fourteen. Bazookas
+were also liberally doled out to regimental HQ, service,
+cannon and anti-tank companies. All told, each of the
+three infantry regiments fielded 112 bazookas—at least on
+paper—with the rest of the division handling another 222,
+mainly with the engineer and field artillery battalions.
+
+45.3 COMMAND & CONTROL
+
+45.1 "29, LET'S GO!"
+
+2 cards each
+
+1 US card
+
+"Garcia asked if I wanted to see a
+Panther tank. I very foolishly said
+'yes,' thinking there was a disabled
+Panther in the vicinity. He led me
+into a battered house, picked up
+a remnant of a large mirror, and
+proceeded to stick this mirror out
+the front door and said 'look!' I
+didn't have time to determine
+whether it was a Panther or not because almost immediately the mirror disappeared from Garcia's hands in a ripping burst of machine gun fire from said
+tank. Sergeant Garcia thought the incident very amusing and was laughing
+heartily when I suggested we parti but fast. We did just that and had the
+pleasure of watching the tank systematically level the house with its cannon
+immediately after our departure."
+—Lt. Col. Sidney Bingham Jr., 29ID Archives, Holland, file 6, 6 February 1947,
+in a letter to Lt. Joseph Ewing
+
+Reaction—This asset may only be played when the Time
+marker is advanced at the end of the final order of each turn.
+When played, the US player selects any one infantry unit with
+a hit marker on it and removes that hit marker, placing it back
+in the draw cup.
+Design Note: This asset represents the instilled esprit de corps
+of the Blue and Gray, drilled into every soldier from training
+to front line, that is the literal rally cry of the division.
+
+45.2 BAZOOK A
+
+6 US cards
+
+Reaction—When this asset
+is played, the US player selects
+any one hex containing a fresh
+US infantry unit not sharing a
+hex with an enemy unit. They
+then choose to do one of the
+following:
+
+● Make an AP direct fire attack with a FP of 17 at a range of
+1 or 2 hexes from the chosen unit (no long range or extreme
+range fire is allowed); or
+● Gain +1D if the unit is making an HE attack at a range of
+1 or 2 against a hex containing a building or fortification.
+
+"Major Morris later noted that the
+only reason the outnumbered 29ers
+had made it into Keriolet in the
+first place 'was because of the impetuosity of the two leaders—[1st
+Lt. Wilbur] McCormack and [Lt.
+Orman] Kimbrough.'"
+—page 49, From Beachhead to Brittany, Joseph Balkoski
+
+Order—When this asset is played as an order, the active player
+chooses one of the following two options:
+● Select one Command marker currently on the map on its
+Mission side and flip it to its Tactical side; or
+● Select one Command marker currently on the map on its
+Tactical side and flip it back to its Mission side.
+Design Note: This asset simulates both the disruption of the
+enemy’s plans (flipping an opponent’s Mission Command
+marker) and the ability of friendly unit commanders
+to adapt quickly and concisely to a constantly changing
+battlefield (the flipping of your own Tactical Command).
+
+45.4 COUNTERBATTERY FIRE
+
+3 cards each
+
+"A corps artillery battalion previously
+had established an observation
+post [at the top] only to abandon
+it as 'too hot.' Indeed, German
+artillery drove the 110th's first party
+from the 'slag pile,' as the cannoneers quickly dubbed the rubble.
+Under the cover of darkness, however, the intelligence and survey sections, working under Maj. Asa B. Gardiner
+and Capt. Frank Steele, succeeded in excavating, reinforcing, and concealing
+an observation post near the top.... In good weather, observers could see to
+and beyond the Roer River, nine miles to the front.... Soon the slag pile post
+became such a favorite target for German artillery that the observers had
+many close calls."
+—page 182, History of the 110th Field Artillery, John Cooper
+
+Reaction—This asset may be played as a reaction at the moment
+the opponent announces a Battery asset: before any part of its
+text effects are carried out (including the forfeiting of the Fate
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+card, if appropriate). If so, the effects of that Battery asset are
+canceled. In addition, that Battery asset is removed from the
+game instead of being placed in the opponent’s discard pile for
+possible reuse later in the game.
+Note—This asset cancels any asset with the capitalized word
+“Battery” in its title (so this excludes “Counterbattery" itself).
+Design Note: Note that a canceled battery asset doesn’t
+necessarily mean that enemy artillery triangulated and
+zeroed in and let loose with a volley of HE shells. It can
+also represent the unwillingness of the battery commander
+far behind the lines to support your particular section of
+the battlefield; another sector (off-map) may have a more
+pressing need and thus is getting its fire mission resolved
+first. It could also be the case that communication with your
+artillery regiment has been cut—so the poor artillerymen
+don’t even know when and where you need their help.
+
+45.5 DEMOLITIONS
+
+1 US card
+
+"To do the job, audacity would be
+required, and that trait was promptly
+supplied by Sgt. Daniel Mulligan,
+who grabbed a pair of wire cutters,
+bounded out of the antitank ditch,
+dashed across a small belt of open
+ground, and flopped down next to the wire. His intentions were clear to friend
+and foe alike, and as he frantically clipped at the wire to establish a gap, a
+burst of enemy fire caught him and inflicted a mortal wound."
+—page 47, From Beachhead to Brittany, Joseph Balkoski
+
+Order—When this asset is played as an order, the US player
+selects and then automatically eliminates any one fortification
+marker occupying the same hex as one of their fresh infantry
+units. If the unit used for the demolitions is an Engineer, the
+acting player may instead choose to eliminate a fortification in
+a hex adjacent to that unit.
+Then, if the US player gives up possession of the Fate card to
+their opponent, they put the Demolitions card back into their
+hand rather than putting it in their discard pile.
+Design Note: This asset simulates the use of various
+forms of man-portable explosives such as satchel charges,
+bangalores, concentrated charges, etc. When ridding your
+opponent of their well-laid Wire marker, you could also
+think of this asset as representing a trusty pair of wire
+snippers.
+
+11
+
+45.6 FIGHTER
+
+1 card each
+
+Order—When this asset is
+played as an order, one of the
+following occurs:
+
+● If the Air Support marker
+is enemy side face up, the
+marker is flipped over so
+that the friendly nationality is face up and the order is done.
+● If the Air Support marker is already friendly side face up, that
+player conducts two consecutive, separate aircraft barrages
+[26] using the “Fighter” row of the Barrage Table (located
+on the Barrage Table player aid card).
+Design Note: The first option for this order represents the
+duel occurring in the skies for air superiority. The second
+option then assumes that air superiority has been achieved
+(at least temporarily!) so as to allow ground support to occur.
+Ground support in this case is likely a strafing run made
+with wing cannons or machine guns.
+
+45.7 FIGHTER BOMBER
+
+5 US cards and 1 German card
+
+"On one occasion we called for
+an air strike on a house across
+the street from a school. I
+stood in the schoolyard and
+was showered with metallic
+links from the airplane's
+.50-caliber machine guns. I
+was able to read the stenciling
+on the bomb as it floated by."
+—Capt. James Burt, 29ID Archives, Holland, file 22, Burt Memoirs
+
+Order—When this asset is played as an order, one of the following occurs:
+● If the Air Support marker is enemy side face up, the marker
+is flipped over so that the friendly nationality is face up and
+the order is done.
+● If the Air Support marker is already friendly side face up, that
+player conducts two consecutive, separate aircraft barrages
+[26] using the “Fighter Bomber” row of the Barrage Table
+(located on the Barrage Table player aid card).
+Ground support in this case is likely rockets, armor piercing
+cannons, or a bombing run dropping 500lb ordnance.
+
+© 2024 GMT Games, LLC
+
+12
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+45.8 HEAVY BATTERY
+
+45.10 LIGHT MORTARS
+
+2 cards each
+
+2 US cards
+
+"A 60-millimeter mortar squad
+leader in Company F, the sole
+survivor of his squad, was firing his
+mortar, set up in the yard of a house.
+After firing, he'd run in the house
+and upstairs, observe the burst,
+then run down, make corrections,
+and then repeat the process."
+—Lt. Col. Sidney Bingham Jr., 29ID Archives, Holland, file 6, 6 February 1947,
+in a letter to Lt. Joseph Ewing
+
+Order—When this asset is
+played as an order—and is
+not canceled by the opponent [45.4]—that player
+conducts an artillery barrage [26] using the “Heavy
+Battery” row of the Barrage
+Table (located on the Barrage player aid card).
+Smoke—Some Heavy Battery assets give that player the option
+of performing a smoke barrage instead of an artillery barrage.
+This choice must be announced at the time the card is played
+(before the opponent makes their decision as to whether to cancel
+the order with any Counterbattery Fire asset that may be in
+their hand). If the US player intends to use White Phosphorus
+[41.21], that decision must also be made at this point.
+Pre-Plotted Fire—Both cards allow the player the option
+of giving up control of the Fate card to the opposing player in
+order to add 12 to the accuracy roll instead of the default +6.
+This decision must be made before the roll is made.
+Design Note: This asset generally represents the 227th
+(Heavy) Field Artillery Bn, with three batteries of four
+155mm M1 howitzers likely firing in concert with one or
+more of the division's three regular artillery battalions.
+
+45.9 LIGHT BATTERY
+
+1 German card
+
+Order—When this asset is
+played as an order—and is
+not canceled by the opponent
+[45.4]—the German player
+conducts an artillery barrage
+[26] using the “Light Battery”
+row of the Barrage Table (located on the Barrage player aid card).
+Pre-Plotted Fire—This card allows the German player the
+option of giving up control of the Fate card to the US player in
+order to add 12 to the accuracy roll instead of the default +6.
+This decision must be made before the roll is made.
+Design Note: This asset is likely a battery of 7.5cm IG 18
+infantry guns being used in an indirect role close to the front
+lines. It could also represent a battery of captured French
+'75s, which wasn’t uncommon amongst second-line troops.
+
+Order—When this asset is played, the US player selects one of
+their fresh infantry units not in the same hex as an enemy unit.
+They then conduct an artillery barrage [26] using the “Light
+Mortars” row of the Barrage Table (located on the Barrage
+player aid card).
+LOS for placement of the SR must be from the chosen unit rather
+than from an active US Command marker. The SR cannot be
+placed closer than 2 hexes nor further than 24 hexes from the
+chosen unit.
+The US player automatically adds 12 to the Accuracy roll (he
+need not give up, nor even be in possession of, the Fate card).
+Design Note: Throughout the war the US maintained
+heavy use of light (60mm) mortars down to the platoon
+level. Other nations—Germany especially—were phasing
+out their weaker (50mm) light mortars in favor of weapons
+with more damage potential, thus the lack of a similar asset
+for the German player.
+
+45.11 MEDIUM BATTERY
+
+3 cards each
+
+Order—When this asset is
+played as an order—and is
+not canceled by the opponent
+[45.4]—that player conducts
+an artillery barrage [26] using
+the “Medium Battery” row of
+the Barrage Table (located on
+the Barrage player aid card).
+Smoke—Some Medium Battery assets give the player the option
+of performing a smoke barrage instead of an artillery barrage.
+This choice must be announced at the time the card is played
+(before the opposing player makes their decision as to whether
+to cancel the order with any Counterbattery Fire asset that may
+be in their hand). If the US player intends to use White Phosphorus [41.21], that decision must also be made at this point.
+Pre-Plotted Fire—All six cards allow the player the option
+of giving up control of the Fate card to the opposing player in
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+order to add 12 to the accuracy roll instead of the default +6.
+This decision must be made before the roll is made.
+Design Note: For the US player, this asset represents
+one or more batteries of 105mm M2A1 howitzers from
+the division's 110th, 111th and 224th Field Artillery
+Bns, though fire from a regimental Cannon Coy's M3
+howitzers is also possible. It can also represent fire from the
+attached 81st or 92nd Chemical Mortar Bns, each of which
+contained thirty-six 4.2-inch (107mm) heavy mortars
+firing high-explosive, smoke, or white phosphorus rounds.
+For the German player, this asset generally represents
+batteries of l.FH18 (10.5cm) howitzers, sometimes with
+accompanying s.FH18 (15cm) howitzers.
+
+45.12 MORTAR BATTERY
+
+4 US cards and 2 German cards
+
+13
+
+45.13 PANZERFAUST
+
+1 German card
+
+Reaction—When this asset is played, the German player selects
+any one hex containing a fresh German infantry unit not sharing a hex with an enemy unit. They then choose to do one of
+the following:
+● Make an AP direct fire attack with a FP of 41 against an adjacent hex (no long range or extreme range fire is allowed); or
+● Gain +1D if the unit is making an HE attack against an
+adjacent hex containing a building or fortification.
+
+Ubiquitous—At the end of any order (friendly or enemy) in
+which the Panzerfaust asset is in the discard pile, the German
+player has the option of giving up possession of the Fate card to
+their opponent. I f they do, move the card from the discard pile
+to the German player's hand, ready for immediate use.
+Design Note: This asset represents the single-shot recoilless
+anti-tank weapon that became more and more prevalent
+as the war progressed. The panzerfaust was inexpensive to
+produce, disposable, and easy to use by a single soldier. Its
+large, powerful warhead could punch a hole nearly three
+inches in diameter through any tank fielded by the allies.
+
+Order—When this asset is
+played as an order—and is
+not canceled by the opponent
+[45.4]—that player conducts
+an artillery barrage [26] using
+the “Mortar Battery” row of
+the Barrage Table (located on
+the Barrage player aid card).
+
+45.14 RAKETENPANZERBÜCHSE
+
+Smoke—Some Mortar Battery assets gives the player the option
+of performing a smoke barrage instead of an artillery barrage.
+This choice must be announced at the time the card is played
+(before the opposing player makes their decision as to whether
+to cancel the order with any Counterbattery Fire asset that may
+be in their hand). If the US player intends to use White Phosphorus [41.21], that decision must also be made at this point.
+Pre-Plotted Fire—All six cards allow the player the option
+of giving up control of the Fate card to the opposing player in
+order to add 12 to the accuracy roll instead of the default +6.
+This decision must be made before the roll is made.
+Design Note: This asset generally represents batteries of
+US M1 and German GrW 34 mortars, both of which
+were 81mm. For the 29ers, an infantry battalion's Heavy
+Weapons Company would contain a Mortar Platoon
+consisting of six M1 mortars in three sections. If a tank
+battalion was attached nearby, its HQ Company could
+provide supporting fire from M21 mortar carrier halftracks.
+All of these weapons were rarely fired with direct line of
+sight to the enemy and so are used in this game as off-map
+artillery similar to the larger guns and howitzers of other
+“ battery” assets.
+
+3 German cards
+
+Reaction—When this asset
+is played, the German player
+selects any one hex containing a fresh German infantry
+unit not sharing a hex with an
+enemy unit. They then choose
+to do one of the following:
+
+● Make an AP direct fire attack with a FP of 33 at a range of
+1 or 2 hexes from the chosen unit (no long range or extreme
+range fire is allowed); or
+
+● Gain +1D if the unit is making an HE attack at a range of
+1 or 2 against a hex containing a building or fortification.
+Design Note: The RPzB was the German version of the
+American bazooka, often called by its more popular name
+of panzerschrek. It was larger than the bazooka—88mm
+compared to 60mm—with a slightly better effective range
+(150 meters vs 120 meters) and significantly greater armor
+penetration.
+
+© 2024 GMT Games, LLC
+
+14
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+OPTIONAL RULE
+
+45.15 SMOKE GRENADES
+
+3 US cards and 1 German card
+
+Reaction—This asset may
+only be played at the start of
+a player's Advance, Assault
+or Move order—after all
+units have been activated for
+the order but before any of
+them carry out any activities
+allowed by the order. When
+played, the active player rolls 1d10. They then place up to that
+many “5” Smoke markers (exception: White Phosphorus [41.21])
+with or adjacent to any number of fresh activated infantry and/or
+armored vehicle units. Deplete all Smoke markers from a Smoke
+Grenades asset at the end of the order in which they were placed.
+Design Note: This asset represents the occasional use of
+smoke grenades or smoke pots to either cover an advance
+or, more likely, withdrawal under fire. The Americans
+used smoke at the tactical level more prolifically than the
+Germans, so the US player enjoys a better chance of seeing
+this asset in hand.
+
+45.16 SUPER HEAVY BATTERY
+
+1 US card
+
+Order—When this asset is
+played as an order—and is
+not canceled by the opponent [45.4]—the US player
+conducts an artillery barrage [26] using the “Super Heavy Battery” row of the Barrage
+Table (located on the Barrage player aid card).
+Pre-Plotted Fire—This card allows the US player the option
+of giving up control of the Fate card to the German player in
+order to add 12 to the accuracy roll instead of the default +6.
+This decision must be made before the roll is made.
+Design Note: This asset represents one or more batteries of
+M1 8-inch howitzers from corps assets. In the absence of
+these massive tubes, a barrage from this asset can be thought
+of as one gigantic fusillade from all or most of the division's
+artillery batteries all firing at once.
+
+50. EVENTS
+Players desiring a bit more randomness are welcome to
+incorporate this optional rule into any of the scenarios.
+However, being entirely optional, both players should agree
+beforehand to use this variant—if either or both players
+wish to exclude events then this section can be safely ignored
+with no detriment to game play or to scenario balance.
+
+50.1 EVENTS DURING SETUP
+
+To form a draw cup for random selection during
+play, place all 14 event markers into an opaque
+container (separate from the one used for hit
+markers).
+
+50.2 EVENTS DURING PLAY
+
+At the end of every turn—immediately before advancing the
+Turn marker—the player with Initiative blindly draws one event
+chit at random from the cup. The event indicated on the chit is
+performed, then the chit is removed from play (unless explicitly
+stated otherwise in the event’s text). Ignore any portion of an
+event that is impossible to fulfill given current game conditions,
+performing only those parts that are possible, if any. In every
+case, whenever an event calls for a player to “spend” Initiative,
+that player cannot do so if the expenditure would cause the
+Initiative marker to move beyond the opponent’s “20” space.
+Event effects are explained below, listed in alphabetical order.
+
+Breeze
+
+Roll 1d6. Shift all Smoke markers 1 hex in the direction of the
+roll (“1” corresponds to the map’s “1” hexrow, then clockwise
+from there).
+
+Command Confusion
+
+Set the Initiative marker to “0”. The player with Initiative may
+hand over possession of the Fate card to their opponent to
+cancel this event.
+
+Corps Assets
+
+The player with Initiative may spend 11 Initiative to draw 4
+assets (if Germany) or 12 Initiative to draw 5 assets (if US). Then
+their opponent may spend 11/12 Initiative to draw 4/5 assets,
+respectively (regardless of what the first player chose).
+
+Cunning Plan
+
+After the Order Matrix is next reseeded—and immediately
+before resuming normal play—the player with Initiative may
+move any one cube to another box of their choice.
+
+Dash
+
+The player with Initiative may spend 1 Initiative (regardless of
+Command status) to activate one unit for an immediate Move,
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+Advance or Assault order. The opponent may conduct Op Fire
+if appropriate.
+
+Dogfight
+
+Flip the Air Support marker. The player with the Fate card may
+give up possession of it to their opponent to cancel this event.
+
+Field Promotion
+The player with Initiative may spend X Initiative to place a new
+Command marker into their Available Command box, where X
+equals that player’s current Command & Control level. If they
+do, their opponent may do the same.
+Hero
+
+The player with Initiative may spend 1 Initiative to place this
+event chit onto any friendly unit in play. While the Hero chit is
+attached, that unit activates for 0 Initiative regardless of friendly
+Command. Remove the chit from play if the heroic unit deploys,
+musters, or is hit.
+
+Interrogation
+
+Each player rolls 1d6. Highest roll may look at all asset cards
+in their opponent’s hand. If tied, only the player with Initiative
+may look.
+
+Medic
+
+The player with the Fate card may give up possession of it to
+their opponent to remove a hit marker from one of their units.
+
+Reserves
+
+The player with Initiative may receive an immediate reinforcement unit. The new unit must have the exact same name and
+size (squad or platoon) as a unit pictured in the scenario being
+played. The cost of acquiring the unit is X Initiative, where X
+
+15
+
+equals that unit’s HE firepower plus AP firepower (front side).
+If purchased, the reinforcing unit is placed in the same hex
+as any friendly Command marker that was on the map at the
+moment this chit was drawn. Their opponent may then do the
+same (regardless of what the first player chose).
+Example: In the introductory scenario on page 3 of the
+scenario booklet, one of several possible choices for the US
+player would be a new M4A1 platoon for 36 Initiative
+(19 AP + 17 HE). The German player has five possible
+choices: a StuG III G platoon for 35 Initiative; StuG III G
+squad (29); MG 34 squad (9); MG 42 squad (11); or Rifle
+Platoon (13).
+
+Snap Shot
+
+The player with Initiative may spend 1 Initiative (regardless of
+Command status) to activate one unit for an immediate Fire
+order. The opponent may conduct Return Fire if appropriate.
+
+Steady On
+
+Return all previously-removed event chits to the cup (any event
+chits currently marking something in play remain where they
+are), then remove this chit from play as normal. This event has
+no other effect.
+
+Weapon Malfunction
+
+The player with Initiative may spend 1 Initiative to place this
+event chit onto any opposing unit in play. The next time that
+unit is activated it costs the opponent +2 Initiative to do so; the
+chit is then removed from play. If the unit is a platoon that is
+eliminated while the chit is in play, transfer the chit to one of
+the two resulting squads.
+
+© 2024 GMT Games, LLC
+
+16
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+ORDER OF BATTLE
+The following is the order of battle for the US Army's 29th
+Infantry Division for the last eleven months of the war.
+Unit commanders as of D-Day, 6 June 1944, are listed
+within brackets.
+
+► Division HQ [Maj. Gen. Charles Gerhardt Jr.]
+
+► Division Staff (40 Officers, 114 Enlisted)
+► Asst. Division Commander [Brig. Gen. Norman Cota]
+► Chief of Staff [Col. Godwin Ordway Jr.]
+► Deputy Chief of Staff [Lt. Col. William Purnell]
+► Asst. Chief of Staff G1 (Personnel) [Lt. Col. Cooper
+Rhodes]
+► Asst. Chief of Staff G2 (Intelligence) [Lt. Col. Paul
+Krznarich]
+► Asst. Chief of Staff G3 (Operations) [Lt. Col. William
+Witte]
+► Asst. Chief of Staff G4 (Supply) [Lt. Col. Louis
+Gosorn]
+► Adjutant General [Lt. Col. Robert Archer, Jr.]
+► Antitank Officer [Maj. Sewell Watts, Jr.]
+► Chaplain [Maj. Harold Donovan]
+► Chemical Officer [Maj. Newton Cole]
+► Civil Affairs Officer [Maj. Asa Gardiner]
+► Engineer Officer [Lt. Col. Robert Ploger]
+► Finance Officer [Lt. Col. Louis Lucas]
+► Inspector General [Lt. Col. Jose Castillo]
+► Judge Advocate [Lt. Col. Joseph Howard]
+► Ordnance Officer [Lt. Col. Philip Root]
+► Provost Marshal [Maj. Vern Johnson]
+► Quartermaster [Lt. Col. William Putnam]
+► Signal Officer [Lt. Col. Gordon Cauble]
+► Special Service Officer [Capt. John Gallaudet]
+► Division Surgeon [Lt. Col. Frederick Barrow II]
+
+► Special Troops
+
+► Headquarters [Lt. Col. Lloyd Marr]
+► 29th Cavalry Reconnaissance Troop (Mechanized) [Capt.
+William Puntenney]
+► Military Police Platoon [Maj. Vern Johnson]
+► 729th Ordnance Light Maintenance Company [Capt.
+Harold Price]
+► 29th Quartermaster Company [Capt. Frank Hines]
+► 29th Signal Company [Capt. Arba Williamson]
+► Division Artillery HQ [Brig. Gen. William Sands]
+
+► 115th Infantry (1st Maryland) [Col. Eugene Slappey]
+► Headquarters Company: [1st Lt. Frank Bergstein]
+► 2x Browning .50-cal M2 heavy machine guns
+► 4x 2.36-inch M9 bazookas
+► Service Company: [Capt. Charles Peter]
+
+► 9x Browning .50-cal M2 heavy machine guns
+► 8x 2.36-inch M9 bazookas
+► Cannon Company: [Capt. Howard Dickey]
+► Headquarters Platoons:
+► 1x 2.36-inch M9 bazooka
+► 3x Cannon Platoons, each with:
+► 1x Browning .50-cal M2 heavy machine gun
+► 2x 105mm M3 howitzers w/M32 carriage
+► 1x 2.36-inch M9 bazooka
+► Antitank Company: [Capt. Raymond McDonough]
+► Headquarters
+► 3x Antitank Platoons, each with:
+► 1x Browning .50-cal M2 heavy machine gun
+► 3x 57mm M1 gun w/M1A3 carriage
+► 3x 2.36-inch M9 bazookas
+► Antitank Mine Platoon
+► 1st Battalion: [Lt. Col. Richard Blatt]
+► Headquarters Company: [Capt. David Mentzer, Jr.]
+► 6x Browning .30-cal M1919A6 medium machine
+guns
+► 3x 2.36-inch M9 bazookas
+► Ammunition & Pioneer Platoon:
+► 1x Browning .50-cal M2 heavy machine gun
+► 2x 2.36-inch M9 bazookas
+► Antitank Platoon:
+► 1x Browning .50-cal M2 heavy machine gun
+► 2x 2.36-inch M9 bazookas
+► Company A (Rifle): [Capt. John Ryan]
+► Headquarters:
+► 5x 2.36-inch M9 bazookas
+► 6x .30-cal M1918A2 Browning automatic rifles
+(BARs)
+► Weapons Platoon:
+► 2x Browning .30-cal M1919A6 medium machine
+guns
+► 1x Browning .50-cal M2 heavy machine gun
+► 3x 60mm M2 light mortars
+► 3x Rifle Platoons, each with:
+► 3 squads, each with 1x .30-cal M1918A2 Browning
+automatic rifle (BAR)
+► Company B (Rifle): [Capt. LeRoy Weddle] same as Co A
+► Company C (Rifle): [Capt. Frank Bowen] same as Co A
+► Company D (Heavy Weapons): [Capt. George Nabb, Jr.]
+► Headquarters:
+► 1x Browning .50-cal M2 heavy machine gun
+► 2x Machinegun Platoons:
+► 2 sections, each with 2x Browning .30-cal
+M1917A1 heavy machine guns
+► Mortar Platoon:
+► 2x 2.36-inch M9 bazookas
+► 3 sections, each with 2x 81mm M1 medium
+mortars
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+► 2nd Battalion: [Lt. Col. William Warfield]
+same as 1st Bn
+► Headquarters Company: [Capt. Richard Scott]
+► Company E: [Capt. Waldo Schmitt]
+► Company F: [Capt. Robert Kaiser]
+► Company G: [1st. Lt. Livingston Eaddy]
+► Company H: [Capt. Angelo Onder]
+► 3rd Battalion: [Maj. Victor Gillespie]
+same as 1st Bn
+► Headquarters Company: [Capt. Jacob Jones]
+► Company I: [Capt. William Spry]
+► Company K: [Capt. Louis Hille]
+► Company L: [Capt. Arthur Lawson]
+► Company M: [Capt. George Fowler]
+Note: By convention, the letter J was traditionally not
+used as a unit identifier in the US Army: in 18th and 19th
+century old-style type, the capital letters I and J looked too
+similar, making them easily confused with one another.
+► Medical Detachment: [Maj. Cross]
+
+► 116th Infantry (Stonewall Brigade) [Col. Charles
+Canham]
+same as 115th Infantry
+► Headquarters Company: [Capt. Joseph Rice]
+► Service Company: [Capt. Charles Powell]
+► Cannon Company: [Lt. Joseph McCollum]
+► Antitank Company: [Capt. William Lester]
+► 1st Battalion: [Lt. Col. John Metcalfe]
+► Headquarters Company: [Capt. Thomas Callahan]
+► Company A: [Capt. Taylor Fellers]
+► Company B: [Capt. Ettore Zappacosta]
+► Company C: [Capt. Bertier Hawks]
+► Company D: [Capt. Walter Schilling]
+► 2nd Battalion: [Major Sidney Bingham, Jr.]
+► Headquarters Company: [Capt. Charles Cawthon]
+► Company E: [Capt. Lawrence Madill]
+► Company F: [Capt. William Callahan]
+► Company G: [Capt. Eccles Scott]
+► Company H: [Capt. George Boyd]
+► 3rd Battalion: [Lt. Col. Lawrence Meeks]
+► Headquarters Company: [Capt. Archibald Sproul]
+► Company I: [Capt. Jack Flora]
+► Company K: [Capt. William Pingley, Jr.]
+► Company L: [Capt. Charles East]
+► Company M: [Capt. Charles Kidd]
+► Medical Detachment: [Major Millard Buckley]
+
+► 175th Infantry (5th Maryland) [Col. Paul Goode]
+same as 115th Infantry
+► Headquarters Company: [Capt. Henry Reed]
+► Service Company: [Capt. Robert Smith]
+
+17
+
+► Cannon Company: [Capt. Clarence Major]
+► Antitank Company: [Capt. Marion Stevenson]
+► 1st Battalion: [Lt. Col. Roger Whiteford]
+► Headquarters Company: [Capt. Guy Griffin, Jr.]
+► Company A: [Capt. Joseph Mueller]
+► Company B: [Capt. Jack Brashears]
+► Company C: [Capt. Alexander Pouska, Jr.]
+► Company D: [Capt. Miles Shorey, Jr.]
+► 2nd Battalion: [Lt. Col. Millard Bowen]
+► Headquarters Company: [Capt. Louis Curl, Jr.]
+► Company E: [Capt. Lawrence Maddox]
+► Company F: [Capt. Robert Miller]
+► Company G: [Capt. Kearney Slingluff]
+► Company H: [Capt. Edward Wolff]
+► 3rd Battalion: [Lt. Col. Edward Gill]
+► Headquarters Company: [Capt. Paul Freund]
+► Company I: [Capt. Frank McKenna]
+► Company K: [Capt. John King III]
+► Company L: [Capt. Alvin Hobbs]
+► Company M: [Capt. Thomas Emlo]
+► Medical Detachment: [Major Edmund Beacham]
+
+► 110th Field Artillery Battalion [Lt. Col. John Cooper]
+► Headquarters Battery: [Capt. James McCarthy]
+► 2x liaison airplanes
+► 5x Browning .50-cal M2 heavy machine guns
+► 6x 2.36-inch M9 bazookas
+► Battery A: [Capt. William Beehler]
+► 4x 105mm M2A1 howitzers w/M2A2 carriage
+► 4x Browning .50-cal M2 heavy machine guns
+► 8x 2.36-inch M9 bazookas
+► Battery B: [Capt. Charles Cole] same as Battery A
+► Battery C: [Capt. Arthur Flinner] same as Battery A
+► Service Battery: [Capt. Charles Kinsey]
+► 4x Browning .50-cal M2 heavy machine guns
+► 10x 2.36-inch M9 bazookas
+► Medical Detachment: [Capt. J.T.B. Ambler]
+
+► 111th Field Artillery Battalion [Lt. Col. Thornton
+Mullins]
+same as 110th Field Artillery Bn
+► Headquarters Battery: [Capt. William Decamps]
+► Battery A: [Capt. Jack Wilson]
+► Battery B: [Capt. John Hodges]
+► Battery C: [Capt. Louis Shuford]
+► Service Battery: [Capt. Frederic Consolvo]
+► Medical Detachment: [Capt. Bernard Sabatino]
+
+► 224th Field Artillery Battalion [Lt. Col. Clinton
+Thurston, Jr.]
+same as 110th Field Artillery Bn
+
+© 2024 GMT Games, LLC
+
+18
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+► Headquarters Battery: [Capt. Harry Mathews]
+► Battery A: [Capt. Arnold Young, Jr.]
+► Battery B: [Capt. Delos Mathiesen]
+► Battery C: [Capt. Harry Ostler]
+► Service Battery: [Capt. Robert Stone]
+► Medical Detachment: [Capt. Louis Bonanno]
+
+► 3x 2.36-inch M9 bazookas
+► Pioneer, carpenter & demolition equipment
+► Company B: [Capt. Edward Humphrey] same as Co A
+► Company C: [Capt. Svend Holmstrup] same as Co A
+► Medical Detachment [Capt. Ross Dickson]
+
+► 227th (Heavy) Field Artillery Battalion [Lt. Col.
+Neal Harper]
+► Headquarters Battery: [Capt. Robert Godber]
+► 2x liaison airplanes
+► 5x Browning .50-cal M2 heavy machine guns
+► 6x 2.36-inch M9 bazookas
+► Battery A: [Capt. Doyle Conrad]
+► 4x 155mm M1 howitzers or 4x 4.5-inch M1 guns,
+either w/M1A1 carriage
+► 4x Browning .50-cal M2 heavy machine guns
+► 8x 2.36-inch M9 bazookas
+► Battery B: [Capt. George Weidl] same as Battery A
+► Battery C: [Capt. Walter Rakow] same as Battery A
+► Service Battery: [Capt. Eli Gifford]
+► 4x Browning .50-cal M2 heavy machine guns
+► 10x 2.36-inch M9 bazookas
+► 1x 4-ton 6x6 truck (wrecker)
+► Medical Detachment: [Capt. Harold Bacon]
+
+► 121st Engineer Combat Battalion [Lt. Col. Robert
+
+Ploger]
+► Headquarters & Service Company: [Capt. Henry Lewis]
+► 3x Browning .50-cal M2 heavy machine guns
+► 2x 2.36-inch M9 bazookas
+► 1x 4-ton 6x6 truck (wrecker)
+► 14x M2 assault boats, w/paddles and canvas bag
+► 6x 2-man, pneumatic, canvas reconnaissance boats
+► Truck-mounted air compressor
+► 2.5-ton 2-wheel trailer, utility pole type (for bridge
+material)
+► 4x Water supply equipment, set no. 1, engineer
+► Trailer-mounted welding equipment, set no. 1, electric
+arc
+► General purpose motorized shop equipment
+► Company [Troop] A: [Capt. Christian Martin]
+► Headquarters:
+► 1x 6-ton 6x6 truck (prime mover)
+► 3x 2-man, pneumatic, canvas reconnaissance boats
+► Truck-mounted air compressor
+► 20-ton low bed, front loading semi-trailer
+► diesel bulldozer
+► 2.5-ton 2-wheel trailer, utility pole type (for bridge
+material)
+► 3x Platoons, each with:
+► 2x Browning .30-cal M1917A1 heavy machine guns
+► 1x Browning .50-cal M2 heavy machine gun
+
+► 29th Cavalry Reconnaissance Troop
+(Mechanized) [Capt. William Puntenney]
+
+► Headquarters:
+► 4x M8 'Greyhound' 6x6 light armored cars
+► 4x M3A1 halftracks
+► 4x Browning .30-cal M1919A4 medium machine guns
+► 3x Browning .50-cal M2 heavy machine guns
+► 5x 2.36-inch M9 bazookas
+► 3x Recon Platoons, each with:
+► 3x M8 'Greyhound' 6x6 light armored cars
+► 3x Browning .30-cal M1919A4 medium machine guns
+► 3x 60mm M2 light mortars
+
+► 104th Medical Battalion [Lt. Col. Arthur Ericksen]
+► Clearing Company: [Capt. Francis Mangold]
+► Company A: [Capt. Raymond Conway]
+► Company B: [Capt. Lester Kolman]
+► Company C: [Capt. John Williams]
+
+► Common Weapons & Equipment
+
+Most of the following was ubiquitous within all formations
+of a US Infantry Division, down to platoon and squad level
+in many cases.
+► Weapons
+► .30-cal M1 rifle (ex: 36 per rifle platoon)
+► .30-cal M1903A4 sniper rifle (ex: 1 per rifle platoon)
+► .30-cal M1 carbine (ex: 1 per rifle platoon)
+► .45-cal M3 submachinegun (ex: 6 per rifle company
+HQ)
+► .45-cal M1911A1 automatic pistol (ex: 10 per weapons
+platoon)
+► M7 grenade launchers (ex: 10 per rifle platoon)
+► M8 grenade launchers (ex: 1 per rifle company HQ)
+► Equipment
+► 1/4-ton 'Jeep' truck
+► 3/4-ton truck (weapons carrier)
+► 1.5-ton 6x6 truck (cargo)
+► 2.5-ton 'deuce-and-a-half' 6x6 truck (dump, cargo,
+personnel, or kitchen)
+► 1/4-ton 2-wheel trailer (cargo)
+► 1-ton 2-wheel trailer (cargo)
+► SCR-625 mine detector set
+► various SCR radio sets
+► CE-11 reel equipment
+► BD-71 switchboard
+► TG-5 telegraph set
+► EE-8 & TP-3 telephones
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+ATTACHED UNITS
+More than a hundred units of varying types and sizes—
+from anti-aircraft brigades to light pontoon engineer
+companies—were attached to 29ID at various times and
+locales across western Europe. The following are a sample
+of some of the more significant in terms of time attached or
+those that make an appearance in one or more scenarios.
+
+► 747th Tank Battalion
+
+► Headquarters Company:
+► 3x M21 81mm mortar carrier
+halftracks
+► 3x Browning .30-cal M1919A6
+medium machine guns
+► 5x Browning .50-cal M2 heavy
+machine guns
+► 12x 2.36-inch M9 bazookas
+► 2x M4 'Sherman' medium tanks (75mm gun)
+► 3x M4A3(105) 'Sherman' medium tanks (105mm
+howitzer)
+► 3x Medium Tank Companies, each with:
+► 1x Browning .50-cal M2 heavy machine gun
+► 3x 2.36-inch M9 bazookas
+► 17x M4 'Sherman' medium tanks (75mm gun)
+► 1x M4A3(105) 'Sherman' medium tanks (105mm
+howitzer)
+
+19
+
+► 1x M32 tank recovery vehicle
+► Light Tank Company:
+► 2x Browning .50-cal M2 heavy machine guns
+► 2x 2.36-inch M9 bazookas
+► 17x M5 'Stuart' light tanks
+► 1x M32 tank recovery vehicle
+► Service Company:
+► 9x Browning .30-cal M1919A6 medium machine guns
+► 10x Browning .50-cal M2 heavy machine guns
+► 12x 2.36-inch M9 bazookas
+► 2x M32 tank recovery vehicles
+
+► 644th Tank Destroyer Battalion
+
+with 36x M10 GMC 'Wolverine' or M18
+GMC 'Hellcat' tank destroyers
+
+► Antiaircraft Artillery (AAA) Automatic Weapons
+Battalion (Mobile)
+
+four batteries consisting of 32x M51 'Maxson' quad .50-cal
+carriages and 32x M1 40mm 'Bofors' towed AA guns
+
+► 81st & 92nd Chemical Mortar Battalion
+
+with 36x 4.2-inch (107mm) heavy mortars firing highexplosive, smoke, or white phosphorus rounds
+
+► B squadron, British 141st Regiment Royal
+Armoured Corps ("The Buffs")
+
+with heavy Churchill VII tanks and Churchill 'Crocodile'
+flamethrower tanks
+
+© 2024 GMT Games, LLC
+
+20
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+HISTORICAL NOTES
+
+up on the troops while they were training and giving them hell
+for anything he found amiss with their dress or demeanor.
+
+by Kai Jensen
+
+AMERICA & ENGLAND
+
+Maybe not as well-known as their brothers in The Big Red One,
+the All American Division, or the Screaming Eagles, the men
+of the 29th Infantry Division fought in Europe from D-Day to
+VE-Day through some of the most difficult terrain and harshest
+conditions faced by the Allies in their bid to restore freedom
+to Europe.
+Formed from U.S. National Guard units based in Maryland,
+Virginia, and North Carolina, the 29th I.D. had its roots in
+American history from the very beginning. The 175th Infantry Regiment, which arose in 1776 from the Baltimore Fifth
+Regiment (the "Dandy Fifth") formed two years earlier, is the
+seventh oldest regiment in the United States. The 115th Infantry
+Regiment’s official lineage is recognized as beginning in 1881,
+but tradition holds that it descended from Cresap’s Rifles, an
+infantry company raised in 1775. (The dispute in origination
+dates stems from the unique lineage system used by the U.S.
+Armed Forces, which requires continuous militia presence in
+a particular community or, if a unit is moved, proof that the
+same members served in the unit at both locations.) The 116th
+Infantry Regiment ("Stonewall's Brigade") was organized in
+1741 in the Virginia Militia and has the unique distinction
+of having served the United States, the Confederacy, and the
+United States again. Having been composed of men from states
+with units that fought for both the North and South during
+the Civil War, the 29th I.D. adopted “Blue and Gray” as their
+nickname—blue for the uniforms of the Union soldiers, gray
+for those of the Confederate soldiers.
+After fighting in France in World War One, the 29th Division
+was demobilized and returned to its duties as an active National
+Guard unit. Called back into service in 1941, the division was
+reorganized as the Army was now basing its division on three
+infantry regiments instead of the traditional four units. Along
+with the 115th, 116th and 175th Regiments, the 29th I.D. now
+contained four field artillery battalions, a signal company, an
+ordnance company, a quartermaster company, a reconnaissance
+troop, an engineer battalion, a medical battalion and a counterintelligence detachment.
+The division was shipped off to England in early October 1942,
+where they trained for the inevitable invasion of the European
+mainland. It was here that they were joined by the man who
+would lead them throughout the war, Major General Charles
+Hunter Gerhardt, known to the 29ers as “Uncle Charlie.” Gerhardt believed that a division’s combat efficiency reflected the
+skills of its senior officers and that, while training troops thoroughly was simple, it was difficult to find good battalion and
+regimental COs to lead men in battle. Determined to leave his
+stamp on his units, the general developed the habit of sneaking
+
+Gerhardt was fanatic about neatness in his troops. The men were
+required to shave every day, their uniforms had to be perfect (a
+dangling helmet chinstrap being Uncle Charlie’s favorite item
+to tee off on), barracks were to be spotless, and vehicles were
+to be clean at all times. Believing his personal vehicle (named
+Vixen Tor after a hill on Dartmoor where the men performed
+training) set the example for the division, he demanded his
+driver, Sgt. Robert Cuff, keep it spotless—a demand which
+meant Cuff sometimes had to wash the jeep several times a day.
+Believing in morale as much as discipline, Gerhardt wanted
+his men to think they were not only better than their German
+opponents, but also better than any other troops in the U.S.
+Army. To bolster this belief, he devised the division’s battle cry
+“Twenty-nine, Let’s Go!” and insisted on its use in battle drill,
+official correspondence, and all divisional signposts.
+Training continued in England for about nineteen months,
+during which time the men learned not only the infantry skills
+needed to perform their jobs, but also special training to familiarize them with amphibious landing procedures, basic swimming
+skills, how to advance behind an artillery barrage, wargames
+carried out on the sodden moors around their camp, and training on the new weapons like the bazookas, flamethrowers, and
+bangalore torpedoes.
+
+NORMANDY
+
+Thoroughly trained and with confidence high in their fighting
+abilities, in early June 1944 the 29ers boarded the ships destined
+to carry them across the English Channel and into the pages of
+history. The 116th Infantry Regiment was assigned to support
+the western flank of the 1st I.D. at Omaha Beach, taking the
+four sectors known as Easy Green, Dog Red, Dog White, and
+Dog Green. Omaha Beach was admittedly the most difficult of
+the five landing beaches due to its rough terrain and the bluffs
+overlooking the beach which were held by the German 352nd I.D.
+Heavy seas and the inevitable chaos of battle conspired against
+the men of the 116th Infantry, throwing them off course from
+their landing zones and sinking most of the regiment’s tank
+support. The regiment suffered 341 casualties (including 96% of
+the soldiers from A Company, lost within the first ten minutes
+of landing), but managed to claw a toehold on the Normandy
+coast. Though the landings were temporarily called off due to
+lack of space on the beaches, the Americans finally organized and
+advanced off the beaches by midday and the landings resumed.
+The 2nd Battalion, after breaking loose from the beach and
+fighting their way inland to a farmhouse, had the distinction of
+setting up the first Allied command post in France. By nightfall,
+the division headquarters was on French soil along with approximately 60 percent of the division’s total strength. By the following
+day, the entire division had landed and by D+3 Omaha Beach
+was secure and the division occupied Isigny. Despite suffering
+horrendous casualties, the 29ers pulled themselves together and
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+21
+
+prepared to push inland. The landings were behind them, but
+the hard fighting was about to begin.
+
+1,500 B-17 and B-24 bombers of the U.S. Eighth Air Force
+smashed the German line west of Saint-Lô.
+
+8 June 1944, La Cambe, France – see scenario 1 “March
+into Ambush"
+
+30 July 1944, Percy, France – see scenario 5 “Stuck in the
+Valley"
+
+No amount of training in the hills and moors of England could
+have prepared the 29ers for the reality of fighting in the dense
+tangle of bocage that was Normandy. The tightly-packed vegetation surrounding open fields was a defensive unit’s dream terrain
+and the Americans were forced to quickly adopt new strategies
+if they hoped to survive. The German defenses were slowly
+overtaken, one hedgerow, one field, one ridge at a time, and at
+great cost to the 29ers. The closer to Saint-Lô the fighting pushed,
+the fiercer the Germans’ defense and counter-attacks became.
+18 June 1944, Le Mesnil-Rouxelin, France – see scenario 2
+“Purple Heart Hill"
+11 July 1944, Belle Fontaine, France – see scenario 3 “Fire
+in the Fields"
+Fighting on the Martinville Ridge slowed the advance to a painful crawl, and only by relentlessly grinding away at the Germans
+without pause were the Americans able to shove their opponent
+off the ridge and send them reeling back to the next defensive
+position—the city of Saint-Lô itself.
+12 July 1944, La Boulaye, France – see scenario 4 “On the
+Road to St. Lô"
+The ravaged buildings provided effective cover for German
+troops who were ordered to slow the American advance as they
+finally forced their way into the city. German artillery support
+continued to rain down death on the liberators as they fought
+house to house to clear the remaining foe from the ruins. With
+support from P-47 Thunderbolts, a final assault by the 115th
+Regiment freed what was left of the city on 18 July. An exhausted
+and severely depleted 29th Division then handed the area in
+and around Saint-Lô to the 35th Division and trudged wearily
+back to St. Clair-sur-l’Elle, so recently a battlefield itself, for an
+eight-day rest. No rifle battalion in the division had more than
+a full-strength company left at this point.
+A week later, the 29th Division Cemetery at La Cambe was
+dedicated and received the remains of most of the 2,000 29ers
+slain in the month and a half since the liberation of Europe had
+begun. A few days’ rest and the arrival of replacements had the
+division back up to authorized strength. During their recuperation, the exhausted troops received word of an assassination
+attempt against the Fuhrer, which raised morale considerably.
+If the Germans were trying to kill Hitler too, the end of the
+war surely could not be far off.
+Adding to the lightened mood, the 29ers had a front row seat
+to the kick-off of Operation Cobra, an operation which their
+capture of Saint-Lô had made possible. On 25 July, more than
+
+With more than forty U.S. Army divisions in England and
+back in the States waiting for their chance to tackle the enemy,
+the 29ers were hopeful that they would be allowed more time
+to recover and integrate the new soldiers into their units. But
+Allied commanders were reluctant to let such an experienced
+division sit idle and the 29ers were pointed at Vire with orders
+to take the next stronghold using the lessons learned in their
+first six weeks of heavy fighting.
+In an attempt to hold onto Normandy, German high command
+decided on an armored counter-attack aimed at cutting off the
+advancing American lines before they surged too deeply into
+the occupied territory. This necessitated pulling back to create
+a shorter, more defensible line centered on the town of Vire.
+The 29ers were ordered to sieze Vire before the Germans could
+get it properly fortified. That position would then anchor First
+Army's left flank as Gen. Patton's new Third Army was slated
+to push into Brittany and the French interior.
+The first week of August saw a dramatic change in conditions
+for the Blue and Gray. Initially thought to take days, or even
+weeks, to reach their objective, the distance to Vire was steadily
+reduced, and German prisoners were being taken at an increasing rate. But as the front line approached the town, resistance
+began to firm up and delaying teams – along with hundreds of
+mines and booby traps – once again slowed progress.
+Within a mile of Vire, it was clear that this would be another
+repeat of the fighting at Saint-Lô with the added hazard of
+steep ravines creating a natural moat between the U.S. forces
+and their objective, coupled with a ring of hills which provided
+observation posts for the Germans.
+Gerhardt's plan was to use the 29ers' remaining momentum
+to push into Vire before the Germans could complete their
+defenses. The 116th would cross the Vire River ravine heading
+east into town while the 115th and 175th would cut Vire off from
+assistance from the south by seizing St. Germain de Tallevende.
+Although continuous weeks of fighting had exhausted the troops,
+they pulled off Gerhardt's plan. They then moved on to eliminate
+the German units holding Hills 203 and 251 southeast of town
+before they could declare the area secured.
+Unknown to them at the time, this ended the 116th's combat
+in Normandy. The regiment, which had landed on Omaha
+Beach with 3,300 men, had taken 4,500 casualties (including
+about 1,000 killed), chewing through its original troops and
+their replacements at a chilling rate during two months of
+brutal fighting.
+
+© 2024 GMT Games, LLC
+
+22
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+While the 116th was securing Vire and its surrounds, the 115th
+and 175th had moved southeast into St. Germain and into the
+jaws of a heavily reinforced enemy, complete with highly-skilled
+and determined German defenders outfitted with panzers and
+intent on pushing back the American advance.
+Huddled inside the stone masonry buildings of the town and
+stalked by panzers roaming the streets, the 29ers called in artillery on their own location, which cleared the streets of the threat.
+Gerhardt then focused on the high ground south of St. Germain as his next target. The 115th, followed by the 175th, was
+ordered to move on the target, and August 9th saw such rapid
+advance by the 115th that some pockets of German resistance
+were simply bypassed.
+Other elements of the 115th had pushed so far forward that it
+put them out of reach of the rest of their division. The Germans
+took advantage of the overreach by counter-attacking and the
+beleaguered Americans were caught in a confusing maelstrom
+of combat as those units they had previous skirted came back
+to attack from all directions, cutting companies off from each
+other and reducing the fighting to pockets where the "fighting
+was practically on an individual basis," according to Major
+Miller of 2nd Battalion.
+The following day, the hilltop position was barraged by so many
+German mortars and howitzers with such uncanny precision
+that it became known as "Zero Hill."
+10 August 1944, La Lande-Vaumont, France – see scenario
+6 “Zero Hill"
+The Dandy Fifth (175th Regt.) was then ordered to pass through
+the 115th's position to allow that depleted formation to regroup,
+and they forged headlong into a brutal three-day battle of attrition through bocage until the Germans had no choice but to
+retreat due to the success of Gen. Patton's forces to the north.
+The ensuing pocket in which the German Army was trapped
+was small enough that the 29th could no longer be fit into the
+line and the division received news that it would get its first real
+break after ten weeks of near-continuous combat.
+
+BRITTANY
+
+After just a four-day break from the action, new orders came
+in for the 29th. While most of the Allied forces were heading
+east toward Berlin and victory, the Blue and Gray were headed
+west to Brittany. Their objective: Brest. Armies require continual
+supply — an estimated 26,000 tons daily at this point — and
+Gen. Bradley wanted the harbor at Brest in operation to keep
+the pressure on the Germans as the Allies continued their surge
+eastward.
+Maj. Gen. Robert Grow and the 6th Armored Division had
+been tasked with taking the harbor at the beginning of August,
+but an armored force was not the right tool to crack open the
+
+fortified position and its resolute forces, which now included a
+Fallschirmjäger division that had been stationed nearby.
+Using the same tactics that had put Cherbourg in Allied hands,
+three infantry divisions were slated to join Grow's forces: the
+2nd I.D. which had fought alongside the 29ers at Saint-Lô and
+Vire, the 8th I.D., and the ill-rested 29th, along with two elite
+ranger battalions.
+With more than three weeks to prepare, the Germans had
+established a defensive arc covering the north, east, and west
+approaches to the city with a fallback position that included
+ancient fortifications protecting the harbor and they were determined to hold out as long as possible.
+The city itself would have to be taken using urban fighting
+tactics but the surrounding areas were a dense maze of bocage,
+a confusion of narrow country lanes, and heavy foliage. U.S.
+intelligence reports estimated German forces in the Brest area
+at 16,500-20,000 troops, but local French resistance fighters
+insisted it was actually in the range of 40,000-50,000.
+Using "hit-and-run" tactics, the Germans harrassed the American advance through the outlying areas. The 29ers made good
+forward progress by all accounts but were not able to pin down
+their enemy to a battle where they could bring their advantage
+in supplies and support to bear.
+On the night of August 25th, 334 RAF heavy bombers attacked
+the Brest harbor district in an effort to weaken the Germans' will
+to fight while avoiding dropping their payload on the Americans
+at the leading edge of their forces. In response, the Germans
+instead dug in and resisted with increased energy.
+The following day, the U.S. forces finally located the line beyond
+which the Germans were determined not to be pushed. The
+battle raged on for days with no forward progress and 1,300
+casualties for the 29ers to show for it.
+Gerhardt's plan to maneuver his units like a "swinging door" to
+bottle up the Germans in Brest came to a halt with the furious
+German defense. With their opponent dug in behind barbed wire,
+in concrete pillboxes, with zig-zag trenches hiding machine-gun
+pits, antitank ditches, and bombproof shelters, all reminiscent
+of their fortifications behind the beaches at D-Day, it was clear
+that the 29ers were going to be forced to dig them out the hard
+way — with a frontal assault.
+The 116th Infantry, no stranger to grueling combat by this time,
+was to encounter one of their most intense fights in their drive
+to take the Breton hamlet of Keriolet.
+The outskirts of the small village were yet another maze of bocage
+and country lanes, hiding German machine-gun nests that succeeded in slowing the Stonewall Brigade's advance. Advancing
+by fire and movement, and losing men with every push forward,
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+23
+
+the 116th forced the Germans back to their prepared defenses
+around Keriolet.
+
+take advantage of the situation, and their few days in this overextended position saw no major counterattack.
+
+Here the German forces had cleared fields of fire at least 100
+yards deep, spiked the fields with stakes to prevent glider landings, and cut long gaps in the hedgerows to deny the Americans
+cover. Beyond the open killing ground lay an antitank ditch with
+a profusion of barbed wire enclosing several heavy anti-aircraft
+gun positions, concrete pillboxes, and underground shelters.
+
+The benefit of the new training center was immediately realized
+when 3rd Battalion was sent forward to join the 175th in their
+drive to take Hill 103, still hotly contested by the German paratroopers. The revitalized battalion pushed south, found a seam
+in the enemy's defenses, and closed off the last remaining escape
+route for the Germans attempting to retake the high ground.
+
+Unable to maneuver around Keriolet to avoid a headlong frontal
+attack by their wily foe, the 116th was forced to opt for the worst
+possible approach. To make matters worse, the forces bottled up
+in Keriolet were none other than the paratroopers of the elite
+7th Company, 2nd Fallschirmjäger Regiment. It would take
+the 29ers two more weeks to finally take the tiny hamlet from
+their determined foe.
+
+In the early days of September, where the Germans pulled back
+to new defensive lines, the 29ers pushed forward to fill the gap
+but then were unable to make further advances. The lack of
+supplies was reaching a critical point and the Blue and Gray
+stalled for days at a time. Changing tactics, the Allies pounced
+on Brest the only way they could — from the air. The Eight
+and Ninth Air Forces, along with RAF's Bomber Command,
+dropped thousands of bombs on the area for most of the day
+on September 5th.
+
+27 August 1944, Keriolet, France – see scenario 7 “Hornet's
+Nest"
+In similar style, the holdouts on Hill 103, in La Trinité, and in
+Le Conquet between the U.S. forces and their objective were
+giving the 29ers the fight of their lives. Gerhardt's orders to
+quickly seize Brest and get the port operational were further
+confounded by a profound supply issue and a paradox: To get
+supplies to the Allied units pushing toward Berlin, the port
+needed to be secured. But in order to secure the port, the forces
+battling in Brittany needed supplies — and lots of them. Adding
+to the problem was a shortage of "deuce and a half " trucks for
+hauling those supplies, the gasoline to fuel them, and ammunition, most notably for artillery.
+Getting creative, the 29er turns to the other tools at hand and
+called on Army Air Force fighter-bombers, as well as heavy
+mortars, tank destroyers, and 3-inch anti-tank guns, to serve
+as substitute artillery. The 821st, a tank destroyer battalion,
+was also delighted to be used as an ad hoc light artillery unit,
+as there were no German tanks in the area for them to battle;
+many of its officers had been trained as artillerymen, and their
+guns were renowned for their accuracy.
+All three regiments of the 29th had been continuously ground
+down since D-Day, with casualties in excess of 12,000 as replacements fell before being fully intregrated into their new units. To
+help the 29ers maintain their reputation and efficiency, Gerhardt
+devised a three-day "get acquainted" period so officers could
+assess their new men and the replacements could get some handson training with their unit before being thrown to the front line.
+This necessitated removing units from the front line. The 116th
+and 175th were positioned to continue their attack on a narrow
+front, while the 115th — minus their 3rd Battalion — was
+stretched thin to cover the remaining four mile front in an "active
+defense." The 3rd Battalion was going through the inaugural
+29th Division Training Center program. Fortunately for the
+115th, the Germans were too heavily engaged in other areas to
+
+German forces in the area began to pull back and some reports
+of German soldiers attempting to evade capture in civilian dress
+gave heart to the 29th as they pushed forward once again. But
+booby traps, mines, and timed demolition charges taught the
+Americans caution once again as they pushed toward their next
+targets of Kerrognant and Fort Penfield.
+Just as the forward units were set to assault, they received word
+that supplies had arrived and ammunition was now plentiful.
+The dash by units of the 115th across 600-800 yards of open
+fields into Kerrognant was now protected by an artillery barrage
+that forced the German defenders to keep their heads down.
+Fighting in town was assisted by several Sherman tanks from
+the 709th Tank Battalion. The Germans left themselves an
+escape route and slipped out to fight another day. More troops
+of the 115th carried the day at Fort Penfield, slipping around
+the outer walls and through a sally port to the fort's interior and
+then withstanding the inevitable counterattack.
+Pressing their advantage, the following day they also captured
+a chateau at Kerguillo, which had been a submariner refit station before being utilized as the headquarters for the German
+defense of the Brest area.
+A single incident involving Sgt. Sherwood Hallman of Company
+F, 2nd Battalion, 115th Infantry changed the pattern of frontal
+assault and furious defense, tipping the scales in the 29ers' favor.
+While most of his comrades were catching some much-needed
+rest, he snuck forward on his company's left flank until he spotted some German paratroopers in an open pasture. Hurling a
+grenade and following it with a blast of his BAR, he killed or
+wounded four of the enemy and the remainder promptly surrendered. This started a chain reaction and soon 2nd Battalion
+had about 75 prisoners of war and the defensive position, which
+could have taken days to clear by recent standards, was now clear
+and in Allied hands.
+
+© 2024 GMT Games, LLC
+
+24
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+While their countrymen were handing themselves in to the G.I.s,
+other Germans were making stand after stand at well-fortified
+positions at Keranroux, Sugarloaf Hill, and then Fort Montbarey.
+The 18th-century French fort lay about two miles outside Brest
+and was composed of a masonry wall backed up by an earthen
+embankment 40' thick, surrounded by a moat 15' deep and 40'
+wide, with a large main gate and a few nearly inaccessible tunnels.
+In front of the fort were an antitank ditch, barbed wire, and
+a minefield 200 yards wide littered with buried naval shells
+capable of obliterating a tank.
+14 September 1944, Brest, France – see scenario 8 “Fort
+Montbarey"
+Elements of the British 79th Armoured Division with flamethrowing Churchill Crocodile tanks came in to assist in the
+attack on the heavily fortified fort. Despite early claims that
+the fort had been taken, it was several days until that came true.
+The writing was on the wall for the German troops trapped in
+Brest, but it would take several more days before the city and
+its all-important harbor were completely in Allied hands and
+the defenders were rounded up as POWs.
+By the time the 29ers had cleared the area and secured the port,
+it was no longer needed as ports, harbors, and Mulberrys further
+east and closer to the main fight into Germany were operational
+at a level that was supporting the needs of the Allied forces.
+
+THE WEST WALL
+
+After just a three-day rest, the 29th Division had their break cut
+short with orders to move east, and two days later they boarded
+trucks and trains headed for Holland near the German border.
+They were to cover a nine-mile gap left by Field Marshal Montgomery when he pulled his troops out of the line for Operation
+Market Garden. They then moved to defensive positions along
+the Teveren-Geilenkirchen line and took part in the Battle of
+Aachen, supporting the 30th Infantry Division in Germany,
+and maintained those positions through October.
+3 October 1944, Havert, Germany – see scenario 9
+“Cavalry in the Muck"
+19 October 1944, Würselen, Germany – see scenario 10 “A
+Tenuous Cordon"
+As different a terrain from what had come before for the 29ers
+could not be imagined. No beaches, no bocage, no sunken roadways or formidable ancient forts here. Tiny farmsteads and
+petite villages were dotted amongst vast fields of cabbage and
+beets with little else to break the flat expanses in all directions.
+In mid-November, the division fought its way through Siersdorf,
+Setterich, Durboslar, and Bettendorf, headed for the Roer River,
+and reached their goal just a few weeks later.
+
+THE RHINELAND
+
+The mud and incessant rain of Belgium in Autumn gave way
+to the cold and yet more mud of Germany as the 29ers pushed
+over the border as the snow began to fall in early November.
+The jump-off for their next push, this time to the Rhine River
+and beyond, would not be directed by any Army time table but
+would come instead from an Eighth Air Force general stationed
+in England, as their strategic bombardment was scheduled to
+kick off the offensive and clear weather was needed to make
+that happen.
+The issue of good flying weather held off the new offensive until
+mid-November. As Army officials were starting to depair of
+seeing a clear day before Spring, word finally came just after
+midnight on November 16th and the 29ers, along with the rest
+of the Allied front, were on the move toward the banks of the
+Rhine.
+The first two days, they were met with devastating resistance and
+catastrophic losses for the 29ers with little headway being made,
+to the frustration of the higher ranks. Switching tactics to get
+on the move shortly before sunrise, concentrating their forces
+against the German strongpoints, and adding tanks to support
+the infantry, the 29ers finally got rolling eastward.
+18 November 1944, Siersdorf, Germany – see scenario 11
+“Clear, Visibility Good"
+The shortage of artillery shells which had so hampered the
+29ers in Normandy, Brittany, and Holland was finally at an
+end as plans were being laid for the assault into Dürboslar on
+November 19th. The six artillery battallions attached to 29th
+Division, along with seven others from XIX Corps, coordinated
+a time-on-target barrage where all fired projectiles reached their
+target at the same time. Sustained at maximum rate of fire for
+two minutes, this delivered more than 1,000 shells against a
+target no more than a dozen acres in size. These barrages were
+conducted at 3:00 AM and again at 5:00 AM.
+A similar volley of smoke was planned to provide cover as the
+riflemen advanced, but it was found that the mortars to be used
+didn't have the range. Howitzers were quickly pressed into duty
+and the smoke screen appeared on schedule. The dramatic success of the assault, thus screened, proved that the 29ers were
+capable of a level of tactical expertise that could overcome tough
+enemy defenses.
+The division continued pushing forward, attacking into the towns
+of Schleiden, Niedermerz, and Aldenhoven on their way to Jülich,
+the Roer River, and then the Rhine beyond. Every successful
+seizure of a town had to be defended against the predictable
+German counter-attack. Despite having the cover on their side,
+fighting to hold the towns was more difficult than taking them.
+The largest cause of casualties at this point was, surprisingly, not
+the enemy but the feet of the soldiers themselves. High command
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+admitted they had "deliberately bypassed shipments of winter
+clothing in favor of ammunition and gasoline." The result was a
+plague of trenchfoot — intervals of inactivity, constant contact
+with wet socks, and cold weather all combined to immobilize
+men who were much needed at the front. If left untreated, the
+condition could lead to gangrene or the necessity for amputation.
+It was estimated that approximately 1,000 men per day would
+fall to this malady if steps weren't taken. Measures were hastily
+implemented to remedy the supply issue, to train the men in
+foot care, and to rotate units to the rear for down-time more frequently to allow them time to care for their feet, as attempting to
+change one's footwear at the front line was a deadly undertaking.
+As the weather worsened and casualties from a variety of causes
+continued to rise, the 29ers continued to push forward. At Niedermerz, the division came up against German reinforcements.
+This was the first sign they had that Germans were still headed
+west from their heartland to face the Allied assault and were
+using everything at their disposal to push back the rising tide
+of American soldiers.
+Evidence from POW interrogations indicated the 29ers were
+facing the Panzer-Aufklärungs (Armored Reconnaissance) Battalion of the 116th Panzer Division, an elite unit of nearly 1,000
+men with armored vehicles and half-track personnel carriers.
+Fighting was fierce in and around Bourheim next and it was three
+days of hard fighting as the beleaguered 29ers tried to pushed
+the Germans out of town. The 175th Infantry were getting an
+early taste of what was coming soon in the Ardennes.
+Over an hour of German artillery shells raining down on American positions was followed by Tiger tanks and infantry attacking
+the town from multiple directions all at once. Quick-thinking
+29ers positioned a 57mm gun hidden by a hedge to cover the
+road. Waiting until the lead tank was only a few hundred yards
+away, while the first shot missed, the second was true and the
+foundered tank now blocked the road to town.
+26 November 1944, Bourheim, Germany – see scenario 12
+“The Momentous Now"
+Held in reserve in order to integrate replacement troops and
+equipment, the 29ers did not participate in the Battle of the
+Bulge. From early December to late February, they held defensive
+positions along the Roer River and prepared for another major
+offensive designed to strike deeper into Germany.
+Operation Grenade saw the men of the Blue and Gray across
+the Roer and through Jülich, Broich, Immerath, Titz, and into
+Mönchengladbach in about a week. They then spent the month
+of March 1945 out of the fight and the 116th Infantry assisted
+in mopping up the Ruhr Pocket in early April.
+In the middle of April, now assigned to XIII Corps, the 29th
+Division pushed across the Elbe River and then held defensive
+
+25
+
+positions yet again. They made contact with westbound Soviet
+forces who were pushing as far through Germany as they could.
+The 175th Infantry were assigned to clear Klotze Forest. And
+then, suddenly, it was all over.
+The 29ers were then moved to Camp Grohn near Bremen and
+remained in Germany on occupation duty until the end of 1945.
+The division returned to the United States in January 1946 and
+were demobilized and inactivated on January 17th at Camp
+Kilmer in New Jersey.
+*Credit and thanks to Joseph Balkoski whose works on the
+29th Division were devoured during my research and
+whose writing is often paraphrased or just plain copied in
+these historical notes. If you have an interest in learning
+more about the 29ers, I highly recommend all of Mr.
+Balkoski’s books on the subject (see page 29) ~ Chad.
+
+THE FINAL TALLY
+
+Under Major General Charles H. Gerhardt from July 1943
+to the end of the war, the 29th Division suffered the secondhighest total of battle casualties of any American division in
+the European Theater — 20,620 men — behind only the 4th
+Infantry Division's 22,660 casualties.
+It was said that Gerhardt commanded three divisions: one in
+the field, one in the hospital, and one in the cemetery.
+In their 242 days of combat, the 29th Division had:
+● 3,887 men killed in action
+
+● 15,541 wounded in action (899 of whom died of their wounds)
+● 347 missing in action (315 of whom were returned to military
+control alive)
+● 845 taken prisoner of war (six of whom died in captivity)
+● 8,665 non-combat casualties.
+
+During this same time, the division accounted for 38,912 Germans soldiers taken as prisoners of war.
+Honors received by the division and its soldiers include:
+● 5 Medals of Honor
+
+● 44 Distinguished Service Crosses
+● 1 Distinguished Service Medal
+● 854 Silver Star Medals
+
+● 17 Legion of Merit Medals
+● 24 Soldier's Medals
+
+● 6,308 Bronze Star Medals
+● 176 Air Medals
+
+● 4 Distinguished Unit citations
+● 4 campaign streamers
+
+© 2024 GMT Games, LLC
+
+26
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+SCENARIO DESIGN
+by John A. Foley
+For more than 15 years now, I have been very closely associated
+with Chad and Kai Jensen, with various design, development
+and test contributions to support extending Chad’s two seminal
+simulation design series, Combat Commander and Fighting Formations. In that time, I have researched and designed more than
+50 scenarios using accurately located maps across both series.
+While Chad’s main focus was to design a complete, smoothly
+working engine, he did not relish the task of creating individual
+scenarios. Early in our friendship, he mentioned that he was
+very glad to look to me to pursue that part of the design work,
+especially as he thought I was very effective at it.
+Scenario design is a complex affair, fraught with unrealized
+hopes for insight, as well as fears of unbalanced disaster, or even
+worse, boredom, in the hands of the players. Kai and I had a
+recent discussion about our regained energy to push forward,
+not only to complete this volume started by Chad, but also to
+look ahead to the next one or two full volumes (the research for
+the next one has started). With that in mind, we both thought
+it might be enjoyable to share my thoughts around the nature of
+scenario design, especially as it applies to Chad’s design goals
+with his series, but also, to share the principles I have developed
+over time, given how many scenarios I have designed. I strive
+to avoid disaster and boredom, but most importantly, I strive
+to represent the formation’s journey in time, in space, in evolution, in this volume, the US 29th Infantry Division in 1944, in
+France, the Netherlands, and Germany.
+There are four major areas I focus on in scenario design, each
+one being a container of a set of ideas, with the ultimate goal
+of harmonizing these areas into a coherent narrative arc for the
+focus of the particular volume. If you will, this is how I create the
+story for the whole, by the story of the parts. The starting point,
+as always, is a lot of detailed reading in primary sources as well
+as major secondary sources. I am very particular about finding
+where a specific battle actually occurred. All the maps are to
+scale, with a satellite photo of the actual location. I augment my
+reading with study of geographical, geological, photographic,
+and hydrological resources, so that I try to understand the actual
+ground.
+The first major focus area I call “Timeline, Signature Events,
+and Situations,” which can be describe more simply as “what
+happened, where and when.” The most dramatic course of events
+for the US 29th ID was in Normandy and Brittany during
+the summer of 1944 followed by Germany in the autumn of
+1944. Given the scale and design focus of the system, actual
+beach landing scenarios would not make any sense; however, I
+found a dramatic non-landing contact situation (Scenario 1) that
+characterizes the sudden post-invasion window – “we landed,
+everything’s strangely quiet, now what?” feeling. This little scenario serves as a disquieting launch point into some months of
+difficult battle conditions in the bocage of Normandy. It struck
+
+me how many different faces of battle there are in that terrain
+– withstanding armor and artillery assault, conducting patrols,
+working from heights into valleys, rushing to secure waypoints
+of little significance, in some cases.
+In terms of signature events, there are some major highlights in
+the unit’s progress: post-landing experiences off the beach and
+inland (Scenarios 1 and 2); participating in taking of Saint-Lô,
+clearly a first major accomplishment (Scenarios 3 through 6
+highlight before and after); followed up by an arduous assault
+upon the fortress positions at Brest (Scenarios 7 and 8); then
+after short rest, transfer to Holland (Scenario 9), then to a role
+in securing the border city of Aachen (Scenario 10); followed by
+a nearly shattering campaign across the alien terrain of German
+beet fields surrounding small village clusters (Scenarios 11 and
+12). Given so many interesting vignettes, I constrained this
+volume to actions in 1944 (perhaps leaving me room for an
+add-on pack for some actions in 1945). I strove to provide the
+narrative in time and place, while also selecting different types
+of situations for the players.
+Part of that story-weaving has to do with the second major
+focus area, which I will call simply, “Unit Evolution,” which
+covers such topics as unit quality, morale, materiel, methods,
+and organization, such as I can discern this developing (whether
+improving or degrading) over time in the scenario vignettes
+I have selected. At D-Day, the division was well-equipped,
+well-prepared, and generally top-to-bottom a solid “line” level
+division. Within the first few weeks, the effect of casualties had
+a major impact on the unit. One method that a battalion commander has is to bolster each weakened company with a strong
+platoon. So, the order of battle in some of these scenarios reflects
+this spreading and bolstering. In a scenario, you have very little
+time to reorganize (should you want to), so you must find a way
+to maintain cohesion and fighting strength, especially if the
+best platoons are impacted early in the scenario play. In later
+scenarios, some morale recovery and strengthening appears,
+but there are always green replacements to handle. Lastly, given
+the triangular division framework in the US Army, I sought to
+ensure visibility of each of the three battalions, each of which
+faced a high and a low point during the campaign.
+One very interesting aspect of evolution was in armor doctrine.
+A close reading of sources suggests that different US units (both
+infantry and armor divisions) experienced a different timeline
+for how the commanders understood the effective use of armor
+in infantry assaults. For some four to five months, leadership
+in the 29th ID continued to use armor in a piecemeal fashion.
+For example, a single platoon from the attached reserve might
+be assigned to a battalion in a planned attack; however, its use
+was not coordinated – that is, neither armor nor infantry had
+an explicit plan on how to work with one another. The internal
+debates, colorfully described by Joseph Balkoski (a key resource
+for this volume), show the anguish generated by the topic. One
+development, the creation and use of the Culin hedgerow cutter,
+shows the practical nature of US GIs in the field. But coordinated
+company tactics took longer. The poor use of light scouting
+
+© 2024 GMT Games, LLC
+
+Fighting Formations: 29th Infantry Division — Playbook
+tanks is showcased in the stream crossing situation (Scenario
+9) followed up by a more robust use of more armor integrated
+with the infantry attack in Scenario 11.
+The third major focus area has to do with geography and seasons.
+The biggest swing faced by the division (after the trauma of a
+beach assault) was learning how to fight in bocage, only to find
+that none of the lessons applied to flat, wide-open countryside.
+I looked for different micro-settings as best I could, so one
+bocage setting might focus on gullies and another on ridges or
+ridgelines in the mix. Streams and brooks appear, but not rivers,
+for the selected scenarios (studying the drainage hydrology of the
+battle sites was fascinating since it amplified the third dimension of the battle sites). During 1944, perhaps the most severe
+weather condition faced by the unit was on the open fall and
+winter fields. The visibility was only good in the sense that they
+could see everywhere (and nowhere – the defending Germans
+were expert at using very modest indentations to great defensive
+advantage). I chose not to place rainy, windy, wintry effects upon
+the players since the wide, open fields with the higher movement
+cost would be more than enough of an effect.
+The last major focus area has to do with “Telling the Story.”
+I hope that players play all the scenarios in order so that they
+will experience in a dramatic narrative form the journey of the
+29th Infantry Division. This narrative arc has two levels. The
+upper level, so to speak, treats of this journey as an integrated
+whole, combining the various elements I’ve already described.
+The lower level, so to speak, gets into how and why I zero in
+on particular moments, selecting those moments as “scenarios”
+which contain a story in the moment and contribute to the
+overarching narrative.
+As I study the unit and battle histories, I draw upon a library
+of dramatic archetypes for situations of human conflict. These
+archetypes are drawn from literature. As many if not most of
+you are devoted readers, you will know that literature provides
+countless models for us. To use a very simple example, Scenario
+2 presents one of the hardest-fought defensive positions along the
+broad top of an exposed hill. One thinks “King of the Hill” as
+a possible simple narrative model for the scenario. Continuing
+my study, I found a very striking situation that was practically
+the inverse, shown in Scenario 6, where the unit was ordered to
+take a location that turns out was at the bottom of a depression.
+In terms of the significance, Scenario 2 was a far more important battle situation; however, the players have a comparison to
+exercise themselves (take the basin, and hold it while possibly
+ringed by defensive fires from above).
+Another example is found with Scenario 9, which represents
+an odd, unlikely situation. The US light tanks are tasked with
+rushing across a small stream and holding out long enough for
+engineers to establish bridgeheads. It has a lunging movement
+forward, followed by the strong defensive response to dislodge
+the attackers. The narrative model is not very much like the
+game of Capture the Flag, but the lunging and darting is what
+
+27
+
+I had in mind with the image, which is very characteristic of
+the game play by kids in a field.
+One of the influential assists that scenario designers use is the
+invention of special scenario rules. These are perhaps the “secret
+sauce,” the unique flavoring of the typical story. I take a particular
+pride in trying to use as few of these as I possibly can, meaning
+that the order of battle, the situation and the terrain are doing
+most of the work of the storytelling (and tactical challenge for
+the players). Chad thought the same way on this topic, and we
+were typically ruthless in cutting as much as we could. You
+can see he proclaimed “Game – Set – Match” in this private
+contest with Scenario 0. A standard special rule with Fighting
+Formations is Special Rule A, the enumeration of the Sighting
+markers. While the selection of these markers is part of the
+“secret sauce,” it’s commonplace, so I try my best to have as few
+additional ones as I possibly can. I managed to define zero or one
+additional special rules with six of the standard 12 scenarios in
+the manifest (Scenario 0 and Scenario 13 are special exceptions).
+You might have noticed that I have not yet mentioned the other
+scenario design levers, such as the time track, pre-allocated
+assets and order cubes, victory conditions and other starting state
+settings. I try to avoid looking at these until late in the design
+process. I might think of a few pre-allocated assets which ensure
+the particular flavor of a scenario, but by design choice, I don’t
+look for these items to provide much of the story. Regarding
+victory conditions, I like the standard monetization that Chad
+introduced early on between objectives gained (and lost) and
+materiel destroyed. In this volume, you’ll find that the US goal
+is typically to gain ground, and the German goal is typically
+to destroy materiel, which fits the overarching narrative. You’ll
+see, however, that these levers are not overwrought, because I
+really want the units and terrain to be the primary tools in the
+hands of the players.
+In this manner, each of the scenarios has a story (whether some
+kind of classic archetype or unusual situation not yet explored
+in other scenarios) as a proxy for player solution challenges.
+The scenarios taken one by one (lower-level view) should satisfy
+being unique individual tests, with just the right touch of “secret
+sauce.” All of them taken together (upper-level view) should
+satisfy telling the journey, the saga, of the unit.
+There are some interesting exceptions. The classic moment in
+Scenario 12 was just too important for human interest not to
+include. It’s possible or even likely that the famous side shot won’t
+happen. Nevertheless, the US player has a number of different
+tools to use in a desperate defense. The fortress busting in Scenarios 7 and 8 gave Chad and me a chance to play with unusual
+special rules and material, and we were not backing away from
+that. Lastly, I’ll note that Scenario 13 (per its Situation Report)
+was a playful invention generated by Chad and me together, but
+just separated by many years in time. It represents our ongoing
+dialogue together.
+
+© 2024 GMT Games, LLC
+
+28
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+In closing, I suspect scenario designers will recognize their own
+journey in what I have written, and may have other factors I
+don’t mention here. I think the one thing I wanted to emphasize,
+after all these years of working with Chad and Kai, is that I rely
+foremost upon reading, especially literature and poetry, across
+all times and cultures. The human story is the most meaningful
+one after all.
+
+CREDITS
+Game Design — Chad Jensen
+Scenario Design — John A. Foley
+Game Development — Kai Jensen
+& Scott Mansfield
+Box Art & Packaging Design —
+Justin Martinez
+Cards, Maps, Rules & Player Aids
+— Chad Jensen and Kai Jensen
+
+Counters — Chad Jensen, Charles
+Kibler, Lee Brimmicombe-Wood,
+and Kai Jensen
+Proofreading — Ted Lyng, Evan
+Yoak, Marco Poutre, Scott
+Heenan, Michael Neubauer,
+Brent Pollock, and JeffreyPaul
+Jones
+Play Testers Above & Beyond
+— Scott Mansfield, Bruce
+Mansfield, Bryan VanNortwick,
+Jim Lauffenburger, Greg Geyer,
+
+© 2024 GMT Games, LLC
+
+Brice Feal, Voss Graham, John
+Sy, Kermit the Squid, Noel
+Kinnear, Greg Ludewig, John
+Reid, Richard Dorset, Tyler
+Folkmann, Francois Trudel,
+Dick Vohlers, Don Holt, Todd
+Reed, and Pete W.
+Production Coordinator — Kai
+Jensen
+Producers — Gene Billingsley,
+Tony Curtis, Andy Lewis, Rodger
+MacGowan and Mark Simonitch
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+29
+
+SOURCES & SUGGESTED READING
+Bidwell, Shelford. Artillery Tactics
+1939-45. Surrey, UK, Almark Publishing,
+1976.
+Balkoski, Joseph. Beyond the
+Beachhead. Mechanicsburg, PA,
+Stackpole Books, 1989.
+Balkoski, Joseph. From Beachhead
+to Brittany. Mechanicsburg, PA,
+Stackpole Books, 2008.
+Balkoski, Joseph. From Brittany
+to the Reich. Mechanicsburg, PA,
+Stackpole Books, 2012.
+Balkoski, Joseph. Our Tortured Souls.
+Mechanicsburg, PA, Stackpole Books,
+2013.
+Binkoski, Joseph & Plaut, Arthur.
+The 115th Infantry Regiment in
+World War II. Washington, Infantry
+Journal Press, 1948.
+Bishop, Chris. The Encyclopedia of
+Weapons of World War II. New York,
+Metro Books, 1998.
+Bradford, George. WWII AFV Plans
+– American Armored Fighting
+Vehicles. Mechanicsburg, PA
+Stackpole Books, 2007.
+Bradford, George. WWII AFV
+Plans – German Late War Armored
+Fighting Vehicles. Mechanicsburg,
+PA Stackpole Books, 2007.
+Buell, Hal (ed.). World War II
+Album – The Complete Chronicle
+of the World’s Greatest Conflict.
+New York, Black Dog & Leventhal
+Publishers, Inc, 2002.
+
+Bull, Stephen & Rottman, Gordon
+L. Infantry Tactics of the Second
+World War. Oxford, UK, Osprey
+Publishing, 2008.
+Dear, I.C.B. (ed.). The Oxford Guide to
+World War II. Oxford University
+Press, 1995.
+Ewing, Joseph. Twenty-Nine, Let's
+Go: A History of the 29th
+Infantry Division in World War II.
+Washington, Infantry Journal Press,
+1948.
+Forty, George. World War Two Tanks.
+London, Osprey, 1995.
+Foss, Christopher F. (ed.). The
+Encyclopedia of Tanks and
+Armored Fighting Vehicles. San
+Diego, Thunder Bay Press, 2002.
+Halberstadt, Hans. The World’s
+Great Artillery. Barnes & Noble
+Books, 2002.
+Hall, Tony (ed.). D-Day: Operation
+Overlord. London, Salamander
+Books, 1993.
+Haskew, Michael E. Order of Battle:
+Western Allied Forces of WWII.
+London, Amber Books, 2009.
+Hastings, Max. overlord: D-Day and
+the Battle for Normandy. New York,
+Vintage Books, 1984.
+Keegan, John. Atlas of the Second
+World War. Ann Arbor, MI, Borders
+Press, 2003.
+
+I would be remiss if I failed to include a note here to
+supporters of Chad's work. Thank you for your patience as
+I found my way back to being able to carry on with Chad's
+projects. It was a long wait and I hope you find it was
+worth it.
+And for Chad... Here's another one out in the wild, my
+love. None of this was possible but for you and it was nearly
+impossible without you.
+
+© 2024 GMT Games, LLC
+
+Keegan, John. Six Armies in
+Normandy. Middlesex, England,
+Penguin Books, 1982.
+Leckie, Robert. Delivered From Evil
+– The Saga of World War II. New
+York, Harper & Row, 1987.
+LÜdeke, Alexander. Weapons of
+World War II. Bath, UK, Parragon,
+2007.
+Messenger, Charles. The D-Day Atlas.
+Thames & Hudson, 2004.
+Miller, David. The Great Book of
+Tanks. London, Salamander Books,
+2002.
+Mollow, Andrew. The Armed Forces
+of WWII. New York, Crown
+Publishers, 1981.
+Pettibone, Charles D. The
+Organization and Order of Battle
+of Militaries in World War II, vol
+III - The United States. Trafford
+Publishing, 2006.
+Rottman, Gordon L. World War II
+Combat Reconnaissance Tactics.
+Oxford, UK, Osprey Publishing, 2007.
+Rottman, Gordon L. World War II
+Infantry Assault Tactics. Oxford,
+UK, Osprey Publishing, 2008.
+Suermont, Jan. Infantry Weapons
+of World War II. Iola, WI, Krause
+Publications, 2004.
+
+30
+
+Fighting Formations: 29th Infantry Division — Playbook
+
+INDEX
+Note: This index covers rules entries in this booklet as well as those in the Series Rulebook and Scenarios booklet that came with this
+game. Many of the following index headings are also located in the glossary found on page 3 of the Series Rulebook.
+"29, Let's Go!" .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.1
+
+resetting .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.12d
+
+Fire Order .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34
+
+Abandoning Guns & Vehicles .  .  .  .  .  .  .  .  . 25
+
+Command Radius .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4.31
+
+Activate .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.1
+
+Communication Trench .  .  .  .  .  .  .  .  .  .  . 42.3
+
+Advance Order  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 31
+
+Counterbattery Fire .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.4
+
+entering and exiting melee .  .  .  .  .  .  .  .  .  . 31.2
+exiting the map  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.2
+
+Cover .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.3
+
+and hindrances .  .  .  .  .  .  .  .  .  .  . 34.141; 34.231
+and Return Fire .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.3
+attack dice .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.13; 34.22
+attack roll .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.142; 34.232
+defense roll .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.15
+direct fire attack .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.1
+hit results .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.16; 34.24
+melee fire attack .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.2
+
+AP Firepower  .  .  .  .  .  .  .  .  .  .  .  .  . 3.21; 34.15
+APCR Munitions  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44.1
+Armor  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.25
+Assault Order  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 32
+and Opportunity Fire .  .  .  .  .  .  .  .  .  .  .  .  .  . 35.6
+entering and exiting melee .  .  .  .  .  .  .  .  .  . 32.2
+exiting the map  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.2
+
+Asset Order .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 33
+
+Craters .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.4
+Crest Line .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.511
+Defense .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.25
+
+step-by-step procedure  .  .  .  .  .  .  . player aid card
+
+Firepower (FP) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.21
+
+Demolitions  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.5
+
+and elevation .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.56
+
+Deploy .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.21
+
+Fortifications .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 7; 43
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.51
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  .  . 60.5
+
+Depression  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Elevation
+
+Game End .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.3
+
+Dice Rolls
+
+Guns .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Units
+
+accuracy .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.2
+and terrain .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.4
+impact .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.5
+smoke barrage  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.23
+spotting .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.1
+targeting .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.3
+
+barrage accuracy .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.2
+barrage impact .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.5
+cancellation of .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9.1
+direct fire attack .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.142
+fire defense .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.15
+melee .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.232
+rally .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 36
+reseed Order Matrix .  .  .  .  .  .  .  .  .  .  .  .  . 21.12f
+sudden death .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.22
+
+step-by-step procedure  .  .  .  .  .  .  . player aid card
+
+Elevation .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.5
+
+Bazooka .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.2
+
+Engineer .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10; 42.81; 45.5
+
+and direct fire attacks .  .  .  .  .  .  .  .  .  .  .  . 34.141
+and elevation .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.54
+and melee fire attacks .  .  .  .  .  .  .  .  .  .  .  . 34.231
+
+Blind Hexes .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.53
+
+Entrenchments .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.2
+
+In Column  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.10
+
+Bocage .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.1
+
+Events .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 50
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  .  . 60.5
+
+Bog Check .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.11; 42.41
+
+Exiting The Map .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.2
+
+Infantry .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Units
+
+Breaching  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 41.13
+
+Facing .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Fire Arc
+
+Initiative .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.21; 20; 30
+
+Assets .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10; 45
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.38
+
+Barrage .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26
+
+bocage .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.12
+tank obstacle  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.81
+
+Building  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.9
+Bunker  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.1
+Cards
+
+Fate Card .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+and assets .  .  .  .  . 45.5; 45.8-9; 45.11-13; 45.16
+and re-rolling .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9.1
+and special actions .  .  .  .  .  .  .  .  .  .  . 44.2; 44.4
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.39
+tied game .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9.2
+
+Asset .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10; 45
+Fate  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+
+Field  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.5
+
+Combined Arms Movement .  .  .  .  .  .  .  . 35.3
+
+Fighter .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.6
+
+Command & Control .  .  .  .  .  .  .  .  . 1.6; 45.3
+
+Fighter Bomber .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.7
+
+Command Markers .  .  .  .  .  .  .  .  .  .  .  .  . 4; 45.3
+
+Fire Arc
+
+and their Command Radius .  .  .  .  .  .  .  .  . 4.31
+available .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4.1
+during scenario setup .  .  .  .  .  .  .  .  . 60.36; 60.5
+effect on units  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4.32
+elimination of  .  .  .  .  .  .  .  .  .  .  .  .  . 4.34; 21.12c
+movement of  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4.33
+placement of  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4.2
+
+and advancing  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 31.1
+and direct fire attacks .  .  .  .  .  . 34.121; 34.13
+and movement .  .  .  .  .  .  .  .  .  .  .  . 35.22; 35.23
+for fortifications .  .  .  .  .  .  .  .  .  .  .  . 43.13; 43.4
+for units .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.4
+when deploying  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.21
+when mustering .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.22
+© 2024 GMT Games, LLC
+
+HE Firepower .  .  .  .  .  .  .  .  .  .  .  .  . 3.21; 34.15
+HEAT Munitions  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44.3
+Heavy Battery .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.8
+Hidden Forces .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.5
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.52
+
+Hill  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Elevation
+Hindrances .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23.3
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.33
+
+Initiative Track .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.2
+Inside Crater Marker  .  .  .  .  .  .  .  .  .  .  .  . 42.42
+Leg Movement  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Speed
+Light Battery .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.9
+Light Machine Guns .  .  .  .  .  .  .  .  .  .  .  .  .  . 44.4
+Light Mortars .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.10
+Line of Sight (LOS)  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23
+and elevation .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.51
+and hindrances .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23.3
+and obstacles  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23.2
+
+Loose Fire Arc .  .  .  .  .  .  .  .  .  .  .  .  .  . see Fire Arc
+Maps .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 2; 60.21
+Markers
+Air Support  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.4
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.37
+
+Fighting Formations: 29th Infantry Division — Playbook
+Attack Total .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.23
+Bunker .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.1
+Column .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.10
+
+31
+
+blind hexes .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.53
+
+Special Actions .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44
+
+Open Ground .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.6
+
+Speed .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.24
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  .  . 60.5
+
+Opportunity Fire  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 35.6
+
+Spent .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.33; 35.63
+
+Command .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4
+
+Orders .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30
+
+Spotting Round (SR) .  .  .  .  .  .  .  .  .  .  .  .  . 26.1
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  .  . 60.5
+
+Command Radius  .  .  .  .  .  .  .  .  .  .  .  .  . 1.6; 4.31
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.36
+
+Control  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.3
+Entrenchments .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.2
+False Sighting .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.4a
+Hidden .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.51
+
+on assets .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45
+
+Order Cubes .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.11; 30
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.35
+reseeding at end of turn .  .  .  .  .  .  .  .  .  . 21.12f
+
+Panzerfaust .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.13
+
+US - Piper Cubs .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 41.22
+
+Squad  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Units
+SR
+
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Spotting Round
+
+Stacking Limits .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.32
+
+Pillbox .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.4
+
+In Column .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.102
+inside fortifications .  .  .  .  . 43.11; 43.21; 43.4
+
+Hiding .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.52
+
+Piper Cubs  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 41.22
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.52
+
+Stream .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 42.7
+
+Platoon .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Units
+
+Strict Fire Arc .  .  .  .  .  .  .  .  .  .  .  .  .  . see Fire Arc
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.23
+
+Raketenpanzerbüchse .  .  .  .  .  .  .  .  .  .  .  . 45.14
+
+Inside Crater  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 41.12
+Mines .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.3
+Pillbox .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.4
+Reinforcement .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.32
+
+Sudden Death .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.2
+
+Rally Order .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 36
+
+Super Heavy Battery .  .  .  .  .  .  .  .  .  .  .  .  . 45.16
+
+Range  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.22
+
+Support Order  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 38
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.52
+
+Hit .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 5
+
+when firing .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.12
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.53
+
+Rate of Fire (ROF)  .  . 3.23; 34.33 & 35.63
+
+Roadblock  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.5
+Sighting .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+Smoke  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+Sniper .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.33; 21.12c; 37
+
+Reactions .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20.2
+
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.32
+
+Spent .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.33 & 35.63
+Spotting Round .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26.1
+Sudden Death  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.31; 21.2
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.31
+
+Turn .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.31; 21.1
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.31
+
+VP  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1.22
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.34
+
+abandoning a gun or vehicle .  .  .  .  .  .  .  .  .  .  . 25
+deploying a platoon .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.21
+LOS check .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23.1
+mustering squads .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.22
+on asset cards .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10b; 45
+Opportunity Fire .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 35.6
+placing Command .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4.2
+re-rolling dice .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9.1
+Return Fire .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.3
+revealing a Sighting marker  .  .  .  .  .  .  .  .  .  . 6.3
+special actions  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44
+
+Wire .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.6
+
+Reinforcements .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.12e
+
+Medium Battery .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.11
+
+Return Fire .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.3
+
+Melee .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34.2
+
+Road .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.8
+
+Tank Obstacle .  .  .  .  .  .  . 42.8; Terrain Chart
+Terrain .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24; 42
+cover  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.3
+elevation .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.5
+Features .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.1
+Line of Sight .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.4
+Move Costs  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.2
+Types .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.1
+
+Track Display .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1
+during scenario setup .  .  .  .  .  .  .  .  .  .  .  .  . 60.22
+
+Track Movement .  .  .  .  .  .  .  .  .  .  .  .  .  . see Speed
+Turn .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20
+Turn End .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.12
+step-by-step procedure  .  .  .  .  .  .  . player aid card
+
+Unactivate .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.3
+
+step-by-step procedure  .  .  .  .  .  .  . player aid card
+
+vehicles In Column  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.10
+
+Unhook .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44.6
+
+Mines  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.3
+
+Roadblock .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.5
+
+Units .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3
+
+Morale .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.25; 6.2
+
+ROF .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Rate of Fire
+
+Mortar Battery .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.12
+
+Rough .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.7
+
+Move Order .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 35
+
+Scenario Setup  .  .  .  .  .  .  .  .  .  . Scenario Book
+
+as a stack  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 35
+combined arms movement .  .  .  .  .  .  .  .  .  . 35.3
+costs .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 35.1; Terrain Chart
+entering and exiting melee .  .  .  .  .  .  .  .  .  . 35.4
+exiting the map  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.2
+and Opportunity Fire .  .  .  .  .  .  .  .  .  .  .  .  .  . 35.6
+and Roadblocks .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.5
+and Wire  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.6
+uphill MP penalty  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.55
+
+Sighting Markers  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+contents of .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.4
+revealing .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.3
+vulnerability to attack .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6.2
+
+Smoke (marker) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+
+during scenario setup .  .  .  .  .  .  .  .  .  . 60.1; 60.5
+elimination .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.31
+fresh .  .  .  .  .  .  .  .  .  .  . 5.1; 6.52; 44; 45.2; 45.5;
+. . . . . . . . . . . 45.10; 45.13; 45.14; 45.15
+size [platoon & squad] .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.3
+stacking limits  . 24.102; 43.11; 43.21; 43.4
+stats .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3.2
+types [infantry, gun & vehicle] .  .  .  .  .  .  .  . 3.1
+
+Vehicles .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . see Units
+
+and LOS  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23.33
+depletion of .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.12b; 45.15
+placement of  .  .  .  .  .  .  .  .  . 26.23; 41.21; 44.5
+removal of  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.12b
+
+Victory Points (VP) .  .  .  .  .  .  .  .  .  .  . 22; 60.34
+
+NA during scenario setup .  .  .  .  .  .  .  .  .  . 60.51
+
+Smoke Grenades .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 45.15
+
+Wheel Movement  .  .  .  .  .  .  .  .  .  .  .  .  . see Speed
+
+Objectives .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.3
+
+Smoke Munitions .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 44.5
+
+White Phosphorus  .  .  .  .  .  .  .  .  .  .  .  .  .  . 41.21
+
+Obstacles .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23.2
+
+Sniper Activity  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 21.12c
+
+Wire .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 43.6
+
+and elevation .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24.52
+
+Sniper Order .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 37
+
+Woods .  .  .  .  .  .  .  .  .  .  .  .  . 42.9; Terrain Chart
+
+Muster .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 30.22
+
+© 2024 GMT Games, LLC
+
+via elimination .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.1
+via exiting .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.2
+via objectives  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22.3
+
+SUMMARY OF ORDERS
+ALL [30]
+
+Costs 2 Initiative to activate any unit that is Out of Command; 1 if under Tactical Command; 0 if under Mission Command [30.1].
+Flip activated units to their reverse (white stripe) side. Flip them back (“unactivate” them) after each has performed its activities.
+A turn ends at the conclusion of any order in which no cubes remain on the Order Matrix [21.12].
+
+ADVANCE [31]
+
+Infantry are the only unit type that may enter/exit melee during an Advance order.
+
+Activated units may move a maximum of 1 hex. Guns/vehicles can pivot once (before, after or instead of advancing). MPs are ignored.
+Friendly Command may accompany advancing units. Units with a hit marker attached containing a circled M can’t advance or pivot.
+
+ASSAULT [32] – Op Fire is allowed (see bottom of page)
+
+Vehicles are the only unit type that may enter/exit melee during an Assault order.
+
+Activated units have their printed Speed halved. Activated units spend MPs as if for a Move order. Each activated unit may fire
+once by spending 1 MP, suffering –1D (unless in melee). Friendly Command may accompany assaulting units.
+
+ASSET [33]
+
+Play up to one Asset order from your hand.
+
+FIRE [34]
+
+Units with a hit marker attached containing a circled F can’t fire. Units with a hit marker attached containing a circled M can’t pivot.
+
+DIRECT: Activated units may each make one f ire attack outside their own hex. See the Player Aid for detailed
+procedure.
+
+MELEE: Activated units may each make one f ire attack at a unit in their own hex. See the Melee Tables for
+detailed procedure.
+
+RETURN FIRE [34.3]
+
+Inactive player only: Up to one unspent unit may Return Fire at an activated unit that just completed its Fire order. Lose 2 Initiative to Return Fire with a unit that is Out of Command; lose 1 Initiative to Return Fire with a unit under Tactical Command;
+units under Mission Command Return Fire for free. If either attack die is less than or equal to the Return Firing unit’s ROF,
+place a Spent marker on it. Remove all Spent markers at the end of the order.
+
+MOVE [35] – Op Fire is allowed (see bottom of page)
+
+Guns are the only unit type that may enter/exit melee during a Move order.
+
+Activated units move from hex to hex, expending MPs as they go. Friendly Command may accompany moving units. Units with
+a hit marker attached containing a circled M can’t expend MPs.
+
+RALLY [36]
+
+Attempt to remove hit markers from activated units. Rolls greater than or equal to a hit marker’s rally number are successful. A
+failed attempt with a red-colored rally number eliminates the unit, otherwise a fail has no effect.
+Start with 2d10: –2D if rallying unit is in melee; +1D if stacked with a friendly Command; +1D if rallying unit has Cover of 1 or
+more.
+
+SNIPER [37]
+
+Flip the Sniper marker so that your side is face up. Then perform any one order that lies below your side’s Sniper order.
+
+SUPPORT [38]
+
+Draw X asset cards (as indicated on the Order Matrix).
+
+OPPORTUNITY (OP) FIRE [35.6]
+
+Inactive player only: Any number of unspent units may Op Fire—one at a time—at an activated unit(s) that just expended any
+number of MPs during a Move or Assault order. Lose 2 Initiative to Op Fire with a unit that is Out of Command; lose 1 Initiative to Op Fire with a unit under Tactical Command; units under Mission Command Op Fire for free. Op Fire using AP incurs
+a -1D penalty. If either attack die is less than or equal to the Op Firing unit’s ROF, place a Spent marker on it. Remove all Spent
+markers at the end of the order.
+© 2024 GMT Games, LLC
+
+

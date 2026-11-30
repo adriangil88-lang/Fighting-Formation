@@ -1,0 +1,278 @@
+{
+ "id": 6,
+ "title": "Zero Hill",
+ "location": "La Lande-Vaumont, south of Vire, France",
+ "date": "10 August 1944",
+ "map": 6,
+ "turn": 9,
+ "suddenDeath": 13,
+ "sniper": "US",
+ "initiative": {
+  "side": "GE",
+  "pos": 10
+ },
+ "vpMarker": {
+  "side": "0",
+  "pos": 0
+ },
+ "orderCubes": [
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R",
+  "R"
+ ],
+ "commandRadius": {
+  "US": 3,
+  "GE": 3
+ },
+ "airSupport": "US",
+ "assets": {
+  "US": {
+   "cards": [
+    27,
+    28,
+    34
+   ],
+   "random": 1
+  },
+  "GE": {
+   "cards": [
+    43,
+    48,
+    53
+   ],
+   "random": 3
+  }
+ },
+ "fate": "GE",
+ "setupOrder": [
+  "US",
+  "GE"
+ ],
+ "victory": {
+  "text": "The German player gains 6 VPs for each of the four objectives under their control (and loses 6 VPs if an objective reverts to US control). The US player gains victory points for elimination of German units: 3 VPs per vehicle; 2 VPs per gun; 1 VP per infantry.",
+  "rules": {
+   "type": "vpScore",
+   "GE": {
+    "perObjectiveControlled": 6,
+    "loseIfRevertsToUS": 6
+   },
+   "US": {
+    "perEliminated": {
+     "vehicle": 3,
+     "gun": 2,
+     "infantry": 1
+    }
+   }
+  },
+  "elimVP": {
+   "GE_SdKfz_124_Wespe_PL": 3,
+   "GE_15cm_IG33_PL": 2,
+   "GE_Veteran_PL": 1,
+   "GE_Rifle_PL": 1,
+   "GE_VG_PL": 1,
+   "GE_MG34_PL": 1,
+   "GE_MG42_PL": 1
+  },
+  "exitVP": null,
+  "objectives": [
+   "G3",
+   "I7",
+   "M7",
+   "E9"
+  ]
+ },
+ "forces": [
+  {
+   "side": "US",
+   "group": "Objectives (Control markers US side face-up)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [],
+   "markers": [
+    {
+     "type": "Control (US side)",
+     "count": 4
+    }
+   ],
+   "setup": {
+    "type": "text",
+    "zone": null,
+    "text": "Place a Control marker US side face-up into each of the four objective hexes."
+   }
+  },
+  {
+   "side": "US",
+   "group": "US Forces (Cos. A - C / I Bn. / 115th Rgt.; Attached Heavy Weapons)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "US_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1919_MG_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1917_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_.50cal_MG_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "US_M1_57mm_AT_Gun_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 3
+    },
+    {
+     "type": "Entrenchments",
+     "count": 8
+    },
+    {
+     "type": "Sighting",
+     "count": 14
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "notMapEdge"
+    },
+    "text": "Any hexes not along a map edge."
+   }
+  },
+  {
+   "side": "GE",
+   "group": "German Forces (Bn. Elements of 60th Pz. Gren. Rgt.; Supporting Elements of 146th Pz. Art. Rgt. / 116th Pz. Div.)",
+   "start": true,
+   "arrivalTurn": null,
+   "units": [
+    {
+     "key": "GE_Veteran_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_Rifle_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_VG_PL",
+     "count": 3,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG34_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_MG42_PL",
+     "count": 2,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_SdKfz_124_Wespe_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    },
+    {
+     "key": "GE_15cm_IG33_PL",
+     "count": 1,
+     "hex": null,
+     "facing": null
+    }
+   ],
+   "markers": [
+    {
+     "type": "Command",
+     "count": 4
+    }
+   ],
+   "setup": {
+    "type": "zone",
+    "zone": {
+     "type": "threeGroupsMapEdges",
+     "edges": [
+      "W",
+      "S",
+      "E"
+     ],
+     "minUnitsPerGroup": 1
+    },
+    "text": "Divide all German units into three groups of at least one unit each. One group sets up in any hexes along the west map edge, the second group in any south edge hexes, and the third group in any east edge hexes."
+   }
+  }
+ ],
+ "zones": [
+  {
+   "type": "notMapEdge",
+   "text": "any hexes not along a map edge"
+  },
+  {
+   "type": "mapEdge",
+   "edge": "W"
+  },
+  {
+   "type": "mapEdge",
+   "edge": "S"
+  },
+  {
+   "type": "mapEdge",
+   "edge": "E"
+  }
+ ],
+ "specialRules": [
+  {
+   "letter": "A",
+   "title": "Sighting Markers",
+   "text": "4 Wire, 6 Hidden Unit and 4 False Sighting.",
+   "machine": {
+    "sightings": {
+     "Wire": 4,
+     "Hidden": 6,
+     "False": 4
+    }
+   }
+  }
+ ],
+ "notes": "Objective hexes not stated in PDF text; from scenarios_raw.json US Control markers: G3, I7, M7, E9 (verify). Sighting markers (14 = 4+6+4) are in the US forces box. The 4 German Mission Command markers and the 3 US ones sit in the first row of each box. German Command Radius 3 and 4 Command markers as printed. The German Rifle/VG/Veteran units show 'L' on the counter; kept as base keys. Sniper marker: US (differs from S4/S5). [Tamanos squad/PL corregidos segun PDF (Playbook-review).]"
+}
