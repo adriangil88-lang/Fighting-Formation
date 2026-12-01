@@ -2,6 +2,16 @@
 
 Versión digital jugable de *Fighting Formations: 29th ID* (GMT Games), con las reglas del libro y las FAQ, partida contra una IA con autoaprendizaje, tutoriales y los PDF originales consultables dentro del juego.
 
+## ▶️ Jugar ahora (iPhone, iPad u ordenador)
+
+**<https://adriangil88-lang.github.io/Fighting-Formation/jugar/>**
+
+Ábrelo con Safari/Chrome **una vez con internet**: el navegador guarda todo el juego. Después:
+- **iPhone / iPad:** botón Compartir → **Añadir a pantalla de inicio**. Se abre como una app y **funciona sin conexión**.
+- **Ordenador:** icono «Instalar» de la barra de direcciones (Chrome/Edge).
+
+Los PDF (reglamento, playbook, escenarios y hoja de ayuda) se guardan en el dispositivo la primera vez que los abres desde 📖 Reglas.
+
 ## ✅ Jugar sin conexión (todo descargado en tu escritorio)
 
 El juego **ya incluye todo lo necesario** (motor, mapas, fichas, cartas, IA, reglamento, playbook, escenarios y hoja de ayuda). Una vez descargado **no necesita internet**.
