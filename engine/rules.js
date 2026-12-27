@@ -167,7 +167,7 @@ function genPlacement(S, side) {
     const k = u.force + u.key; if (seen.has(k)) continue; seen.add(k);
     for (const h of deployZone(S, u)) out.push({ type: 'deploy', unit: u.id, hex: h, facing: C.isLong(u) ? null : null });
   }
-  const pendM = C.markerList(S).filter((m) => m.side === side && m.loc === 'pending');
+  const pendM = C.markerList(S).filter((m) => m.side === side && m.loc === 'pending' && m.type !== 'command'); // 21.12d: loc 'pending' de un Command es la caja Pending (no se coloca en el mapa hasta el siguiente Regroup)
   // 60.51: durante el despliegue cada jugador puede desplegar [30.21] pelotones asignados hasta el nº de sus Command Available (sin contar los de refuerzo)
   { const cap = C.commandMarkers(S, side, 'available').length, used = (S.setupDeployed && S.setupDeployed[side]) || 0;
     if (used < cap) for (const u of C.unitList(S).filter((x) => x.side === side && x.loc === 'map' && x.hex && !x.hidden && C.isPlatoon(x) && !!C.UNITS[C.squadKeyOf(x.key)])) out.push({ type: 'setupDeploy', unit: u.id }); }
@@ -696,7 +696,7 @@ const H$ = (type, fn) => { HANDLERS[type] = fn; };
 // ---------------------------------------------------------------- despliegue
 function finishPlacementIfDone(S, rng, log) {
   const P = S.placement; const side = P.side;
-  const left = C.unitList(S).some((u) => u.side === side && u.loc === 'pending') || C.markerList(S).some((m) => m.side === side && m.loc === 'pending');
+  const left = C.unitList(S).some((u) => u.side === side && u.loc === 'pending') || C.markerList(S).some((m) => m.side === side && m.loc === 'pending' && m.type !== 'command');
   if (left) return;
   P.i++;
   if (P.i < P.order.length) { P.side = P.order[P.i]; return; }
@@ -737,7 +737,7 @@ H$('placeBreach', (S, a, rng, log) => {
   finishPlacementIfDone(S, rng, log);
 });
 H$('skipPlacement', (S, a, rng, log, side) => {
-  for (const m of C.markerList(S)) if (m.side === side && m.loc === 'pending') delete S.markers[m.id];
+  for (const m of C.markerList(S)) if (m.side === side && m.loc === 'pending' && m.type !== 'command') delete S.markers[m.id];
   for (const u of C.unitList(S)) if (u.side === side && u.loc === 'pending') { u.loc = 'future'; u.hex = null; }
   log.push({ e: 'skipPlacement', side }); finishPlacementIfDone(S, rng, log);
 });
@@ -1303,7 +1303,7 @@ function apply(S0, action, rng, opts = {}) {
       log.push({ e: 'fateReroll', side: holder, of: ofK });
       runAction(S, L0.action, L0.side, rec.r, log);
       S.fate = other(holder); log.push({ e: 'fate', to: S.fate, why: 're-roll' });
-      if (S.phase === 'over' && S.result && /tie: Fate/.test(S.result.reason || '')) S.result.winner = S.fate; // 9.1+21.3: la carta pasa ANTES de la repetición: quien desempata es quien la tiene al acabar la partida
+      if (S.phase === 'over' && S.result && /tie: Fate/.test(S.result.reason || '')) { S.result.winner = S.fate; for (const ev of log) if (ev.e === 'gameOver') ev.winner = S.fate; } // 9.1+21.3: la carta pasa ANTES de la repetición: quien desempata es quien la tiene al acabar la partida
       lr = rec.groups.length ? { pre: L0.pre, action: L0.action, side: L0.side, draws: rec.draws.slice(), cut: rec.groups[rec.groups.length - 1].start, kind: L0.kind, groups: rec.groups.filter((g) => g.end > g.start).map((g) => ({ start: g.start, end: g.end, e: g.e })) } : null;
       S.stats.actions = S0.stats.actions;
     } else {

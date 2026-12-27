@@ -62,5 +62,29 @@
   "motivo": "Qué reacciones existen y cómo se acumulan depende de cada carta (Playbook 45, bloque P3).",
   "que_se_comprueba_en_su_lugar": "R1:10-e-WEAK: se registra evidencia de que, tras jugar una reacción, la ventana sigue abierta (se pueden encadenar reacciones); la acumulación numérica concreta se audita en P3.",
   "fuente": "rulebook 10b"
+ },
+ {
+  "id": "21.3-j",
+  "bloque": "R2",
+  "regla": "Condiciones de victoria exactas de los escenarios 8 (infantería US fresca en uno de los diez hexes Fort sin unidad alemana) y 12 (unidad US fresca en un hex de edificio con carretera mejorada)",
+  "motivo": "La posición de los diez hexes Fort (s8) y qué carreteras son 'improved road' (s12, carretera gris del mapa) sólo están en las imágenes de mapa/Playbook; scenarios.txt no las enumera y data/terrain no distingue el tipo de carretera (data/TERRAIN_QA.md, mapa 12). El motor usa una lista fija (FORT) y una aproximación (carretera cualquiera) para s12.",
+  "que_se_comprueba_en_su_lugar": "R2:21.3-j-WEAK: si al acabar por Sudden Death gana el US en s8, existe una unidad de infantería US fresca en un hex de edificio sin unidades GE; en s12, una unidad US fresca en un hex de edificio con carretera. (Sólo la implicación necesaria; la exactitud se audita en los bloques S3/S4 con las imágenes.)",
+  "fuente": "rulebook 21.3; scenarios.txt 2784 (s8) y 4005 (s12); data/TERRAIN_QA.md"
+ },
+ {
+  "id": "23.1-i",
+  "bloque": "R2",
+  "regla": "El 'arte físico' del terreno (23.1: 'physical depiction of a terrain obstacle or hindrance') decide si la cuerda lo toca",
+  "motivo": "Sólo se dispone del TIPO de cada hex (data/terrain/*.json) y no de los polígonos de arte; 24.1 dice que el tipo de un hex vale para todo el hex 'aunque no domine el hex', así que el modelo hex-completo es la lectura simple, pero una cuerda que sólo roza una esquina/borde o va por una carretera podría no tocar el arte.",
+  "que_se_comprueba_en_su_lugar": "R2:23.1-i-WEAK: geometría propia (../lib/los_oracle.js) que clasifica cada hex intermedio como int/clip/edge/vtx; lo seguro (cuerda por el interior con tramo >= 0.25 de circunradio, hex sin carretera) se exige exacto (bloqueo y hindrance); lo ambiguo (rozamientos, esquinas, hexes con carretera) se acepta en cualquiera de las dos lecturas (cotas lo/hi). Estático sobre pares de los 14 mapas + cada disparo de las partidas.",
+  "fuente": "rulebook 23.1, 24.1, 24.8; data/terrain/*.json"
+ },
+ {
+  "id": "23.1-d",
+  "bloque": "R2",
+  "regla": "Una comprobación de LOS puede hacerla en cualquier momento cualquiera de los dos jugadores",
+  "motivo": "El motor expone hasLOS/visibleHexes como funciones puras sin coste, pero la interfaz web (web/src/app.js, board.js) no tiene una herramienta para comprobar la LOS entre dos hexes cualesquiera: sólo resalta los objetivos legales de cada acción y muestra el terreno al pasar el cursor. Añadirla es trabajo de UI/PWA (jugar/ y descargas/ son artefactos construidos), fuera del alcance de la auditoría de reglas de este bloque.",
+  "que_se_comprueba_en_su_lugar": "R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo).",
+  "fuente": "rulebook 23.1; web/src/app.js"
  }
 ]

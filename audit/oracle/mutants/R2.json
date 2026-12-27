@@ -1,0 +1,206 @@
+[
+ {
+  "name": "Sudden Death: 'menor o igual' en lugar de 'menor' (la partida acaba)",
+  "file": "engine/rules.js",
+  "find": "if (r < S.turn) { V.endGame(S, log, 'sudden death'); S.turnEnd = null; return; }",
+  "replace": "if (r <= S.turn) { V.endGame(S, log, 'sudden death'); S.turnEnd = null; return; }",
+  "expectCheck": "21.22-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Sudden Death: no se tira en la casilla SD (sólo después)",
+  "file": "engine/rules.js",
+  "find": "if (S.turn >= S.suddenDeath) {",
+  "replace": "if (S.turn > S.suddenDeath) {",
+  "expectCheck": "21.22-a",
+  "sc": "3,4,7",
+  "alsoDirected": true
+ },
+ {
+  "name": "Smoke agotado no se retira",
+  "file": "engine/rules.js",
+  "find": "if (m.strength === 2) delete S.markers[m.id]; else m.strength = 2;",
+  "replace": "if (m.strength === 2) { /* mutante */ } else m.strength = 2;",
+  "expectCheck": "21.12-d",
+  "sc": "3,5,6,7"
+ },
+ {
+  "name": "Sniper: efecto sólo si tirada < cuenta",
+  "file": "engine/rules.js",
+  "find": "if (roll <= n) { S.pending = { type: 'sniperResponse'",
+  "replace": "if (roll < n) { S.pending = { type: 'sniperResponse'",
+  "expectCheck": "21.12-g",
+  "sc": "3,5,7,10"
+ },
+ {
+  "name": "Sniper cuenta todos los Command enemigos (no sólo los activos)",
+  "file": "engine/rules.js",
+  "find": "const s = S.sniper; const n = C.commandMarkers(S, other(s), 'map').length;",
+  "replace": "const s = S.sniper; const n = C.commandMarkers(S, other(s)).length;",
+  "expectCheck": "21.12-e",
+  "sc": "3,5,7,10"
+ },
+ {
+  "name": "Regroup: el Command Tactical activo no pasa a Pending",
+  "file": "engine/rules.js",
+  "find": "if (m.face === 'tactical') { m.loc = 'pending'; m.hex = null; } else m.face = 'tactical'; }",
+  "replace": "m.face = 'tactical'; }",
+  "expectCheck": "21.12-j",
+  "sc": "3,5,7,10"
+ },
+ {
+  "name": "Regroup: Pending no vuelve a Available",
+  "file": "engine/rules.js",
+  "find": "{ m.loc = 'available'; m.face = 'mission'; }",
+  "replace": "{ m.loc = 'pending'; m.face = 'mission'; }",
+  "expectCheck": "21.12-i",
+  "sc": "3,5,7,10"
+ },
+ {
+  "name": "Reseed con d9 (la fila 10 nunca)",
+  "file": "engine/rules.js",
+  "find": "const v = C.dieRoll(rng, 10); S.matrix[v]++; log.push({ e: 'reseedRoll'",
+  "replace": "const v = C.dieRoll(rng, 9); S.matrix[v]++; log.push({ e: 'reseedRoll'",
+  "expectCheck": "21.12-n",
+  "sc": "3,5,7,10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Coste de la orden = fila + 1",
+  "file": "engine/rules.js",
+  "find": "C.pay(S, side, cost, log, 'cube row ' + a.row);",
+  "replace": "C.pay(S, side, cost + 1, log, 'cube row ' + a.row);",
+  "expectCheck": "20-e"
+ },
+ {
+  "name": "Con el peón en 0 tiene la Initiative siempre el US (ignora Fate)",
+  "file": "engine/core.js",
+  "find": "const initiativeHolder = (S) => (S.init > 0 ? 'US' : S.init < 0 ? 'GE' : S.fate);",
+  "replace": "const initiativeHolder = (S) => (S.init > 0 ? 'US' : S.init < 0 ? 'GE' : 'US');",
+  "expectCheck": "20-c",
+  "sc": "3,5",
+  "alsoDirected": true
+ },
+ {
+  "name": "VP por eliminar infantería US en s4: 2 en vez de 1",
+  "file": "engine/victory.js",
+  "find": "4: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 2, inf: 1 } },",
+  "replace": "4: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 2, inf: 2 } },",
+  "expectCheck": "22.1-a",
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "VP por objetivo en s3: 7 en vez de 8",
+  "file": "engine/victory.js",
+  "find": "3: { vp: true, objVP: { US: 8 }",
+  "replace": "3: { vp: true, objVP: { US: 7 }",
+  "expectCheck": "22.3-e",
+  "sc": "3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Control: basta con ocupar (no en solitario)",
+  "file": "engine/victory.js",
+  "find": "else if (sides.size === 1) nw = [...sides][0];",
+  "replace": "else if (sides.size >= 1) nw = [...sides][0];",
+  "expectCheck": "22.3-d",
+  "sc": "3,4,5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Empate de VP en Sudden Death: gana siempre el US",
+  "file": "engine/victory.js",
+  "find": "const tie = (r) => ({ winner: S.fate, reason: r + ' (tie: Fate)' });",
+  "replace": "const tie = (r) => ({ winner: 'US', reason: r + ' (tie: Fate)' });",
+  "expectCheck": "21.3-b",
+  "sc": "0,3,7",
+  "alsoDirected": true
+ },
+ {
+  "name": "VP de salida: escuadra/pelotón invertidos",
+  "file": "engine/victory.js",
+  "find": "return { vp: C.isPlatoon(u) ? ex.pl : ex.sq, ok: true };",
+  "replace": "return { vp: C.isPlatoon(u) ? ex.sq : ex.pl, ok: true };",
+  "expectCheck": "22.2-c",
+  "sc": "10,13",
+  "alsoDirected": true
+ },
+ {
+  "name": "Se puede salir del mapa por cualquier hex",
+  "file": "engine/victory.js",
+  "find": "  if (!ok) return null;\n  if (ex.freshOnly",
+  "replace": "  if (false) return null;\n  if (ex.freshOnly",
+  "expectCheck": "22.2-a",
+  "sc": "10",
+  "alsoDirected": true
+ },
+ {
+  "name": "Hindrance acumulativo entre hexes intermedios (suma en vez de máximo)",
+  "file": "engine/los.js",
+  "find": "if (hs > hind) { hind = hs; hindSrc = st.hexes.join('/'); }",
+  "replace": "if (hs > 1) { hind = hind + hs - 1; hindSrc = st.hexes.join('/'); }",
+  "expectCheck": "23.32-a",
+  "sc": "1,5,12",
+  "seeds": "1",
+  "alsoDirected": true
+ },
+ {
+  "name": "Smoke sólo en los extremos (no 'through')",
+  "file": "engine/los.js",
+  "find": "for (const l of [from, to, ...tr.touched]) if (sm(l) > hind)",
+  "replace": "for (const l of [from, to]) if (sm(l) > hind)",
+  "expectCheck": "23.33-a",
+  "sc": "3,5,6",
+  "alsoDirected": true
+ },
+ {
+  "name": "Refuerzos un turno antes",
+  "file": "engine/rules.js",
+  "find": "if (f.start !== false || f.arrivalTurn !== S.turn) return;",
+  "replace": "if (f.start !== false || f.arrivalTurn !== S.turn + 1) return;",
+  "expectCheck": "21.12-l",
+  "sc": "3,4",
+  "alsoDirected": true
+ },
+ {
+  "name": "Fate: el evento gameOver conserva al ganador antiguo tras pasar la carta",
+  "file": "engine/rules.js",
+  "find": "for (const ev of log) if (ev.e === 'gameOver') ev.winner = S.fate;",
+  "replace": "",
+  "expectCheck": "21.3-b",
+  "sc": "0,3",
+  "alsoDirected": true
+ },
+ {
+  "name": "Placement de refuerzos ofrece los Command de la caja Pending (fix revertido)",
+  "file": "engine/rules.js",
+  "find": "m.loc === 'pending' && m.type !== 'command'); // 21.12d",
+  "replace": "m.loc === 'pending'); // 21.12d",
+  "expectCheck": "21.12-i",
+  "sc": "1,2,3",
+  "alsoDirected": true
+ },
+ {
+  "name": "Orden de pasos: Sniper antes del Smoke",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "case 'sd': { // 21.12a, 21.22\n        te.step = 'smoke';",
+    "replace": "case 'sd': { // 21.12a, 21.22\n        te.step = 'sniper';"
+   },
+   {
+    "file": "engine/rules.js",
+    "find": "case 'sniper': { // 21.12c\n        te.step = 'regroup';",
+    "replace": "case 'sniper': { // 21.12c\n        te.step = 'smoke';"
+   },
+   {
+    "file": "engine/rules.js",
+    "find": "te.step = 'sniper'; break;",
+    "replace": "te.step = 'regroup'; break;"
+   }
+  ],
+  "expectCheck": "21.12-b",
+  "sc": "3,5,7,10"
+ }
+]
