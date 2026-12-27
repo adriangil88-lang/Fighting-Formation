@@ -222,7 +222,8 @@ function pieceRoll(ctx, prev, next, evg, m, type, p, ci, base, ev, air) {
   let cover = null;
   if (p.k === 'fort') { rep(ctx, '26.4-b', ev.cover === 0, `fortificación ${p.id}: cover ${ev.cover}`); cover = 0; }
   else {
-    const u = p.u; const inFort = u && u.fort && prev.markers[u.fort] && FORTBAR[prev.markers[u.fort].type] != null ? FORTBAR[prev.markers[u.fort].type] : null;
+    const u = p.u; const gone = !!(u && u.fort) && evg.slice(0, evg.indexOf(ev)).some((q) => q.e === 'fortEliminated' && q.marker === u.fort);   // 26.24: las piezas se resuelven una a una; un fort eliminado antes ya no da cover a sus ocupantes
+    const inFort = u && u.fort && !gone && prev.markers[u.fort] && FORTBAR[prev.markers[u.fort].type] != null ? FORTBAR[prev.markers[u.fort].type] : null;
     let terr = hexT ? (TO.stats(hexT).barrage != null ? TO.stats(hexT).barrage : TO.stats(hexT).cover) : 0;
     if (u && isVeh(u) && u.column && terr > 0) terr = 0;
     let exp = inFort != null ? Math.max(inFort, terr) : terr;
@@ -240,7 +241,7 @@ function pieceRoll(ctx, prev, next, evg, m, type, p, ci, base, ev, air) {
   if (type === 'LightMortars' && ci === 6) { const b = ev.tn - cover + air2; G.lm11.add(b); }
   if (p.k === 'unit') { const co = colOfUnit(p.u); if (co.why === 'moral bajo') G.conscr.add(ci + ':' + ev.tn); if (/Wespe/.test(p.u.key)) G.wespe.add(ev.col); }
   const d = ev.dice; const okD = Array.isArray(d) && d.length === 2 && d.every((v) => Number.isInteger(v) && v >= 1 && v <= 20);
-  rep(ctx, '26.5-a', okD, `dados de impacto ${JSON.stringify(d)}`); if (okD) for (const v of d) { G.chiDie[v]++; G.dieN++; }
+  rep(ctx, '26.5-a', okD, `dados de impacto ${JSON.stringify(d)}`); if (okD && G.chiOwn !== false) for (const v of d) { G.chiDie[v]++; G.dieN++; }
   if (!okD) return;
   const hit = d[0] + d[1] >= ev.tn;
   rep(ctx, ['26.5-b', '26.5-c'], ev.hit === hit, `${p.k} ${p.id}: dados ${d} TN ${ev.tn}: hit=${ev.hit}, esperado ${hit}`);
@@ -268,7 +269,8 @@ function orderStep(ctx, eff) {
   // ---- dar una orden
   if (action.type === 'giveOrder') {
     rep(ctx, '30-a', holder(prev) === side, `giveOrder de ${side} sin la iniciativa (init ${prev.init}, fate ${prev.fate})`);
-    rep(ctx, '30-b', prev.matrix[action.row] >= 1 && next.matrix[action.row] === prev.matrix[action.row] - 1, `cubo de la fila ${action.row}: ${prev.matrix[action.row]} -> ${next.matrix[action.row]}`);
+    const reseeded = events.some((x) => x.e === 'reseedRoll' || x.e === 'turn');   // si el cubo era el último y la orden cierra el turno (Regiment), el nuevo turno resiembra la Matrix
+    rep(ctx, '30-b', prev.matrix[action.row] >= 1 && (reseeded || next.matrix[action.row] === prev.matrix[action.row] - 1), `cubo de la fila ${action.row}: ${prev.matrix[action.row]} -> ${next.matrix[action.row]}`);
     { const exp = Math.max(-20, Math.min(20, prev.init + (side === 'US' ? -action.row : action.row))); const free = prev.scenario === 5 && next.init === prev.init;
       if (free) ctx.skip('30-c', 'escenario 5.A: Move gratis'); else rep(ctx, '30-c', next.init === exp, `iniciativa ${prev.init} -> ${next.init}, esperada ${exp} (fila ${action.row})`); }
     const mx = MATRIX[side]; const below = []; for (let k = 1; k <= action.row; k++) below.push(mx[k]);
@@ -335,7 +337,7 @@ function orderStep(ctx, eff) {
   if (action.type === 'doneUnit') { const nu = next.units[action.unit]; rep(ctx, '30.3-a', !!nu && !nu.activated && !prev.pending, `doneUnit ${action.unit}: activated=${nu && nu.activated}`); }
   // 30.1-f: coherencia activated <-> lista de la orden
   { const lst = new Set(next.order ? next.order.activated : []); let bad = ''; for (const u of Object.values(next.units)) if (u.activated !== lst.has(u.id) && !(u.activated === false && lst.has(u.id) && u.done)) bad += ` ${u.id}:${u.activated}/${lst.has(u.id)}`; if (!next.order) bad = Object.values(next.units).filter((u) => u.activated).map((u) => ' ' + u.id).join('');
-    if (bad) rep(ctx, '30.1-f', false, `activated vs orden:${bad.slice(0, 160)}`); }
+    if (bad && next.phase !== 'over') rep(ctx, '30.1-f', false, `activated vs orden:${bad.slice(0, 160)}`); }
 }
 
 function advanceStep(ctx, eff) {
@@ -416,6 +418,7 @@ function columnStep(ctx, eff) {
 
 // ================================================================== step / end
 function step(ctx, e0) {
+  G.seedOwner = G.seedOwner || {}; if (G.seedOwner[e0.seed] === undefined) G.seedOwner[e0.seed] = e0.sc; G.chiOwn = G.seedOwner[e0.seed] === e0.sc;   // todas las partidas de una semilla reutilizan el mismo flujo de dados: chi² sólo sobre la primera (evita pseudo-replicación)
   if (e0.prev !== G.lastNext) { G.adv = {}; G.fired = {}; } G.lastNext = e0.next; // los acumuladores por orden sólo valen en cadenas continuas de pasos (en dirigidos se ramifican estados)
   let eff = e0; // 9.1: un fateReroll repite la acción anterior desde el estado previo a ella
   if (e0.action.type === 'fateReroll' && e0.prev.lastRoll) { const L = e0.prev.lastRoll; eff = { prev: JSON.parse(L.pre), action: L.action, next: e0.next, events: e0.events, side: L.side, n: e0.n, sc: e0.sc, seed: e0.seed, rerolled: true }; }

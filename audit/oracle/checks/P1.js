@@ -332,7 +332,7 @@ function wpStep(ctx, eff) {
   const { prev, next, events, action, side } = eff; const wpA = events.filter((e) => e.e === 'wpAttack'); const allWp = !!action.wp || (prev.pending && prev.pending.type === 'smokePlace');
   if (action.wp === true) rep(ctx, '41.21-a', side === 'US', `acción WP del bando ${side}`);
   if (!wpA.length) return;
-  rep(ctx, '41.21-a', side === 'US' || prev.pending && prev.pending.side === 'US', `wpAttack por el bando ${side}`);
+  rep(ctx, '41.21-a', side === 'US' || action.type === 'fateReroll' || prev.pending && prev.pending.side === 'US', `wpAttack por el bando ${side}`);   // el Fate re-roll lo pide el rival pero repite la tirada del atacante original (EE.UU.)
   for (let i = 0; i < events.length; i++) { const w = events[i]; if (w.e !== 'wpAttack') continue; G.wpN++;
     const sm = events.slice(0, i).reverse().find((x) => x.e === 'smoke' && x.hex === w.hex); rep(ctx, '41.21-b', !!sm && sm.strength === 2 || !!next.markers && Object.values(next.markers).some((mk) => mk.type === 'smoke' && mk.hex === w.hex && mk.strength >= 2), `wpAttack en ${w.hex} sin Smoke "2" colocado`);
     const dok = Array.isArray(w.dice) && w.dice.length === 2 && w.dice.every((v) => Number.isInteger(v) && v >= 1 && v <= 10); rep(ctx, '41.21-b', dok && w.at === w.dice[0] + w.dice[1] + 11, `wpAttack: at ${w.at}, dados ${JSON.stringify(w.dice)} (11 FP + 2d10)`);

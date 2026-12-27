@@ -259,7 +259,8 @@ function commands(ctx, real, eff) {
     if ((action.type === 'move' || action.type === 'advance') && eff === real) { const u = prev.units[action.unit || (action.units || [])[0]]; if (u && prev.markers && Object.values(prev.markers).some((m) => m.type === 'command' && m.side === side && m.loc === 'map' && m.hex === u.hex)) {
         const legal = R.legalActions(prev, side).filter((a) => a.type === action.type && !!a.breach === !!action.breach && (a.to || null) === (action.to || null) && (action.type === 'move' ? JSON.stringify(a.units) === JSON.stringify(action.units) : a.unit === action.unit));
         const hasNone = legal.some((a) => !(a.carry && a.carry.length)), hasSome = legal.some((a) => a.carry && a.carry.length);
-        rep(ctx, '4.33-a', hasNone && hasSome, `no se ofrecen ambas variantes (sin=${hasNone}, con=${hasSome}) para ${action.type} de ${u.id}`); } } }
+        rep(ctx, '4.33-a', hasNone && (hasSome || !action.to),   // sin hex destino (cambio de facing en el sitio) no hay nada que acompañar
+           `no se ofrecen ambas variantes (sin=${hasNone}, con=${hasSome}) para ${action.type} de ${u.id}`); } } }
   // 4.2-d / 4.4-a / 1.5-b: regroup de fin de turno
   regroup(ctx, prev, next, events);
   // 4.1-b: refuerzos de Command pasan a Available con cara Mission
@@ -334,7 +335,7 @@ function hits(ctx, eff) {
   for (const [id, x] of Object.entries(elimBy)) if (x.byAttack && !x.why) { const p = prev.units[id]; const hadMarker = (p && p.hit) || hitIds.has(id); rep(ctx, '5.2-a', !!hadMarker || !p, `${id} eliminada por ataque sin hit marker previo`); }
   // 5.3-a: el hit marker se queda hasta eliminación / abandono / salida / rally
   for (const u of Object.values(prev.units)) { const n = next.units[u.id]; if (!n) continue;
-    if (u.hit && n.hit !== u.hit) { const expl = evs(events, 'rally').some((x) => x.unit === u.id && x.ok) || evs(events, 'letsGo').some((x) => x.unit === u.id) || evs(events, 'medic').some((x) => x.unit === u.id) || evs(events, 'abandon').some((x) => x.unit === u.id);
+    if (u.hit && n.hit !== u.hit) { const expl = evs(events, 'rally').some((x) => x.unit === u.id && x.ok) || evs(events, 'letsGo').some((x) => x.unit === u.id) || evs(events, 'medic').some((x) => x.unit === u.id) || evs(events, 'abandon').some((x) => x.unit === u.id) || evs(events, 'bog').some((x) => x.unit === u.id && x.immobilized);   // 42.11/42.41: el Bog Check inmoviliza poniendo el marcador Immobilized (sustituye al previo)
       rep(ctx, '5.3-a', expl, `${u.id} pierde/cambia hit marker ${u.hit}->${n.hit} sin rally/abandono/salida`); }
     if (!u.hit && n.hit && !hitIds.has(u.id) && !evs(events, 'bog').some((x) => x.unit === u.id && x.immobilized)) rep(ctx, '5.3-a', false, `${u.id} gana hit marker ${n.hit} sin evento hit`); }
   // 5.3-a (sentido inverso): bajas de unidades con marcador son eliminación/abandono/salida (ya cubiertas por 'eliminated'/'abandon'); nada más

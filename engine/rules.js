@@ -151,7 +151,7 @@ function legalActions(S, side) {
     else out = genBetween(S, side);
   }
   if (S.scenario === 5 && own && S.phase === 'play' && !S.pending) out.push(...concealedPlacements(S, side, null)); // 5.B: en cualquier momento tras el primer MP gastado
-  { const lim = S.phase === 'split' || S.phase === 'placement'; for (const f of EXT.off) for (const x of f(S, side, own)) if (!lim || x.type === 'fateReroll') out.push(x); } // 9.1: "At any time during the game" (también en despliegue/split)
+  { const lim = S.phase === 'split' || S.phase === 'placement'; for (const f of EXT.off) for (const x of f(S, side, own)) if (!lim || x.type === 'fateReroll' || x.type === 'faceRevealed') out.push(x); } // 9.1: "At any time during the game" (también en despliegue/split)
   return out;
 }
 

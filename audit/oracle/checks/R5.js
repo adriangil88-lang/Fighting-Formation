@@ -302,7 +302,7 @@ function fireEvent(ctx, eff, i) {
   // --- 34.142 tirada de ataque
   const d = e.dice; const dok = Array.isArray(d) && d.length === 2 && d.every((v) => Number.isInteger(v) && v >= 1 && v <= e.size);
   rep(ctx, '34.142-a', dok, `${tag}: dados ${JSON.stringify(d)} no son enteros 1..${e.size}`); if (!dok) return;
-  if (!e.twice) { const s = G.chi['a' + e.size] = G.chi['a' + e.size] || new Array(e.size + 1).fill(0); s[d[0]]++; s[d[1]]++; G.chi['n' + e.size] = (G.chi['n' + e.size] || 0) + 2; }
+  if (!e.twice && G.chiOwn !== false) { const s = G.chi['a' + e.size] = G.chi['a' + e.size] || new Array(e.size + 1).fill(0); s[d[0]]++; s[d[1]]++; G.chi['n' + e.size] = (G.chi['n' + e.size] || 0) + 2; }
   const hind = concealed ? 0 : e.hindrance; const miss = d[0] <= hind || d[1] <= hind;
   if (!e.twice) rep(ctx, '34.142-b', !!e.miss === miss, `${tag}: dados ${d} hindrance ${hind}: miss=${e.miss}, esperado ${miss}`); else ctx.skip('34.142-b', 'FlaKvierling: mejor de dos tiradas (8.E)');
   const baseFP = stat[0] + (sp === 'APCR' ? 9 - dist : 0) + (sp === 'HEAT' ? 8 : 0);
@@ -333,7 +333,7 @@ function fireEvent(ctx, eff, i) {
   let hitsExp = 0;
   for (const x of defs) {
     const dd = x.dice; const dk = Array.isArray(dd) && dd.length === 2 && dd.every((v) => Number.isInteger(v) && v >= 1 && v <= 10); rep(ctx, '34.15-e', dk, `${tag}: dados de defensa ${JSON.stringify(dd)} (2d10)`); if (!dk) continue;
-    G.chiDef[dd[0]]++; G.chiDef[dd[1]]++; G.chiDefN += 2;
+    if (G.chiOwn !== false) { G.chiDef[dd[0]]++; G.chiDef[dd[1]]++; G.chiDefN += 2; }
     let dv; const dut = x.unit ? prev.units[x.unit] : null;
     if (x.marker) dv = 13; else { const f = faceOf(dut)[ap ? 'armor' : 'morale']; dv = Array.isArray(f) ? (isLong(dut) && f.length === 2 && zoneOf(m, dut.facing, dut.hex, e.from) === 'flank' ? f[1] : f[0]) : f; }
     rep(ctx, ['34.15-i', '34.15-e'], x.defense === dv, `${tag}: defensa de ${x.unit || x.marker} = ${x.defense}, esperada ${dv} (${dut ? dut.key + ' facing ' + dut.facing : 'Sighting moral 13 [6.2]'}${dut && isLong(dut) ? ', tirador en su ' + zoneOf(m, dut.facing, dut.hex, e.from) : ''})`);
@@ -409,7 +409,7 @@ function meleeEvent(ctx, eff, i) {
   if (smk === sm2) rep(ctx, ['34.231-a', '34.231-b'], e.hindrance === h, `${tag}: hindrance ${e.hindrance}, esperado ${h} (Smoke ${smk}; el terreno se ignora en melé)`);
   // 34.232 tirada
   const d = e.dice; const dk = Array.isArray(d) && d.length === 2 && d.every((v) => Number.isInteger(v) && v >= 1 && v <= e.size); rep(ctx, '34.232-a', dk, `${tag}: dados ${JSON.stringify(d)} 1..${e.size}`); if (!dk) return;
-  { const s = G.chi['a' + e.size] = G.chi['a' + e.size] || new Array(e.size + 1).fill(0); s[d[0]]++; s[d[1]]++; G.chi['n' + e.size] = (G.chi['n' + e.size] || 0) + 2; }
+  if (G.chiOwn !== false) { const s = G.chi['a' + e.size] = G.chi['a' + e.size] || new Array(e.size + 1).fill(0); s[d[0]]++; s[d[1]]++; G.chi['n' + e.size] = (G.chi['n' + e.size] || 0) + 2; }
   const miss1 = d[0] <= e.hindrance || d[1] <= e.hindrance; const hit = !miss1 && d[0] + d[1] >= T.tn;
   rep(ctx, ['34.232-b', '34.232-c'], e.miss === !hit, `${tag}: dados ${d} hindrance ${e.hindrance} TN ${T.tn}: miss=${e.miss}, esperado ${!hit}`);
   // spent (Return Fire / Op Fire)
@@ -552,6 +552,8 @@ function offerStep(ctx, eff) {
 
 // ================================================================== step / fin
 function step(ctx, e0) {
+  // chi²: todas las partidas de una misma semilla reutilizan el MISMO flujo de dados (rngA = f(seed)); contarlas todas es pseudo-replicación (sesgo del propio oráculo, no del motor). Sólo se cuenta la primera partida de cada semilla.
+  G.seedOwner = G.seedOwner || {}; if (G.seedOwner[e0.seed] === undefined) G.seedOwner[e0.seed] = e0.sc; G.chiOwn = G.seedOwner[e0.seed] === e0.sc;
   if (e0.prev !== G.lastNext) { G.fired = {}; G.ret = {}; G.n = {}; } G.lastNext = e0.next;
   let eff = e0;
   if (e0.action.type === 'fateReroll' && e0.prev.lastRoll) { const L = e0.prev.lastRoll; eff = { prev: JSON.parse(L.pre), action: L.action, next: e0.next, events: e0.events, side: L.side, n: e0.n, sc: e0.sc, seed: e0.seed, rerolled: true }; }

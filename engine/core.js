@@ -243,6 +243,7 @@ function proximityReveal(S, log) {
 function cleanup(S, log) {
   commandCapture(S, log);
   proximityReveal(S, log);
+  commandCapture(S, log);   // 4.34: una unidad enemiga que se revela en el hex de un Command activo sin unidades amigas lo captura en el acto
   const V = require('./victory');
   V.updateControl(S, log);
   V.checkImmediate(S, log);
