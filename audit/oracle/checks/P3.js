@@ -260,12 +260,12 @@ function airStep(ctx, eff) {
     const t = typeOf(action.card); const I = AID[t];
     rep(ctx, I.ord, !!prev.order && prev.order.name === 'Asset' && prev.order.side === side, `${t} fuera de una orden Asset (${prev.order && prev.order.name})`);
     if (action.mode === 'airFlip') {
-      rep(ctx, I.flip, prev.air !== side && next.air === side && !events.some((e) => ['accuracy', 'barrageRoll'].includes(e.e)) && events.some((e) => e.e === 'orderEnd') && (!next.pending || events.some((e) => e.e === 'turn')), `airFlip: Air Support ${prev.air} -> ${next.air}, eventos ${events.map((e) => e.e)}`);
+      rep(ctx, I.flip, prev.air !== side && next.air === side && !events.some((e) => ['accuracy', 'barrageRoll'].includes(e.e)) && events.some((e) => e.e === 'orderEnd') && (!next.pending || ['letsGo', 'sniperTarget'].includes(next.pending.type) || events.some((e) => e.e === 'turn')), `airFlip: Air Support ${prev.air} -> ${next.air}, eventos ${events.map((e) => e.e)}`);
     } else {
       const acc = evs(events, 'accuracy').length;
       rep(ctx, I.two, prev.air === side && action.mode === 'airStrike', `barrage aéreo con Air Support ${prev.air} (jugador ${side})`);
       if (!eff.rerolled) G.air[key] = { card: action.card, n: acc, side, row: t };
-      if (acc === 1 && !eff.rerolled) rep(ctx, I.two, !!next.pending ? ['airSecond', 'airImpact'].includes(next.pending.type) : true, `tras el primer barrage el pending es ${next.pending && next.pending.type}`);
+      if (acc === 1 && !eff.rerolled) rep(ctx, I.two, !!next.pending && !events.some((e) => e.e === 'orderEnd') ? ['airSecond', 'airImpact'].includes(next.pending.type) : true, `tras el primer barrage el pending es ${next.pending && next.pending.type}`);
       if (acc === 1 && !next.pending) ctx.skip(I.two, 'sin segundo barrage: no hay SR posible o partida terminada');
     }
     G.lastRow = t;

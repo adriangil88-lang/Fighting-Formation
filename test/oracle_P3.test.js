@@ -16,4 +16,9 @@ assert.strictEqual(d.status, 0, d.stdout + d.stderr);
 assert(/0 falladas, 0 violaciones/.test(d.stdout), d.stdout.slice(-400));
 const src = fs.readFileSync(path.join(__dirname, '../audit/oracle/directed/P3.js'), 'utf8');
 assert(/rocketX/.test(src) && /preRegistered|airSecond/.test(src));
+// Falsos positivos del oráculo corregidos tras la validación del coordinador (replays deterministas): P1 41.21-c con fateReroll de un WP (s8 seed2 random) y R6 35.6-a tras chooseMeleeTarget en Assault (s2 seed7 random)
+for (const [sc, seed, chk] of [[8, 2, 'P1'], [2, 7, 'R6'], [4, 8, 'P3'], [12, 7, 'P3'], [11, 8, 'P1']]) {
+  const h = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', chk, '--sc', String(sc), '--seeds', String(seed), '--lv', 'random'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  assert(/0 reglas con violaciones/.test(h.stdout), chk + ' s' + sc + ' seed' + seed + ': ' + h.stdout.slice(-500));
+}
 console.log('oracle_P3.test: OK');

@@ -324,7 +324,7 @@ function coverStep(ctx, eff) {
   for (const x of evs(events, 'barrageRoll')) { if (x.piece !== 'unit') continue; const u = prev.units[x.unit]; if (!u || !onMapU(u) || u.fort) continue; const h = D.hexes[x.hex]; if (h.type === 'commTrench' && !(u.column && isVeh(u))) rep(ctx, '42.3-c', x.cover === 6, `barrage sobre commTrench: cover ${x.cover}, Playbook 6`);
     if (u.insideCrater) { ctx.ok('42.42-g-WEAK'); rep(ctx, '42.42-g-WEAK', Number.isInteger(x.tn), 'barrage sobre Inside Crater con TN no entero'); } }
   // hindrance a través de field / commTrench / crater (LOS 3 / clear / clear): cota inferior con LO.evalLOS (R2)
-  for (const f of evs(events, 'fire')) { if (!f.from || !f.target || f.from === f.target || f.hindrance == null || f.twice) continue; const lo = LO.evalLOS(mapOf(prev.map), f.from, f.target, smokeOf(prev)); const cu = prev.units[f.unit]; if (cu && cu.concealed) continue; if (eff.action && eff.action.type === 'fateReroll' && f.hindrance === 0) continue; /* la tirada original fue de una unidad Concealed (sin hindrance) y el estado ya la reveló */
+  for (const f of evs(events, 'fire')) { if (!f.from || !f.target || f.from === f.target || f.hindrance == null || f.twice) continue; const lo = LO.evalLOS(mapOf(prev.map), f.from, f.target, smokeOf(prev)); const cu = prev.units[f.unit]; if (cu && cu.concealed) continue; if (eff.action && eff.action.type === 'fateReroll' && f.hindrance === 0) continue; if (eff.action && eff.action.type === 'fateReroll' && f.special === 'SMOKE') continue; /* fateReroll de un disparo SMOKE: prev ya contiene el humo colocado por la tirada original (el disparo se repite desde el estado previo, sin ese humo) */ /* la tirada original fue de una unidad Concealed (sin hindrance) y el estado ya la reveló */
     if (!lo.blockedMaybe && !lo.elev) { rep(ctx, ['42.5-b', '42.3-d', '42.4-d'], f.hindrance >= lo.lo && f.hindrance <= Math.max(lo.hi, lo.lo), `${f.from}->${f.target}: hindrance ${f.hindrance} fuera de [${lo.lo}..${lo.hi}] mode=${f.mode} special=${f.special} conc=${cu && cu.concealed}`); } }
 }
 // ---- WP (41.21)
@@ -338,6 +338,7 @@ function wpStep(ctx, eff) {
     const dok = Array.isArray(w.dice) && w.dice.length === 2 && w.dice.every((v) => Number.isInteger(v) && v >= 1 && v <= 10); rep(ctx, '41.21-b', dok && w.at === w.dice[0] + w.dice[1] + 11, `wpAttack: at ${w.at}, dados ${JSON.stringify(w.dice)} (11 FP + 2d10)`);
     const ws = []; for (let j = i + 1; j < events.length; j++) { if (events[j].e === 'wpAttack') break; if (events[j].e === 'wp') ws.push(events[j]); }
     // defensores: todas las unidades con moral del hex (de ambos bandos) + Sighting, sin cover
+    if (action.type === 'fateReroll') { ctx.skip('41.21-c', 'fateReroll: prev ya contiene las unidades sustituidas (pelotón -> escuadras) por la tirada original; los eventos repiten la tirada previa'); continue; }
     const here = Object.values(prev.units).filter((u) => onMapU(u) && u.hex === w.hex && (faceOf(u).morale != null)); const mks = Object.values(prev.markers).filter((x) => x.type === 'sighting' && x.hex === w.hex && x.loc !== 'pending');
     const exp = here.map((u) => u.id).concat(mks.map((x) => x.id)); const got = ws.map((x) => x.unit || x.marker);
     const sameSet = exp.every((x) => got.includes(x)) && got.every((x) => exp.includes(x) || !prev.units[x] && !prev.markers[x]);
