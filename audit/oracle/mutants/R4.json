@@ -1,0 +1,172 @@
+[
+ {
+  "name": "Tabla barrage: Mortero ligero Morale 9 +3",
+  "file": "engine/tables.js",
+  "find": "LightMortars:[N,N,N,N,22,23,24,27,29,26,29,33",
+  "replace": "LightMortars:[N,N,N,N,22,23,24,27,29,29,29,33",
+  "expectCheck": "26.T-a",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Air burst del bosque quitado",
+  "file": "engine/combat.js",
+  "find": "if (opts.woodsArtillery) t -= 2;",
+  "replace": "if (opts.woodsArtillery) t -= 0;",
+  "expectCheck": "26.4-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Precisión: sentido antihorario",
+  "file": "engine/fire.js",
+  "find": "const dir = (rowDir(m) + a.dir) % 6;",
+  "replace": "const dir = (rowDir(m) + 6 - a.dir) % 6;",
+  "expectCheck": "26.2-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Precisión: sin dirección base",
+  "file": "engine/fire.js",
+  "find": "const dir = (rowDir(m) + a.dir) % 6;",
+  "replace": "const dir = (a.dir) % 6;",
+  "expectCheck": "26.2-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Pre-Registered vuelve a ser aéreo",
+  "file": "engine/fire.js",
+  "find": "const air = req.air != null ? !!req.air : !!asset.air;",
+  "replace": "const air = !!asset.air;",
+  "expectCheck": "26.",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Moral doble: valor frontal en barrage",
+  "file": "engine/fire.js",
+  "find": "f.morale[f.morale.length - 1] : f.morale;",
+  "replace": "f.morale[0] : f.morale;",
+  "expectCheck": "3.25-c",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Coste de activación sin mando 1",
+  "file": "engine/core.js",
+  "find": "none: 2 };",
+  "replace": "none: 1 };",
+  "expectCheck": "30-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Coste de activación Mission 1",
+  "file": "engine/core.js",
+  "find": "{ mission: 0, tactical: 1",
+  "replace": "{ mission: 1, tactical: 1",
+  "expectCheck": "30-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Límite de iniciativa 21",
+  "file": "engine/core.js",
+  "find": "S.init + cost <= 20",
+  "replace": "S.init + cost <= 21",
+  "expectCheck": "30-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Assault: velocidad completa",
+  "file": "engine/rules.js",
+  "find": "O.name === 'Assault' ? C.speedOf(u) / 2 : 0;",
+  "replace": "O.name === 'Assault' ? C.speedOf(u) : 0;",
+  "expectCheck": "32.",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Assault: sin -1 dado",
+  "file": "engine/combat.js",
+  "find": "if (o.assault) m -= 1;",
+  "replace": "if (o.assault) m -= 0;",
+  "expectCheck": "32.",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Advance con unidad Pinned",
+  "file": "engine/core.js",
+  "find": "const cannotMove = (u) => !!(u.hit && hitFace(u).M);",
+  "replace": "const cannotMove = (u) => false;",
+  "expectCheck": "31.",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Matriz US: Sniper y Regiment intercambiados",
+  "file": "engine/tables.js",
+  "find": "9: 'Sniper', 8: 'Regiment'",
+  "replace": "9: 'Regiment', 8: 'Sniper'",
+  "expectCheck": "30-d",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Matriz GE: Advance/Assault intercambiados",
+  "file": "engine/tables.js",
+  "find": "6: 'Advance', 5: 'Assault'",
+  "replace": "6: 'Assault', 5: 'Advance'",
+  "expectCheck": "30-d",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Columna: sin cover 0 en barrage",
+  "file": "engine/fire.js",
+  "find": "if (d.column && best > 0) best = 0;",
+  "replace": "",
+  "expectCheck": "26.4-",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Columna nunca se quita (24.103)",
+  "file": "engine/rules.js",
+  "find": "if (C.isVeh(u)) u.column = !!info.column;",
+  "replace": "if (C.isVeh(u)) u.column = u.column || !!info.column;",
+  "expectCheck": "24.103",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ },
+ {
+  "name": "Moral vs Mortero: LM Morale 12 +1",
+  "file": "engine/tables.js",
+  "find": "LightMortars:[N,N,N,N,22,23,24,27,29,26,29,33,33,36,",
+  "replace": "LightMortars:[N,N,N,N,22,23,24,27,29,26,29,33,34,36,",
+  "expectCheck": "26.T-a",
+  "alsoDirected": true,
+  "sc": "0,7,11",
+  "seeds": "1"
+ }
+]

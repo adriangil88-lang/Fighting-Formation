@@ -166,5 +166,53 @@
   "motivo": "Qué diez hexes son del Fuerte sólo consta en la imagen del escenario (scenarios.txt 3042: 'Fort hexes C' = figura). Se verifica en el bloque S3.",
   "que_se_comprueba_en_su_lugar": "R3:24.9-f-s8-WEAK: en el escenario 8 cualquier edificio con cover 8 (directo) u 11 (barrage) se acepta como Fort, y el número de hexes distintos donde ocurre es <= 10.",
   "fuente": "scenarios.txt 3051-3056 (8.C); engine/scen.js (lista de hexes: no consultada para esto)"
+ },
+ {
+  "id": "26.2-f",
+  "bloque": "R4",
+  "regla": "Accuracy Grid: tirada modificada < 1 (escenario 8.B Observer Difficulty resta el hindrance de la tirada de precisión de la artillería alemana)",
+  "motivo": "El Accuracy Grid sólo define los resultados 1-20 y 19+. El texto no dice qué ocurre con un resultado modificado menor que 1 (ni en 26.2 ni en el escenario 8). El motor lo trata como 1.",
+  "que_se_comprueba_en_su_lugar": "R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla).",
+  "fuente": "rulebook 26.2; scenarios.txt 8.B; Barrage Table (FF-29_Barrage.jpg)"
+ },
+ {
+  "id": "26.T-c",
+  "bloque": "R4",
+  "regla": "Barrage Table: Light Mortars contra '11 Morale': la imagen del módulo (copyright 2019, borrador 'GMTxxxx') dice 25; el Playbook 2024 (42.91, ejemplo del air burst: 'target number of 24 (24; +2 woods cover; -2 air burst)' y 30 con Pillbox) da 24",
+  "motivo": "Dos fuentes en conflicto; no hay tabla final impresa del Barrage Table en el reglamento. Se aplica 'lo más reciente prevalece' (Playbook 2024 sobre la imagen de 2019) y la lectura de las FAQ/ejemplo explícito sobre una celda de una imagen borrador.",
+  "que_se_comprueba_en_su_lugar": "R4:26.T-c-WEAK: la base de Light Mortars vs Morale 11 observada en partidas (TN - cover + air burst) es única y vale 24 o 25; la comprobación principal (26.3-d) exige 24 (Playbook). Cambiar a 25 si el equipo prefiere la imagen: una celda en engine/tables.js y en R4.js.",
+  "fuente": "playbook 42.91; FF-29_Barrage.jpg; engine/DATA_VERIFY.md"
+ },
+ {
+  "id": "26.T-d",
+  "bloque": "R4",
+  "regla": "Barrage Table: columnas '9..13 Morale' y de blindados por nombre; piezas sin columna impresa: GE Conscripts (moral 8 < 9) y SdKfz 124 Wespe (no figura en la tabla; es chasis Pz II como el Marder)",
+  "motivo": "La tabla sólo lista moral 9-13 y los blindados Nashorn/Marder, Pz III/IV, StuG/JgdPz/Hetzer, Panther, Jagdpanther, Tiger/Jagdtiger, M8, M10, M4, M5, British tank. Una unidad con moral 8 (la más baja, GE Conscripts) o un Wespe necesitan una lectura. El Jagdpanther existe como columna pero ninguna ficha de units.json lo usa.",
+  "que_se_comprueba_en_su_lugar": "R4:26.T-d-WEAK: Conscripts (moral 8) usa la columna 9 (la más baja: lectura más simple/conservadora) y el Wespe la de Nashorn/Marder (misma plataforma); se verifica que el motor aplica exactamente esas columnas y el check principal (26.3-b) las acepta (col 9 para moral<9).",
+  "fuente": "Barrage Table; units.json"
+ },
+ {
+  "id": "26.1-b-AirSupport",
+  "bloque": "R4",
+  "regla": "26.1 spotter: 'unless the asset or special action specifies otherwise' (Air Support/Piper Cub 41.22: sin spotter en el mapa; aviación propia; Light Mortars: unidad fresca)",
+  "motivo": "Los spotters alternativos y el alcance 2..24 de Light Mortars son reglas del Playbook/cartas (bloques P1/P3), no del reglamento de serie.",
+  "que_se_comprueba_en_su_lugar": "R4:26.1-b: Command amigo en el mapa o, sólo para Light Mortars, una unidad amiga en el mapa; spotter null (Air Support) se registra con skip. LOS del SR se comprueba cuando hay spotter. El resto: P1 (41.22) y P3 (45.x).",
+  "fuente": "rulebook 26.1; playbook 41.22, 45"
+ },
+ {
+  "id": "26.1-c-impasable",
+  "bloque": "R4",
+  "regla": "26.1: 'The SR can be placed into a hex normally impassable to units'",
+  "motivo": "Ningún hex de los 14 mapas es impasable para la infantería; sólo para vehículos (comm trench, hexsides de woods). La regla no puede ejercitarse sobre un hex impasable a todo tipo de unidad.",
+  "que_se_comprueba_en_su_lugar": "R4:26.1-c (dirigido D5): SR en un hex de comm trench (impasable a vehículos) es aceptado y resuelto; en general el motor no exige transitabilidad del hex del SR (srValid sólo mira LOS).",
+  "fuente": "rulebook 26.1; data/terrain"
+ },
+ {
+  "id": "30-d-SniperGE",
+  "bloque": "R4",
+  "regla": "Order Matrix (imagen del Track Display): la casilla 'Sniper' alemana dice 'then perform an Advance, Assault, Move, Fire or Asset order' (sin Rally); el reglamento 37 dice 'any one order that is below their side's Sniper order on the Matrix' (Rally está por debajo del Sniper alemán, fila 4 < 7)",
+  "motivo": "Conflicto entre la imagen resumida de 2019 y el texto de 37 (2024) con su ejemplo. Prevalece el reglamento (más reciente y completo): el motor ofrece Rally tras un Sniper alemán.",
+  "que_se_comprueba_en_su_lugar": "R4:30-d acepta cualquier orden situada por debajo del Sniper en la Matrix de cada bando (US: Asset..Battalion Support sin Division; GE: Asset, Fire, Move, Rally, Assault, Advance) y exige que todo lo ofrecido esté dentro de ese conjunto.",
+  "fuente": "rulebook 37; FF-29_Track.jpg"
  }
 ]

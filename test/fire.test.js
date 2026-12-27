@@ -324,7 +324,9 @@ ok('barrage de artillería: 7 hexes; de humo: Smoke 5 en 7 hexes (26.23) o WP 2 
 });
 ok('TC-19 aviación: un solo hex, el ocupado más cercano al hex de impacto; Fighter y Fighter Bomber (dos barrages separados con assetShot)', () => {
   const S = blank(); const a = U(S, 'GE_Rifle', O(9)); const b = U(S, 'GE_Rifle', O(3)); const log = [];
-  const res = F.barrage(S, { asset: { barrage: 'FighterBomber', air: true }, side: 'US', sr: O(6), autoAccurate: true, air: true }, seq(...d20(1, 1)), log);
+  const tie = F.barrage(S, { asset: { barrage: 'FighterBomber', air: true }, side: 'US', sr: O(6), autoAccurate: true, air: true }, seq(...d20(1, 1)), log);
+  assert.deepStrictEqual(tie.airTie, [O(3), O(9)]); // 26.6: empate -> ventana para el jugador que hace el barrage
+  const res = F.barrage(S, { asset: { barrage: 'FighterBomber', air: true }, side: 'US', sr: O(6), autoAccurate: true, air: true, autoPick: true }, seq(...d20(1, 1)), log);
   assert.strictEqual(res.impact.length, 1); assert.strictEqual(res.impact[0], O(3)); void a; void b; // O6 -> O9 y O3 a distancia 3 (empate): ambos enemigos => por etiqueta
   assert.strictEqual(F.barrage(S, { asset: { barrage: 'FighterBomber', air: true }, side: 'US', sr: O(6), autoAccurate: true, air: true, pick: O(9) }, seq(...d20(1, 1)), []).impact[0], O(9)); // empate: elige el atacante (26.24)
   const S2 = blank(); U(S2, 'GE_Rifle', O(9)); const l2 = [];

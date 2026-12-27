@@ -90,7 +90,7 @@ function barrageCol(u) {
     if (/Tiger/.test(k)) return 'Tiger';
     return 'M4';
   }
-  const m = Array.isArray(f.morale) ? f.morale[0] : f.morale;
+  const m = Array.isArray(f.morale) ? f.morale[f.morale.length - 1] : f.morale; // 3.25: el barrage no es fuego directo -> vale el valor subindicado (flanco); el mayor sólo vale para fuego directo desde el arco frontal
   return 'Morale' + Math.max(9, Math.min(13, m));
 }
 
@@ -322,7 +322,16 @@ function barrageCover(S, d) {
   if (d.column && best > 0) best = 0; // 24.102
   return best;
 }
-/** hex ocupado (unidad o Sighting, amiga o enemiga) más cercano a `landed`; empate: lo elige el atacante (req.pick) o el que más daña. */
+/** hexes ocupados (unidad o Sighting, amigos o enemigos) a la mínima distancia de `landed` (26.6: si hay más de uno, elige el jugador que hace el barrage) */
+function airTieHexes(S, landed) {
+  const m = C.getMap(S); const occ = new Set();
+  for (const u of C.unitList(S)) if (C.onMap(u)) occ.add(u.hex);
+  for (const s of C.markerList(S)) if (s.type === 'sighting' && s.hex) occ.add(s.hex);
+  let bd = Infinity, best = [];
+  for (const h of occ) { const dd = m.distance(h, landed); if (dd < bd) { bd = dd; best = [h]; } else if (dd === bd) best.push(h); }
+  return best.sort();
+}
+/** hex ocupado (unidad o Sighting, amiga o enemiga) más cercano a `landed`; empate: req.pick o, sólo sin elección posible (req.autoPick), el que más daña. */
 function airImpactHex(S, req, landed) {
   const m = C.getMap(S); const cnt = {};
   for (const u of C.unitList(S)) if (C.onMap(u)) { const c = cnt[u.hex] = cnt[u.hex] || { en: 0, fr: 0 }; if (u.side === req.side) c.fr++; else c.en++; }
@@ -342,19 +351,28 @@ function airImpactHex(S, req, landed) {
 function barrage(S, req, rng, log) {
   const d = dice(rng); const m = C.getMap(S);
   const asset = req.asset || (req.card != null ? A.ASSETS[req.card] : null) || {};
-  const air = !!(req.air || asset.air);
+  const air = req.air != null ? !!req.air : !!asset.air; // 3.B (Pre-Registered Fire): la carta aérea actúa como Heavy Battery = barrage de ARTILLERÍA (7 hexes) aunque la carta sea aérea
   if (!req.sr || !m.has(req.sr)) { log.push({ e: 'barrageInvalid', sr: req.sr }); return { offmap: true, invalid: true }; }
-  let roll = null, final = 20;
-  if (!req.autoAccurate) { roll = d.d(20); final = Math.min(20, roll + (req.accBonus || 0)); }
-  const landed = scatter(S, req.sr, final);
-  log.push({ e: 'accuracy', sr: req.sr, roll, bonus: req.autoAccurate ? null : (req.accBonus || 0), final, landed });
-  if (!landed) { log.push({ e: 'barrageOffMap' }); return { offmap: true }; } // 26.21
+  let landed;
+  if (req.resume) landed = req.resume.landed; // 26.6: reanudación tras la elección del jugador entre hexes aéreos empatados (la precisión ya se tiró)
+  else {
+    let roll = null, final = 20;
+    if (!req.autoAccurate) { roll = d.d(20); final = Math.min(20, roll + (req.accBonus || 0)); }
+    landed = scatter(S, req.sr, final);
+    log.push({ e: 'accuracy', sr: req.sr, roll, bonus: req.autoAccurate ? null : (req.accBonus || 0), final, landed });
+    if (!landed) { log.push({ e: 'barrageOffMap' }); return { offmap: true }; } // 26.21
+  }
   if (req.smoke) { // 26.23: Smoke pleno en el hex y en los seis adyacentes
     for (const h of m.within(landed, 1)) placeSmoke(S, h, req.side, !!req.wp, rng, log);
     return { smoke: true, center: landed };
   }
   let hexes;
-  if (air) { const h = airImpactHex(S, req, landed); hexes = h ? [h] : []; } // 26.24: aviones = un solo hex
+  if (air) { // 26.24: aviones = un solo hex ocupado (el más cercano); con empate "the barraging player chooses" (26.6): ventana airImpact salvo req.pick / req.autoPick
+    const ties = airTieHexes(S, landed);
+    if (req.pick && ties.includes(req.pick)) hexes = [req.pick];
+    else if (ties.length > 1 && !req.autoPick) return { airTie: ties, landed };
+    else { const h = airImpactHex(S, req, landed); hexes = h ? [h] : []; }
+  }
   else hexes = m.within(landed, 1);                                           // artillería = 7 hexes
   const row = req.row || asset.barrage;
   if (!TB.BARRAGE[row]) { log.push({ e: 'barrageInvalid', row }); return { impact: hexes, center: landed, pieces: 0 }; }
@@ -396,7 +414,7 @@ function assetShot(S, req, rng, log) {
   const card = req.card != null ? A.ASSETS[req.card] : null;
   if (req.air || (card && card.air) || (req.asset && req.asset.air)) {
     const srs = req.srs || [req.sr]; let last = null;
-    for (const sr of srs) last = barrage(S, Object.assign({}, req, { sr, air: true, side: req.side || (card && card.side) }), rng, log);
+    for (const sr of srs) last = barrage(S, Object.assign({ autoPick: true }, req, { sr, air: true, side: req.side || (card && card.side) }), rng, log);
     return last;
   }
   const u = S.units[req.shooter]; if (!u || !u.hex) return { resolved: false };

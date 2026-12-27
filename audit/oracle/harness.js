@@ -44,6 +44,8 @@ for (const sc of scs) for (const seed of seeds) {
   } catch (e) { errs++; ctx.viol('HARNESS', 'excepción: ' + String(e.stack || e).split('\n').slice(0, 3).join(' | ')); }
   games++;
 }
+cur = { tag: 'finish' };
+for (const x of mods) if (x.m.finish) { try { x.m.finish(ctx); } catch (e) { ctx.viol('HARNESS', 'finish: ' + e.message); } }
 const ids = Object.keys(V).sort();
 console.log(`oráculo: ${games} partidas, ${steps} pasos, ${((Date.now() - t00) / 1000).toFixed(0)}s, ${mods.length} módulos, ${ids.length} reglas con violaciones`);
 for (const id of ids) { console.log(`✗ ${id}: ${V[id].n}`); for (const e of V[id].ex) console.log('    ' + e); }

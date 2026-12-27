@@ -466,6 +466,7 @@ function genPending(S, side) {
       break;
     }
     case 'airSecond': { const t2 = barrageTargets(S, side, P.card, 'airSecond'); out.push(...t2); if (!t2.length) out.push({ type: 'passReaction' }); break; } // 45.6/45.7: "conducts two consecutive aircraft barrages": el segundo no es opcional si hay SR posible
+    case 'airImpact': for (const h of P.hexes) out.push({ type: 'airImpact', hex: h }); break; // 26.6
     case 'letsGo':
       for (const u of C.unitList(S)) if (u.side === 'US' && C.isInf(u) && u.hit && C.onMap(u)) out.push({ type: 'playReaction', card: P.card, unit: u.id });
       out.push({ type: 'passReaction' }); break;
@@ -1076,18 +1077,24 @@ H$('advance', (S, a, rng, log) => {
 });
 
 // ---------------------------------------------------------------- activos (33, 45)
-function resolveBarragePlay(S, play, rng, log) {
+function resolveBarragePlay(S, play, rng, log, resume) {
   const side = play.side; const c = asset(play.card);
   // el activo ya salió de la mano al anunciarse
   let req = { card: play.card, asset: c, side, sr: play.sr, smoke: !!play.smoke, wp: !!play.wp, air: !!c.air, accBonus: 0 };
-  if (play.preplot) { req.accBonus = c.accuracyFate || 12; S.fate = other(side); log.push({ e: 'fate', to: S.fate, why: 'pre-plotted fire' }); }
+  if (resume) { req.resume = { landed: resume.landed }; req.pick = resume.pick; } // 26.6: tras elegir el hex aéreo empatado (la precisión y el Fate ya se resolvieron)
+  else if (play.preplot) { req.accBonus = c.accuracyFate || 12; S.fate = other(side); log.push({ e: 'fate', to: S.fate, why: 'pre-plotted fire' }); }
   else if (c.accuracy) req.accBonus = c.accuracy;
   if (c.type === 'LightMortars') req.accBonus = 12;
   if (S.scenario === 11 && side === 'US' && !c.air && play.spotterHex && ['I14', 'K14'].includes(play.spotterHex)) req.accBonus += 12; // 11.C: sólo "artillery or smoke barrage", no los barrages aéreos
   for (const f of EXT.barrage || []) req.accBonus += f(S, play, c) || 0; // scen.js: s8 B (Observer Difficulty)
   if (play.mode === 'preRegistered') req = Object.assign(req, { autoAccurate: true, asset: Object.assign({}, c, { barrage: 'HeavyBattery' }), air: false, smoke: false });
   if (req.autoAccurate) { req.accBonus = 99; }
-  fire('barrage')(S, req, rng, log);
+  const res = fire('barrage')(S, req, rng, log);
+  if (res && res.airTie) { // 26.6: "If more than one such hex is equidistant, the barraging player chooses which will be affected"
+    S.pending = { type: 'airImpact', side, play, landed: res.landed, hexes: res.airTie };
+    if (S.order) S.order.autoEnd = true;
+    return;
+  }
   C.cleanup(S, log);
   if (S.order) S.order.autoEnd = true;
   if (play.air && !play.second) { // 45.6: dos barrages consecutivos y separados
@@ -1126,6 +1133,11 @@ H$('counterbattery', (S, a, rng, log, side) => { // 45.4
   const k = S.discards[P.play.side].indexOf(P.card); if (k >= 0) { S.discards[P.play.side].splice(k, 1); S.removed.push(P.card); }
   log.push({ e: 'counterbattery', by: side, canceled: P.card });
   if (S.order) S.order.autoEnd = true;
+});
+H$('airImpact', (S, a, rng, log) => { // 26.6: elección del hex de impacto entre los ocupados equidistantes
+  const P = S.pending; S.pending = null;
+  log.push({ e: 'airImpact', side: P.side, hex: a.hex, from: P.hexes });
+  resolveBarragePlay(S, P.play, rng, log, { landed: P.landed, pick: a.hex });
 });
 H$('airBarrage', (S, a, rng, log, side) => {
   const P = S.pending; S.pending = null; const c = asset(P.card);

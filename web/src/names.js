@@ -24,7 +24,7 @@
     deployPlatoon: 'Dividir pelotón', setupDeploy: 'Dividir pelotón (despliegue inicial)', muster: 'Juntar pelotón', abandon: 'Abandonar vehículo', enterFort: 'Entrar en la fortificación', leaveFort: 'Salir de la fortificación', smokeGrenades: 'Granadas de humo', placeCommand: 'Colocar mando',
     playAsset: 'Jugar carta', airBarrage: 'Ataque aéreo', sniperTarget: 'Objetivo del francotirador', sniperResponse: 'Respuesta al francotirador',
     returnFire: 'Fuego de respuesta', opFire: 'Fuego de oportunidad', chooseMeleeTarget: 'Elegir defensor de la melé', meleeTarget: 'Elegir defensor de la melé',
-    counterbattery: 'Contrabatería', airSecond: 'Segunda pasada', letsGo: '¡Vamos!', playReaction: 'Jugar reacción', deploy: 'Desplegar', placeMarker: 'Colocar marcador',
+    counterbattery: 'Contrabatería', airImpact: 'Elegir hex de impacto aéreo', airSecond: 'Segunda pasada', letsGo: '¡Vamos!', playReaction: 'Jugar reacción', deploy: 'Desplegar', placeMarker: 'Colocar marcador',
     placeBreach: 'Colocar brecha', fateReroll: 'Repetir tirada (Destino)', splitForce: 'Dividir fuerzas', hide: 'Ocultar unidad', placeConcealed: 'Colocar unidad oculta', skipPlacement: 'Saltar despliegue', giveOrder: 'Dar orden',
     begin: 'Comenzar orden', endOrder: 'Terminar orden', passReaction: 'Pasar',
     chooseAxis: 'Elegir eje de avance', hideFort: 'Ocultar fortificación', placeMines: 'Colocar minas', reinfElect: 'Refuerzos', eventChoice: 'Evento', cunningMove: 'Plan astuto (mover un cubo)',
@@ -204,6 +204,7 @@
       case 'letsGo': return { t: `¡Vamos! ${U(e.unit)} recupera la moral.`, side: 'US' };
       case 'commandEliminated': return { t: `Marcador de mando de ${sd(e.side)} eliminado.`, side: e.side };
       case 'barrageOffMap': return { t: 'El bombardeo cae fuera del mapa.' };
+      case 'airImpact': return { t: `Empate aéreo (26.6): ${sd(e.side)} elige el hex de impacto ${e.hex}.`, side: e.side };
       case 'counterbattery': return { t: `Contrabatería de ${sd(e.by)}: bombardeo cancelado.`, side: e.by };
       case 'rally': return { t: `${U(e.unit)} intenta reagruparse: ${dice(e.roll)} (objetivo ${e.target}) → ${e.ok ? 'se reagrupa' : e.red ? 'ELIMINADA' : 'fracasa'}.`, side: sideOfUnit(S, e.unit), cls: 'roll' };
       case 'mines': return { t: `Minas en ${e.hex} contra ${U(e.unit)}: ${dice(e.dice)} vs ${e.tn} → ${e.hit ? 'IMPACTO' : 'sin efecto'}.`, cls: 'roll' };

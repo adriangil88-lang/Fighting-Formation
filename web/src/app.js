@@ -965,7 +965,7 @@
     else if (st.phase === 'placement') msg = 'Despliegue: selecciona una pieza y colócala en un hex resaltado.';
     else if (p) {
       msg = ({ returnFire: 'Fuego de respuesta: puedes disparar con una unidad o pasar.', opFire: 'Fuego de oportunidad: elige una unidad que dispare contra la unidad que se mueve, o pasa.', meleeTarget: 'Melé: elige qué unidad defiende.', counterbattery: 'Contrabatería: puedes jugar una carta para cancelar el bombardeo.',
-        airSecond: 'Segunda pasada aérea: elige otro objetivo o pasa.', letsGo: '¡Vamos!: puedes recuperar una unidad con impacto.', sniperTarget: 'Francotirador: elige el marcador de mando enemigo al que disparar.', sniperResponse: 'Francotirador: elige la consecuencia.',
+        airSecond: 'Segunda pasada aérea: elige otro objetivo o pasa.', airImpact: 'Ataque aéreo: hexes ocupados equidistantes del impacto; elige cuál sufre el ataque (26.6).', letsGo: '¡Vamos!: puedes recuperar una unidad con impacto.', sniperTarget: 'Francotirador: elige el marcador de mando enemigo al que disparar.', sniperResponse: 'Francotirador: elige la consecuencia.',
         reinfElect: 'Refuerzos: has superado la tirada de 2d10 (' + (p.total != null ? 'menor que ' + p.total : 'menor que el turno') + '); puedes recibir ahora todos tus refuerzos o esperar.',
         cunningPlan: 'Plan astuto: puedes mover un cubo de la matriz de una fila a otra, o dejarlo como está.',
         elusiveTD: 'Unidad escurridiza (4.B): puedes descartar una carta de batería para cancelar el disparo y mover el cañón.', elusiveMove: 'Unidad escurridiza: elige el hex al que se desplaza (o quédate).',
