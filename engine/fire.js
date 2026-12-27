@@ -201,7 +201,7 @@ function resolveDirect(S, u, info, shot, rng, log) {
       const t = S.units[df.unit]; if (!t) continue;
       const dv = SH.defenseValue(S, t, info.ammo, u.hex);
       const moving = !!(t.activated && mvOrder);
-      const ca = !!((t.combinedArms || shot.combinedArms) && C.isInf(t) && t.side !== u.side); // 35.3
+      const ca = !!(t.combinedArms && C.isInf(t) && t.side !== u.side); // 35.3: el cover 0 lo reclama cada escuadra/pelotón marcado en el movimiento (noteo por unidad), no todo el hex
       const cov = SH.coverFor(S, t, info.los, { fromHex: u.hex, moving, combinedArms: ca });
       const r = CB.defenseRoll(d, dv, cov); const hit = CB.isHit(r.dt, atk.total);
       log.push({ e: 'defense', unit: t.id, dice: r.dice, defense: dv, cover: cov, dt: r.dt, at: atk.total, hit });

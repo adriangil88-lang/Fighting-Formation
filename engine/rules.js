@@ -910,7 +910,7 @@ function doReaction(S, a, rng, log, side) {
   if (a.flameTarget != null && !(a.special === 'FLAME' && SH.flameCandidates(S, r).includes(a.flameTarget))) fail('flameTarget: not a Flamethrower candidate');
   if (a.rocket != null) { discardCard(S, side, a.rocket, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: r.id, card: a.rocket }); }
   if (a.melee) fire('meleeFire')(S, { attacker: r.id, target: P.actor, mode: P.type === 'opFire' ? 'opfire' : 'return' }, rng, log);
-  else fire('directFire')(S, { attacker: r.id, target: a.target, ammo: a.ammo, mode: P.type === 'opFire' ? 'opfire' : 'return', special: a.special || null, flameTarget: a.flameTarget, bonusD: a.rocket != null ? 1 : 0, pivot: !!a.pivot, combinedArms: !!(actor && actor.combinedArms), noHindrance: r.concealed > 0, neverSpent: r.concealed > 0 }, rng, log);
+  else fire('directFire')(S, { attacker: r.id, target: a.target, ammo: a.ammo, mode: P.type === 'opFire' ? 'opfire' : 'return', special: a.special || null, flameTarget: a.flameTarget, bonusD: a.rocket != null ? 1 : 0, pivot: !!a.pivot, noHindrance: r.concealed > 0, neverSpent: r.concealed > 0 }, rng, log);
   C.cleanup(S, log);
   if (S.phase === 'over') return;
   if (P.type === 'returnFire') { closeWindow(S); return; } // sólo un Return Fire por ataque (34.32c)

@@ -294,5 +294,37 @@
   "motivo": "No figura en las Melee Tables. El motor lo trata como 'Marder II' (mismo chasis Pz II, cañón autopropulsado ligero; coherente con la decisión de la Barrage Table 26.T-d). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-Wespe-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
   "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+ },
+ {
+  "id": "35.3-d",
+  "bloque": "R6",
+  "regla": "Combined Arms (35.3): \"up to one friendly infantry squad ... may claim an alternate cover of 0\" — cuál de las escuadras (o pelotón) elegibles lo reclama cuando hay más candidatas que el cupo",
+  "motivo": "El texto da al jugador la facultad de reclamar (\"may claim\") y no dice quién decide ni cuándo; el motor no ofrece la elección: asigna el cupo automáticamente por orden de unidad en la acción de movimiento. Es una decisión de diseño sin fuente: el efecto de la regla (+1 de cover a una escuadra) es idéntico para cualquier escuadra, sólo cambia cuál queda protegida. Interfaz de elección pendiente (preferencia: lo que el reglamento deja al jugador lo elige el jugador).",
+  "que_se_comprueba_en_su_lugar": "R6:35.3-d-WEAK: si hay blindado en el grupo y todas las unidades de infantería elegibles reciben una tirada de defensa, al menos una reclama cover 0; R6:35.3-a/35.3-b (cota superior exacta del cupo: 1 escuadra por escuadra blindada; 1 pelotón o 3 escuadras por pelotón blindado; nunca guns ni otros vehículos); dirigido D2 con 7 composiciones de grupo.",
+  "fuente": "rulebook 35.3; Terrain Chart (Open Ground cover -1); engine/rules.js (caSet)"
+ },
+ {
+  "id": "36-j",
+  "bloque": "R6",
+  "regla": "Número de rally (círculo de la esquina) y color (negro/rojo) de cada una de las 15 caras de hit marker",
+  "motivo": "El texto del reglamento sólo imprime cuatro ejemplos (Pinned 8, Panicked 10, Stunned 12 negro, Immobilized 18 rojo); el resto de números y colores están sólo en las imágenes de los marcadores (Hit_Inf_*.png / Hit_Veh_*.png del módulo VASSAL), que no están entre las fuentes del oráculo (ver R1 5.2-f).",
+  "que_se_comprueba_en_su_lugar": "R6:36-i (los cuatro marcadores del texto: número y color exactos, en infantería y vehículo según su cara); R6:36-j-WEAK (el número y el color de cada marcador son estables en todas las tiradas de la partida); directed D6 recorre las 15 caras x 2 tipos de unidad comprobando éxito justo en el objetivo, fallo por 1 y la consecuencia según el color que el propio marcador declara (negro: sin efecto; rojo: eliminación).",
+  "fuente": "rulebook 36 (ejemplos), 5.3; módulo VASSAL (imágenes de hit markers)"
+ },
+ {
+  "id": "37-b3",
+  "bloque": "R6",
+  "regla": "Posición de la orden Sniper en la Order Matrix de cada bando (y, por tanto, cuáles son \"las órdenes por debajo\")",
+  "motivo": "La Matrix sólo existe en la imagen del Track Display (FF-29_Track.jpg); el texto da únicamente el ejemplo genérico (Sniper en fila 5, por debajo Rally, Fire, Move, Asset). Ver también R1 1.12-b.",
+  "que_se_comprueba_en_su_lugar": "R6:37-b (estructura: en cada ocasión en que se ofrece Sniper, las órdenes `then` son exactamente las ofrecidas en filas inferiores a la fila de Sniper, todas ellas, e idénticas para cualquier fila de cubo usada); R6:37-b2 (independencia de la fila del cubo); R6:37-b3-WEAK (posiciones observadas: sin repetidos, Sniper entre Asset y Division).",
+  "fuente": "rulebook 37, 1.12; playbook 41.31 (notas de diseño)"
+ },
+ {
+  "id": "38-e",
+  "bloque": "R6",
+  "regla": "Posición de Battalion/Regiment/Division (órdenes de Support) en la Order Matrix de cada bando",
+  "motivo": "Sólo en la imagen del Track Display. El Playbook 41.31 da las cantidades (4/3, 3/2, 2/1) pero no la fila.",
+  "que_se_comprueba_en_su_lugar": "R6:38-a (cantidades exactas y cartas de la cabeza del mazo), R6:38-e-WEAK (Division > Regiment > Battalion en la Matrix observada de ambos bandos); la fila exacta queda cubierta por la limitación R1 1.12-b.",
+  "fuente": "playbook 41.31; rulebook 38"
  }
 ]

@@ -1,0 +1,420 @@
+[
+ {
+  "name": "Assault con velocidad completa",
+  "file": "engine/rules.js",
+  "find": "O.name === 'Assault' ? C.speedOf(u) / 2 : 0",
+  "replace": "O.name === 'Assault' ? C.speedOf(u) : 0",
+  "expectCheck": "35-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Marcha atrás x2 en vez de x3",
+  "file": "engine/movement.js",
+  "find": "if (reverse) cost *= 3;",
+  "replace": "if (reverse) cost *= 2;",
+  "expectCheck": "35.22-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Movimiento lateral de vehículo permitido",
+  "file": "engine/movement.js",
+  "find": "else return bad('arc');",
+  "replace": "else reverse = false;",
+  "expectCheck": "35.21-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "MP gastados a mitad de coste",
+  "file": "engine/rules.js",
+  "find": "u.mp -= a.breach ? u.mp : info.cost; if (u.mp < 1e-9) u.mp = 0;",
+  "replace": "u.mp -= a.breach ? u.mp : info.cost * 0.5; if (u.mp < 1e-9) u.mp = 0;",
+  "expectCheck": "35-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Pivote estacionario gratis",
+  "file": "engine/rules.js",
+  "find": "noteMover(S, [u.id]); u.mp -= 1; u.facing = a.facing;",
+  "replace": "noteMover(S, [u.id]); u.mp -= 0; u.facing = a.facing;",
+  "expectCheck": "35.23-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Pivote libre de 2 hexsides",
+  "file": "engine/rules.js",
+  "find": "(((u.facing + a.pivot) % 6) + 6) % 6",
+  "replace": "(((u.facing + 2 * a.pivot) % 6) + 6) % 6",
+  "expectCheck": "35.21-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Combined Arms para todo el hex (flag del actor)",
+  "expectCheck": "35.3-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "(t.combinedArms && C.isInf(t)",
+    "replace": "((t.combinedArms || shot.combinedArms) && C.isInf(t)"
+   },
+   {
+    "file": "engine/rules.js",
+    "find": "pivot: !!a.pivot, noHindrance",
+    "replace": "pivot: !!a.pivot, combinedArms: !!(actor && actor.combinedArms), noHindrance"
+   }
+  ]
+ },
+ {
+  "name": "Combined Arms sin cupo por escuadra blindada",
+  "file": "engine/rules.js",
+  "find": "else if (sq > 0) { sq--; caSet.add(u.id); }",
+  "replace": "else if (sq > 0) { caSet.add(u.id); }",
+  "expectCheck": "35.3-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Move de infantería/vehículo a/desde melé permitido",
+  "file": "engine/movement.js",
+  "find": "orderName === 'Assault' ? C.isVeh(u) : C.isGun(u);",
+  "replace": "orderName === 'Assault' ? C.isVeh(u) : true;",
+  "expectCheck": "35.4-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sin En Columna al entrar en edificio",
+  "file": "engine/movement.js",
+  "find": "column = needsColumnType(tt);",
+  "replace": "column = false;",
+  "expectCheck": "35.5-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Op Fire gratis",
+  "file": "engine/rules.js",
+  "find": "C.pay(S, side, C.reactionCost(S, r), log, P.type + ' ' + r.id);",
+  "replace": "C.pay(S, side, P.type === 'opFire' ? 0 : C.reactionCost(S, r), log, P.type + ' ' + r.id);",
+  "expectCheck": "35.62-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Spent sólo con dado < ROF",
+  "file": "engine/combat.js",
+  "find": "dice[0] <= rof || dice[1] <= rof",
+  "replace": "dice[0] < rof || dice[1] < rof",
+  "expectCheck": "35.63-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Op Fire varias veces por ventana",
+  "file": "engine/rules.js",
+  "find": "if (win.type === 'opFire' && win.shot[r.id] && !(r.concealed > 0)) continue;",
+  "replace": "",
+  "expectCheck": "35.62-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Op Fire desde hex de melé a otro hex (también sin guarda de melé en fireOptions)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (C.inMelee(S, r)) continue; // 34.32d / 35.62d",
+    "replace": ""
+   },
+   {
+    "file": "engine/shots.js",
+    "find": "if (C.inMelee(S, u)) return bad('in melee');",
+    "replace": ""
+   }
+  ],
+  "expectCheck": "35.62-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Unidades spent ofrecidas en Op Fire",
+  "file": "engine/rules.js",
+  "find": "if (r.side !== side || !C.onMap(r) || r.spent || C.cannotFire(r) || r.activated) continue;",
+  "replace": "if (r.side !== side || !C.onMap(r) || C.cannotFire(r) || r.activated) continue;",
+  "expectCheck": "35.63-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Spent no se limpia al terminar la orden",
+  "file": "engine/rules.js",
+  "find": "u.mp = 0; u.spent = false; u.fired = false; delete u.combinedArms;",
+  "replace": "u.mp = 0; u.fired = false; delete u.combinedArms;",
+  "expectCheck": "35.63-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Op Fire AP sin -1D",
+  "file": "engine/combat.js",
+  "find": "if (o.apOpFire) m -= 1;",
+  "replace": "if (o.apOpFire) m -= 0;",
+  "expectCheck": "35.62-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Op Fire sin restricción de munición",
+  "file": "engine/rules.js",
+  "find": "if (forceAmmo && o.ammo !== forceAmmo) continue; // 34.31/35.61",
+  "replace": "",
+  "expectCheck": "35.61-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Op Fire sin límite del 20 rival",
+  "file": "engine/rules.js",
+  "find": "const cost = C.reactionCost(S, r);\n    if (!C.canPay(S, side, cost)) continue;",
+  "replace": "const cost = C.reactionCost(S, r);",
+  "expectCheck": "35.62-a2",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sin ventana de Op Fire tras el pivote estacionario",
+  "file": "engine/rules.js",
+  "find": "  if (u.mp <= 0) { u.mp = 0; u.done = true; }   // 30.3: sin MPs ha terminado su actividad\n  openWindow(S, 'opFire', u.id, { moved: [u.id] });",
+  "replace": "  if (u.mp <= 0) { u.mp = 0; u.done = true; }   // 30.3: sin MPs ha terminado su actividad",
+  "expectCheck": "35.6-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: melé -1D en vez de -2D",
+  "file": "engine/rules.js",
+  "find": "if (C.inMelee(S, u)) mod -= 2;",
+  "replace": "if (C.inMelee(S, u)) mod -= 1;",
+  "expectCheck": "36-e1",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: cover no suma +1D",
+  "file": "engine/rules.js",
+  "find": "if (coverOfUnit(S, u) >= 1) mod += 1;",
+  "replace": "if (coverOfUnit(S, u) >= 1) mod += 0;",
+  "expectCheck": "36-e2",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: Command no suma +1D",
+  "file": "engine/rules.js",
+  "find": "if (C.commandMarkers(S, u.side, 'map').some((m) => m.hex === u.hex)) mod += 1;",
+  "replace": "if (C.commandMarkers(S, u.side, 'map').some((m) => m.hex === u.hex)) mod += 0;",
+  "expectCheck": "36-e3",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: exige > en vez de >=",
+  "file": "engine/rules.js",
+  "find": "ok = roll[0] + roll[1] >= hf.rally;",
+  "replace": "ok = roll[0] + roll[1] > hf.rally;",
+  "expectCheck": "36-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: el número rojo no elimina",
+  "file": "engine/rules.js",
+  "find": "if (ok) C.removeHitMarker(S, u); else if (hf.red) C.eliminateUnit(S, u.id, log, { byAttack: true, why: 'rally failed' });",
+  "replace": "if (ok) C.removeHitMarker(S, u);",
+  "expectCheck": "36-h",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: fallo negro quita el marcador",
+  "file": "engine/rules.js",
+  "find": "if (ok) C.removeHitMarker(S, u); else if (hf.red)",
+  "replace": "if (ok || !hf.red) C.removeHitMarker(S, u); else if (hf.red)",
+  "expectCheck": "36-g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: Pinned con número 9",
+  "file": "engine/hits.js",
+  "find": "Pinned:     { rally: 8,",
+  "replace": "Pinned:     { rally: 9,",
+  "expectCheck": "36-i",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rally: se activan unidades frescas",
+  "file": "engine/rules.js",
+  "find": "if (name === 'Rally') return !!u.hit;",
+  "replace": "if (name === 'Rally') return true;",
+  "expectCheck": "36-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sniper: marcador del lado contrario",
+  "file": "engine/rules.js",
+  "find": "S.sniper = side; S.order.name = a.then;",
+  "replace": "S.sniper = other(side); S.order.name = a.then;",
+  "expectCheck": "37-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sniper: ofrece también Sniper",
+  "file": "engine/rules.js",
+  "find": "for (let k2 = 1; k2 < sniperRow; k2++)",
+  "replace": "for (let k2 = 1; k2 <= sniperRow; k2++)",
+  "expectCheck": "37-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Support alemán Division 4 en vez de 3",
+  "file": "engine/tables.js",
+  "find": "GE: { Division: 3,",
+  "replace": "GE: { Division: 4,",
+  "expectCheck": "38-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Reshuffle sin vaciar los descartes",
+  "file": "engine/rules.js",
+  "find": "if (!S.decks[side].length) { if (!S.discards[side].length) break; S.decks[side] = C.shuffle(S.discards[side], rng); S.discards[side] = [];",
+  "replace": "if (!S.decks[side].length) { if (!S.discards[side].length) break; S.decks[side] = C.shuffle(S.discards[side], rng);",
+  "expectCheck": "38-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Mines no atacan al salir",
+  "file": "engine/rules.js",
+  "find": "const minesFrom = trench ? [] : MV.harmfulAt(S, from).filter((x) => x.type === 'mines');",
+  "replace": "const minesFrom = [];",
+  "expectCheck": "PA-5",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Fort con capacidad 4",
+  "file": "engine/movement.js",
+  "find": "return 3 - inside.reduce",
+  "replace": "return 4 - inside.reduce",
+  "expectCheck": "PA-4",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Mover a otra unidad con un grupo a medias",
+  "file": "engine/rules.js",
+  "find": "return act.filter((u) => mid.includes(u.id) || (u.hex === g.start && !g.moved.includes(u.id)));",
+  "replace": "return act;",
+  "expectCheck": "35-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Se ofrece entrar con MP insuficientes",
+  "file": "engine/movement.js",
+  "find": "if (orderName !== 'Advance' && info.cost > u.mp + 1e-9) continue;",
+  "replace": "",
+  "expectCheck": "35.1-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Unidades con hit M pueden mover",
+  "file": "engine/rules.js",
+  "find": "    if (C.cannotMove(u) || u.mp <= 0) continue;\n    const cm = C.commandMarkers(S, side, 'map').filter((m) => m.hex === u.hex); const carryOpts = carrySets(cm);\n    for (const so of MV.stepOptions",
+  "replace": "    if (u.mp <= 0) continue;\n    const cm = C.commandMarkers(S, side, 'map').filter((m) => m.hex === u.hex); const carryOpts = carrySets(cm);\n    for (const so of MV.stepOptions",
+  "expectCheck": "35-j",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "El Command llevado no se mueve",
+  "file": "engine/rules.js",
+  "find": "for (const id of a.carry || []) { const mk = S.markers[id]; if (mk && mk.hex === from) mk.hex = a.to; }\n    if (info.bog",
+  "replace": "for (const id of a.carry || []) { const mk = S.markers[id]; if (mk && mk.hex === from) mk.hex = from; }\n    if (info.bog",
+  "expectCheck": "35-h",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Wire: oruga sin coste doblado",
+  "file": "engine/terrain.js",
+  "find": "if(mode==='leg') adv = true; else if(mode==='track') c*=2; else c=INF;",
+  "replace": "if(mode==='leg') adv = true; else if(mode==='track') c*=1; else c=INF;",
+  "expectCheck": "PA-6",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Roadblock: pierna sin coste doblado",
+  "file": "engine/terrain.js",
+  "find": "if (f==='roadblock'){ if(mode==='leg') c*=2;",
+  "replace": "if (f==='roadblock'){ if(mode==='leg') c*=1;",
+  "expectCheck": "PA-7",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ }
+]

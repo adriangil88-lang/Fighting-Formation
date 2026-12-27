@@ -121,4 +121,6 @@ function evalLOSE(mp, A, B, smoke) {
   for (const key of Object.keys(ed)) { const v = LS[ed[key]]; if (!v) continue; const [a, b] = key.split('|'); if (a === A || a === B || b === A || b === B) continue; hi = Math.max(hi, v); }
   return { sameHex: false, lo, hi, loS, blockedDef, blockedMaybe, why, crestMaybe: cb2.maybe };
 }
-module.exports = { crestRaster, crestBlock, TYPE, CRATER, ROAD, DIRN, INF, load, edgeKey, stats, needsColumn, expMove, evalLOSE, opp, SIDE_FEATURES };
+/** (dirigidos) inyecta datos de terreno de un mapa sintético */
+function inject(n, d) { _data[n] = d; }
+module.exports = { inject, crestRaster, crestBlock, TYPE, CRATER, ROAD, DIRN, INF, load, edgeKey, stats, needsColumn, expMove, evalLOSE, opp, SIDE_FEATURES };
