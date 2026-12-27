@@ -541,7 +541,7 @@ function genMove(S, side, out, name) {
       for (const n of C.getMap(S).neighbors(u.hex, { onMapOnly: true })) {
         if ((n.dir !== u.facing && n.dir !== H_opp(u.facing))) continue;
         const bi = MV.stepInfo(S, u, n.label, 'Move');
-        if (bi.ok && bi.edge === 'bocage' && bi.bog === 'bocage') for (const p of [0, 1, -1]) out.push({ type: 'move', units: [u.id], to: n.label, pivot: p, carry: [], breach: true, discard: null });
+        if (bi.ok && bi.edge === 'bocage' && bi.bog === 'bocage') for (const p of [0, 1, -1]) for (const carry of carryOpts) out.push({ type: 'move', units: [u.id], to: n.label, pivot: p, carry, breach: true, discard: null }); // 4.33: el Command puede acompañar también en la brecha
       }
     }
     // brecha de obstáculo anticarro (42.81)
@@ -1005,7 +1005,7 @@ H$('move', (S, a, rng, log, side) => {
     // acompañar Command (4.33)
     for (const id of a.carry || []) { const mk = S.markers[id]; if (mk && mk.hex === from) mk.hex = a.to; }
     if (info.bog === 'bocage' && C.isVeh(u)) {
-      if (bogCheck(S, u, rng, log, 'bocage')) { u.mp = 0; moved.push(u.id); log.push({ e: 'bogged', unit: u.id, hex: from }); continue; } // 42.11: no entra
+      if (bogCheck(S, u, rng, log, 'bocage')) { u.mp = 0; moved.push(u.id); for (const id of a.carry || []) { const mk = S.markers[id]; if (mk && mk.hex === a.to) mk.hex = from; } log.push({ e: 'bogged', unit: u.id, hex: from }); continue; } // 42.11: no entra (el Command que iba con la unidad se queda con ella)
       if (a.breach) S.breaches[C.getMap(S).sharedEdge(from, a.to).key] = 'bocage', log.push({ e: 'breach', edge: C.getMap(S).sharedEdge(from, a.to).key, type: 'bocage' });
     }
     if (C.isLong(u) && a.pivot && !C.cannotMove(u)) u.facing = (((u.facing + a.pivot) % 6) + 6) % 6; // 35.21: el pivote libre precede a las acciones disparadas (minas)
@@ -1068,6 +1068,7 @@ H$('advance', (S, a, rng, log) => {
     for (const id of a.carry || []) { const mk = S.markers[id]; if (mk && mk.hex === from) mk.hex = a.to; }
     let stay = false;
     if (info.bog === 'bocage' && C.isVeh(u)) stay = bogCheck(S, u, rng, log, 'bocage'); // 42.11 también en Advance
+    if (stay) for (const id of a.carry || []) { const mk = S.markers[id]; if (mk && mk.hex === a.to) mk.hex = from; } // el Command se queda con la unidad que no entra
     if (!stay) { relocate(S, u, a.to, info, rng, log, { noFort: !!a.noFort }); const nu = S.units[u.id]; if (nu && info.bog === 'craters' && C.isVeh(nu)) bogCheck(S, nu, rng, log, 'craters'); }
     log.push({ e: 'advance', unit: u.id, from, to: stay ? from : a.to, facing: a.facing });
   } else log.push({ e: 'advance', unit: u.id, from, to: null, facing: a.facing });

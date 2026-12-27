@@ -1,0 +1,66 @@
+[
+ {
+  "id": "1.12-b",
+  "bloque": "R1",
+  "regla": "Order Matrix: el cubo da la orden de su caja o cualquiera situada por debajo (1.12); posición de cada orden en la Matrix de EE.UU. y de Alemania",
+  "motivo": "La disposición de la Matrix (qué orden está en cada fila, por bando) sólo está en la imagen del Track Display (FF-29_Track.jpg del módulo VASSAL), que no está entre las fuentes del oráculo (rulebook/playbook/scenarios/playaid). El texto sólo da: coste = nº de la caja (30, R4), ejemplo genérico de Sniper (37) y las notas de diseño del Playbook 41.31.",
+  "que_se_comprueba_en_su_lugar": "R1:1.12-b-WEAK: (a) estructura: las filas que ofrecen una orden forman el conjunto {h..10}∩filas con cubo (todo lo ofrecido en una fila se ofrece en toda fila superior: \"any single order listed below it\"); (b) Playbook 41.31 (notas de diseño): Assault de EE.UU. más caro que Move/Advance; Move de EE.UU. más caro que el alemán; Rally de EE.UU. más fácil que el alemán; (c) cantidades de Support 4/3/2 y 3/2/1 (Playbook 41.31) en R1:10-a2. La verificación exacta contra la imagen queda para el bloque D (si se aporta el JPG).",
+  "fuente": "rulebook 1.12, 30; playbook 41.31 (pp. 3-4); engine/DATA_VERIFY.md (verificada contra FF-29_Track.jpg por el equipo, no reproducible aquí)"
+ },
+ {
+  "id": "3.3-c",
+  "bloque": "R1",
+  "regla": "\"Squads and platoons act identically for all game purposes except as noted in the following two rules\" (3.31, 3.32)",
+  "motivo": "Es una afirmación global de diseño: no hay una regla concreta que comparar; las estadísticas de platoon y squad difieren legítimamente en los contadores (p. ej. Rifle PL 16/4/12 vs squad 10/5/12).",
+  "que_se_comprueba_en_su_lugar": "R1:3.3-c-WEAK: para cada unidad con versión _PL y squad el tipo de unidad, arco, modo de movimiento y letras de acción especial coinciden (misma mecánica); y las diferencias de comportamiento declaradas (3.31 eliminación, 3.32 cargas en columna/fortificación) se comprueban en R1:3.31-* y bloques R3/P2.",
+  "fuente": "rulebook 3.3"
+ },
+ {
+  "id": "4.2-f",
+  "bloque": "R1",
+  "regla": "\"A player may, at any time, place any number of available Command\" — momentos residuales sin ventana de acción",
+  "motivo": "El motor sólo da la acción placeCommand a quien tiene la decisión (propio turno: entre órdenes, preparación, acción; inactivo: ventanas Return/Op Fire). El texto dice \"en cualquier momento\" y el Play Hint habla de \"usually\" esos dos momentos. Colocar Command fuera de ellos (p. ej. durante la preparación del rival) no tiene más efecto que colocarlo en el siguiente momento disponible, porque el mando sólo se usa al activar o reaccionar.",
+  "que_se_comprueba_en_su_lugar": "R1:4.2-f-WEAK: justo antes de cada activación, Op Fire o Return Fire el jugador que paga tenía abierta la colocación de Command (placeProbe acepta el hex); R1:4.2-a/4.1-d en los contextos listados.",
+  "fuente": "rulebook 4.2 (texto y Play Hint)"
+ },
+ {
+  "id": "5.2-f",
+  "bloque": "R1",
+  "regla": "Identidad, símbolos F/M, números de rally (negro/rojo) y recuentos de los 78 hit markers",
+  "motivo": "La tabla completa de marcadores (qué caras existen, sus F/M, rally y cuántos de cada) está en las imágenes del módulo VASSAL (Hit_Inf_*/Hit_Veh_*); el reglamento sólo imprime 4 de ellos (Pinned 8/M, Panicked 10/F, Stunned 12/F+M, Immobilized 18 rojo/M) y no da los recuentos.",
+  "que_se_comprueba_en_su_lugar": "R1:5.2-b/5.2-c y R1:5.2-f-WEAK: para los 4 marcadores impresos se comprueba (i) que su portador no realiza acciones prohibidas por su F/M y (ii) que el objetivo y color del rally coinciden con lo impreso; R1:5.3-b conserva el nº de marcadores por tipo (cup+unidades = inicial) y R1:5-b comprueba que el sorteo es proporcional al contenido del cup. La identidad/recuento exactos van al bloque D.",
+  "fuente": "rulebook 5, 5.2, 36 (imágenes de marcadores en pp. 8 y 25); engine/DATA_VERIFY.md"
+ },
+ {
+  "id": "6.3-d",
+  "bloque": "R1",
+  "regla": "\"A Sighting marker can be revealed by its owner at any time\" — contextos residuales",
+  "motivo": "revealSighting se ofrece entre órdenes, en preparación/acción y en ventanas Return/Op Fire, pero no durante los pasos del fin de turno ni en otras ventanas pendientes (meleeTarget, counterbattery, smokePlace...). El efecto es sólo de momento: se puede revelar en cuanto se cierra la ventana.",
+  "que_se_comprueba_en_su_lugar": "R1:6.3-d-WEAK: en cada estado fuera de esos contextos restringidos se ofrece revealSighting a su dueño (si no, se registra skip con el contexto).",
+  "fuente": "rulebook 6.3"
+ },
+ {
+  "id": "9.1-g",
+  "bloque": "R1",
+  "regla": "9.1: se puede cancelar \"the last single die or dice roll that was made\" (sólo la última), antes de implementar sus resultados",
+  "motivo": "El motor resuelve cada acción de una vez (modelo atómico) y ofrece, además de repetir la última tirada, repetir cualquiera de las tiradas anteriores de la MISMA acción (fateReroll{group:i}; p. ej. la precisión de un barrage tras ver las tiradas de defensa, o cualquiera de los 10 dados del reseed). Eso permite decidir con información de tiradas posteriores, que el texto no permite. Corregirlo exige resolver las acciones tirada a tirada con ventana de Fate entre una y otra. Ya documentado en engine/AUDIT6_*/AUDIT7_* y PENDIENTES.",
+  "que_se_comprueba_en_su_lugar": "R1:9.1-a comprueba que la repetición de la última tirada se ofrece sólo al poseedor; R1:9.1-g-WEAK que las repeticiones por grupo apuntan sólo a tiradas de la misma acción y anteriores a la última (nunca de acciones anteriores); R1:9.1-c que en el reseed se repite un solo dado (no los diez). Se informa del nº de ofertas excedentes con skip.",
+  "fuente": "rulebook 9.1; engine/RULES_DOUBTS.md #28; PENDIENTES.md \"9.1 Fate\""
+ },
+ {
+  "id": "10-b",
+  "bloque": "R1",
+  "regla": "Cartas con dos habilidades (dos órdenes, dos reacciones u orden+reacción): sólo una por jugada; tipo ORDEN/REACCIÓN de cada carta",
+  "motivo": "Qué carta es de orden, de reacción o de ambas está en el texto/imagen de cada carta (US29_cardNN.jpg), que pertenece al bloque P3 (Playbook 45); el reglamento no lo enumera.",
+  "que_se_comprueba_en_su_lugar": "R1:10-b-WEAK: cada jugada de activo (playAsset/playReaction/...) retira de la mano exactamente las cartas que indican los eventos discard/cardRemoved (una carta por jugada, nunca dos habilidades de la misma carta); R1:10-i conserva las cartas.",
+  "fuente": "rulebook 10; playbook 45 (bloque P3)"
+ },
+ {
+  "id": "10-e",
+  "bloque": "R1",
+  "regla": "Varias reacciones ante la misma situación; efectos acumulativos",
+  "motivo": "Qué reacciones existen y cómo se acumulan depende de cada carta (Playbook 45, bloque P3).",
+  "que_se_comprueba_en_su_lugar": "R1:10-e-WEAK: se registra evidencia de que, tras jugar una reacción, la ventana sigue abierta (se pueden encadenar reacciones); la acumulación numérica concreta se audita en P3.",
+  "fuente": "rulebook 10b"
+ }
+]

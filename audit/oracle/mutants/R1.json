@@ -1,0 +1,95 @@
+[
+ {
+  "name": "cubo no consumido",
+  "file": "engine/rules.js",
+  "find": "S.matrix[a.row]--; S.used++;",
+  "replace": "S.matrix[a.row]--;",
+  "expectCheck": "1.12-a"
+ },
+ {
+  "name": "Spent sólo con el primer dado",
+  "file": "engine/combat.js",
+  "find": "(dice[0] <= rof || dice[1] <= rof)",
+  "replace": "(dice[0] <= rof)",
+  "expectCheck": "3.23-a"
+ },
+ {
+  "name": "Spent sólo en opfire (no en return)",
+  "file": "engine/fire.js",
+  "find": "if ((shot.mode === 'opfire' || shot.mode === 'return') && !shot.neverSpent && !atk.auto",
+  "replace": "if ((shot.mode === 'opfire') && !shot.neverSpent && !atk.auto",
+  "expectCheck": "3.23-a"
+ },
+ {
+  "name": "Command no se captura",
+  "file": "engine/core.js",
+  "find": "{ delete S.markers[c.id]; if (log) log.push({ e: 'commandCaptured'",
+  "replace": "{ if (log) log.push({ e: 'commandCaptured'",
+  "expectCheck": "4.34-a"
+ },
+ {
+  "name": "Regroup no pasa Mission a Tactical",
+  "file": "engine/rules.js",
+  "find": "else m.face = 'tactical'; }",
+  "replace": "else m.face = 'mission'; }",
+  "expectCheck": "4.2-d"
+ },
+ {
+  "name": "Regroup no devuelve Command Pending a Available",
+  "file": "engine/rules.js",
+  "find": "{ m.loc = 'available'; m.face = 'mission'; }",
+  "replace": "{ m.loc = 'pending'; m.face = 'mission'; }",
+  "expectCheck": "4.2-d"
+ },
+ {
+  "name": "Reshuffle no vacía el descarte",
+  "file": "engine/rules.js",
+  "find": "S.discards[side] = []; if (log) log.push({ e: 'reshuffle', side }); }\n  }",
+  "replace": "if (log) log.push({ e: 'reshuffle', side }); }\n  }",
+  "expectCheck": "10-h"
+ },
+ {
+  "name": "Fate re-roll ofrecido al que no tiene el Fate",
+  "file": "engine/rules.js",
+  "find": "S.lastRoll && S.fate === side))",
+  "replace": "S.lastRoll))",
+  "expectCheck": "9.1-a"
+ },
+ {
+  "name": "Reseed de la Matrix con d9",
+  "file": "engine/rules.js",
+  "find": "const v = C.dieRoll(rng, 10); S.matrix[v]++;",
+  "replace": "const v = C.dieRoll(rng, 9); S.matrix[v]++;",
+  "expectCheck": "5-b"
+ },
+ {
+  "name": "Hit marker del pelotón se pierde al eliminarlo",
+  "file": "engine/core.js",
+  "find": "if (u.hit) { const repl = eliminateUnit(S, id, log, { byAttack: true, why: opts.why });",
+  "replace": "if (u.hit) { u.hit = null; const repl = eliminateUnit(S, id, log, { byAttack: true, why: opts.why });",
+  "expectCheck": "3.31-b"
+ },
+ {
+  "name": "Smoke no cuenta para el hindrance de los disparos",
+  "file": "engine/shots.js",
+  "find": "smoke: C.smokeMap(S)",
+  "replace": "smoke: {}",
+  "expectCheck": "8.2-a"
+ },
+ {
+  "name": "Brecha de bocage sin Command",
+  "file": "engine/rules.js",
+  "find": "for (const carry of carryOpts) out.push({ type: 'move', units: [u.id], to: n.label, pivot: p, carry, breach: true",
+  "replace": "for (const carry of [[]]) out.push({ type: 'move', units: [u.id], to: n.label, pivot: p, carry, breach: true",
+  "expectCheck": "4.33-a",
+  "sc": "5",
+  "seeds": "3"
+ },
+ {
+  "name": "Reshuffle (mazo vacío al inicio del robo) no vacía el descarte",
+  "file": "engine/rules.js",
+  "find": "S.discards[side] = []; if (log) log.push({ e: 'reshuffle', side }); }\n    got.push",
+  "replace": "if (log) log.push({ e: 'reshuffle', side }); }\n    got.push",
+  "expectCheck": "10-h"
+ }
+]
