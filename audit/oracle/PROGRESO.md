@@ -4,4 +4,5 @@
 - R2: HECHO. 77 frases, 2 bugs reales (Command Pending en colocación de refuerzos; gameOver tras Fate), 22 mutantes detectados, 3 límites. Pendiente: UI sin herramienta LOS (23.1-d); fallback 5.A sin Move (→S2); s8/s12 exactos y s9 final (→S3/S4).
 - R3: HECHO. 98 frases, 0 bugs reales, 29 mutantes detectados, 10 límites (limits.json con -WEAK). Pendiente: hexsides/forts/cráter interior (P1/P2); crestas 2-4 inexistentes en datos.
 - R4: HECHO. 109 frases, 3 bugs reales (Pre-Registered aéreo, empate aéreo 26.6 sin elección del jugador → ventana airImpact, Moral flanco 3.25-c), 17 mutantes detectados, 6 límites. Cierra R1 3.25-c y 1.12-b (imágenes Track/Barrage en el vmod). Pendiente: directo de 26.2-f.
-- Siguiente: R5.
+- R5: HECHO. 109 frases, 1 bug real (unidad sin FP —Mack Truck— ofrecida en Return/Op Fire de melé), 30 mutantes detectados, 10 límites (34.T-* de tabla de melé, 34.1-f, 34.121-e, 34.13-n, 34.16-f). Tabla de melé transcrita de FF-29_Melee.jpg. Pendiente: Op Fire sólo en directed D9.
+- Siguiente: R6.

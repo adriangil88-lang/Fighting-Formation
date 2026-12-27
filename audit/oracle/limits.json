@@ -214,5 +214,85 @@
   "motivo": "Conflicto entre la imagen resumida de 2019 y el texto de 37 (2024) con su ejemplo. Prevalece el reglamento (más reciente y completo): el motor ofrece Rally tras un Sniper alemán.",
   "que_se_comprueba_en_su_lugar": "R4:30-d acepta cualquier orden situada por debajo del Sniper en la Matrix de cada bando (US: Asset..Battalion Support sin Division; GE: Asset, Fire, Move, Rally, Assault, Advance) y exige que todo lo ofrecido esté dentro de ese conjunto.",
   "fuente": "rulebook 37; FF-29_Track.jpg"
+ },
+ {
+  "id": "34.1-f",
+  "bloque": "R5",
+  "regla": "34.1: 'one shot at any hex within both its range and LOS'",
+  "motivo": "El texto permite elegir cualquier hex en rango y LOS; el motor sólo ofrece hexes con al menos un defensor enemigo válido para la munición elegida. Un disparo a un hex vacío no puede tener ningún efecto (salvo la acción especial Smoke, 44.5, que sí admite hexes vacíos). Lectura más simple y fiel a la intención.",
+  "que_se_comprueba_en_su_lugar": "R5:34.1-f-WEAK: toda acción fire ofrecida (salvo SMOKE) apunta a un hex con unidad enemiga válida (AP: con armadura; HE: con moral o Sighting enemigo). La completitud (todo hex con enemigo, LOS segura y dado >= 2d6 se ofrece) se comprueba por muestreo en R5:34.11-b/c.",
+  "fuente": "rulebook 34.1; playbook 44.5"
+ },
+ {
+  "id": "34.121-e",
+  "bloque": "R5",
+  "regla": "34.121: cuántos hexsides puede girar el pivote de targeting",
+  "motivo": "El texto no limita el giro del pivote ni dice quién elige el facing final; el único requisito es que el hex objetivo pase al arco frontal (34.121-d). El motor aplica el menor giro que lo consigue (no ofrece elegir entre varios facings válidos).",
+  "que_se_comprueba_en_su_lugar": "R5:34.121-e-WEAK: el facing resultante deja el objetivo en el arco frontal (34.121-d, exacto) y el giro es el mínimo posible (lectura más simple). Si el reglamento quisiera elección entre facings, el motor ofrecería menos opciones de las permitidas: queda anotado, sin efecto en los dados (el pivote cuesta lo mismo con cualquier giro).",
+  "fuente": "rulebook 34.121"
+ },
+ {
+  "id": "34.13-n",
+  "bloque": "R5",
+  "regla": "34.13: 'each game's Playbook may include additional modifiers'",
+  "motivo": "Los modificadores de dados/FP del Playbook (Bazooka/RPzB +1D, APCR/HEAT FP, LMG alcance +1, cañones ocultos sin hindrance ni Spent, FlaKvierling dos tiradas) son reglas de Playbook 44/45 y de escenario, cubiertas en los bloques P2/P3/S; aquí sólo se modelan a partir del Player Aid.",
+  "que_se_comprueba_en_su_lugar": "R5:34.13-n-WEAK: los disparos con acción especial o Bazooka coinciden con el dado esperado modelando esos modificadores desde el Player Aid (APCR +9-rango, HEAT +8, LMG +1 alcance, rocket +1D); los disparos de activos (assetShot) y cañones ocultos se omiten con ctx.skip.",
+  "fuente": "playaid (Special Actions); playbook 44, 45"
+ },
+ {
+  "id": "34.16-f",
+  "bloque": "R5",
+  "regla": "34.16: 'draw a hit marker at random from the draw cup'",
+  "motivo": "Una extracción aleatoria no es verificable individualmente; el recuento por tipo del cup (78 marcadores) no está impreso en el reglamento sino en el módulo VASSAL (ver limits R1).",
+  "que_se_comprueba_en_su_lugar": "R5:34.16-f-WEAK: el marcador extraído existía en el cup (conteo >= 1 antes) y la conservación global cup + marcadores sobre unidades = 78 se comprueba en cada ataque (R5:34.16-b, exacto).",
+  "fuente": "rulebook 34.16, 5.1"
+ },
+ {
+  "id": "34.T-jagdpanther",
+  "bloque": "R5",
+  "regla": "Melee Tables (US Table): columna Jagdpanther",
+  "motivo": "La imagen FF-29_Melee.jpg imprime valores de la columna Jagdpanther sólo para las filas de vehículos (M8/M5 13, M4/Churchill 10, M10 10, Crocodile 9, Mines 15); para Crew, MG, Green, Rifle/Veteran, Engineer y 'any US gun' la columna queda vacía (el Jagdpanther no aparece en ninguna unidad de units.json). El motor usa la columna 'StuG / JgdPz IV' (misma familia de cazacarros con casamata).",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-jagdpanther-WEAK (dirigido D1c con una unidad sintética): mi oráculo reconoce el hueco (no inventa valor) y las celdas impresas de vehículos (13/10/10/9/15) se verifican (init, celda a celda). Latente y sin efecto hoy: engine/fire.js meleeRow/meleeCol no tienen regex para Jagdpanther, Pz III ni Tiger II (no existen en units.json); si se añadieran, caerían en 'Rifle'. No hay forma de ejercerlo con las 14 partidas de escenario.",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+ },
+ {
+  "id": "34.T-Mack",
+  "bloque": "R5",
+  "regla": "Melee Tables: US Mack Truck sin fila/columna propia",
+  "motivo": "El Mack Truck no tiene FP (no ataca: 34-b) pero puede ser objetivo de una melé; la tabla alemana no tiene columna 'Truck'. El motor lo trata como 'Crew' (unidad sin armamento). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-Mack-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+ },
+ {
+  "id": "34.T-AAJeep",
+  "bloque": "R5",
+  "regla": "Melee Tables: US AA Jeep sin fila/columna propia",
+  "motivo": "No figura en ninguna fila/columna de las Melee Tables. El motor lo trata como 'M8 AC / M5 tank' (vehículo ligero sin cañón antitanque) al atacar y como 'M5 tank' al ser atacado. Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-AAJeep-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+ },
+ {
+  "id": "34.T-Recon",
+  "bloque": "R5",
+  "regla": "Melee Tables: US Recon sin fila/columna propia",
+  "motivo": "No figura en las Melee Tables (sólo Crew, MG, Green, Rifle/Veteran, Engineer). El motor lo trata como 'Rifle / Veteran' (infantería regular de moral 11). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-Recon-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+ },
+ {
+  "id": "34.T-GEVeteran",
+  "bloque": "R5",
+  "regla": "Melee Tables: GE Veteran sin fila/columna propia",
+  "motivo": "La tabla alemana (filas: Crew, MG, Conscripts, Rifle/Volks, Para, guns y blindados) no tiene 'Veteran'; la columna 'Veteran' de la imagen es de unidad US. El motor lo trata como 'Rifle / Volks'. Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-GEVeteran-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+ },
+ {
+  "id": "34.T-Wespe",
+  "bloque": "R5",
+  "regla": "Melee Tables: GE SdKfz 124 Wespe sin fila/columna propia",
+  "motivo": "No figura en las Melee Tables. El motor lo trata como 'Marder II' (mismo chasis Pz II, cañón autopropulsado ligero; coherente con la decisión de la Barrage Table 26.T-d). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-Wespe-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
  }
 ]

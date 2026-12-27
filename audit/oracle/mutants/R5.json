@@ -1,0 +1,311 @@
+[
+ {
+  "name": "Dados: Assault sin -1D",
+  "file": "engine/combat.js",
+  "find": "if (o.assault) m -= 1;",
+  "replace": "if (o.assault) m -= 0;",
+  "expectCheck": "34.13-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Dados: rango largo sin -1D",
+  "file": "engine/combat.js",
+  "find": "else if (o.range > o.printedRange) m -= 1;",
+  "replace": "else if (o.range > o.printedRange) m -= 0;",
+  "expectCheck": "34.13-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Dados: adyacente sin +1D",
+  "file": "engine/combat.js",
+  "find": "if (o.range === 1) m += 1; // fuego a hex adyacente",
+  "replace": "if (o.range === 1) m += 0; // fuego a hex adyacente",
+  "expectCheck": "34.13-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Dados: pivote -1D en vez de -2D",
+  "file": "engine/combat.js",
+  "find": "if (o.pivoted) m -= 2;",
+  "replace": "if (o.pivoted) m -= 1;",
+  "expectCheck": "34.13-g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Dados: flanco suelto sin -1D",
+  "file": "engine/combat.js",
+  "find": "if (o.flankLoose) m -= 1;",
+  "replace": "if (o.flankLoose) m -= 0;",
+  "expectCheck": "34.13-h",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Dados: AP en Op Fire sin -1D",
+  "file": "engine/combat.js",
+  "find": "if (o.apOpFire) m -= 1;",
+  "replace": "if (o.apOpFire) m -= 0;",
+  "expectCheck": "34.13-i",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Melé: pelotón sin +1D",
+  "file": "engine/combat.js",
+  "find": "if (o.firerPlatoon) m += 1;",
+  "replace": "if (o.firerPlatoon) m += 0;",
+  "expectCheck": "34.22-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Melé: fortificación sin -1D",
+  "file": "engine/combat.js",
+  "find": "if (o.targetFortified) m -= 1;",
+  "replace": "if (o.targetFortified) m -= 0;",
+  "expectCheck": "34.22-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Defensa: el empate es impacto",
+  "file": "engine/combat.js",
+  "find": "const isHit = (dt, at) => dt < at;",
+  "replace": "const isHit = (dt, at) => dt <= at;",
+  "expectCheck": "34.15-",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Ataque: dado igual al hindrance no falla",
+  "file": "engine/combat.js",
+  "find": "if (r[0] <= hindrance || r[1] <= hindrance) return { miss: true, dice: r, total: 0 };",
+  "replace": "if (r[0] < hindrance || r[1] < hindrance) return { miss: true, dice: r, total: 0 };",
+  "expectCheck": "34.142-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Melé: suma igual al TN no impacta",
+  "file": "engine/combat.js",
+  "find": "return { miss: sum < target, dice: r, sum };",
+  "replace": "return { miss: sum <= target, dice: r, sum };",
+  "expectCheck": "34.232-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Spent: dado < ROF",
+  "file": "engine/combat.js",
+  "find": "dice.length > 0 && (dice[0] <= rof || dice[1] <= rof)",
+  "replace": "dice.length > 0 && (dice[0] < rof || dice[1] < rof)",
+  "expectCheck": "34.33-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Tabla de melé: Rifle alemán vs Green 11->10",
+  "file": "engine/tables.js",
+  "find": "Conscripts:[5,7,11,12,12,12,7,15,15,12,12,15], Rifle:[5,7,11,12,12,12,7,14,14,11,11,14],",
+  "replace": "Conscripts:[5,7,11,12,12,12,7,15,15,12,12,15], Rifle:[5,7,10,12,12,12,7,14,14,11,11,14],",
+  "expectCheck": "34.21-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Tabla de melé US: Crocodile vs Panther",
+  "file": "engine/tables.js",
+  "find": "Crocodile:[3,4,2,3,4,4,9,9,9,9,9,4,9,9]",
+  "replace": "Crocodile:[3,4,2,3,4,4,9,9,8,9,9,4,9,9]",
+  "expectCheck": "34.21-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Coste Return Fire: Tactical 2",
+  "file": "engine/core.js",
+  "find": "const CMD_COST = { mission: 0, tactical: 1, none: 2 };",
+  "replace": "const CMD_COST = { mission: 0, tactical: 2, none: 2 };",
+  "expectCheck": "34.32-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Límite del 20 rival desplazado",
+  "file": "engine/core.js",
+  "find": "S.init - cost >= -20 : S.init + cost <= 20",
+  "replace": "S.init - cost >= -21 : S.init + cost <= 21",
+  "expectCheck": "34.32-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Return Fire múltiple por ataque",
+  "file": "engine/rules.js",
+  "find": "if (P.type === 'returnFire') { closeWindow(S); return; }",
+  "replace": "if (false) { closeWindow(S); return; }",
+  "expectCheck": "34.32-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Return Fire desde un hex de melé (también sin el filtro de shots.js)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (C.inMelee(S, r)) continue; // 34.32d / 35.62d",
+    "replace": ""
+   },
+   {
+    "file": "engine/shots.js",
+    "find": "if (C.inMelee(S, u)) return bad('in melee');",
+    "replace": ""
+   }
+  ],
+  "expectCheck": "34.32-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Munición de Return Fire invertida",
+  "file": "engine/rules.js",
+  "find": "const forceAmmo = anyArmor ? (anyMorale ? null : 'AP') : 'HE';",
+  "replace": "const forceAmmo = anyArmor ? (anyMorale ? null : 'HE') : 'AP';",
+  "expectCheck": "34.31-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Defensa de flanco ignorada",
+  "file": "engine/shots.js",
+  "find": "return z === 'flank' ? v[1] : v[0];",
+  "replace": "return v[0];",
+  "expectCheck": "34.15-i",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Arco frontal de 180 grados",
+  "file": "engine/hex.js",
+  "find": "angleFromFacing(facing, from, to) <= 60 + 1e-6",
+  "replace": "angleFromFacing(facing, from, to) <= 90 - 1e-6",
+  "expectCheck": "34.121",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Defensores AP/HE intercambiados",
+  "file": "engine/shots.js",
+  "find": "(ammo === 'AP' ? C.hasArmor(u) : C.hasMorale(u))",
+  "replace": "(ammo === 'AP' ? C.hasMorale(u) : C.hasArmor(u))",
+  "expectCheck": "34.15-",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Defensa: el rival primero",
+  "file": "engine/fire.js",
+  "find": "defs.sort((a, b) => (a.side === act ? 0 : 1) - (b.side === act ? 0 : 1));",
+  "replace": "defs.sort((a, b) => (a.side === act ? 1 : 0) - (b.side === act ? 1 : 0));",
+  "expectCheck": "34.15-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Unidad con hit no se elimina",
+  "file": "engine/core.js",
+  "find": "if (u.hit) { const repl = eliminateUnit(S, id, log, { byAttack: true, why: opts.why });",
+  "replace": "if (false) { const repl = eliminateUnit(S, id, log, { byAttack: true, why: opts.why });",
+  "expectCheck": "34.16-",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Melé: hindrance sin Smoke",
+  "file": "engine/fire.js",
+  "find": "const hind = Math.max(1, C.smokeMap(S)[u.hex] || 0);",
+  "replace": "const hind = 1;",
+  "expectCheck": "34.231-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Carta jugada no va a descartes",
+  "file": "engine/rules.js",
+  "find": "S.hands[side].splice(k, 1); S.discards[side].unshift(id); if (log) log.push({ e: 'discard', side, card: id, why });",
+  "replace": "S.hands[side].splice(k, 1); if (log) log.push({ e: 'discard', side, card: id, why });",
+  "expectCheck": "33-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Spent no se quita al acabar la orden",
+  "file": "engine/rules.js",
+  "find": "u.mp = 0; u.spent = false; u.fired = false; delete u.combinedArms;",
+  "replace": "u.mp = 0; u.fired = false; delete u.combinedArms;",
+  "expectCheck": "34.33-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Return Fire de unidad sin FP (bug corregido)",
+  "file": "engine/rules.js",
+  "find": "{ const fr = C.face(r); if (!fr || (!fr.ap && !fr.he)) continue; } // 34 / 34.31: sin FP (Mack Truck) no hay ataque de fuego, tampoco melé de Return/Op Fire",
+  "replace": "",
+  "expectCheck": "34.3-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sin ventana de Return Fire",
+  "file": "engine/rules.js",
+  "find": "if (O && O.name === 'Fire') openWindow(S, 'returnFire', uid);",
+  "replace": "if (O && O.name === 'Fire') { /* sin ventana */ }",
+  "expectCheck": "34.31-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Rango máximo 4x",
+  "file": "engine/hex.js",
+  "find": "if (rng <= 3 * printed) return 'extreme';",
+  "replace": "if (rng <= 4 * printed) return 'extreme';",
+  "expectCheck": "34.12-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ }
+]

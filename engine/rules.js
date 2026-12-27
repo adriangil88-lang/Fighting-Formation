@@ -359,6 +359,7 @@ function reactionOptions(S, side, win) {
     if (win.type === 'opFire' && win.shot[r.id] && !(r.concealed > 0)) continue;
     const cost = C.reactionCost(S, r);
     if (!C.canPay(S, side, cost)) continue;
+    { const fr = C.face(r); if (!fr || (!fr.ap && !fr.he)) continue; } // 34 / 34.31: sin FP (Mack Truck) no hay ataque de fuego, tampoco melé de Return/Op Fire
     if (r.hex === actor.hex) { out.push({ unit: r.id, melee: true }); continue; }
     if (C.inMelee(S, r)) continue; // 34.32d / 35.62d
     const mode = win.type === 'opFire' ? 'opfire' : 'return';
