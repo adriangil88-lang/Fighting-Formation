@@ -219,7 +219,7 @@ function revealSighting(S, id, log, why) {
   const f = { id: newId(S, 'm'), type: m.content, side: m.side, hex: m.hex };
   S.markers[f.id] = f;
   // Mines (43.3): su dueño puede dejarlas en el hex o colocarlas en un hex adyacente (ventana placeMines de rules.js)
-  if (m.content === 'mines') { (S.minePlace = S.minePlace || []).push(f.id); }
+  if (m.content === 'mines') { (S.minePlace = S.minePlace || []).push(f.id); (S.mineCause = S.mineCause || {})[f.id] = (S.mineMovers || []).slice(); }
   // si una unidad queda en hex impasable -> eliminada (aprox.: vehículos de rueda en Roadblock/Wire)
   for (const u of unitsAt(S, m.hex)) {
     if (isVeh(u) && modeOf(u) === 'wheel' && (m.content === 'roadblock' || m.content === 'wire')) {

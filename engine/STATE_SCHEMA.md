@@ -41,3 +41,5 @@ Cada evento es `{t:'<tipo>', ...}` (JSON). Tipos relevantes: `roll`, `hit`, `eli
 
 
 Auditoría 5: claves libres nuevas `flameTarget` (fire/melee/opFire/returnFire) y `rocket:card` (variante HE de bazooka en fire/opFire/returnFire, +1D); `rocketAPPlays` ofrece `playReaction` AP en órdenes propias; `airSecond` es obligatorio salvo sin objetivos; `S.order.smokeMarkers` sustituye `smokeUsed`.
+
+- `S.mineMovers` (transitorio, se reinicia en cada `runAction`): `[{unit, from, to, trench}]` movimientos de la acción en curso; `S.mineCause[markerId]` = copia de `mineMovers` al revelarse unas Mines; la ventana `placeMines` ataca a esos movimientos si el marcador queda en su origen o destino (43.3, "unidades que causaron el revelado").

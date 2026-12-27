@@ -1,0 +1,380 @@
+[
+ {
+  "name": "Bunker cover 8->7",
+  "file": "engine/terrain.js",
+  "find": "bunker:       { cover:8,",
+  "replace": "bunker:       { cover:7,",
+  "expectCheck": "43.2-a",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Bunker coverAlt 11->10",
+  "file": "engine/terrain.js",
+  "find": "coverAlt:11,",
+  "replace": "coverAlt:10,",
+  "expectCheck": "43.2-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Pillbox cover 5->6",
+  "file": "engine/terrain.js",
+  "find": "pillbox:      { cover:5,",
+  "replace": "pillbox:      { cover:6,",
+  "expectCheck": "43.4-a",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Pillbox coverAlt 8->7",
+  "file": "engine/terrain.js",
+  "find": "coverAlt:8,  stack",
+  "replace": "coverAlt:7,  stack",
+  "expectCheck": "43.4-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Entrenchments cover 3->4",
+  "file": "engine/terrain.js",
+  "find": "entrenchments:{ cover:3,",
+  "replace": "entrenchments:{ cover:4,",
+  "expectCheck": "43.1-a",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Entrenchments barrage 6->5",
+  "file": "engine/terrain.js",
+  "find": "coverAlt:6,  stack",
+  "replace": "coverAlt:5,  stack",
+  "expectCheck": "43.1-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Bunker sin apertura (cover Alt nunca)",
+  "file": "engine/shots.js",
+  "find": "alt = H.arcZone(f.facing || 0, m.toCube(d.hex), m.toCube(ctx.fromHex)) === 'flank';",
+  "replace": "alt = false;",
+  "expectCheck": "43.2-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Melé contra fort sin -1D",
+  "file": "engine/combat.js",
+  "find": "if (o.targetFortified) m -= 1;",
+  "replace": "",
+  "expectCheck": "43.1-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Capacidad fort 3->4",
+  "file": "engine/movement.js",
+  "find": "return 3 - inside.reduce",
+  "replace": "return 4 - inside.reduce",
+  "expectCheck": "43.11-a",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Fort acepta oponente mezclado",
+  "file": "engine/movement.js",
+  "find": "if (inside.some((u) => u.side !== side)) return 0;",
+  "replace": "",
+  "expectCheck": "43.11-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Mines: sin ataque al revelador",
+  "file": "engine/rules.js",
+  "find": "if (mv.from === mk.hex || mv.to === mk.hex) fire('minesAttack')",
+  "replace": "if (false) fire('minesAttack')",
+  "expectCheck": "43.3-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Mines: aplica hindrance",
+  "file": "engine/fire.js",
+  "find": "CB.meleeRoll(d, size, 0, tn)",
+  "replace": "CB.meleeRoll(d, size, 1, tn)",
+  "expectCheck": "43.3-i",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Mines: tabla de bando propio",
+  "file": "engine/fire.js",
+  "find": "const tbl = t.side === 'US' ? 'GE' : 'US';\n  let tn = null; try { tn = CB.meleeTarget(tbl, 'Mines'",
+  "replace": "const tbl = t.side === 'US' ? 'US' : 'GE';\n  let tn = null; try { tn = CB.meleeTarget(tbl, 'Mines'",
+  "expectCheck": "43.3-g",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Wire: Wire deja pasar a infantería (no Advance)",
+  "file": "engine/terrain.js",
+  "find": "if (f==='wire'){ if(mode==='leg') adv = true;",
+  "replace": "if (f==='wire'){ if(mode==='leg') c*=1;",
+  "expectCheck": "43.6-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Wire: oruga sin doble coste",
+  "file": "engine/terrain.js",
+  "find": "else if(mode==='track') c*=2; else c=INF; }",
+  "replace": "else if(mode==='track') c*=1; else c=INF; }",
+  "expectCheck": "43.6-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Wire: ruedas pasan",
+  "file": "engine/terrain.js",
+  "find": "else if(mode==='track') c*=2; else c=INF; }",
+  "replace": "else if(mode==='track') c*=2; }",
+  "expectCheck": "43.6-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Roadblock: leg sin doble coste",
+  "file": "engine/terrain.js",
+  "find": "if (f==='roadblock'){ if(mode==='leg') c*=2;",
+  "replace": "if (f==='roadblock'){ if(mode==='leg') c*=1;",
+  "expectCheck": "43.5-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Roadblock: oruga pasa en Move",
+  "file": "engine/terrain.js",
+  "find": "else if(mode==='track') adv = true; else c=INF; }\n    if (f==='wire')",
+  "replace": "else if(mode==='track') c*=1; else c=INF; }\n    if (f==='wire')",
+  "expectCheck": "43.5-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Roadblock: ruedas pasan",
+  "file": "engine/terrain.js",
+  "find": "else if(mode==='track') adv = true; else c=INF; }\n    if (f==='wire')",
+  "replace": "else if(mode==='track') adv = true; }\n    if (f==='wire')",
+  "expectCheck": "43.5-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "APCR +8..+1 -> +9-range+1",
+  "file": "engine/shots.js",
+  "find": "fp += 9 - range;",
+  "replace": "fp += 10 - range;",
+  "expectCheck": "44.1-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "APCR alcance hasta 9",
+  "file": "engine/shots.js",
+  "find": "range > 8)) return bad('APCR range')",
+  "replace": "range > 9)) return bad('APCR range')",
+  "expectCheck": "44.1-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "APCR con HE",
+  "expectCheck": "44.1-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1",
+  "edits": [
+   {
+    "file": "engine/shots.js",
+    "find": "if (sp.includes('A') && ammo === 'AP') list.push('APCR');",
+    "replace": "if (sp.includes('A')) list.push('APCR');"
+   },
+   {
+    "file": "engine/shots.js",
+    "find": "(ammo !== 'AP' || range > 8)",
+    "replace": "(range > 8)"
+   }
+  ]
+ },
+ {
+  "name": "HEAT +8 -> +7",
+  "file": "engine/shots.js",
+  "find": "fp += 8;              // 44.3",
+  "replace": "fp += 7;              // 44.3",
+  "expectCheck": "44.3-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "HEAT con HE",
+  "expectCheck": "44.3-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1",
+  "edits": [
+   {
+    "file": "engine/shots.js",
+    "find": "if (sp.includes('H') && ammo === 'AP') list.push('HEAT');",
+    "replace": "if (sp.includes('H')) list.push('HEAT');"
+   },
+   {
+    "file": "engine/shots.js",
+    "find": "ammo !== 'AP') return bad('HEAT needs AP')",
+    "replace": "false) return bad('HEAT needs AP')"
+   }
+  ]
+ },
+ {
+  "name": "LMG sin +1 alcance",
+  "file": "engine/shots.js",
+  "find": "if (special === 'LMG') r += 1;",
+  "replace": "",
+  "expectCheck": "44.4-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "LMG sólo con base ok (revertir fix)",
+  "file": "engine/shots.js",
+  "find": "if (!baseOk && !(specials && !u.hit",
+  "replace": "if (!baseOk && !(false && !u.hit",
+  "expectCheck": "44.4-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Smoke sin WP para US",
+  "file": "engine/shots.js",
+  "find": "if (s === 'SMOKE' && u.side === 'US') out.push",
+  "replace": "if (false) out.push",
+  "expectCheck": "44.5-f",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Especial con unidad con hit",
+  "file": "engine/shots.js",
+  "find": "if (specials && !u.hit &&",
+  "replace": "if (specials &&",
+  "expectCheck": "44-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Flame: hit no elimina si ya tenía hit",
+  "file": "engine/fire.js",
+  "find": "effect: had ? 'eliminate' : 'hit'",
+  "replace": "effect: 'hit'",
+  "expectCheck": "44.2-f",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Flame: candidatos a 2 hexes",
+  "file": "engine/shots.js",
+  "find": "const hs = new Set(C.getMap(S).within(u.hex, 1));",
+  "replace": "const hs = new Set(C.getMap(S).within(u.hex, 2));",
+  "expectCheck": "44.2-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Unhook: desde 5 MP",
+  "file": "engine/rules.js",
+  "find": "u.mp >= 6 && C.def(u).unhook",
+  "replace": "u.mp >= 5 && C.def(u).unhook",
+  "expectCheck": "44.6-a",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Unhook: cañón mismo facing",
+  "file": "engine/rules.js",
+  "find": "facing: (u.facing + 3) % 6, activated: true",
+  "replace": "facing: u.facing, activated: true",
+  "expectCheck": "44.6-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Unhook: cañón sin activar",
+  "file": "engine/rules.js",
+  "find": "facing: (u.facing + 3) % 6, activated: true",
+  "replace": "facing: (u.facing + 3) % 6, activated: false",
+  "expectCheck": "44.6-d",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Unhook: cañón sin ventana Op Fire",
+  "file": "engine/rules.js",
+  "find": "openWindow(S, 'opFire', g.id, { moved: [g.id] });",
+  "replace": "",
+  "expectCheck": "44.6-f",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Unhook: sin variante PL",
+  "file": "engine/rules.js",
+  "find": "+ (C.isPlatoon(u) ? '_PL' : '');\n  // 44.6",
+  "replace": "+ '';\n  // 44.6",
+  "expectCheck": "44.6-b",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ },
+ {
+  "name": "Mines: colocación sólo en hex del Sighting",
+  "file": "engine/rules.js",
+  "find": "for (const mv of (S.mineCause",
+  "replace": "if (false) for (const mv of (S.mineCause",
+  "expectCheck": "43.3-c",
+  "alsoDirected": true,
+  "sc": "7,10",
+  "seeds": "1"
+ }
+]

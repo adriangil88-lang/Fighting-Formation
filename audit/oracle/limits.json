@@ -366,5 +366,21 @@
   "motivo": "Lectura decidida: 'direct fire attack' es el término de 34.1; el barrage (26) y la melé (34.2) no lo son. El texto no lo afirma explícitamente para el barrage.",
   "que_se_comprueba_en_su_lugar": "P1:42.42-g-WEAK: los barrageRoll sobre unidades Inside Crater existen y tienen TN entero; el fuego directo sí las excluye (P1:42.42-e).",
   "fuente": "playbook 42.42; rulebook 26, 34"
+ },
+ {
+  "id": "43.3-l",
+  "bloque": "P2",
+  "regla": "Mines: si el pelotón que entra en un hex minado es eliminado por las Mines de su hex de origen, sus dos escuadras ocupan el hex de entrada: ¿las ataca también ese hex?",
+  "motivo": "El texto (43.3, 'attack ... units that move or advance into or out of the hex') no dice si las escuadras sustitutas, creadas por la eliminación, cuentan como 'unidades que entran' en un hex que ya tiene Mines. No hay ejemplo del Playbook ni FAQ que lo resuelva.",
+  "que_se_comprueba_en_su_lugar": "P2:43.3-l-WEAK: cuando un pelotón desaparece por Mines al salir, las escuadras existen en el hex de entrada, con tamaño correcto y sin hit marker propio inesperado; el ataque a las sustitutas no se exige ni se prohíbe.",
+  "fuente": "rulebook/playbook 43.3; decisión de diseño documentada en reports/P2.md"
+ },
+ {
+  "id": "43.6-e",
+  "bloque": "P2",
+  "regla": "Roadblock (infantería/cañón) y Wire (oruga) duplican el coste de movimiento: ¿se duplica sólo el coste del hex o también los extras de hexside/nivel?",
+  "motivo": "El texto dice que el coste del hex de entrada se duplica; no dice si hexside o cambio de nivel (que se suman aparte, 42/P1) también se duplican. Sin ejemplo numérico en el Playbook.",
+  "que_se_comprueba_en_su_lugar": "P2:43.6-e-WEAK: el coste observado está entre el coste base y 2x ese coste (Wire/Roadblock aplicable), y es exactamente el doble cuando no hay hexside ni nivel; la matriz dirigida D5 fija el caso sin extras.",
+  "fuente": "playbook 43.5/43.6; decisión: sólo se duplica la parte de hex, extras sumados (reports/P2.md)"
  }
 ]

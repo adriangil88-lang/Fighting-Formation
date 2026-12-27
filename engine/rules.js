@@ -964,6 +964,7 @@ function relocate(S, u, to, info, rng, log, opts) {
   const trench = !!(info && info.connectedTrench); // 42.31: por la trinchera se ignoran Mines, Roadblock y Wire de ambos hexes
   const minesFrom = trench ? [] : MV.harmfulAt(S, from).filter((x) => x.type === 'mines');
   if (u.insideCrater) u.craterUsed = true;          // 42.42: en Advance no se puede salir y entrar al cráter en la misma orden
+  (S.mineMovers = S.mineMovers || []).push({ unit: u.id, from, to, trench }); // 43.3: quién se movió en esta acción (las Mines reveladas por ese movimiento también les atacan)
   u.hex = to; u.fort = null; u.insideCrater = false;
   if (C.isVeh(u)) u.column = !!info.column;
   const minesTo = trench ? [] : MV.harmfulAt(S, to).filter((x) => x.type === 'mines');
@@ -1269,6 +1270,9 @@ function minePlacementActions(S, P) {
 H$('placeMines', (S, a, rng, log) => {
   const mk = S.markers[a.marker]; S.minePlace.shift(); S.pending = null;
   if (mk.hex !== a.hex) { log.push({ e: 'minesMoved', marker: mk.id, from: mk.hex, to: a.hex }); mk.hex = a.hex; }
+  // 43.3: "This includes the moving/advancing units that caused the Mines to be revealed initially": las unidades de la acción que reveló las Mines y que entraron o salieron del hex donde quedan, son atacadas
+  for (const mv of (S.mineCause && S.mineCause[mk.id]) || []) { if (mv.trench || !S.units[mv.unit]) continue; if (mv.from === mk.hex || mv.to === mk.hex) fire('minesAttack')(S, mk, mv.unit, rng, log); }
+  if (S.mineCause) delete S.mineCause[mk.id];
 });
 H$('fateReroll', () => {}); // la lógica está en apply (9.1)
 // 6.52: orientar las piezas reveladas (unidades con arco de fuego, Bunker/Pillbox) "en cualquier dirección": acción gratuita del dueño justo tras el revelado (rf se borra con la siguiente acción)
@@ -1289,6 +1293,7 @@ EXT.off.push((S, side) => {
 });
 
 function runAction(S, action, side, rng, log) {
+  S.mineMovers = [];
   HANDLERS[action.type](S, action, rng, log, side);
   // 30.3: cada unidad activada vuelve a su cara normal al terminar su actividad, tras el Return/Op Fire que la tenga por blanco
   for (const u of C.unitList(S)) if (u.activated && u.done && !(S.pending && (S.pending.actor === u.id || (S.pending.moved || []).includes(u.id)))) u.activated = false;

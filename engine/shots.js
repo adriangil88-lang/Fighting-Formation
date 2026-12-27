@@ -145,9 +145,10 @@ function fireOptions(S, u, mode, targets, specials) {
       for (const pivot of C.isLong(u) && C.def(u).arc === 'loose' ? [false, true] : [false]) {
         const info = shotInfo(S, u, t, { ammo, mode, pivot });
         // 34.13/34.121: un disparo imposible por dados (-3D neto) es "auto miss" pero el pivote de targeting SÍ se hace: se ofrece (también en Return/Op Fire: 34.121, ejemplo del cañón; no queda Spent) si hay pivote
-        if (!info.ok || (info.auto && !info.pivoted)) continue;
-        if (pivot && !info.pivoted) continue;
-        out.push({ target: t, ammo, pivot, special: null, info });
+        // 44.4: el LMG amplía el alcance impreso (+1): un blanco fuera del alcance base (3x) puede ser legal SÓLO con LMG
+        const baseOk = info.ok && !(info.auto && !info.pivoted) && !(pivot && !info.pivoted);
+        if (!baseOk && !(specials && !u.hit && (C.face(u).sp || '').includes('L') && ['fire', 'assault', 'opfire', 'return'].includes(mode))) continue;
+        if (baseOk) out.push({ target: t, ammo, pivot, special: null, info });
         if (specials && !u.hit && (mode === 'fire' || mode === 'assault' || mode === 'opfire' || mode === 'return')) {
           const sp = C.face(u).sp || '';
           const list = [];
@@ -157,6 +158,7 @@ function fireOptions(S, u, mode, targets, specials) {
           if (sp.includes('S') && mode !== 'opfire' && mode !== 'return') list.push('SMOKE');
           if (sp.includes('F') && flameCandidates(S, u).length) list.push('FLAME'); // 44.2
           for (const s of list) {
+            if (!baseOk && s !== 'LMG') continue;
             const i2 = shotInfo(S, u, t, { ammo, mode, pivot, special: s });
             if (i2.ok && !i2.auto && (!pivot || i2.pivoted)) {
               out.push({ target: t, ammo, pivot, special: s, info: i2 });

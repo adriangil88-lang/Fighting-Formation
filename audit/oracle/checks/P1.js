@@ -371,4 +371,4 @@ function step(ctx, eff) {
 function finish(ctx) {
   if (G.nBog >= 30) { const exp = G.p, sd = Math.sqrt(Math.max(1e-9, G.p * (1 - G.p / G.nBog))); const z = (G.nImm - exp) / sd; rep(ctx, '42.11-f', Math.abs(z) < 4.5, `Bog Check: ${G.nImm} inmovilizados de ${G.nBog}, esperado ${exp.toFixed(1)} (z=${z.toFixed(2)})`); } else ctx.skip('42.11-f', `sólo ${G.nBog} Bog Checks (<30)`);
 }
-module.exports = { id: 'P1', init, step, finish, _g: G, mine, featureOf, SUR, SUPPORT_N, ENGINEERS };
+module.exports = { id: 'P1', init, step, finish, _g: G, mine, featureOf, SUR, SUPPORT_N, ENGINEERS, sideGeom, baseCover };
