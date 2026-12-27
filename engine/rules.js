@@ -68,7 +68,7 @@ const asset = (id) => A.ASSETS[id];
 const handHas = (S, side, type) => S.hands[side].filter((id) => asset(id).type === type);
 /** carta elegida para pagar un "enabler" (3.27, 10c): la indicada o la última de la mano */
 function pickDiscard(S, side, wanted, exclude) {
-  const hand = S.hands[side].filter((id) => id !== exclude); // `exclude`: carta ya jugada en la misma acción (Bazooka/Panzerfaust/RPzB +1D): nunca es el descarte
+  const ex = [].concat(exclude == null ? [] : exclude); const hand = S.hands[side].filter((id) => !ex.includes(id)); // `exclude`: carta ya jugada en la misma acción (Bazooka/Panzerfaust/RPzB +1D): nunca es el descarte
   if (!hand.length) fail('no asset to discard');
   if (wanted != null && hand.includes(wanted)) return wanted;
   return hand[hand.length - 1];
@@ -379,7 +379,7 @@ function reactionActions(S, side, win) {
     if (o.melee) { out.push({ type: t, unit: o.unit, melee: true }); continue; }
     const act = { type: t, unit: o.unit, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special };
     out.push(act);
-    for (const card of rocketVariants(S, side, S.units[o.unit], o)) out.push(Object.assign({}, act, { rocket: card }));
+    for (const combo of rocketVariants(S, side, S.units[o.unit], o)) out.push(Object.assign({}, act, rocketFields(combo)));
   }
   return out;
 }
@@ -513,7 +513,7 @@ function genFire(S, side, out, assault) {
     for (const o of SH.fireOptions(S, u, assault ? 'assault' : 'fire', null, specials)) {
       const act = Object.assign({ type: 'fire', unit: u.id, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special, discard: null }, o.wp ? { wp: true } : {});
       out.push(act);
-      for (const card of rocketVariants(S, side, u, o)) out.push(Object.assign({}, act, { rocket: card })); // 45.2b/45.13b/45.14b
+      for (const combo of rocketVariants(S, side, u, o)) out.push(Object.assign({}, act, rocketFields(combo))); // 45.2b/45.13b/45.14b (cada carta jugada suma +1D: 10.b, efectos acumulativos)
     }
   }
 }
@@ -521,14 +521,23 @@ function genFire(S, side, out, assault) {
  *  Es un MODIFICADOR del ataque que la unidad ya hace (orden Fire/Assault propia, Op Fire o Return Fire), no un disparo extra. Devuelve los ids de carta aplicables. */
 function rocketVariants(S, side, u, o) {
   if (o.ammo !== 'HE' || !C.isInf(u) || !C.isFresh(u) || C.inMelee(S, u) || !S.hands[side].length) return [];
-  const cards = []; for (const id of S.hands[side]) if (asset(id).fp && !cards.some((x) => asset(x).type === asset(id).type)) cards.push(id);
-  if (!cards.length) return [];
-  if (o.special && S.hands[side].length < 2) return [];                       // la acción especial y el Bazooka cuestan una carta cada uno
   const r = C.getMap(S).distance(u.hex, o.target);
   const bld = C.terrainAt(S, o.target).type === 'building' || C.markerList(S).some((x) => x.hex === o.target && (C.FORT_TYPES.includes(x.type) || C.HARMFUL.includes(x.type)));
   if (!bld) return [];
-  return cards.filter((id) => r >= asset(id).minRange && r <= asset(id).maxRange);
+  // 10.b: "Multiple reactions may be conducted in response to the same game situation. All effects of consecutively-played reactions are cumulative": cada carta de cohete elegible suma +1D.
+  // Una variante por multiconjunto de tipos (las cartas del mismo tipo son intercambiables: se usan las de menor id); como mucho 4 cartas (más no cambia la escalera de dados).
+  const byType = {}; for (const id of S.hands[side].slice().sort((x, y) => x - y)) { const c = asset(id); if (c.fp && r >= c.minRange && r <= c.maxRange) (byType[c.type] = byType[c.type] || []).push(id); }
+  const types = Object.keys(byType).sort(); const out = []; const need = o.special ? 1 : 0;   // la acción especial y las cartas de cohete cuestan una carta cada una
+  const rec = (i, acc) => {
+    if (i === types.length) { if (acc.length && acc.length <= 4 && S.hands[side].length >= acc.length + need) out.push(acc.slice()); return; }
+    for (let n = 0; n <= byType[types[i]].length && acc.length + n <= 4; n++) rec(i + 1, acc.concat(byType[types[i]].slice(0, n)));
+  };
+  rec(0, []);
+  return out.sort((x, y) => x.length - y.length || x[0] - y[0]);
 }
+/** campos de acción de una variante de cohetes: `rocket` = primera carta, `rocketX` = cartas adicionales (cada una +1D) */
+const rocketFields = (combo) => (combo.length > 1 ? { rocket: combo[0], rocketX: combo.slice(1) } : { rocket: combo[0] });
+const rocketCards = (a) => (a.rocket != null ? [a.rocket].concat(a.rocketX || []) : []);
 function genMove(S, side, out, name) {
   const act = moverFilter(S, activeUnits(S)); // 35.1: un movimiento se completa antes de empezar otro (salvo grupo del mismo hex)
   for (const u of act) {
@@ -868,7 +877,7 @@ function afterActivity(S, rng, log, uid, opts = {}) {
 /** Enabler de una acción especial (3.27, 44): descarta un activo. Flamethrower (44.2) y LMG (44.4): con `fateReturn` el que posee Fate lo cede al
  *  rival y el activo vuelve a su mano en lugar de a descartes (decisión al anunciar la acción). */
 function payEnabler(S, a, side, log) {
-  const d = pickDiscard(S, side, a.discard, a.rocket);
+  const d = pickDiscard(S, side, a.discard, rocketCards(a));
   if (a.fateReturn) {
     if (!['LMG', 'FLAME'].includes(a.special) || S.fate !== side) fail('fateReturn: needs Fate and LMG/Flamethrower');
     S.fate = other(side); log.push({ e: 'fate', to: S.fate, why: 'special ' + a.special + ': asset card back to hand', card: d });
@@ -880,9 +889,9 @@ function doFire(S, a, rng, log, side) {
   const u = S.units[a.unit]; const assault = S.order.name === 'Assault';
   if (a.special) payEnabler(S, a, side, log);
   if (a.flameTarget != null && !(a.special === 'FLAME' && SH.flameCandidates(S, u).includes(a.flameTarget))) fail('flameTarget: not a Flamethrower candidate');
-  if (a.rocket != null) { discardCard(S, side, a.rocket, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: u.id, card: a.rocket }); }
+  for (const rc of rocketCards(a)) { discardCard(S, side, rc, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: u.id, card: rc }); }
   if (assault) { u.mp -= 1; u.fired = true; if (u.mp <= 0) { u.mp = 0; u.done = true; } }   // 30.3
-  const shot = { attacker: u.id, target: a.target, ammo: a.ammo, mode: assault ? 'assault' : 'fire', special: a.special || null, pivot: !!a.pivot, wp: !!a.wp, flameTarget: a.flameTarget, bonusD: a.rocket != null ? 1 : 0 };
+  const shot = { attacker: u.id, target: a.target, ammo: a.ammo, mode: assault ? 'assault' : 'fire', special: a.special || null, pivot: !!a.pivot, wp: !!a.wp, flameTarget: a.flameTarget, bonusD: rocketCards(a).length };
   fire('directFire')(S, shot, rng, log);
   C.cleanup(S, log);
   afterActivity(S, rng, log, u.id);
@@ -908,9 +917,9 @@ function doReaction(S, a, rng, log, side) {
   C.pay(S, side, C.reactionCost(S, r), log, P.type + ' ' + r.id);
   if (a.special) payEnabler(S, a, side, log); // 44: la acción especial cuesta un activo también en Op/Return Fire
   if (a.flameTarget != null && !(a.special === 'FLAME' && SH.flameCandidates(S, r).includes(a.flameTarget))) fail('flameTarget: not a Flamethrower candidate');
-  if (a.rocket != null) { discardCard(S, side, a.rocket, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: r.id, card: a.rocket }); }
+  for (const rc of rocketCards(a)) { discardCard(S, side, rc, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: r.id, card: rc }); }
   if (a.melee) fire('meleeFire')(S, { attacker: r.id, target: P.actor, mode: P.type === 'opFire' ? 'opfire' : 'return' }, rng, log);
-  else fire('directFire')(S, { attacker: r.id, target: a.target, ammo: a.ammo, mode: P.type === 'opFire' ? 'opfire' : 'return', special: a.special || null, flameTarget: a.flameTarget, bonusD: a.rocket != null ? 1 : 0, pivot: !!a.pivot, noHindrance: r.concealed > 0, neverSpent: r.concealed > 0 }, rng, log);
+  else fire('directFire')(S, { attacker: r.id, target: a.target, ammo: a.ammo, mode: P.type === 'opFire' ? 'opfire' : 'return', special: a.special || null, flameTarget: a.flameTarget, bonusD: rocketCards(a).length, pivot: !!a.pivot, noHindrance: r.concealed > 0, neverSpent: r.concealed > 0 }, rng, log);
   C.cleanup(S, log);
   if (S.phase === 'over') return;
   if (P.type === 'returnFire') { closeWindow(S); return; } // sólo un Return Fire por ataque (34.32c)
@@ -1119,7 +1128,7 @@ H$('playAsset', (S, a, rng, log, side) => {
   if (a.mode === 'airFlip') { S.air = side; discardCard(S, side, a.card, log, 'air support flip'); log.push({ e: 'airSupport', side }); O.autoEnd = true; return; }
   // barrage (artillería, morteros, aire con Air Support propio)
   const spotterHex = a.spotter ? (S.markers[a.spotter] ? S.markers[a.spotter].hex : (S.units[a.spotter] ? S.units[a.spotter].hex : null)) : null;
-  const play = { side, card: a.card, sr: a.sr, smoke: a.smoke, wp: a.wp, preplot: a.preplot, mode: a.mode, spotterHex, air: !!c.air };
+  const play = { side, card: a.card, sr: a.sr, smoke: a.smoke, wp: a.wp, preplot: a.preplot, mode: a.mode, spotterHex, air: !!c.air && a.mode !== 'preRegistered' };   // 3.B: un Fighter/Fighter Bomber jugado como Heavy Battery es UN barrage de artillería (no los dos barrages aéreos de 45.6/45.7)
   if (a.mode === 'preRegistered') { removeCard(S, side, a.card, log, 'pre-registered fire'); } else discardCard(S, side, a.card, log, c.type);
   log.push({ e: 'asset', side, card: a.card, type: c.type, sr: a.sr });
   // 45.4 Counterbattery sólo contra activos "Battery"

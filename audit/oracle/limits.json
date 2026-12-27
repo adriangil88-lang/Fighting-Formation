@@ -382,5 +382,61 @@
   "motivo": "El texto dice que el coste del hex de entrada se duplica; no dice si hexside o cambio de nivel (que se suman aparte, 42/P1) también se duplican. Sin ejemplo numérico en el Playbook.",
   "que_se_comprueba_en_su_lugar": "P2:43.6-e-WEAK: el coste observado está entre el coste base y 2x ese coste (Wire/Roadblock aplicable), y es exactamente el doble cuando no hay hexside ni nivel; la matriz dirigida D5 fija el caso sin extras.",
   "fuente": "playbook 43.5/43.6; decisión: sólo se duplica la parte de hex, extras sumados (reports/P2.md)"
+ },
+ {
+  "id": "45-e",
+  "bloque": "P3",
+  "regla": "Correspondencia id de carta (1-54) <-> título del activo (Let's Go, Bazooka, Command & Control, Counterbattery...)",
+  "motivo": "El Playbook sólo da títulos y cantidades (45.1-45.16); cuál de las 54 imágenes de carta es cada título sale de la imagen de la carta (identificada por OCR por el equipo del motor), que no está entre las fuentes del oráculo. El catálogo id->tipo/bando se toma del motor (como en R4) como ENTRADA.",
+  "que_se_comprueba_en_su_lugar": "P3:45-c y 45.x-a (init): los recuentos por tipo y bando del catálogo coinciden con el texto (34 US + 20 GE = 54; 16 tipos); P3:45-e-WEAK: anclas del texto de escenarios (cartas 4 y 24 al EE.UU., 49 al alemán; cartas 38-45 = las ocho Battery alemanas) y ids 1..54 únicos.",
+  "fuente": "playbook 45.1-45.16 (recuentos), scenarios 60.38/escenario 0 (cartas 4, 24, 49) y escenario 2 (cartas 38-45); engine/assets.js"
+ },
+ {
+  "id": "45-f",
+  "bloque": "P3",
+  "regla": "Reacciones sin condición de momento propia (Bazooka, Panzerfaust, RPzB): \"at any time so long as the condition or prerequisite listed on the card is met\" (10.b)",
+  "motivo": "El texto permite jugarlas en cualquier momento (también durante las acciones del rival). El motor es atómico por acción: ofrece el disparo AP en las propias órdenes (preparación y acción) y en las ventanas de Op Fire y Return Fire, que son los momentos con efecto útil (el blindado enemigo acaba de moverse/disparar). Duda ya registrada en engine/AUDIT3.md (AU3-3). Ofrecerlas \"en cualquier momento\" exigiría una ventana de acción fuera de turno en cada paso del rival (como fateReroll) con riesgo de explosión de ramas para la IA.",
+  "que_se_comprueba_en_su_lugar": "P3:45-f-WEAK: cuando la carta está en la mano del jugador y hay una orden propia abierta o una ventana de Op/Return Fire, las jugadas legales cumplen los requisitos de la carta (45.2-c/d, 45.13-c/d, 45.14-c/d, completas); nunca se ofrecen en otras ventanas (smokePlace, counterbattery, airSecond, ...).",
+  "fuente": "rulebook 10.b; playbook 45.2, 45.13, 45.14; engine/AUDIT3.md AU3-3"
+ },
+ {
+  "id": "45.1-f",
+  "bloque": "P3",
+  "regla": "\"the US player selects any one infantry unit with a hit marker on it\": ¿también infantería enemiga?",
+  "motivo": "Lectura literal: cualquier infantería con hit marker, de cualquier bando. La Design Note (esprit de corps de la división) y el sentido de la carta indican infantería propia; quitar el hit marker a un enemigo no tendría sentido. Decisión (filosofía de diseño): sólo infantería de EE.UU.",
+  "que_se_comprueba_en_su_lugar": "P3:45.1-f-WEAK/45.1-c: lo ofrecido es exactamente la infantería US en el mapa con hit marker (subconjunto de la lectura literal; nunca vehículos, cañones ni unidades frescas) y pasar siempre se ofrece.",
+  "fuente": "playbook 45.1 (texto y Design Note)"
+ },
+ {
+  "id": "45.2-h",
+  "bloque": "P3",
+  "regla": "Bazooka/Panzerfaust/RPzB opción AP: \"Make an AP direct fire attack ... at a range of 1 or 2 hexes\" — ¿cualquier hex en alcance o sólo con blindados enemigos?",
+  "motivo": "El texto no limita el blanco; un ataque AP contra un hex sin unidades con blindaje no puede tener efecto (34.15: AP sólo defiende quien tiene armor) y consumiría la carta sin razón. El motor sólo ofrece blancos con blindados enemigos y LOS (RULES_DOUBTS).",
+  "que_se_comprueba_en_su_lugar": "P3:45.2-h-WEAK: toda jugada AP ofrecida apunta a un hex con blindados enemigos, a alcance permitido y con LOS (la completitud para esos hexes se comprueba en 45.2-d/45.13-d/45.14-d).",
+  "fuente": "playbook 45.2, 45.13, 45.14; rulebook 34.15"
+ },
+ {
+  "id": "45.8-e",
+  "bloque": "P3",
+  "regla": "Heavy Battery: \"Smoke—Some Heavy Battery assets give that player the option of performing a smoke barrage\": ¿cuáles de las cuatro cartas?",
+  "motivo": "El texto sólo dice \"Some\"; la opción está impresa en cada carta (imagen), no en el texto. El catálogo del motor (OCR) fija cuáles; el oráculo no puede verificarlo salvo en agregado.",
+  "que_se_comprueba_en_su_lugar": "P3:45.8-e-WEAK (init): al menos una y no todas las Heavy Battery (entre ambos bandos) tienen la opción, y ninguna carta sin párrafo Smoke (Light Battery, Super Heavy, Light Mortars, Fighter, Fighter Bomber...) la tiene; P3:45.8-c/d y 45.9-c: el humo sólo se ofrece/juega en Heavy/Medium/Mortar Battery.",
+  "fuente": "playbook 45.8; engine/assets.js"
+ },
+ {
+  "id": "45.11-e",
+  "bloque": "P3",
+  "regla": "Medium Battery: \"Smoke—Some Medium Battery assets give the player the option of performing a smoke barrage\": ¿cuáles de las seis cartas?",
+  "motivo": "Igual que 45.8-e: la opción está impresa en cada carta.",
+  "que_se_comprueba_en_su_lugar": "P3:45.11-e-WEAK (init): al menos una y no todas las Medium Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
+  "fuente": "playbook 45.11; engine/assets.js"
+ },
+ {
+  "id": "45.12-e",
+  "bloque": "P3",
+  "regla": "Mortar Battery: \"Smoke—Some Mortar Battery assets give the player the option of performing a smoke barrage\": ¿cuáles de las seis cartas?",
+  "motivo": "Igual que 45.8-e: la opción está impresa en cada carta.",
+  "que_se_comprueba_en_su_lugar": "P3:45.12-e-WEAK (init): al menos una y no todas las Mortar Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
+  "fuente": "playbook 45.12; engine/assets.js"
  }
 ]

@@ -265,7 +265,7 @@ function fireEvent(ctx, eff, i) {
     }
   }
   // --- 34.13 dados de ataque
-  const rocket = events.some((x) => x.e === 'rocketBonus' && x.unit === u.id);
+  const rocket = events.filter((x) => x.e === 'rocketBonus' && x.unit === u.id).length;   // 10.b: cada carta de cohete jugada suma +1D (efectos acumulativos)
   const calc = (printed) => { const mods = []; let net = 0;
     if (mode === 'assault') { net -= 1; mods.push('34.13-c'); }
     if (dist > 2 * printed) { net -= 2; mods.push('34.13-e'); } else if (dist > printed) { net -= 1; mods.push('34.13-d'); }
@@ -273,7 +273,7 @@ function fireEvent(ctx, eff, i) {
     if (piv) { net -= 2; mods.push('34.13-g'); }
     if (long && arc === 'loose' && zone === 'flank' && !piv) { net -= 1; mods.push('34.13-h'); }
     if (mode === 'opfire' && e.ammo === 'AP') { net -= 1; mods.push('34.13-i'); }
-    if (rocket) net += 1;
+    net += rocket;
     return { net, size: sizeOf(net), mods }; };
   const cands = printedOpts.map(calc); const hit = cands.find((c) => c.size === e.size); const ex = hit || cands[0];
   const ids = ['34.13-a', '34.13-b', '34.13-k'].concat(ex.mods);

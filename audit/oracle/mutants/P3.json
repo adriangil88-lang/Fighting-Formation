@@ -1,0 +1,302 @@
+[
+ {
+  "name": "Bazooka FP 17->16",
+  "file": "engine/assets.js",
+  "find": "fp:17, minRange:1",
+  "replace": "fp:16, minRange:1",
+  "expectCheck": "45.2-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Panzerfaust FP 41->40",
+  "file": "engine/assets.js",
+  "find": "fp:41,",
+  "replace": "fp:40,",
+  "expectCheck": "45.13-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "RPzB FP 33->32",
+  "file": "engine/assets.js",
+  "find": "fp:33,",
+  "replace": "fp:32,",
+  "expectCheck": "45.14-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bazooka alcance 2->3",
+  "file": "engine/assets.js",
+  "find": "fp:17, minRange:1, maxRange:2",
+  "replace": "fp:17, minRange:1, maxRange:3",
+  "expectCheck": "45.2-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Panzerfaust alcance 1->2",
+  "file": "engine/assets.js",
+  "find": "fp:41, minRange:1, maxRange:1",
+  "replace": "fp:41, minRange:1, maxRange:2",
+  "expectCheck": "45.13-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Panzerfaust Ubiquitous sin exigir Fate propio",
+  "file": "engine/events.js",
+  "find": "side === 'GE' && S.phase === 'play' && !S.order && !S.pending && !S.turnEnd && !S.placement && S.fate === 'GE' && pfCard",
+  "replace": "side === 'GE' && S.phase === 'play' && !S.order && !S.pending && !S.turnEnd && !S.placement && pfCard",
+  "expectCheck": "45.13-i",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Light Mortars srMin 2->1",
+  "file": "engine/assets.js",
+  "find": "srMin:2, srMax:24",
+  "replace": "srMin:1, srMax:24",
+  "expectCheck": "45.10-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Light Mortars srMax 24->20",
+  "file": "engine/assets.js",
+  "find": "srMin:2, srMax:24",
+  "replace": "srMin:2, srMax:20",
+  "expectCheck": "45.10-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Light Mortars precisión 12->6",
+  "file": "engine/rules.js",
+  "find": "if (c.type === 'LightMortars') req.accBonus = 12;",
+  "replace": "if (c.type === 'LightMortars') req.accBonus = 6;",
+  "expectCheck": "45.10-f/g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Batería +12 -> +6 al ceder Fate",
+  "file": "engine/assets.js",
+  "find": "accuracy:6, accuracyFate:12 });\nadd([7,8,9]",
+  "replace": "accuracy:6, accuracyFate:6 });\nadd([7,8,9]",
+  "expectCheck": "45.12-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Preplot sin ceder Fate",
+  "file": "engine/rules.js",
+  "find": "req.accBonus = c.accuracyFate || 12; S.fate = other(side);",
+  "replace": "req.accBonus = c.accuracyFate || 12; /*sin fate*/",
+  "expectCheck": "45.4-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Preplot da +6",
+  "file": "engine/rules.js",
+  "find": "req.accBonus = c.accuracyFate || 12; S.fate",
+  "replace": "req.accBonus = 6; S.fate",
+  "expectCheck": "45.4-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Heavy Battery 13 sin humo",
+  "file": "engine/assets.js",
+  "find": "add([13,14], 'US', { type:'HeavyBattery', kind:'order', barrage:'HeavyBattery', smoke:true,",
+  "replace": "add([13,14], 'US', { type:'HeavyBattery', kind:'order', barrage:'HeavyBattery', smoke:false,",
+  "expectCheck": "45.8-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Panzerfaust recuperada sin ceder el Fate",
+  "file": "engine/events.js",
+  "find": "S.fate = 'US'; log.push({ e: 'panzerfaustRecover'",
+  "replace": "log.push({ e: 'panzerfaustRecover'",
+  "expectCheck": "45.13-h",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Counterbattery sin retirar del juego",
+  "file": "engine/rules.js",
+  "find": "S.removed.push(P.card); }",
+  "replace": "}",
+  "expectCheck": "45.4-d/e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Counterbattery no cancela",
+  "file": "engine/rules.js",
+  "find": "if (P.type === 'counterbattery') resolveBarragePlay(S, P.play, rng, log);",
+  "replace": "if (P.type === 'counterbattery') { /*no cancela*/ }",
+  "expectCheck": "45.4-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Let's Go no quita hit",
+  "file": "engine/rules.js",
+  "find": "C.removeHitMarker(S, u); discardCard(S, side, a.card, log, \"Let's Go\");",
+  "replace": "discardCard(S, side, a.card, log, \"Let's Go\");",
+  "expectCheck": "45.1-d/e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Let's Go a cualquier unidad",
+  "file": "engine/rules.js",
+  "find": "u.side === 'US' && C.isInf(u) && u.hit && C.onMap(u)) out.push({ type: 'playReaction'",
+  "replace": "C.isInf(u) && u.hit && C.onMap(u)) out.push({ type: 'playReaction'",
+  "expectCheck": "45.1-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "C&C flip no cambia cara",
+  "file": "engine/rules.js",
+  "find": "mk.face = mk.face === 'mission' ? 'tactical' : 'mission'; discardCard",
+  "replace": "discardCard",
+  "expectCheck": "45.3-c",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Demolitions Fate no devuelve carta",
+  "file": "engine/rules.js",
+  "find": "if (a.fateReturn && S.fate === 'US')",
+  "replace": "if (false)",
+  "expectCheck": "45.5-d/g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Demolitions con Engineer no adyacente",
+  "file": "engine/rules.js",
+  "find": "/Engineer/.test(u.key) ? C.getMap(S).within(u.hex, 1) : [u.hex]",
+  "replace": "/Engineer/.test(u.key) ? C.getMap(S).within(u.hex, 2) : [u.hex]",
+  "expectCheck": "45.5-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Demolitions con unidad no fresca",
+  "file": "engine/rules.js",
+  "find": "if (u.side !== 'US' || !C.onMap(u) || !C.isInf(u) || !C.isFresh(u)) continue;",
+  "replace": "if (u.side !== 'US' || !C.onMap(u) || !C.isInf(u)) continue;",
+  "expectCheck": "45.5-e",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Smoke Grenades no se debilita",
+  "file": "engine/rules.js",
+  "find": "if (mk && mk.strength === 5) { mk.strength = 2;",
+  "replace": "if (mk && mk.strength === 99) { mk.strength = 2;",
+  "expectCheck": "45.15-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Smoke Grenades dado d10 -> d6",
+  "file": "engine/rules.js",
+  "find": "const n = C.dieRoll(rng, 10); const hexes = smokeCandidates",
+  "replace": "const n = C.dieRoll(rng, 6); const hexes = smokeCandidates",
+  "expectCheck": "DIRIGIDO",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Smoke Grenades también a unidades no frescas",
+  "file": "engine/rules.js",
+  "find": "S.order.activated) { const u = S.units[id]; if (u && u.side === side && C.isFresh(u) && (C.isInf(u)",
+  "replace": "S.order.activated) { const u = S.units[id]; if (u && u.side === side && (C.isInf(u)",
+  "expectCheck": "45.15-g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Smoke Grenades en Fire",
+  "file": "engine/rules.js",
+  "find": "['Advance', 'Assault', 'Move'].includes(name)) for (const id of S.hands",
+  "replace": "['Advance', 'Assault', 'Move', 'Fire'].includes(name)) for (const id of S.hands",
+  "expectCheck": "45.15-g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Fighter jugado preRegistered abre airSecond (3.B)",
+  "file": "engine/rules.js",
+  "find": "air: !!c.air && a.mode !== 'preRegistered'",
+  "replace": "air: !!c.air",
+  "expectCheck": "45.6-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Acumulación +1D: solo una carta",
+  "file": "engine/rules.js",
+  "find": "bonusD: rocketCards(a).length",
+  "replace": "bonusD: Math.min(1, rocketCards(a).length)",
+  "expectCheck": "45.2-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Light Mortars permite unidad con hit/en melee",
+  "file": "engine/rules.js",
+  "find": "C.isInf(u) && C.isFresh(u) && !C.inMelee(S, u)) spots.push",
+  "replace": "C.isInf(u) && !C.inMelee(S, u)) spots.push",
+  "expectCheck": "45.10-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Light Mortars con unidad en melee",
+  "file": "engine/rules.js",
+  "find": "C.isInf(u) && C.isFresh(u) && !C.inMelee(S, u)) spots.push",
+  "replace": "C.isInf(u) && C.isFresh(u)) spots.push",
+  "expectCheck": "45.10-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ }
+]

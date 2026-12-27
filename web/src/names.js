@@ -113,6 +113,7 @@
       case 'melee': return v ? 'Melé: atacar al enemigo del mismo hex' : 'Disparo a distancia';
       case 'id': return S && S.units[v] ? unitName(S.units[v], true) + (S.units[v].hex ? ' en ' + S.units[v].hex : '') : S && S.markers[v] ? (MARKER[S.markers[v].type] || S.markers[v].type) + (S.markers[v].hex ? ' en ' + S.markers[v].hex : '') : String(v);
       case 'rocket': return v == null ? 'Sin cohete adicional' : 'Descartar ' + cardType(v) + ' (+1D, HE)';
+      case 'rocketX': return v == null ? 'Sin más cohetes' : 'y además ' + v.map((c) => cardType(c)).join(', ') + ' (+1D cada una)';
       case 'flameTarget': return v == null ? 'Objetivo automático' : S && S.units[v] ? unitName(S.units[v], true) + (S.units[v].hex ? ' en ' + S.units[v].hex : '') : String(v);
       case 'marker': return S && S.markers[v] ? (MARKER[S.markers[v].type] || S.markers[v].type) + (S.markers[v].hex ? ' en ' + S.markers[v].hex : '') : String(v);
       case 'spotter': return S && S.markers[v] ? 'Observador en ' + (S.markers[v].hex || '?') : String(v);
@@ -142,7 +143,7 @@
     }
   }
   function fieldTitle(field) {
-    return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
+    return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocketX: 'Cohetes adicionales (cada uno +1D)', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
       carry: 'Marcador de mando', breach: 'Tipo de movimiento', smoke: 'Humo', wp: 'Proyectil', preplot: 'Momento', mode: 'Modo', choice: 'Elección', special: 'Disparo especial',
       marker: 'Marcador', spotter: 'Observador', edge: 'Arista', enter: 'Cráter', fateReturn: 'Destino', reinforce: 'Refuerzos', target: 'Objetivo', to: 'Destino', hex: 'Hex', sr: 'Hex de referencia',
       double: 'Movimiento doble', fort: 'Fortificación', corner: 'Esquina', take: 'Refuerzos', reserve: 'Unidad de reserva', key: 'Unidad', plusD: 'Bonificación', cmd: 'Mando', from: 'Origen', a: 'Primer hex', b: 'Segundo hex', cancel: 'Cancelar', skip: 'Decisión', buy: 'Pago' })[field] || field;
@@ -254,7 +255,7 @@
       case 'melee': return { t: e.miss ? `Melé: el objetivo de ${U(e.unit)} ya no está.` : `Melé: ${U(e.unit)} contra ${U(e.target)} (tirada objetivo ${e.tn}).`, side: sideOfUnit(S, e.unit), cls: 'roll' };
       case 'avMinefield': return { t: e.exempt ? `${U(e.unit)} cruza el campo de minas sin riesgo.` : `Campo de minas en ${e.hex} contra ${U(e.unit)}: ${e.hit ? 'IMPACTO' : 'sin efecto'}.`, side: sideOfUnit(S, e.unit), cls: 'roll' };
       case 'reinforce': return { t: `${sd(e.side)} recibe sus refuerzos.`, side: e.side };
-      case 'rocketBonus': return { t: `${U(e.unit)} descarta ${cardType(e.card)} para añadir +1D al ataque con cohete (HE).`, side: sideOfUnit(S, e.unit) };
+      case 'rocketBonus': return { t: `${U(e.unit)} descarta ${cardType(e.card)} para añadir +1D al ataque con cohete (HE; los +1D de varias cartas se acumulan).`, side: sideOfUnit(S, e.unit) };
       case 'fireInvalid': return { t: `${U(e.unit)}: disparo no válido${e.why ? ' (' + e.why + ')' : ''}.`, side: sideOfUnit(S, e.unit) };
       case 'barrageInvalid': return { t: 'Bombardeo no válido (sin hex de referencia en el mapa).' };
       case 'trenchline': return { t: `${U(e.unit)} rompe el fuego de oportunidad desde la trinchera.`, side: sideOfUnit(S, e.unit) };

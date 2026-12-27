@@ -766,7 +766,7 @@
   const CARD_KEEP = { SmokeGrenades: 0.6, LetsGo: 0.5, Counterbattery: 1.2, Demolitions: 0.8, CommandControl: 1.4, Bazooka: 1.3, RPzB: 1.3, Panzerfaust: 1.3, LightMortars: 2, LightBattery: 2.4, MortarBattery: 2.6, MediumBattery: 3, HeavyBattery: 3.4, SuperHeavyBattery: 3.6, Fighter: 3, FighterBomber: 3.2 };
   function fixDiscard(S, side, a) {
     if (!a || !(a.type === 'fire' || a.type === 'opFire' || a.type === 'returnFire') || a.melee || (!a.special && a.rocket == null) || a.fateReturn) return a;
-    const hand = (S.hands[side] || []).filter((id) => id !== a.rocket); if (!hand.length) return a;
+    const used = [a.rocket].concat(a.rocketX || []); const hand = (S.hands[side] || []).filter((id) => !used.includes(id)); if (!hand.length) return a;
     if (a.discard != null && hand.includes(a.discard)) return a;
     const A_ = A().ASSETS; let best = hand[0], bv = 1e9;
     for (const id of hand) { const v = CARD_KEEP[A_[id] && A_[id].type] != null ? CARD_KEEP[A_[id].type] : 2; if (v < bv) { bv = v; best = id; } }
