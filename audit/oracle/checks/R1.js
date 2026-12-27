@@ -184,7 +184,10 @@ function orderAndTrack(ctx, real, eff) {
     rep(ctx, ['1.12-a', '1.21-c', 'G.26', 'G.33'], good, msg);
     M.ordersThisTurn++;
     // 1.12-b-WEAK: estructura de la matriz observada (acumulada por bando)
-    for (const o of R.legalActions(prev, side)) if (o.type === 'giveOrder') { const t = G.rows[side]; (t[o.order] = t[o.order] || new Set()).add(o.row); G.seen[side].add(o.row); }
+    { const offered = {}; for (const o of R.legalActions(prev, side)) if (o.type === 'giveOrder') { const t = G.rows[side]; (t[o.order] = t[o.order] || new Set()).add(o.row); G.seen[side].add(o.row); (offered[o.order] = offered[o.order] || new Set()).add(o.row); }
+      // 1.12-b-WEAK por observación: lo ofrecido en una fila se ofrece en toda fila superior CON cubos en ese mismo estado ("any single order listed below it")
+      let bad = ''; for (const [o, rows] of Object.entries(offered)) { const h = Math.min(...rows); for (let r = h; r <= 10; r++) if (prev.matrix[r] > 0 && !rows.has(r)) bad += ` ${side}:${o} ofrecida en fila ${h} pero no en fila ${r} (con cubos)`; }
+      rep(ctx, '1.12-b-WEAK', !bad, 'orden ofrecida en fila inferior pero no en superior (mismo estado):' + bad); }
   }
   // 1.11-b / 1.12-c: reseed
   const rs = evs(events, 'reseedRoll');
@@ -229,7 +232,10 @@ function commands(ctx, real, eff) {
     if (eff.sc !== 5) rep(ctx, '4.32-a', x.cost === CMDCOST[st], `activar ${x.unit} (${st}) costó ${x.cost}`); else ctx.skip('4.32-a', 's5: regla 5.A (Move gratis)'); }
   // 4.32-b: Return Fire / Op Fire
   if (['opFire', 'returnFire'].includes(action.type) && prev.units[action.unit]) { const u = prev.units[action.unit]; const st = cmdStatus(prev, u); const paid = ini2(events, action.type, action.unit);
-    if (eff.sc !== 5 || side !== 'US') rep(ctx, '4.32-b', paid === CMDCOST[st], `${action.type} ${action.unit} (${st}) pagó ${paid}`); else ctx.skip('4.32-b', 's5 US'); }
+    if (evs(events, 'elusiveOffer').length) ctx.skip('4.32-b', 's4.B: anuncio diferido (ventana elusiveTD); el coste se comprueba en elusivePass/elusiveDiscard'); else if (eff.sc !== 5 || side !== 'US') rep(ctx, '4.32-b', paid === CMDCOST[st], `${action.type} ${action.unit} (${st}) pagó ${paid}`); else ctx.skip('4.32-b', 's5 US'); }
+  // 4.32-b / escenario 4.B (Elusive TD): el anuncio del Return Fire contra una PaK 43 se difiere; si el alemán descarta, no se gasta Iniciativa; si pasa, se paga el coste normal
+  if (action.type === 'elusivePass' && prev.pending && prev.pending.act && prev.units[prev.pending.act.unit]) { const au = prev.units[prev.pending.act.unit]; const st = cmdStatus(prev, au); const paid = ini2(events, 'returnFire', au.id); rep(ctx, '4.32-b', paid === CMDCOST[st], `elusivePass ${au.id} (${st}) pagó ${paid}`); }
+  if (action.type === 'elusiveDiscard') rep(ctx, '4.32-b', !evs(events, 'initiative').length, 'escenario 4.B: Return Fire cancelado debe costar 0 Iniciativa');
   // 4.32-d: desplegar/mustear sólo con mando
   if (action.type === 'deployPlatoon' && prev.units[action.unit]) rep(ctx, '4.32-d', cmdStatus(prev, prev.units[action.unit]) !== 'none', `deployPlatoon ${action.unit} fuera de mando`);
   if (action.type === 'muster') rep(ctx, '4.32-d', action.units.every((id) => prev.units[id] && cmdStatus(prev, prev.units[id]) !== 'none'), 'muster con unidad fuera de mando');
@@ -568,7 +574,7 @@ function end(ctx, S, info) {
   // 1.12-b-WEAK: estructura de la Matrix (conjuntos de filas que ofrecen cada orden: crecientes) + notas de diseño del Playbook
   for (const side of ['US', 'GE']) { const t = G.rows[side]; const home = {}; for (const [o, rows] of Object.entries(t)) home[o] = Math.min(...rows);
     let good = true, msg = ''; const orders = Object.keys(t); for (const a of orders) for (const b of orders) if (home[a] <= home[b]) { /* a está "por debajo" de b o igual */ } // placeholder de estructura
-    for (const [o, rows] of Object.entries(t)) for (const r of G.seen[side]) if (r >= home[o] && !rows.has(r)) { good = false; msg += ` ${side}:${o} no se ofrece en fila ${r} (>= ${home[o]})`; }
+    /* la comprobación acumulada entre estados distintos daba falsos positivos (órdenes no ofrecibles por mano/unidades); ahora es por observación (ver giveOrder) */
     // monotonía: lo ofrecido en una fila se ofrece en toda fila superior con cubos
     rep(ctx, '1.12-b-WEAK', good, 'orden ofrecida en fila inferior pero no en superior:' + msg); }
   if (G.seen.US.size === 10 && G.seen.GE.size === 10 && !G.notesDone) { G.notesDone = true; const h = (s, o) => Math.min(...G.rows[s][o]);

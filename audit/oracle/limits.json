@@ -326,5 +326,45 @@
   "motivo": "Sólo en la imagen del Track Display. El Playbook 41.31 da las cantidades (4/3, 3/2, 2/1) pero no la fila.",
   "que_se_comprueba_en_su_lugar": "R6:38-a (cantidades exactas y cartas de la cabeza del mazo), R6:38-e-WEAK (Division > Regiment > Battalion en la Matrix observada de ambos bandos); la fila exacta queda cubierta por la limitación R1 1.12-b.",
   "fuente": "playbook 41.31; rulebook 38"
+ },
+ {
+  "id": "41.31-c",
+  "bloque": "P1",
+  "regla": "Design Notes 41.31: para el jugador de EE.UU. es más fácil y más rentable adquirir cartas de asset",
+  "motivo": "Es una afirmación de diseño (comparativa), no una regla con un número a comprobar; lo único cuantificable es el robo por orden Support (4/3/2 vs 3/2/1), que es 41.31-a.",
+  "que_se_comprueba_en_su_lugar": "P1:41.31-c-WEAK: EE.UU. roba estrictamente más que Alemania con Division, Regiment y Battalion (tabla propia 41.31); P1:41.31-a: robo real por orden (hasta agotar mazo).",
+  "fuente": "playbook 41.31 (Design Notes)"
+ },
+ {
+  "id": "41.31-d",
+  "bloque": "P1",
+  "regla": "Design Notes 41.31: posición de las órdenes en la Order Matrix de EE.UU. distinta de la alemana (Assault US más caro que Move/Advance; Move US algo más caro que el alemán; Rally US más fácil)",
+  "motivo": "Las posiciones exactas están sólo en la imagen del Track Display (FF-29_Track.jpg), fuera de las fuentes de texto (ver 1.12-b).",
+  "que_se_comprueba_en_su_lugar": "P1:41.31-d-WEAK: con las filas observadas (ofertas de giveOrder), Assault US > Move y Advance US; Move US > Move GE; Rally US < Rally GE. La posición exacta queda en el bloque D si se aporta el JPG.",
+  "fuente": "playbook 41.31; rulebook 1.12"
+ },
+ {
+  "id": "41.31-e",
+  "bloque": "P1",
+  "regla": "Design Notes 41.31: infantería de EE.UU. con moral algo menor en su cara activada y/o mayor sin activar, y mayor potencia de fuego que la alemana comparable",
+  "motivo": "Es una afirmación sobre el equilibrio de los contadores (datos de unidades, bloque D), no una regla de juego; 'comparable' no está definido.",
+  "que_se_comprueba_en_su_lugar": "P1:41.31-e-WEAK: Rifle US vs Rifle GE: moral activada US <= GE, moral sin activar US >= GE y FP US > GE. La tabla completa de contadores se audita en el bloque D.",
+  "fuente": "playbook 41.31 (Design Notes); engine/units.json"
+ },
+ {
+  "id": "42.11-g",
+  "bloque": "P1",
+  "regla": "Bog Check de bocage cuando la oruga cruza el hexside A LO LARGO de una carretera (42.1 sólo exceptúa el coste de las ruedas 'except along a road')",
+  "motivo": "El texto no dice si el cruce por la carretera es un cruce del hexside de bocage. Lectura decidida (24.8-c: el coste de carretera sustituye al del hexside; el hueco del seto): sin recargo ni Bog Check. Lectura alternativa: hay Bog Check aunque se pague coste de carretera. Hay 4+7+3 hexsides con carretera en los mapas 3, 5 y 13.",
+  "que_se_comprueba_en_su_lugar": "P1:42.11-g-WEAK: por carretera el vehículo oruga hace como mucho un Bog Check (lectura alternativa tolerada); el coste es siempre el de carretera (P1:42.1-c, estático y dinámico).",
+  "fuente": "playbook 42.1, 42.11; rulebook 24.8"
+ },
+ {
+  "id": "42.42-g",
+  "bloque": "P1",
+  "regla": "Una unidad Inside Crater sólo es inmune a fuego DIRECTO ('unaffected by all direct fire attacks'): barrage, melé y WP/Mines la afectan",
+  "motivo": "Lectura decidida: 'direct fire attack' es el término de 34.1; el barrage (26) y la melé (34.2) no lo son. El texto no lo afirma explícitamente para el barrage.",
+  "que_se_comprueba_en_su_lugar": "P1:42.42-g-WEAK: los barrageRoll sobre unidades Inside Crater existen y tienen TN entero; el fuego directo sí las excluye (P1:42.42-e).",
+  "fuente": "playbook 42.42; rulebook 26, 34"
  }
 ]

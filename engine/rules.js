@@ -1090,7 +1090,9 @@ function resolveBarragePlay(S, play, rng, log, resume) {
   for (const f of EXT.barrage || []) req.accBonus += f(S, play, c) || 0; // scen.js: s8 B (Observer Difficulty)
   if (play.mode === 'preRegistered') req = Object.assign(req, { autoAccurate: true, asset: Object.assign({}, c, { barrage: 'HeavyBattery' }), air: false, smoke: false });
   if (req.autoAccurate) { req.accBonus = 99; }
+  if (play.wp && side === 'US' && play.smoke && !resume) req.wpPerHex = true;   // 41.21: la opción WP se decide hex a hex (ventana smokePlace)
   const res = fire('barrage')(S, req, rng, log);
+  if (res && res.wpWindow) { S.pending = { type: 'smokePlace', side, left: res.wpWindow.length, placed: [], fixed: res.wpWindow }; if (S.order) S.order.autoEnd = true; return; }
   if (res && res.airTie) { // 26.6: "If more than one such hex is equidistant, the barraging player chooses which will be affected"
     S.pending = { type: 'airImpact', side, play, landed: res.landed, hexes: res.airTie };
     if (S.order) S.order.autoEnd = true;

@@ -34,12 +34,13 @@ const needsColumn = (h) => !!(TYPE[h.type] && TYPE[h.type].column);
  * unitMode: 'leg'|'track'|'wheel'; isVeh: bool; order 'Move'|'Assault'|'Advance'.
  * Devuelve {ok, cost, why, column, skip, along, up, kind}. skip != null => no evaluable aquí (hexside con terreno: P1).
  */
-function expMove(n, mp, unitMode, isVeh, from, to, order) {
+function expMove(n, mp, unitMode, isVeh, from, to, order, opts) {
+  opts = opts || {};
   const D = load(n), a = D.hexes[from], b = D.hexes[to];
   const nb = mp.neighbors(from, { onMapOnly: true }).find((x) => x.label === to); if (!nb) return { ok: false, why: 'no adyacente' };
   const dir = nb.dir, sn = DIRN[dir], on = DIRN[opp(dir)];
   const ek = edgeKey(from, to), et = D.edges[ek];
-  if (et && SIDE_FEATURES.includes(et)) return { skip: 'hexside ' + et };
+  if (et && !opts.noEdge && SIDE_FEATURES.includes(et)) return { skip: 'hexside ' + et };
   const along = !!(b.road && (b.roadSides || []).includes(on));           // 24.8: "crossed a road hexside as it entered the hex"
   const fa = (D.fas[from] || []).includes(sn) || (D.fas[to] || []).includes(on);
   if (isVeh && fa) return { ok: false, why: 'artwork hexside (24.91)', kind: 'art' };

@@ -363,6 +363,8 @@ function barrage(S, req, rng, log) {
     if (!landed) { log.push({ e: 'barrageOffMap' }); return { offmap: true }; } // 26.21
   }
   if (req.smoke) { // 26.23: Smoke pleno en el hex y en los seis adyacentes
+    // 41.21: "whenever the US player would place a 5 Smoke marker in a hex ... option of a 2": cada colocación es independiente -> ventana smokePlace por hex (req.wpPerHex)
+    if (req.wpPerHex && req.wp && req.side === 'US') return { smoke: true, center: landed, wpWindow: m.within(landed, 1) };
     for (const h of m.within(landed, 1)) placeSmoke(S, h, req.side, !!req.wp, rng, log);
     return { smoke: true, center: landed };
   }

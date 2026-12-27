@@ -59,7 +59,8 @@ function entryCost(mode, hex, o = {}) {
   const road = !!(o.alongRoad && feats.includes('road'));
   for (const s of (o.hexsides || [])) {
     const h = HEXSIDE[s]; if (!h) continue;
-    if (s === 'trench' && o.connectedTrench && mode==='leg') { c = 1; continue; }
+    // 42.31: la trinchera conectada sólo afecta a la infantería/cañones; para vehículos la arista "trench" no tiene efecto (el hex commTrench ya es impasable salvo por carretera)
+    if (s === 'trench') { if (o.connectedTrench && mode==='leg') c = 1; continue; }
     // 24.8 / 42.1 "(except along a road)" / 42.7 (puente): por carretera no se paga el hexside de bocage ni de arroyo (la carretera cruza por un hueco/puente)
     // El Tank Obstacle NO tiene excepción: en el arte (mapas 7 y 11) la zanja está dibujada SOBRE la carretera, cortándola, y no hay puente (42.2).
     if (road && (s === 'bocage' || s === 'stream')) continue;

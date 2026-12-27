@@ -185,6 +185,7 @@ function turnEnd(ctx, real, eff) {
   }
   const te = M.te; if (!te) return;
   const newTurn = te.newTurn;
+  if (real.action.type === 'fateReroll') te.rank = 0; // una tirada repetida re-resuelve de nuevo los pasos posteriores (21.12-b: el orden se exige dentro de la nueva secuencia)
   for (const x of events) { const r = RANK[x.e]; if (r === undefined) continue; if (r < te.rank) ctx.viol('21.12-b', `evento ${x.e} (paso ${r}) tras uno posterior (${te.rank})`); te.rank = Math.max(te.rank, r); }
   ctx.ok('21.12-b');
   for (const x of evs(events, 'commandEliminated').concat(evs(events, 'commandCaptured'))) te.elim.push(x.marker);
@@ -270,7 +271,8 @@ function victory(ctx, real, eff) {
   const delta = next.vp - prev.vp; const expected = el + ex + ob;
   if (!next.vpOn) rep(ctx, ['22.1-a', '22.3-e'], delta === 0 && !evs(events, 'vp').length, `escenario sin pista VP pero hubo VP ${delta}`);
   else { let good = delta === expected, extra = '';
-    if (!good && sc === 7 && M.perTurnDue) { let a = 0, b = 0; for (const h of objHexes(7)) { if (next.control[h] === 'US') a++; if (next.control[h] === 'GE') b++; } if (delta === expected + a - b && (a || b)) { good = true; M.perTurnDue = false; extra = ' (VP por turno)'; } }
+    if (!good && sc === 7 && (M.perTurnDue || (real.action.type === 'fateReroll' && evs(events, 'vp').some((x) => /^objective turn/.test(x.why || ''))))) { // re-roll del fin de turno: el VP por turno se vuelve a conceder al re-resolver
+      let a = 0, b = 0; for (const h of objHexes(7)) { if (next.control[h] === 'US') a++; if (next.control[h] === 'GE') b++; } if (delta === expected + a - b && (a || b)) { good = true; M.perTurnDue = false; extra = ' (VP por turno)'; } }
     if (good && sc === 7 && M.perTurnDue && next.phase === 'play' && !next.turnEnd && !next.pending && evs(events, 'reseedRoll').length) { let a = 0, b = 0; for (const h of objHexes(7)) { if (next.control[h] === 'US') a++; if (next.control[h] === 'GE') b++; } if (a - b !== 0 && delta === expected) good = false, extra = ' (faltó el VP por turno de objetivos)'; else M.perTurnDue = false; }
     rep(ctx, ['22.1-a', '22.1-b', '22.2-c', '22.3-e', '22.3-d'], good, `VP ${prev.vp}->${next.vp} (Δ${delta}) esperado Δ${expected}${extra}: ${parts.join(', ')}`);
     if (evs(events, 'eliminated').some((x) => x.replacedBy && x.replacedBy.length)) ctx.ok('22.1-b'); }

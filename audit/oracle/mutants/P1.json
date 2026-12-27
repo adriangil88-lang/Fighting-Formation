@@ -1,0 +1,382 @@
+[
+ {
+  "name": "Bocage: leg +2 -> +1",
+  "file": "engine/terrain.js",
+  "find": "bocage:       { leg:2,",
+  "replace": "bocage:       { leg:1,",
+  "expectCheck": "42.1-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bocage: track +6 -> +5",
+  "file": "engine/terrain.js",
+  "find": "track:6, wheel:INF, bog:'track'",
+  "replace": "track:5, wheel:INF, bog:'track'",
+  "expectCheck": "42.1-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bocage: ruedas pasan (+4)",
+  "file": "engine/terrain.js",
+  "find": "track:6, wheel:INF, bog:'track'",
+  "replace": "track:6, wheel:4, bog:'track'",
+  "expectCheck": "42.1-c",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Arroyo: ruedas +9 -> +8",
+  "file": "engine/terrain.js",
+  "find": "stream:       { leg:3, track:6, wheel:9,",
+  "replace": "stream:       { leg:3, track:6, wheel:8,",
+  "expectCheck": "42.7-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Arroyo: leg +3 -> +2",
+  "file": "engine/terrain.js",
+  "find": "stream:       { leg:3,",
+  "replace": "stream:       { leg:2,",
+  "expectCheck": "42.7-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Obstáculo: leg +1 -> +2",
+  "file": "engine/terrain.js",
+  "find": "tankObstacle: { leg:1,",
+  "replace": "tankObstacle: { leg:2,",
+  "expectCheck": "42.8-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Obstáculo: oruga lo cruza",
+  "file": "engine/terrain.js",
+  "find": "tankObstacle: { leg:1, track:INF,",
+  "replace": "tankObstacle: { leg:1, track:3,",
+  "expectCheck": "42.8-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Trinchera conectada: coste 2 en vez de 1",
+  "file": "engine/terrain.js",
+  "find": "if (o.connectedTrench && mode==='leg') c = 1; continue;",
+  "replace": "if (o.connectedTrench && mode==='leg') c = 2; continue;",
+  "expectCheck": "42.31-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Trinchera bloquea vehículos por carretera (bug original)",
+  "file": "engine/terrain.js",
+  "find": "if (s === 'trench') { if (o.connectedTrench && mode==='leg') c = 1; continue; }",
+  "replace": "if (s === 'trench' && o.connectedTrench && mode==='leg') { c = 1; continue; }",
+  "expectCheck": "42.3-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Comm trench: leg 2 -> 3",
+  "file": "engine/terrain.js",
+  "find": "commTrench: { leg:2,",
+  "replace": "commTrench: { leg:3,",
+  "expectCheck": "42.3-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Campo: leg 1.5 -> 1",
+  "file": "engine/terrain.js",
+  "find": "field:      { leg:1.5,",
+  "replace": "field:      { leg:1,",
+  "expectCheck": "42.5-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Campo: cover 1",
+  "file": "engine/terrain.js",
+  "find": "field:      { leg:1.5, track:1, wheel:2.5, cover:0,",
+  "replace": "field:      { leg:1.5, track:1, wheel:2.5, cover:1,",
+  "expectCheck": "42.5-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Woods: leg 2 -> 3",
+  "file": "engine/terrain.js",
+  "find": "woods:      { leg:2,",
+  "replace": "woods:      { leg:3,",
+  "expectCheck": "42.9-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Cráteres: oruga 2 -> 3",
+  "file": "engine/terrain.js",
+  "find": "craters: { leg:1, track:2,",
+  "replace": "craters: { leg:1, track:3,",
+  "expectCheck": "42.4-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bocage: cover directo 4 -> 3",
+  "file": "engine/terrain.js",
+  "find": "los:{hinder:5, notAdjacentToEndpoints:true}, coverDirect:4",
+  "replace": "los:{hinder:5, notAdjacentToEndpoints:true}, coverDirect:3",
+  "expectCheck": "42.1-d",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Obstáculo: cover directo 1 -> 0",
+  "file": "engine/terrain.js",
+  "find": "los:{hinder:2, notAdjacentToEndpoints:true}, coverDirect:1",
+  "replace": "los:{hinder:2, notAdjacentToEndpoints:true}, coverDirect:0",
+  "expectCheck": "42.8-c",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bocage: hindrance 5 -> 4",
+  "file": "engine/terrain.js",
+  "find": "los:{hinder:5, notAdjacentToEndpoints:true}",
+  "replace": "los:{hinder:4, notAdjacentToEndpoints:true}",
+  "expectCheck": "42.1-e",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Obstáculo: hindrance 2 -> 1",
+  "file": "engine/terrain.js",
+  "find": "los:{hinder:2, notAdjacentToEndpoints:true}",
+  "replace": "los:{hinder:1, notAdjacentToEndpoints:true}",
+  "expectCheck": "42.8-d",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sin Bog Check de bocage",
+  "file": "engine/movement.js",
+  "find": "mode === 'track' && et === 'bocage'",
+  "replace": "mode === 'track' && et === 'bocageX'",
+  "expectCheck": "42.11-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bog Check de cráter sólo para oruga (ruedas exentas)",
+  "file": "engine/movement.js",
+  "find": "(C.isVeh(u) && tt.craters && tt.type === 'open') ? 'craters'",
+  "replace": "(C.isVeh(u) && mode === 'track' && tt.craters && tt.type === 'open') ? 'craters'",
+  "expectCheck": "42.41-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sin Bog Check de cráter",
+  "file": "engine/movement.js",
+  "find": "(C.isVeh(u) && tt.craters && tt.type === 'open') ? 'craters' : null",
+  "replace": "null",
+  "expectCheck": "42.41-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Salir del cráter cuesta +1",
+  "file": "engine/movement.js",
+  "find": "if (u.insideCrater) cost += 2;",
+  "replace": "if (u.insideCrater) cost += 1;",
+  "expectCheck": "42.42-f",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Brecha de bocage ignorada para movimiento",
+  "file": "engine/movement.js",
+  "find": "if (br && (e.type === 'bocage' || e.type === 'tankObstacle') && br === e.type) return null;",
+  "replace": "if (false) return null;",
+  "expectCheck": "42.12-d",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bog: marcador no se devuelve a la copa",
+  "file": "engine/rules.js",
+  "find": "} else C.HIT.returnKind(S.cup, k);\n  log.push({ e: 'bog'",
+  "replace": "} else {}\n  log.push({ e: 'bog'",
+  "expectCheck": "42.11-e",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Brecha: no gasta todos los MP",
+  "file": "engine/rules.js",
+  "find": "u.mp -= a.breach ? u.mp : info.cost;",
+  "replace": "u.mp -= info.cost;",
+  "expectCheck": "42.12-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Brecha: sin marcador",
+  "file": "engine/rules.js",
+  "find": "if (a.breach) S.breaches[C.getMap(S).sharedEdge(from, a.to).key] = 'bocage', log.push",
+  "replace": "if (false) S.breaches[C.getMap(S).sharedEdge(from, a.to).key] = 'bocage', log.push",
+  "expectCheck": "42.12-c",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Brecha de obstáculo: sin marcador",
+  "file": "engine/rules.js",
+  "find": "u.mp = 0; u.done = true; S.breaches[a.edge] = 'tankObstacle';",
+  "replace": "u.mp = 0; u.done = true;",
+  "expectCheck": "42.81-c",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Entrar/salir del cráter cuesta 1 MP",
+  "file": "engine/rules.js",
+  "find": "noteMover(S, [u.id]); u.mp -= 2; }",
+  "replace": "noteMover(S, [u.id]); u.mp -= 1; }",
+  "expectCheck": "42.42-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Advance: entrar y salir del cráter en la misma orden",
+  "file": "engine/rules.js",
+  "find": "if (adv) u.craterUsed = true; else",
+  "replace": "if (adv) {} else",
+  "expectCheck": "42.42-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Inside Crater defiende ante fuego directo",
+  "file": "engine/shots.js",
+  "find": "filter((u) => !u.insideCrater && (ammo",
+  "replace": "filter((u) => (ammo",
+  "expectCheck": "42.42-e",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Inside Crater con LOS",
+  "file": "engine/los.js",
+  "find": "if (sg.insideCrater || tg.insideCrater) return fail(",
+  "replace": "if (false) return fail(",
+  "expectCheck": "42.42-d",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "WP: ataque 12 FP",
+  "file": "engine/fire.js",
+  "find": "const at = a[0] + a[1] + 11;",
+  "replace": "const at = a[0] + a[1] + 12;",
+  "expectCheck": "41.21-b",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "WP: defensa con cover 1",
+  "file": "engine/fire.js",
+  "find": "const r = CB.defenseRoll(d, dv, 0);",
+  "replace": "const r = CB.defenseRoll(d, dv, 1);",
+  "expectCheck": "41.21-c",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Air burst también a aviación",
+  "file": "engine/fire.js",
+  "find": "const woodsAB = !air &&",
+  "replace": "const woodsAB = true &&",
+  "expectCheck": "42.91-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Sin air burst",
+  "file": "engine/fire.js",
+  "find": "const woodsAB = !air &&",
+  "replace": "const woodsAB = false &&",
+  "expectCheck": "42.91-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "WP también para el GE",
+  "file": "engine/rules.js",
+  "find": "if (smoke && side === 'US') out.push({ type: 'playAsset'",
+  "replace": "if (smoke) out.push({ type: 'playAsset'",
+  "expectCheck": "41.21-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Piper Cubs: sólo con spotter",
+  "file": "engine/rules.js",
+  "find": "if (!a.spotter) return true;                                                  // Piper Cub",
+  "replace": "if (!a.spotter) return false;                                                  // Piper Cub",
+  "expectCheck": "41.22-a",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ },
+ {
+  "name": "Bog Check nunca inmoviliza",
+  "file": "engine/rules.js",
+  "find": "const imm = C.HIT.BY_ID[k].veh === 'Immobilized';",
+  "replace": "const imm = false;",
+  "expectCheck": "42.11-c",
+  "alsoDirected": true,
+  "sc": "2,7",
+  "seeds": "1"
+ }
+]

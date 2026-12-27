@@ -158,6 +158,7 @@ function barrageStep(ctx, eff) {
     } else { landed = prev.pending.landed; sr = prev.pending.play.sr; }
     // 26.23: humo
     if (play && play.smoke) {
+      if (next.pending && next.pending.type === 'smokePlace' && next.pending.fixed) { ctx.skip('26.23-c', 'WP hex a hex (41.21): los 7 marcadores se colocan en la ventana smokePlace; lo cubre P1'); return; } // ventana abierta: aún no hay marcadores
       const hexes = [landed].concat(m.neighbors(landed, { onMapOnly: true }).map((x) => x.label));
       let good = true, msg = ''; const turnEnd = evs(events, 'turn').length > 0; // 8.3/21.12b: si la orden cierra el turno, el Smoke pleno ya pasó a su cara debilitada (2)
       for (const h of hexes) { const sm = Object.values(next.markers).filter((mk) => mk.type === 'smoke' && mk.hex === h); const strong = sm.some((mk) => mk.strength === 5 || (turnEnd && mk.strength === 2)); if (!play.wp && !strong) { good = false; msg += ` ${h}:${sm.map((mk) => mk.strength)}`; } if (!sm.length) { good = false; msg += ` ${h}:sin Smoke`; } }

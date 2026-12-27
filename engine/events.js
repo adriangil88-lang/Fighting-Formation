@@ -181,8 +181,8 @@ function install(api) {
 
   // Smoke Grenades (45.15): ventana de colocación de los n marcadores (tirada 1d10), en o junto a unidades frescas activadas
   EXT.pending.smokePlace = (S, side, P) => {
-    const out = [{ type: 'smokeDone' }];
-    for (const h of api.smokeCandidates(S, side)) {
+    const out = P.fixed ? [] : [{ type: 'smokeDone' }];   // P.fixed: barrage de humo (41.21): los siete hexes se colocan, WP o no hex a hex
+    for (const h of P.fixed ? P.fixed : api.smokeCandidates(S, side)) {
       if (P.placed.includes(h)) continue;
       out.push({ type: 'smokePlace', hex: h, wp: false }); if (side === 'US') out.push({ type: 'smokePlace', hex: h, wp: true });
     }
@@ -191,7 +191,7 @@ function install(api) {
   H$('smokePlace', (S, a, rng, log, side) => {
     const P = S.pending; const before = {}; for (const m of C.markersAt(S, a.hex, 'smoke')) before[m.id] = m.strength;
     api.fire('placeSmoke')(S, a.hex, side, !!a.wp, rng, log);                                 // WP: "2" + ataque HE FP 11 (41.21)
-    for (const m of C.markersAt(S, a.hex, 'smoke')) if (!(m.id in before) || before[m.id] < m.strength) S.order.smokeMarkers.push(m.id);   // sólo los de ESTA carta se debilitan al acabar la orden
+    for (const m of C.markersAt(S, a.hex, 'smoke')) if (!P.fixed && (!(m.id in before) || before[m.id] < m.strength)) S.order.smokeMarkers.push(m.id);   // sólo los de ESTA carta se debilitan al acabar la orden
     P.placed.push(a.hex); P.left--;
     if (P.left <= 0) S.pending = null;
   });
