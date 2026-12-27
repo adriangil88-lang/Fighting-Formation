@@ -1,0 +1,227 @@
+[
+ {
+  "name": "Rough: coste leg 3 (Chart: 2)",
+  "file": "engine/terrain.js",
+  "find": "rough:      { leg:2, track:2, wheel:3, cover:1",
+  "replace": "rough:      { leg:3, track:2, wheel:3, cover:1",
+  "expectCheck": "24.7-a",
+  "sc": "3"
+ },
+ {
+  "name": "Edificio: cover 3 (Chart: 4)",
+  "file": "engine/terrain.js",
+  "find": "cover:4, los:'obstacle', column:true,",
+  "replace": "cover:3, los:'obstacle', column:true,",
+  "expectCheck": "24.3-a",
+  "sc": "3,7,10"
+ },
+ {
+  "name": "Woods: cover 1 (Chart: 2)",
+  "file": "engine/terrain.js",
+  "find": "woods:      { leg:2, track:2, wheel:3, cover:2,",
+  "replace": "woods:      { leg:2, track:2, wheel:3, cover:1,",
+  "expectCheck": "24.3-a",
+  "sc": "3,7,10"
+ },
+ {
+  "name": "Subir de nivel a pie cuesta +2 (24.55: +1)",
+  "file": "engine/terrain.js",
+  "find": "const ELEVATION = { upLeg:1,",
+  "replace": "const ELEVATION = { upLeg:2,",
+  "expectCheck": "24.55-a"
+ },
+ {
+  "name": "Subir de nivel en vehículo cuesta +2 (24.55: +3)",
+  "file": "engine/terrain.js",
+  "find": "upVehicle:3,",
+  "replace": "upVehicle:2,",
+  "expectCheck": "24.55-b"
+ },
+ {
+  "name": "Carretera: oruga cuesta 1 (Chart: 1/2)",
+  "file": "engine/terrain.js",
+  "find": "road:    { leg:1, track:0.5, wheel:0.25,",
+  "replace": "road:    { leg:1, track:1, wheel:0.25,",
+  "expectCheck": "24.8-b"
+ },
+ {
+  "name": "Edificio con centro sobre arte transitable a vehículos",
+  "file": "engine/terrain.js",
+  "find": "cover:4, los:'obstacle', column:true,\n                // si el punto central está sobre edificio: vehículos de oruga/rueda impasables salvo por carretera\n                vehImpassableIfCenter:true },",
+  "replace": "cover:4, los:'obstacle', column:true,\n                vehImpassableIfCenter:false },",
+  "expectCheck": "24.9-c",
+  "sc": "3"
+ },
+ {
+  "name": "Field: coste leg 1 (Chart: 1½)",
+  "file": "engine/terrain.js",
+  "find": "field:      { leg:1.5,",
+  "replace": "field:      { leg:1,",
+  "expectCheck": "24.2-c"
+ },
+ {
+  "name": "Cráter: coste leg 2 (Chart: 1)",
+  "file": "engine/terrain.js",
+  "find": "craters: { leg:1, track:2, wheel:3,",
+  "replace": "craters: { leg:2, track:2, wheel:3,",
+  "expectCheck": "24.2-c"
+ },
+ {
+  "name": "Hexside cubierto por arte cruzable por vehículos",
+  "file": "engine/movement.js",
+  "find": "return bad('artwork hexside');",
+  "replace": "{ /* mutante */ }",
+  "expectCheck": "24.91-a"
+ },
+ {
+  "name": "Columna: límite de carga 4 en vez de 3",
+  "file": "engine/movement.js",
+  "find": "if (load > 3) return bad('column stacking');",
+  "replace": "if (load > 4) return bad('column stacking');",
+  "expectCheck": "24.102-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Columna sólo en edificio (no en bosque)",
+  "file": "engine/movement.js",
+  "find": "const needsColumnType = (t) => t.type === 'building' || t.type === 'woods';",
+  "replace": "const needsColumnType = (t) => t.type === 'building';",
+  "expectCheck": "24.10-a",
+  "sc": "7,8,9"
+ },
+ {
+  "name": "Columna: el cover positivo no se reduce a 0 (fuego directo)",
+  "file": "engine/shots.js",
+  "find": "if (d.column && best > 0) best = 0;",
+  "replace": "",
+  "expectCheck": "24.102-f",
+  "alsoDirected": true
+ },
+ {
+  "name": "Open en movimiento: cover 0 en vez de -1",
+  "file": "engine/shots.js",
+  "find": "if (ctx.moving && best <= 0 && t.type === 'open' && !ctx.combinedArms) return -1;",
+  "replace": "",
+  "expectCheck": "24.3-a",
+  "sc": "3,4,7",
+  "alsoDirected": true
+ },
+ {
+  "name": "Melé: el atacante En Columna no pierde 1D",
+  "file": "engine/combat.js",
+  "find": "if (o.firerInColumn) m -= 1;",
+  "replace": "",
+  "expectCheck": "24.102-e",
+  "alsoDirected": true
+ },
+ {
+  "name": "Melé: el objetivo En Columna no da +1D",
+  "file": "engine/combat.js",
+  "find": "if (o.targetInColumn) m += 1;",
+  "replace": "",
+  "expectCheck": "24.102-g",
+  "alsoDirected": true
+ },
+ {
+  "name": "Altura: +1 FP en vez de +2 (cuesta abajo)",
+  "file": "engine/los.js",
+  "find": "fpMod: Lt < Lo ? 2 : Lt > Lo ? -2 : 0",
+  "replace": "fpMod: Lt < Lo ? 1 : Lt > Lo ? -2 : 0",
+  "expectCheck": "24.56-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Altura: sin penalización cuesta arriba",
+  "file": "engine/los.js",
+  "find": "fpMod: Lt < Lo ? 2 : Lt > Lo ? -2 : 0",
+  "replace": "fpMod: Lt < Lo ? 2 : 0",
+  "expectCheck": "24.56-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Crestas: 24.513 exige un nivel más (lv > hi+1)",
+  "file": "engine/los.js",
+  "find": "else if (lv > hi) rule = '24.513';",
+  "replace": "else if (lv > hi + 1) rule = '24.513';",
+  "expectCheck": "24.513-a"
+ },
+ {
+  "name": "Hex ciego desactivado (obstáculo de nivel inferior)",
+  "file": "engine/los.js",
+  "find": "if (Lo > Lt) { if (i === n - 1 && Lt <= L) return { block: `blind:${label}`, rule: '24.53' }; }",
+  "replace": "if (Lo > Lt) { }",
+  "expectCheck": "24.53-a"
+ },
+ {
+  "name": "Hindrance de nivel inferior sí cuenta (24.54)",
+  "file": "engine/los.js",
+  "find": "return L >= top ? { hind: cls.hinder, src: `${label}:${t.type}` } : { hind: 1 };",
+  "replace": "return { hind: cls.hinder, src: `${label}:${t.type}` };",
+  "expectCheck": "24.54-a"
+ },
+ {
+  "name": "Obstáculo de nivel inferior bloquea siempre (sin 'ver por encima')",
+  "file": "engine/los.js",
+  "find": "    return { hind: 1 };\n  }\n  if (cls && cls.hinder)",
+  "replace": "    return { block: `obstacle:${label}:${t.type}`, rule: '23.2/24.4' };\n  }\n  if (cls && cls.hinder)",
+  "expectCheck": "24.52-a"
+ },
+ {
+  "name": "Barrage: el cover En Columna no se anula",
+  "file": "engine/fire.js",
+  "find": "if (d.column && best > 0) best = 0; // 24.102",
+  "replace": "",
+  "expectCheck": "24.3-a",
+  "alsoDirected": true,
+  "sc": "3,4,7,10"
+ },
+ {
+  "name": "Rally: el cover 1+ no da +1D",
+  "file": "engine/rules.js",
+  "find": "if (coverOfUnit(S, u) >= 1) mod += 1;",
+  "replace": "if (coverOfUnit(S, u) > 4) mod += 1;",
+  "expectCheck": "24.3-d",
+  "alsoDirected": true,
+  "sc": "3,7"
+ },
+ {
+  "name": "Abandonar un pelotón da 1 Crew (no 3)",
+  "file": "engine/rules.js",
+  "find": "const n = C.isPlatoon(u) ? 3 : 1; const ids = [];",
+  "replace": "const n = 1; const ids = [];",
+  "expectCheck": "25-d",
+  "alsoDirected": true
+ },
+ {
+  "name": "Abandonar no devuelve el hit marker al cup",
+  "file": "engine/rules.js",
+  "find": "C.removeHitMarker(S, u); delete S.units[u.id]; log.push({ e: 'abandon'",
+  "replace": "delete S.units[u.id]; log.push({ e: 'abandon'",
+  "expectCheck": "25-f",
+  "alsoDirected": true
+ },
+ {
+  "name": "Crew de un abandono en Assault con velocidad completa",
+  "file": "engine/rules.js",
+  "find": "S.order.name === 'Assault' ? C.speedOf({ key: ck }) / 2 : 0;",
+  "replace": "S.order.name === 'Assault' ? C.speedOf({ key: ck }) : 0;",
+  "expectCheck": "25-j",
+  "alsoDirected": true
+ },
+ {
+  "name": "Abandonar no se ofrece a pelotones",
+  "file": "engine/rules.js",
+  "find": "if (C.isLong(u) || C.def(u).kind === 'gun') out.push({ type: 'abandon', unit: u.id });",
+  "replace": "if ((C.isLong(u) || C.def(u).kind === 'gun') && !C.isPlatoon(u)) out.push({ type: 'abandon', unit: u.id });",
+  "expectCheck": "25-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "La Crew abandonada no está activada",
+  "file": "engine/rules.js",
+  "find": "const q = C.spawnUnit(S, ck, u.side, u.hex, { activated: true,",
+  "replace": "const q = C.spawnUnit(S, ck, u.side, u.hex, { activated: false,",
+  "expectCheck": "25-j",
+  "alsoDirected": true
+ }
+]

@@ -86,5 +86,85 @@
   "motivo": "El motor expone hasLOS/visibleHexes como funciones puras sin coste, pero la interfaz web (web/src/app.js, board.js) no tiene una herramienta para comprobar la LOS entre dos hexes cualesquiera: sólo resalta los objetivos legales de cada acción y muestra el terreno al pasar el cursor. Añadirla es trabajo de UI/PWA (jugar/ y descargas/ son artefactos construidos), fuera del alcance de la auditoría de reglas de este bloque.",
   "que_se_comprueba_en_su_lugar": "R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo).",
   "fuente": "rulebook 23.1; web/src/app.js"
+ },
+ {
+  "id": "24.1-c",
+  "bloque": "R3",
+  "regla": "Jerarquía de tipos: si un hex contiene dos o más Terrain Types, manda el más alto de la Chart (Building > Comm. Trench > Crater > Woods > Rough > Field > Open)",
+  "motivo": "El tipo de cada hex sale de data/terrain/*.json (clasificado por el equipo sobre el arte de los mapas JPG, con QA propia en data/TERRAIN_QA*.md). El oráculo no tiene otra fuente del ARTE para saber qué tipos coexisten en un hex, así que no puede recalcular la jerarquía: sólo puede comprobar que el motor trata cada hex según el único tipo que consta.",
+  "que_se_comprueba_en_su_lugar": "R3:24.1-c-WEAK (estático, 14 mapas): todos los tipos de hex pertenecen a la Chart; ningún hex lleva a la vez Crater y un tipo superior; el motor aplica coste/cover/LOS del tipo único (R3:24.1-b/24.1-d/24.1-e en los 14 mapas, 3 modos, cada par de hexes adyacentes). Verificación del dato contra la imagen queda para el bloque D (FF-29_Map-NN.jpg, FF-29_Terrain.jpg).",
+  "fuente": "rulebook 24.1 y Terrain Chart p. 27; data/TERRAIN_QA.md"
+ },
+ {
+  "id": "24.1-f",
+  "bloque": "R3",
+  "regla": "El Terrain Type de un hex lo define el tipo más alto presente aunque no domine el hex ni comparta el punto central",
+  "motivo": "Igual que 24.1-c: sólo existe el resultado ya clasificado (tipo + centerOnArtwork), no los polígonos de arte; en particular no se puede verificar qué hexes tienen un tipo alto 'periférico'.",
+  "que_se_comprueba_en_su_lugar": "R3:24.1-f-WEAK: el tipo registrado de cada hex es el de la Chart y los cráteres sólo constan en hexes 'open' (con Crater por encima de Woods/Rough/Field no hay conflicto de precedencia en los datos); el comportamiento del motor depende sólo de ese tipo (24.1-d).",
+  "fuente": "rulebook 24.1; data/terrain"
+ },
+ {
+  "id": "24.5-c",
+  "bloque": "R3",
+  "regla": "El nivel de un hex con varios niveles es el del punto central",
+  "motivo": "data/terrain guarda un único nivel por hex (el del punto central, por construcción) pero no el arte; no hay forma de contrastar el punto central con la imagen.",
+  "que_se_comprueba_en_su_lugar": "R3:24.5-c-WEAK: cada hex tiene un nivel entero único en {-1..4} y los niveles de hexes adyacentes no difieren en más de 2; el motor usa ese nivel para costes (24.55), FP (24.56) y los obstáculos (24.52/24.53).",
+  "fuente": "rulebook 24.5; data/terrain; engine/LOS_NOTES.md"
+ },
+ {
+  "id": "24.511-a",
+  "bloque": "R3",
+  "regla": "Un hex con más de un nivel es un hex 'Crest'; su nivel es el del punto central",
+  "motivo": "Qué hexes son Crest depende del arte de los mapas. Las fuentes de texto no los listan. El único dato es data/crest/mapNN.json, un raster de niveles extraído del arte por herramienta del equipo (tools/crest.py): es un dato de ENTRADA no verificable contra la imagen en este bloque.",
+  "que_se_comprueba_en_su_lugar": "R3:24.511-a-WEAK: en los mapas con niveles existen hexes de borde (con vecino de nivel inferior) y las fronteras del raster coinciden con ellos; las reglas 24.512/24.513 se aplican en el oráculo sobre ese mismo raster (código propio, tolerancia de 1/4 de hex para 'seguro' y 1 muestra para 'posible').",
+  "fuente": "rulebook 24.511; data/crest/*.json; engine/LOS_NOTES.md (punto 5)"
+ },
+ {
+  "id": "24.511-b",
+  "bloque": "R3",
+  "regla": "En cada hex Crest, el borde físico de cada colina o depresión es una Crest Line",
+  "motivo": "Igual que 24.511-a: las Crest Lines son las fronteras del raster extraído del arte; no hay una segunda fuente independiente.",
+  "que_se_comprueba_en_su_lugar": "R3:24.511-b-WEAK: los saltos de nivel entre hexes adyacentes de los datos son <= 2 (una Crest Line cada uno) y el raster tiene sus fronteras; el oráculo calcula las crestas cruzadas por la cuerda con su propio muestreo.",
+  "fuente": "rulebook 24.511; data/crest/*.json"
+ },
+ {
+  "id": "24.512-a",
+  "bloque": "R3",
+  "regla": "Sólo se puede trazar LOS al hex Crest inicial de cada nivel por encima del sighter",
+  "motivo": "Depende de qué hex es el 'inicial' de cada colina (arte). Con el raster de niveles se puede aproximar, pero la tolerancia (cuánto roce con una Crest Line cuenta) es una decisión de lectura, no del texto.",
+  "que_se_comprueba_en_su_lugar": "R3:24.512-a-WEAK: con el raster de niveles, un sighter de nivel inferior no ve un hex más alto si la cuerda pisa, en un hex intermedio, terreno de nivel >= el del objetivo en un tramo >= 1/4 de hex (seguro); entre 1 muestra y 1/4 de hex se acepta cualquier resultado del motor. 0 discrepancias en los mapas con colinas (estático).",
+  "fuente": "rulebook 24.512; data/crest/*.json"
+ },
+ {
+  "id": "24.512-b",
+  "bloque": "R3",
+  "regla": "LOS a un hex de nivel inferior sólo si no pasa por una Crest Line de igual o mayor altura en un hex intermedio",
+  "motivo": "Igual que 24.512-a (raster derivado del arte + tolerancia).",
+  "que_se_comprueba_en_su_lugar": "R3:24.512-b-WEAK: mismo muestreo desde el lado del observador alto; resultados del motor fuera de [cota segura, cota posible] se reportan como violación.",
+  "fuente": "rulebook 24.512 (ejemplos con colinas 2 y 3: no hay mapas con niveles 2-4 en data/terrain: sólo -1, 0 y 1)"
+ },
+ {
+  "id": "24.52-c",
+  "bloque": "R3",
+  "regla": "La LOS sólo se bloquea si 'toca claramente' parte de la representación física del obstáculo",
+  "motivo": "No se dispone del arte de cada obstáculo (sólo el tipo de hex), así que 'tocar claramente' no se puede evaluar exactamente: es la misma limitación que 23.1-i (R2).",
+  "que_se_comprueba_en_su_lugar": "R3:24.52-c-WEAK: geometría propia (lib/los_oracle.js: int/clip/edge/vtx): sólo lo que la cuerda toca por el interior del hex con un tramo >= 1/4 de circunradio y sin carretera se exige exactamente; el resto admite ambos resultados. Estático sobre pares con elevación en los 6 mapas con niveles.",
+  "fuente": "rulebook 24.52, 23.1; R2:23.1-i"
+ },
+ {
+  "id": "24.8-e",
+  "bloque": "R3",
+  "regla": "LOS por carretera: clara si va 'directamente por el dibujo de la carretera'; si no, vale el terreno del hex",
+  "motivo": "El trazado de la carretera dentro de cada hex sólo existe en el arte; data/terrain da roadSides (lados que cruza) pero no la geometría interior.",
+  "que_se_comprueba_en_su_lugar": "R3:24.8-e-WEAK: un hex intermedio con carretera y obstáculo se trata como 'ambiguo' (el motor puede verlo o no); un hex de obstáculo sin carretera tocado por el interior bloquea siempre (estático sobre elevación, 6 mapas; dinámico en cada disparo).",
+  "fuente": "rulebook 24.8; data/terrain (roadSides)"
+ },
+ {
+  "id": "24.9-f-s8",
+  "bloque": "R3",
+  "regla": "Escenario 8.C: los diez hexes del Fuerte son edificios 'con el cover de un Bunker' (8; 11 vs barrage)",
+  "motivo": "Qué diez hexes son del Fuerte sólo consta en la imagen del escenario (scenarios.txt 3042: 'Fort hexes C' = figura). Se verifica en el bloque S3.",
+  "que_se_comprueba_en_su_lugar": "R3:24.9-f-s8-WEAK: en el escenario 8 cualquier edificio con cover 8 (directo) u 11 (barrage) se acepta como Fort, y el número de hexes distintos donde ocurre es <= 10.",
+  "fuente": "scenarios.txt 3051-3056 (8.C); engine/scen.js (lista de hexes: no consultada para esto)"
  }
 ]
