@@ -217,6 +217,8 @@
       case 'split': return { t: `${sd(e.side)} reparte sus fuerzas (${(e.reinforce || []).length} como refuerzo).`, side: e.side };
       case 'breach': return { t: `Brecha abierta (${EDGE[e.type] || e.type}) en ${e.edge}.` };
       case 'event': return { t: `EVENTO: ${evName(e.name)}.`, cls: 'order' };
+      case 'eventChit': return { t: `${evName(e.ev)}: ${U(e.unit)} recibe el marcador${e.ev === 'Hero' ? ' de héroe (se activa por 0 de iniciativa)' : e.ev === 'Weapon Malfunction' ? ' de fallo de arma (su próxima activación cuesta +2 de iniciativa)' : ''}.`, side: sideOfUnit(S, e.unit), cls: 'order' };
+      case 'eventMedic': return { t: `Médico: ${U(e.unit)} retira su marcador de impacto${e.hit ? ' (' + e.hit + ')' : ''}.`, side: sideOfUnit(S, e.unit) };
       case 'axis': return { t: `Eje de avance de EE. UU.: esquina ${e.corner}.` };
       case 'fateReroll': return { t: `${sd(e.side)} usa el Destino y repite la tirada (${e.of || ''}).`, side: e.side, cls: 'roll' };
       case 'fateGiven': return { t: `${sd(e.side)} recibe el Destino${e.why ? ' (' + (EVENT[e.why] ? EVENT[e.why][0] : e.why) + ')' : ''}.`, side: e.side };
