@@ -485,7 +485,7 @@ function returnStep(ctx, eff) {
   const O = prev.order; const attacked = (['fire', 'melee', 'chooseMeleeTarget'].includes(action.type)) && O && O.name === 'Fire' && (evs(events, 'fire').length || evs(events, 'melee').length) && action.type !== 'playReaction';
   if (attacked) {
     const fe = evs(events, 'fire').concat(evs(events, 'melee'))[0]; const actor = next.units[fe.unit]; const side = oth(prev.order.side);
-    if (actor && onMapU(actor) && !(prev.special && Object.keys(prev.special).length && [4, 6, 12].includes(prev.scenario))) {
+    if (actor && onMapU(actor) && next.phase !== 'over' && !(prev.special && Object.keys(prev.special).length && [4, 6, 12].includes(prev.scenario))) {
       const exp = sureReturners(next, side, actor);
       if (next.pending && next.pending.type === 'returnFire') ctx.ok('34.3-a');
       else if (!next.pending) { if (exp.length) { const e2 = fe.mode === 'fire' || fe.mode === 'assault' ? 'fire' : fe.mode; rep(ctx, ['34.31-a', '34.3-a'], false, `tras un ataque (${e2}${fe.miss ? ', fallado' : ''}) de ${actor.id} no se abre Return Fire pese a que ${exp.map((x) => x.unit + (x.melee ? '(melé)' : '')).join(',')} podían`); } else ctx.ok('34.31-a'); }
