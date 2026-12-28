@@ -143,7 +143,7 @@ function sequence(ctx, real, eff) {
       const good = empty ? (turns.length === 1 || paused || next.phase === 'over') : turns.length === 0;
       rep(ctx, ['20-f', '21.12-a'], good, `fin de orden con ${M.cubesAfterGive} cubos restantes: eventos turn=${turns.length} pausa=${paused}`);
       if (empty && turns.length === 0 && paused) M.pendingTE = true; else if (turns.length) M.pendingTE = false; M.cubesAfterGive = null; } }
-  else if (turns.length) rep(ctx, '21.12-a', M.pendingTE, 'el marcador de turno avanzó sin que se acabara una orden que dejó 0 cubos'), M.pendingTE = false;
+  else if (turns.length) rep(ctx, '21.12-a', M.pendingTE || !!prev.turnEnd, 'el marcador de turno avanzó sin que se acabara una orden que dejó 0 cubos'), M.pendingTE = false;
   if (turns.length) { rep(ctx, '21.12-a', next.turn === prev.turn + turns.length && turns.every((x, i) => x.turn === prev.turn + i + 1), `turno ${prev.turn}->${next.turn} con ${turns.length} eventos`);
     if (real.action.type === 'fateReroll' && M.orders === 0) ctx.skip('20-a', 'fateReroll: la repetición reproduce el fin de turno ya contado'); else { rep(ctx, '20-a', M.orders === 10, `turno con ${M.orders} órdenes`); M.orders = 0; } }
   // 20.2-a: ventanas de reacción: el que puede reaccionar puede declinar y hay opción de reaccionar

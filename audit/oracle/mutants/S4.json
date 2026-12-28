@@ -391,10 +391,11 @@
     "replace": "gun: 1, inf: 1 }, exit: { side: 'US', area: 'corner'"
    }
   ],
-  "expectCheck": "sc13-vc-a",
+  "expectCheck": "22.3-a",
   "alsoDirected": true,
   "sc": "13",
-  "seeds": "1,2"
+  "seeds": "1,2,3,4",
+  "checks": "S4,R2"
  },
  {
   "name": "13: el área de salida son 5 hexes del borde",

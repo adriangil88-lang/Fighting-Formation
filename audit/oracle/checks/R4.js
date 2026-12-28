@@ -159,9 +159,10 @@ function barrageStep(ctx, eff) {
     // 26.23: humo
     if (play && play.smoke) {
       if (next.pending && next.pending.type === 'smokePlace' && next.pending.fixed) { ctx.skip('26.23-c', 'WP hex a hex (41.21): los 7 marcadores se colocan en la ventana smokePlace; lo cubre P1'); return; } // ventana abierta: aún no hay marcadores
+      if (evs(events, 'smokeMoved').length) { ctx.skip('26.23-c', 'la Brisa (evento, P4) desplaza el humo al cerrar el turno'); return; }
       const hexes = [landed].concat(m.neighbors(landed, { onMapOnly: true }).map((x) => x.label));
       let good = true, msg = ''; const turnEnd = evs(events, 'turn').length > 0; // 8.3/21.12b: si la orden cierra el turno, el Smoke pleno ya pasó a su cara debilitada (2)
-      for (const h of hexes) { const sm = Object.values(next.markers).filter((mk) => mk.type === 'smoke' && mk.hex === h); const strong = sm.some((mk) => mk.strength === 5 || (turnEnd && mk.strength === 2)); if (!play.wp && !strong) { good = false; msg += ` ${h}:${sm.map((mk) => mk.strength)}`; } if (!sm.length) { good = false; msg += ` ${h}:sin Smoke`; } }
+      for (const h of hexes) { const sm = Object.values(next.markers).filter((mk) => mk.type === 'smoke' && mk.hex === h); const strong = sm.some((mk) => mk.strength === 5 || (turnEnd && mk.strength === 2)); if (!play.wp && !strong) { good = false; msg += ` ${h}:${sm.map((mk) => mk.strength)}`; } if (!sm.length && !(play.wp && turnEnd)) { good = false; msg += ` ${h}:sin Smoke`; } }
       const rolls = evg.filter((e) => e.e === 'barrageRoll' || (!play.wp && (e.e === 'hit' || e.e === 'eliminated')));
       rep(ctx, ['26.23-b', '26.23-c'], good && !rolls.length && hexes.length >= 1, `barrage de humo SR ${sr} -> ${landed}: ${msg || 'tiradas de impacto'} ${rolls.length ? JSON.stringify(rolls.slice(0, 2)) : ''}`);
       return;

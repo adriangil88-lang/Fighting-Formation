@@ -241,7 +241,7 @@ function placementStep(ctx, e) {
     rep(ctx, [`sc${sc}-place-e`, ...mgi], !bad.length, `${side}: ofrece colocar marcadores fuera de la zona de su grupo: ${bad.slice(0, 4)}`); }
   // superset (WEAK): la infantería pendiente tiene oferta en todos los hexes libres seguros de la zona
   { const pend = Object.values(prev.units).filter((u) => u.side === side && u.loc === 'pending' && UN[u.key].kind === 'inf'); const g = pend.length ? gOf(sc, pend[0]) : null; const z = g && zoneFor(g);
-    if (z && dOff.length) { const offH = new Set(dOff.filter((a) => prev.units[a.unit].key === pend[0].key).map((a) => a.hex)); const occ = new Set(Object.values(prev.units).filter((u) => onMap(u)).map((u) => u.hex).concat(Object.values(prev.markers).filter((m) => m.hex && m.type !== 'command' && m.type !== 'sighting').map((m) => m.hex)));
+    if (z && dOff.length) { const offH = new Set(dOff.filter((a) => prev.units[a.unit].key === pend[0].key && prev.units[a.unit].force === pend[0].force).map((a) => a.hex)); const occ = new Set(Object.values(prev.units).filter((u) => onMap(u)).map((u) => u.hex).concat(Object.values(prev.markers).filter((m) => m.hex && m.type !== 'command' && m.type !== 'sighting').map((m) => m.hex)));
       const missing = [...z.def].filter((h) => !occ.has(h) && !offH.has(h)); rep(ctx, [sc === 12 ? 'sc12-place-WEAK' : 'sc13-place-WEAK'], missing.length === 0 || !offH.size, `${side}: infantería sin ofertas en ${missing.length} hexes libres de la zona, p.ej. ${missing.slice(0, 4)} (zona ${g.g.zone})`); } }
   // la acción elegida
   if (sc === 12 && why === 'setup' && side === 'US' && action.type === 'deploy') rep(ctx, ['sc12-dep-d'], !['O23', 'O24', 'P24'].includes(action.hex), `el US despliega en ${action.hex}, hex de salida de los Tigers`);

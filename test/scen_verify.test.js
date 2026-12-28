@@ -25,7 +25,7 @@ const HEAD = {
   10: [9, 14, 'GE', 'US', 12, ['0', 0], Array(10).fill(R_), 3, 2, 'US', [16, 19, 22, 34], 4, [48, 50], 2, 'US', ['GE', 'US']],
   11: [5, 13, 'GE', 'US', 2, ['GE', 12], [3, 3, 7, 7, 7, 7, ...Array(4).fill(R_)], 3, 2, 'US', [1, 11, 31], 1, [49], 1, 'US', ['GE', 'US']],
   12: [5, 13, 'US', 'GE', 6, null, Array(10).fill(R_), 3, 3, 'US', [7, 8, 16, 18, 19, 27, 34], 4, [38, 39, 54], 2, 'US', ['US', 'GE']],
-  13: [3, 13, 'GE', 'US', 5, ['GE', 14], Array(10).fill(R_), 3, 3, 'US', [16, 19], 4, [49], 2, 'US', ['US', 'GE']],
+  13: [3, 13, 'GE', 'US', 5, ['GE', 14], Array(10).fill(R_), 3, 3, 'US', [16, 19], 4, [49], 2, 'US', ['GE', 'US']],
 };
 ok('cabecera: turno/SD, Sniper, iniciativa, VP, cubos, Mando, Aire, activos, Fate y orden de despliegue (JSON y estado del motor)', () => {
   for (let i = 0; i <= 13; i++) {

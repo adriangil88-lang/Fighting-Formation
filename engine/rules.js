@@ -157,14 +157,27 @@ function legalActions(S, side) {
 }
 
 // ---------------------------------------------------------------- despliegue
+/** s12: cada Hidden (6.52) debe poder llenarse con alguna unidad cuya zona de despliegue contenga su hex (emparejamiento); los Hidden aún sin colocar valen para cualquier unidad */
+function hiddenMatchOk(S, side, units, hexes, nFree, zc) {
+  if (units.length < hexes.length + nFree) return false;
+  zc = zc || {}; const zs = (u) => { const k = u.force + u.key; return zc[k] || (zc[k] = new Set(deployZone(S, u))); };
+  const owner = new Array(units.length).fill(-1);
+  const aug = (mi, seen) => { for (let ui = 0; ui < units.length; ui++) { if (seen[ui] || !zs(units[ui]).has(hexes[mi])) continue; seen[ui] = true; if (owner[ui] < 0 || aug(owner[ui], seen)) { owner[ui] = mi; return true; } } return false; };
+  for (let mi = 0; mi < hexes.length; mi++) if (!aug(mi, new Array(units.length).fill(false))) return false;
+  return true;
+}
 function genPlacement(S, side) {
   const out = [];
   const seen = new Set();
   const pendU = C.unitList(S).filter((u) => u.side === side && u.loc === 'pending');
   // 6.51/6.52: cada marcador Hidden esconde "una o más" unidades: no puede quedar vacío => sólo se despliega a la vista si sobran unidades respecto a los Hidden sin rellenar (s11: 12 Hidden = 12 unidades, todas ocultas)
   const unfilledHidden = C.markerList(S).filter((m) => m.side === side && m.type === 'sighting' && m.content === 'hidden' && !C.unitList(S).some((x) => x.hidden === m.id)).length;
+  const hid = C.markerList(S).filter((m) => m.side === side && m.type === 'sighting' && m.content === 'hidden' && !C.unitList(S).some((x) => x.hidden === m.id));
+  const hidPlaced = hid.filter((m) => m.hex && m.loc === 'map').map((m) => m.hex), hidFree = hid.length - hidPlaced.length;
+  const s12 = S.scenario === 12 && hid.length > 0; const zcache = {};
   for (const u of pendU) {
     if (pendU.length <= unfilledHidden) break;
+    if (s12 && !hiddenMatchOk(S, side, pendU.filter((x) => x !== u), hidPlaced, hidFree, zcache)) continue;
     const k = u.force + u.key; if (seen.has(k)) continue; seen.add(k);
     for (const h of deployZone(S, u)) out.push({ type: 'deploy', unit: u.id, hex: h, facing: C.isLong(u) ? null : null });
   }
@@ -185,12 +198,14 @@ function genPlacement(S, side) {
       hexes = hexes.filter((h) => { if (C.unitsAt(S, h).some((v) => v.side !== m.side)) return false; const t = C.terrainAt(S, h); return (T.TYPES[t.type] ? T.TYPES[t.type].cover : 0) > 0 || !us1.some((x) => L.hasLOS(mp1, x.hex, h, { smoke: {} }).los); });
     }
     if (S.scenario === 8 && m.type === 'pillbox') { const mp = C.getMap(S); hexes = hexes.filter((h) => FORT8.every((f) => mp.distance(f, h) >= 3)); } // 8: Pillboxes a >=3 hexes de todo hex del Fuerte
+    if (S.scenario === 12 && m.type === 'sighting' && m.content === 'hidden') hexes = hexes.filter((h) => hiddenMatchOk(S, side, pendU, hidPlaced.concat([h]), Math.max(0, hidFree - 1), zcache));
     for (const h of hexes) out.push({ type: 'placeMarker', marker: m.id, hex: h, facing: null });
   }
   // ocultar unidades pendientes bajo marcadores Hidden propios ya colocados
   for (const mk of C.markerList(S).filter((m) => m.side === side && m.type === 'sighting' && m.content === 'hidden' && m.hex))
     for (const u of pendU) {
       if (C.unitList(S).some((x) => x.hidden === mk.id) && pendU.length - 1 < unfilledHidden) continue; // otro Hidden quedaría vacío (6.52)
+      if (s12 && !C.unitList(S).some((x) => x.hidden === mk.id)) { const rest = hidPlaced.slice(); rest.splice(rest.indexOf(mk.hex), 1); if (!hiddenMatchOk(S, side, pendU.filter((x) => x !== u), rest, hidFree, zcache)) continue; }
       if (!deployZone(S, u).includes(mk.hex)) continue; // 60.52/6.52: la unidad oculta está donde su zona de despliegue lo permite (no en la del marcador Hidden de otro grupo, p. ej. s12 III Bn bajo un Hidden al norte de la carretera)
       const k = 'h' + u.force + u.key + mk.id; if (!seen.has(k)) { seen.add(k); out.push({ type: 'hide', unit: u.id, marker: mk.id }); }
     }

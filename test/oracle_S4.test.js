@@ -49,7 +49,7 @@ for (const seed of [1, 2, 3]) { let S = R.createState(12, { seed }); const rng =
 
 // (6) escenario 13: coloca primero el GE y a >= 3 hexes de todo borde
 { let S = R.createState(13, { seed: 1 }); S = R.apply(S, legal(S, 'US').find((a) => a.type === 'chooseAxis' && a.corner === 'A1'), C.makeRng(1), { validate: true }).state;
-  const rng = C.makeRng(2); let n = 0; while (S.phase === 'split' && n++ < 5) S = R.apply(S, AI.choose(S, S.split.side, 'easy', rng, {}), C.makeRng(1), { validate: true }).state;
+  const rng = C.makeRng(2); let n = 0; while (S.phase === 'split' && n++ < 5) { const sp = legal(S, S.split.side).filter((a) => a.type === 'splitForce').sort((a, b) => a.reinforce.length - b.reinforce.length)[0]; S = R.apply(S, sp, C.makeRng(1), { validate: true }).state; }
   assert.deepStrictEqual(S.placement.order, ['GE', 'US'], 'orden de colocación del escenario 13'); assert.strictEqual(S.placement.side, 'GE');
   n = 0; while (S.placement && !legal(S, 'GE').some((a) => a.type === 'deploy') && n++ < 400) S = R.apply(S, AI.choose(S, S.placement.side, 'easy', rng, {}), C.makeRng(1), { validate: true }).state;
   assert.strictEqual(S.placement.side, 'GE');
