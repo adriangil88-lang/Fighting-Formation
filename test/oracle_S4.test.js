@@ -63,4 +63,6 @@ for (const [sc, seed, lv] of [[9, 27, 'random'], [9, 1, 'easy'], [10, 2, 'easy']
   assert.strictEqual(empty.length, 0, `s${sc} semilla ${seed}: Hidden vacíos ${empty.map((m) => m.id)}`); }
 { const h = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--sc', '9', '--seeds', '27', '--lv', 'random', '--checks', 'R1'], { encoding: 'utf8' }); // partida exacta que dejó un Hidden vacío (6.1-a)
   assert(/0 reglas con violaciones/.test(h.stdout), h.stdout.slice(-500)); }
+{ const h = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--sc', '8', '--seeds', '19', '--lv', 'mix'], { encoding: 'utf8' }); // Reserves (50) colocaba el Mack Truck en el campo minado (8.F)
+  assert(/0 reglas con violaciones/.test(h.stdout), h.stdout.slice(-500)); }
 console.log('oracle_S4.test: OK');

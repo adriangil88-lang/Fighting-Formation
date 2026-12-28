@@ -37,6 +37,7 @@ function install(api) {
           const col = require('./movement').needsColumnType(C.terrainAt(S, h));
           if (col && C.columnLoad(S, h) + (D.size === 'platoon' ? 3 : 1) > 3) continue;
         }
+        if ((EXT.deploy || []).some((f) => f(S, { key: k.key, side, force: k.force, loc: 'reserve' }, h))) continue; // prohibiciones de escenario (8.F Mack en el campo minado, 12.C Tigers apilados)
         if (long) for (let f = 0; f < 6; f++) out.push({ key: k.key, hex: h, facing: f }); else out.push({ key: k.key, hex: h, facing: null });
       }
     }

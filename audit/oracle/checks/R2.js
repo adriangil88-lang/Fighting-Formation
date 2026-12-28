@@ -189,7 +189,7 @@ function turnEnd(ctx, real, eff) {
   if (real.action.type === 'fateReroll') te.rank = 0; // una tirada repetida re-resuelve de nuevo los pasos posteriores (21.12-b: el orden se exige dentro de la nueva secuencia)
   for (const x of events) { const r = RANK[x.e]; if (r === undefined) continue; if (r < te.rank) ctx.viol('21.12-b', `evento ${x.e} (paso ${r}) tras uno posterior (${te.rank})`); te.rank = Math.max(te.rank, r); }
   ctx.ok('21.12-b');
-  if (!te.reseeded && !(next.placement && real.action.type === 'deploy')) for (const x of evs(events, 'commandEliminated').concat(evs(events, 'commandCaptured'))) te.elim.push(x.marker);   // sólo los anteriores al Regroup/Reseed (una captura al desplegar refuerzos es posterior)
+  if (!te.reseeded && real.action.type !== 'deploy') for (const x of evs(events, 'commandEliminated').concat(evs(events, 'commandCaptured'))) te.elim.push(x.marker);   // sólo los anteriores al Regroup/Reseed (una captura al desplegar refuerzos es posterior)
   // ---- a) Sudden Death (21.22)
   const sds = evs(events, 'suddenDeath');
   if (turns.length) { const sdSpace = scnOf(sc).suddenDeath; const need = newTurn >= sdSpace;
