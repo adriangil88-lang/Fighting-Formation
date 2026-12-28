@@ -1,0 +1,266 @@
+[
+ {
+  "name": "Breeze: dirección desplazada una posición",
+  "file": "engine/events.js",
+  "find": "(require('./fire').rowDir(m) + d - 1) % 6",
+  "replace": "(require('./fire').rowDir(m) + d) % 6",
+  "expectCheck": "50.BR-c",
+  "alsoDirected": true
+ },
+ {
+  "name": "Breeze: humo que sale del mapa no se retira",
+  "file": "engine/events.js",
+  "find": "delete S.markers[k.id]; log.push({ e: 'smokeBlown'",
+  "replace": "log.push({ e: 'smokeBlown'",
+  "expectCheck": "50.BR-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Breeze: sólo mueve humo completo",
+  "file": "engine/events.js",
+  "find": "x.type === 'smoke' && x.hex)) {",
+  "replace": "x.type === 'smoke' && x.hex && x.strength === 5)) {",
+  "expectCheck": "50.BR-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Command Confusion: pone la pista a 1",
+  "file": "engine/events.js",
+  "find": "S.init = 0; log.push({ e: 'initiative', side: h, cost: 0, why: 'Command Confusion', pos: 0 }); return false;",
+  "replace": "S.init = 1; log.push({ e: 'initiative', side: h, cost: 0, why: 'Command Confusion', pos: 0 }); return false;",
+  "expectCheck": "50.CC-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Command Confusion: cancela quien no tiene Fate",
+  "file": "engine/events.js",
+  "find": "if (S.fate === h) { win(S, ev, h); return true; }",
+  "replace": "if (true) { win(S, ev, h); return true; }",
+  "expectCheck": "50.CC-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Corps Assets: GE paga 10",
+  "file": "engine/events.js",
+  "find": "C.pay(S, side, side === 'GE' ? 11 : 12, log, ev)",
+  "replace": "C.pay(S, side, side === 'GE' ? 10 : 12, log, ev)",
+  "expectCheck": "50.CA-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Corps Assets: US roba 4",
+  "file": "engine/events.js",
+  "find": "drawCards(S, side, side === 'GE' ? 4 : 5,",
+  "replace": "drawCards(S, side, side === 'GE' ? 4 : 4,",
+  "expectCheck": "50.CA-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Corps Assets: el rival sólo si compró el primero",
+  "file": "engine/events.js",
+  "find": "(ev === 'Corps Assets' || a.buy)",
+  "replace": "(a.buy)",
+  "expectCheck": "50.CA-d",
+  "alsoDirected": true
+ },
+ {
+  "name": "Corps Assets: se ofrece comprar sin saldo",
+  "file": "engine/events.js",
+  "find": "if (cost(S, side, c)) out.push({ type: 'eventChoice', buy: true }); out.push(pass); break; }\n      case 'Field Promotion'",
+  "replace": "out.push({ type: 'eventChoice', buy: true }); out.push(pass); break; }\n      case 'Field Promotion'",
+  "expectCheck": "50.2-g",
+  "alsoDirected": true
+ },
+ {
+  "name": "Cunning Plan: no queda pendiente",
+  "file": "engine/events.js",
+  "find": "case 'Cunning Plan': E.cunning = true; return false;",
+  "replace": "case 'Cunning Plan': return false;",
+  "expectCheck": "50.CP-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Cunning Plan: mueve dos cubos",
+  "file": "engine/events.js",
+  "find": "S.matrix[a.from]--; S.matrix[a.to]++;",
+  "replace": "S.matrix[a.from]--; S.matrix[a.to] += 2;",
+  "expectCheck": "50.CP-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Dash: coste 0 (sin +2)",
+  "file": "engine/events.js",
+  "find": "const inlineCost = (u) => 1 + (u.malfunction ? 2 : 0);",
+  "replace": "const inlineCost = (u) => 0 + (u.malfunction ? 2 : 0);",
+  "expectCheck": "50.DA-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Snap Shot: permite Move",
+  "file": "engine/events.js",
+  "find": "P.ev === 'Dash' ? ['Move', 'Advance', 'Assault'] : ['Fire']",
+  "replace": "P.ev === 'Dash' ? ['Move', 'Advance', 'Assault'] : ['Fire', 'Move']",
+  "expectCheck": "50.DA-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Dogfight: no voltea el aire",
+  "file": "engine/events.js",
+  "find": "else { S.air = other(S.air); log.push({ e: 'airSupport'",
+  "replace": "else { log.push({ e: 'airSupport'",
+  "expectCheck": "50.DO-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Dogfight: decide el titular de la Initiative",
+  "file": "engine/events.js",
+  "find": "case 'Dogfight': { win(S, ev, S.fate); return true; }",
+  "replace": "case 'Dogfight': { win(S, ev, h); return true; }",
+  "expectCheck": "50.DO-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Field Promotion: paga 1 fijo",
+  "file": "engine/events.js",
+  "find": "C.pay(S, side, Math.max(S.cmdRadius[side], 0), log, ev);",
+  "replace": "C.pay(S, side, 1, log, ev);",
+  "expectCheck": "50.FP-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Field Promotion: el marcador nuevo en cara Tactical",
+  "file": "engine/events.js",
+  "find": "loc: 'available', hex: null, face: 'mission', force: 0",
+  "replace": "loc: 'available', hex: null, face: 'tactical', force: 0",
+  "expectCheck": "50.FP-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Hero: cuesta 0 ponerlo",
+  "file": "engine/events.js",
+  "find": "C.pay(S, side, 1, log, ev); S.units[a.unit].hero = true;",
+  "replace": "C.pay(S, side, 0, log, ev); S.units[a.unit].hero = true;",
+  "expectCheck": "50.HE-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Hero: no se quita al recibir un hit",
+  "file": "engine/core.js",
+  "find": "if (u.hero) { delete u.hero;",
+  "replace": "if (false) { delete u.hero;",
+  "expectCheck": "50.HE-c",
+  "alsoDirected": true
+ },
+ {
+  "name": "Hero: activa por 1",
+  "file": "engine/core.js",
+  "find": "(u.hero ? 0 : CMD_COST[cmdStatus(S, u)])",
+  "replace": "(u.hero ? 1 : CMD_COST[cmdStatus(S, u)])",
+  "expectCheck": "50.HE-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Interrogation: mira el de menor tirada",
+  "file": "engine/events.js",
+  "find": "const w = r.US > r.GE ? 'US'",
+  "replace": "const w = r.US < r.GE ? 'US'",
+  "expectCheck": "50.IN-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Interrogation: empate para el rival",
+  "file": "engine/events.js",
+  "find": "r.GE > r.US ? 'GE' : h;",
+  "replace": "r.GE > r.US ? 'GE' : other(h);",
+  "expectCheck": "50.IN-c",
+  "alsoDirected": true
+ },
+ {
+  "name": "Medic: no cede Fate",
+  "file": "engine/events.js",
+  "find": "case 'Medic': if (a.unit) { flip();",
+  "replace": "case 'Medic': if (a.unit) {",
+  "expectCheck": "50.ME-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Medic: decide el titular de la Initiative",
+  "file": "engine/events.js",
+  "find": "{ win(S, ev, S.fate); return true; } return false; }\n      case 'Corps Assets'",
+  "replace": "{ win(S, ev, h); return true; } return false; }\n      case 'Corps Assets'",
+  "expectCheck": "50.ME-a",
+  "alsoDirected": true
+ },
+ {
+  "name": "Reserves: coste sólo HE",
+  "file": "engine/events.js",
+  "find": "cost: ((f.he && f.he[0]) || 0) + ((f.ap && f.ap[0]) || 0)",
+  "replace": "cost: ((f.he && f.he[0]) || 0)",
+  "expectCheck": "50.RE-c",
+  "alsoDirected": true
+ },
+ {
+  "name": "Reserves: el rival sólo si compró el primero",
+  "file": "engine/events.js",
+  "find": "const nxt = P.order.filter((x) => x !== side && P.stage === 0 &&",
+  "replace": "const nxt = P.order.filter((x) => x !== side && P.stage === 0 && a.reserve &&",
+  "expectCheck": "50.RE-e",
+  "alsoDirected": true
+ },
+ {
+  "name": "Steady On: devuelve el chit que marca una unidad",
+  "file": "engine/events.js",
+  "find": "const back = E.removed.filter((x) => !inPlay.includes(x) && x !== 'Steady On');",
+  "replace": "const back = E.removed.filter((x) => x !== 'Steady On');",
+  "expectCheck": "50.SO-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Steady On: se devuelve a sí mismo",
+  "file": "engine/events.js",
+  "find": "!inPlay.includes(x) && x !== 'Steady On');",
+  "replace": "!inPlay.includes(x));",
+  "expectCheck": "50.SO-c",
+  "alsoDirected": true
+ },
+ {
+  "name": "Weapon Malfunction: +1 en vez de +2",
+  "file": "engine/core.js",
+  "find": "(u.malfunction ? 2 : 0);",
+  "replace": "(u.malfunction ? 1 : 0);",
+  "expectCheck": "50.WM-b",
+  "alsoDirected": true
+ },
+ {
+  "name": "Weapon Malfunction: el chit pasa a las dos escuadras",
+  "file": "engine/core.js",
+  "find": "if (i === 0 && u.malfunction) q.malfunction = true;",
+  "replace": "if (u.malfunction) q.malfunction = true;",
+  "expectCheck": "50.WM-d",
+  "alsoDirected": true
+ },
+ {
+  "name": "Weapon Malfunction: el chit persiste tras activar",
+  "file": "engine/rules.js",
+  "find": "C.pay(S, side, cost, log, 'activate ' + u.id); delete u.malfunction;",
+  "replace": "C.pay(S, side, cost, log, 'activate ' + u.id);",
+  "expectCheck": "50.WM-c",
+  "alsoDirected": true
+ },
+ {
+  "name": "Chit robado no queda retirado",
+  "file": "engine/events.js",
+  "find": "const ev = E.cup.shift(); E.removed.push(ev);",
+  "replace": "const ev = E.cup.shift();",
+  "expectCheck": "50.2-e",
+  "alsoDirected": true
+ },
+ {
+  "name": "Algunos turnos sin robo",
+  "file": "engine/events.js",
+  "find": "if (!E || !E.cup.length) return false;",
+  "replace": "if (!E || !E.cup.length || S.turn % 3 === 0) return false;",
+  "expectCheck": "50.2-a",
+  "alsoDirected": true
+ }
+]

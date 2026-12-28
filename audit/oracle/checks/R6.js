@@ -400,7 +400,7 @@ function supportStep(ctx, eff, name) {
   // mano
   const ex = prev.hands[side].concat(x.cards).sort((p, q) => p - q).join(','); rep(ctx, ['38-b'], next.hands[side].slice().sort((p, q) => p - q).join(',') === ex, `${name}: mano ${next.hands[side]} != previa + robadas`);
   { const pv = R.publicView(next, oth(side)); const peek = next.peek && next.peek[oth(side)]; rep(ctx, '38-b', !!peek || (pv.hands[side].every((c) => c === null) && pv.decks[side].every((c) => c === null)), `publicView del rival revela la mano/mazo de ${side}`); }
-  rep(ctx, '38-d', !next.order && (!next.pending || next.pending.type === 'letsGo') || !!evs(events, 'turn').length || next.phase === 'over', `${name}: queda una orden abierta tras Support (${next.order && next.order.name})`);
+  rep(ctx, '38-d', !next.order && (!next.pending || next.pending.type === 'letsGo') || !!evs(events, 'turn').length || next.phase === 'over' || (!next.order && !!next.turnEnd && !!next.pending && next.pending.type === 'event'), `${name}: queda una orden abierta tras Support (${next.order && next.order.name})`);
 }
 
 // ================================================================== fortificaciones (Player Aid)

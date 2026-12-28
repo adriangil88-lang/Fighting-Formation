@@ -193,8 +193,8 @@ function flipStep(ctx, eff) {
   if (action.type !== 'playAsset' || action.mode !== 'flipCommand') return;
   const mk = prev.markers[action.marker]; const nm = next.markers[action.marker];
   rep(ctx, '45.3-b', typeOf(action.card) === 'CommandControl' && !!prev.order && prev.order.name === 'Asset' && prev.order.side === side, `flipCommand con ${typeOf(action.card)} en orden ${prev.order && prev.order.name}`);
-  const other = events.some((e) => e.e === 'turn') || Object.keys(prev.markers).every((id) => id === action.marker || same(prev.markers[id], next.markers[id]));
-  rep(ctx, '45.3-c', !!mk && mk.type === 'command' && mk.loc === 'map' && ['mission', 'tactical'].includes(mk.face) && !!nm && nm.face === (mk.face === 'mission' ? 'tactical' : 'mission') && (events.some((e) => e.e === 'turn') || nm.hex === mk.hex) && other && (events.some((e) => e.e === 'turn') || Object.keys(prev.markers).length === Object.keys(next.markers).length) && (events.some((e) => e.e === 'turn') || same(strip(prev.units), strip(next.units))) && evs(events, 'flipCommand').length === 1, `flip de ${action.marker}: ${mk && mk.face} (loc ${mk && mk.loc}) -> ${nm && nm.face}; otros marcadores cambiados: ${!other}`);
+  const other = events.some((e) => e.e === 'turn') || Object.keys(prev.markers).every((id) => id === action.marker || same(prev.markers[id], next.markers[id]) || (prev.markers[id].type === 'smoke' && evs(events, 'breezeRoll').length > 0));   // Evento Breeze (50) desplaza el humo al robar el chit
+  rep(ctx, '45.3-c', !!mk && mk.type === 'command' && mk.loc === 'map' && ['mission', 'tactical'].includes(mk.face) && !!nm && nm.face === (mk.face === 'mission' ? 'tactical' : 'mission') && (events.some((e) => e.e === 'turn') || nm.hex === mk.hex) && other && (events.some((e) => e.e === 'turn') || evs(events, 'breezeRoll').length > 0 || Object.keys(prev.markers).length === Object.keys(next.markers).length) && (events.some((e) => e.e === 'turn') || same(strip(prev.units), strip(next.units))) && evs(events, 'flipCommand').length === 1, `flip de ${action.marker}: ${mk && mk.face} (loc ${mk && mk.loc}) -> ${nm && nm.face}; otros marcadores cambiados: ${!other}`);
 }
 
 // ================================================================== 45.4 Counterbattery
@@ -244,7 +244,7 @@ function demolishStep(ctx, eff) {
   rep(ctx, '45.5-c', !!u && !!mk && u.side === 'US' && isInf(u) && !u.hit && onMapU(u) && FORT_T.includes(mk.type) && mkOn(mk) && (here || adj), `demolish: unidad ${u && u.key} ${u && u.hex} hit ${u && u.hit}, marcador ${mk && mk.type}@${mk && mk.hex}`);
   rep(ctx, '45.5-d', here || (adj && /Engineer/.test(u.key)), `demolish a un hex adyacente con ${u && u.key} (no es Engineer)`);
   const gone = !next.markers[action.marker] || !mkOn(next.markers[action.marker]);
-  const others = events.some((e) => e.e === 'turn') || Object.keys(prev.markers).every((id) => id === action.marker || same(prev.markers[id], next.markers[id]));
+  const others = events.some((e) => e.e === 'turn') || Object.keys(prev.markers).every((id) => id === action.marker || same(prev.markers[id], next.markers[id]) || (prev.markers[id].type === 'smoke' && evs(events, 'breezeRoll').length > 0));   // Evento Breeze (50) desplaza el humo al robar el chit
   const unitsOk = events.some((e) => e.e === 'turn') || Object.keys(prev.units).every((id) => { const a = strip({ x: prev.units[id] }).x, b = next.units[id] ? strip({ x: next.units[id] }).x : null; if (!b) return false; if (a.fort === action.marker) a.fort = null; return same(a, b); });
   const noDice = !events.some((e) => ['accuracy', 'barrageRoll', 'fire', 'defense', 'melee', 'mines', 'rally'].includes(e.e) || Array.isArray(e.dice));
   rep(ctx, '45.5-c', gone && others && unitsOk && noDice && evs(events, 'demolish').length === 1, `demolish ${action.marker}: eliminado ${gone}, otros marcadores intactos ${others}, unidades intactas (salvo fort) ${unitsOk}, sin tiradas ${noDice}`);
@@ -260,7 +260,7 @@ function airStep(ctx, eff) {
     const t = typeOf(action.card); const I = AID[t];
     rep(ctx, I.ord, !!prev.order && prev.order.name === 'Asset' && prev.order.side === side, `${t} fuera de una orden Asset (${prev.order && prev.order.name})`);
     if (action.mode === 'airFlip') {
-      rep(ctx, I.flip, prev.air !== side && next.air === side && !events.some((e) => ['accuracy', 'barrageRoll'].includes(e.e)) && events.some((e) => e.e === 'orderEnd') && (!next.pending || ['letsGo', 'sniperTarget'].includes(next.pending.type) || events.some((e) => e.e === 'turn')), `airFlip: Air Support ${prev.air} -> ${next.air}, eventos ${events.map((e) => e.e)}`);
+      rep(ctx, I.flip, prev.air !== side && next.air === side && !events.some((e) => ['accuracy', 'barrageRoll'].includes(e.e)) && events.some((e) => e.e === 'orderEnd') && (!next.pending || ['letsGo', 'sniperTarget', 'event', 'cunningPlan'].includes(next.pending.type) || events.some((e) => e.e === 'turn')), `airFlip: Air Support ${prev.air} -> ${next.air}, eventos ${events.map((e) => e.e)}`);
     } else {
       const acc = evs(events, 'accuracy').length;
       rep(ctx, I.two, prev.air === side && action.mode === 'airStrike', `barrage aéreo con Air Support ${prev.air} (jugador ${side})`);

@@ -438,5 +438,69 @@
   "motivo": "Igual que 45.8-e: la opción está impresa en cada carta.",
   "que_se_comprueba_en_su_lugar": "P3:45.12-e-WEAK (init): al menos una y no todas las Mortar Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
   "fuente": "playbook 45.12; engine/assets.js"
+ },
+ {
+  "id": "50.2-c",
+  "bloque": "P4",
+  "regla": "El chit se roba \"blindly\" y \"at random\" de la copa",
+  "motivo": "El azar del robo lo decide el generador del motor; una prueba de uniformidad por chi² sufre pseudo-replicación (mismo RNG por semilla) y cada chit sale como mucho una vez por ciclo de 14 turnos.",
+  "que_se_comprueba_en_su_lugar": "P4:50.2-c-WEAK: el chit robado estaba en la copa justo antes (prev.events.cup), no se repite hasta un Steady On y la copa+retirados son siempre los 14 chits.",
+  "fuente": "playbook 50.2"
+ },
+ {
+  "id": "50.BR-d",
+  "bloque": "P4",
+  "regla": "Humo que sale del mapa con Breeze",
+  "motivo": "El texto no dice qué pasa con un humo desplazado fuera del mapa; lectura por filosofía de diseño: desaparece (no hay hex).",
+  "que_se_comprueba_en_su_lugar": "P4:50.BR-d-WEAK: cada humo se desplaza al vecino exacto salvo que ese vecino no exista, y sólo entonces desaparece.",
+  "fuente": "playbook 50 Breeze"
+ },
+ {
+  "id": "50.WM-e",
+  "bloque": "P4",
+  "regla": "Weapon Malfunction sobre una unidad que no es pelotón y es eliminada",
+  "motivo": "El texto sólo prevé la transferencia a las dos escuadras de un pelotón; el resto (cañón, blindado, escuadra) pierde el chit (lectura simple: se retira del juego con la unidad).",
+  "que_se_comprueba_en_su_lugar": "P4:50.WM-e-WEAK: el chit no reaparece en otra unidad.",
+  "fuente": "playbook 50 Weapon Malfunction"
+ },
+ {
+  "id": "50.AM-a",
+  "bloque": "P4",
+  "regla": "Dash/Snap Shot sobre una unidad con Hero",
+  "motivo": "Contradicción aparente: el evento fija el coste en 1 \"regardless of Command status\" y Hero dice \"0 Initiative regardless of friendly Command\". Decisión: el coste fijo del evento (1; +2 Malfunction) prevalece, porque Hero modifica sólo el coste ordinario de activación.",
+  "que_se_comprueba_en_su_lugar": "P4:50.AM-a-WEAK: el coste en línea es 1+2·Malfunction (se acepta también 0+2·Malfunction si la unidad es Hero).",
+  "fuente": "playbook 50 Dash, Hero, Snap Shot"
+ },
+ {
+  "id": "50.AM-b",
+  "bloque": "P4",
+  "regla": "Orden en línea de Dash/Snap Shot: desplegar/reunir/abandonar",
+  "motivo": "\"Activate one unit\" y las reglas 30.2 (las unidades activadas pueden desplegar/reunir) chocan: desplegar daría tres escuadras. Decisión: sin fase de preparación, una sola unidad.",
+  "que_se_comprueba_en_su_lugar": "P4:50.AM-b-WEAK: la orden en línea tiene exactamente una unidad activada y no hay evento de despliegue.",
+  "fuente": "playbook 50 Dash/Snap Shot; rulebook 30.2"
+ },
+ {
+  "id": "50.AM-c",
+  "bloque": "P4",
+  "regla": "Hero/Weapon Malfunction y el coste de Return Fire/Op Fire",
+  "motivo": "Los dos textos hablan de ACTIVAR; Return/Op Fire no activan unidades (el glosario: sólo el jugador activo activa). Decisión: no los afectan.",
+  "que_se_comprueba_en_su_lugar": "P4:50.AM-c-WEAK: el coste de Return/Op Fire de unidades con chit sigue en 0..2 (la fórmula exacta por estado de mando: R1 4.32-b).",
+  "fuente": "playbook 50 Hero/Weapon Malfunction; rulebook 4.32-b"
+ },
+ {
+  "id": "50.AM-d",
+  "bloque": "P4",
+  "regla": "Weapon Malfunction sobre una unidad enemiga oculta",
+  "motivo": "\"Any opposing unit in play\" no distingue unidades ocultas (Sighting). El motor ofrece también las ocultas (lectura literal); queda sin verificar si el diseño pretende lo contrario.",
+  "que_se_comprueba_en_su_lugar": "P4:50.AM-d-WEAK: las unidades enemigas visibles se ofrecen siempre y nunca se ofrece una unidad que no esté en el mapa.",
+  "fuente": "playbook 50 Weapon Malfunction; rulebook 6"
+ },
+ {
+  "id": "IX-b",
+  "bloque": "P4",
+  "regla": "Referencias \"13\" y \"60.52\" del índice del Playbook",
+  "motivo": "\"13\" no tiene cabecera de regla con ese número (probable número de página); \"60.52\" es una regla de despliegue de escenarios (Scenarios 60.5) cuya cabecera no aparece en el texto extraído (las vecinas 60.51 y 60.53 sí).",
+  "que_se_comprueba_en_su_lugar": "P4:IX-b-WEAK: como mucho esas dos referencias del índice sin cabecera.",
+  "fuente": "playbook INDEX; scenarios 60.5"
  }
 ]

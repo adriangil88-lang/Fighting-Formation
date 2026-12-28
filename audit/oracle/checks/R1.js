@@ -173,7 +173,7 @@ function orderAndTrack(ctx, real, eff) {
   const ini = evs(events, 'initiative');
   // 1.21-b: todo cambio de S.init = suma de eventos initiative (el que paga mueve el peón hacia el rival)
   { let run = prev.init, good = true, msg = '';
-    for (const x of ini) { run += x.side === 'US' ? -x.cost : x.cost; if (run > 20 || run < -20) { ctx.viol('1.21-b-WEAK', `peón se sale de la pista (${run})`); run = Math.max(-20, Math.min(20, run)); } if (x.pos !== run) { good = false; msg += ` evento pos ${x.pos} vs ${run}`; } }
+    for (const x of ini) { if (x.why === 'Command Confusion') { run = 0; if (x.pos !== 0) { good = false; msg += ` Command Confusion pos ${x.pos}`; } continue; } /* Evento Command Confusion (50): marcador a 0; lo verifica P4 */ run += x.side === 'US' ? -x.cost : x.cost; if (run > 20 || run < -20) { ctx.viol('1.21-b-WEAK', `peón se sale de la pista (${run})`); run = Math.max(-20, Math.min(20, run)); } if (x.pos !== run) { good = false; msg += ` evento pos ${x.pos} vs ${run}`; } }
     if (next.init !== run) { good = false; msg += ` S.init ${next.init} vs ${run}`; }
     rep(ctx, '1.21-b', good, msg); if (next.init >= -20 && next.init <= 20) ctx.ok('1.21-b-WEAK'); }
   // 1.12-a y compañía: dar una orden
@@ -229,7 +229,7 @@ function commands(ctx, real, eff) {
   // 4.31 / 4.32-a: activar
   for (const x of evs(events, 'activate')) { const u = prev.units[x.unit]; if (!u) continue; const st = cmdStatus(prev, u);
     rep(ctx, ['4.31-a', '4.31-b', '4.31-c', '4.31-d', '4.31-e', 'G.7', 'G.8'], st === x.status, `activación ${x.unit}: estado de mando ${x.status} vs esperado ${st}`);
-    if (eff.sc !== 5) rep(ctx, '4.32-a', x.cost === CMDCOST[st], `activar ${x.unit} (${st}) costó ${x.cost}`); else ctx.skip('4.32-a', 's5: regla 5.A (Move gratis)'); }
+    if (eff.sc !== 5 && (u.hero || u.malfunction || evs(events, 'order').some((o) => o.via))) ctx.skip('4.32-a', 'Eventos (Playbook 50): Hero / Weapon Malfunction / Dash / Snap Shot: coste verificado en P4 (50.hero-b, 50.dash-b...)'); else if (eff.sc !== 5) rep(ctx, '4.32-a', x.cost === CMDCOST[st], `activar ${x.unit} (${st}) costó ${x.cost}`); else ctx.skip('4.32-a', 's5: regla 5.A (Move gratis)'); }
   // 4.32-b: Return Fire / Op Fire
   if (['opFire', 'returnFire'].includes(action.type) && prev.units[action.unit]) { const u = prev.units[action.unit]; const st = cmdStatus(prev, u); const paid = ini2(events, action.type, action.unit);
     if (evs(events, 'elusiveOffer').length) ctx.skip('4.32-b', 's4.B: anuncio diferido (ventana elusiveTD); el coste se comprueba en elusivePass/elusiveDiscard'); else if (eff.sc !== 5 || side !== 'US') rep(ctx, '4.32-b', paid === CMDCOST[st], `${action.type} ${action.unit} (${st}) pagó ${paid}`); else ctx.skip('4.32-b', 's5 US'); }
@@ -335,7 +335,7 @@ function hits(ctx, eff) {
   for (const [id, x] of Object.entries(elimBy)) if (x.byAttack && !x.why) { const p = prev.units[id]; const hadMarker = (p && p.hit) || hitIds.has(id); rep(ctx, '5.2-a', !!hadMarker || !p, `${id} eliminada por ataque sin hit marker previo`); }
   // 5.3-a: el hit marker se queda hasta eliminación / abandono / salida / rally
   for (const u of Object.values(prev.units)) { const n = next.units[u.id]; if (!n) continue;
-    if (u.hit && n.hit !== u.hit) { const expl = evs(events, 'rally').some((x) => x.unit === u.id && x.ok) || evs(events, 'letsGo').some((x) => x.unit === u.id) || evs(events, 'medic').some((x) => x.unit === u.id) || evs(events, 'abandon').some((x) => x.unit === u.id) || evs(events, 'bog').some((x) => x.unit === u.id && x.immobilized);   // 42.11/42.41: el Bog Check inmoviliza poniendo el marcador Immobilized (sustituye al previo)
+    if (u.hit && n.hit !== u.hit) { const expl = evs(events, 'rally').some((x) => x.unit === u.id && x.ok) || evs(events, 'letsGo').some((x) => x.unit === u.id) || evs(events, 'medic').some((x) => x.unit === u.id) || evs(events, 'eventMedic').some((x) => x.unit === u.id) || evs(events, 'abandon').some((x) => x.unit === u.id) || evs(events, 'bog').some((x) => x.unit === u.id && x.immobilized);   // 42.11/42.41: el Bog Check inmoviliza poniendo el marcador Immobilized (sustituye al previo)
       rep(ctx, '5.3-a', expl, `${u.id} pierde/cambia hit marker ${u.hit}->${n.hit} sin rally/abandono/salida`); }
     if (!u.hit && n.hit && !hitIds.has(u.id) && !evs(events, 'bog').some((x) => x.unit === u.id && x.immobilized)) rep(ctx, '5.3-a', false, `${u.id} gana hit marker ${n.hit} sin evento hit`); }
   // 5.3-a (sentido inverso): bajas de unidades con marcador son eliminación/abandono/salida (ya cubiertas por 'eliminated'/'abandon'); nada más
@@ -354,7 +354,7 @@ function hits(ctx, eff) {
     const p = prev.units[x.unit]; if (!p || !x.byAttack) continue; const isPl = UN[p.key].size === 'platoon' && UN[p.key.replace(/_PL$/, '')];
     if (!isPl) continue; const sq = x.replacedBy || [];
     // 3.31-a
-    { const kids = sq.map((id) => next.units[id]).filter(Boolean); let good = kids.length === 2 && kids.every((q) => q.key === p.key.replace(/_PL$/, '') && q.hex === (x.hex || p.hex) && (!isLongU(p) || q.facing === p.facing)); rep(ctx, '3.31-a', good, `pelotón ${p.key} -> ${kids.map((q) => q.key + '@' + q.hex + '/' + q.facing)}`);
+    { const kids = sq.map((id) => next.units[id]).filter(Boolean); let good = kids.length === 2 && kids.every((q) => q.key === p.key.replace(/_PL$/, '') && q.hex === (x.hex || p.hex) && (!isLongU(p) || q.facing === p.facing || (evs(events, 'avMinefield').some((m) => m.unit === p.id) && q.facing >= 0 && q.facing <= 5)));   // eliminado por el campo AV (8.F) al entrar: el facing ya se había girado con el movimiento rep(ctx, '3.31-a', good, `pelotón ${p.key} -> ${kids.map((q) => q.key + '@' + q.hex + '/' + q.facing)}`);
       if (kids.length === 2) {
         // 3.31-b: el hit marker que tenía el pelotón va a una de las escuadras
         const had = p.hit || (events.find((y) => y.e === 'hit' && y.unit === p.id) ? 'x' : null); const withHit = kids.filter((q) => q.hit).length;
@@ -384,7 +384,7 @@ function attacks(ctx, eff) {
   const flush = () => {
     if (!cur) return; const f = cur; cur = null; if (f.ev.miss || f.ev.at == null || f.ev.dice == null) { if (f.def.length && f.ev.e === 'fire' && f.ev.dice == null) rep(ctx, '3.25-a', false, `defensas sin ataque (${f.ev.unit})`); return; }
     const T = f.ev.target; if (typeof T !== 'string') return; if (f.ev.special === 'FLAME' || f.ev.special === 'SMOKE') return; // lanzallamas: impacto automático (44.2); Smoke: coloca humo en vez de atacar (player aid)
-    const hexUnits = Object.values(prev.units).filter((u) => onMapU(u) && u.hex === T && !f.elim.has(u.id) && !f.repl.has(u.id));
+    const hexUnits = Object.values(prev.units).filter((u) => onMapU(u) && u.hex === T && !f.elim.has(u.id) && !f.repl.has(u.id) && !(u.insideCrater && f.ev.mode !== 'melee'));   // 42.42: bajo un marcador Inside Crater, inmune a todo fuego directo hacia su hex
     const want = new Set();
     for (const u of hexUnits) { const fc = faceOf(u, u.activated); if (f.ev.ammo === 'AP' ? fc.armor != null : fc.morale != null) want.add(u.id); }
     if (f.ev.ammo === 'HE') for (const m of Object.values(prev.markers)) if (m.type === 'sighting' && m.hex === T && m.side !== (prev.units[f.ev.unit] || {}).side) want.add(m.id);
@@ -540,7 +540,7 @@ function assets(ctx, real, eff) {
     const got = {}; for (const c of next.hands[s]) got[c] = (got[c] || 0) + 1; let good = true, msg = ''; for (const k of new Set([...Object.keys(exp), ...Object.keys(got)])) if ((exp[k] || 0) !== (got[k] || 0)) { good = false; msg += ` carta ${k}: esperado ${exp[k] || 0} real ${got[k] || 0}`; }
     if (!events.some((x) => x.e === 'fate' && /asset card back to hand/.test(x.why || '')) ) rep(ctx, '10-b-WEAK', good, `mano ${s} no explicada por eventos:` + msg); else ctx.skip('10-b-WEAK', 'carta vuelve a la mano por Fate'); }
   // 10-a2: robar sólo con orden Support (cantidad según el Playbook 41.31)
-  for (const x of evs(events, 'draw')) { const ord = evs(events, 'order')[0]; const name = ord && (ord.then || ord.order); const isSup = !!ord && SUPPORT.includes(name);
+  for (const x of evs(events, 'draw')) { if (action.type === 'eventChoice') { ctx.skip('10-a2', 'Evento Corps Assets (50): robo fuera de orden; cantidad verificada en P4'); continue; } const ord = evs(events, 'order')[0]; const name = ord && (ord.then || ord.order); const isSup = !!ord && SUPPORT.includes(name);
     let good = isSup && x.side === side; let msg = `robo de ${x.side} con orden ${name}`;
     if (good) { const avail = prev.decks[x.side].length + prev.discards[x.side].length; const n = Math.min(SUPPORT_N[x.side][name], avail); if (x.n !== n || x.cards.length !== n) { good = false; msg += ` robó ${x.n} esperado ${n}`; } }
     rep(ctx, '10-a2', good, msg); }

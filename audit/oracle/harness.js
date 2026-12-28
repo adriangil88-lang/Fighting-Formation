@@ -7,6 +7,9 @@ const fs = require('fs'), path = require('path');
 const R = require('../../engine/rules'), C = require('../../engine/core'), AI = require('../../ai/ai');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const scs = arg('sc', '0,1,2,3,4,5,6,7,8,9,10,11,12,13').split(',').map(Number), seeds = arg('seeds', '1').split(',').map(Number);
+// --events auto|on|off: reglas opcionales de Eventos (Playbook 50). auto = activadas en las partidas con (escenario+semilla) impar (P4)
+const evArg = arg('events', 'auto');
+const eventsOn = (sc, seed) => evArg === 'on' || (evArg === 'auto' && (sc + seed) % 2 === 1);
 const lvArg = arg('lv', 'mix'), MAX = +arg('max', 6000), only = arg('checks', '') ? new Set(arg('checks').split(',')) : null, jsonOut = arg('json', '');
 const dir = path.join(__dirname, 'checks');
 const mods = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort().map((f) => ({ f, m: require(path.join(dir, f)) })).filter((x) => !only || only.has(x.m.id));
@@ -27,19 +30,19 @@ const LV = ['random', 'easy', 'medium', 'hard'];
 const t00 = Date.now(); let games = 0, steps = 0, errs = 0;
 for (const sc of scs) for (const seed of seeds) {
   const lvUS = lvArg === 'mix' ? LV[(seed + sc) % 3] : lvArg, lvGE = lvArg === 'mix' ? LV[(seed + sc + 1) % 3] : lvArg;
-  cur = { tag: `s${sc} seed${seed} ${lvUS}/${lvGE}` };
+  cur = { tag: `s${sc} seed${seed} ${lvUS}/${lvGE}${eventsOn(sc, seed) ? ' +ev' : ''}` };
   try {
-    let S = R.createState(sc, { seed }); const rng = C.makeRng(seed * 7919 + 13), rngA = C.makeRng(seed * 104729 + 7); let n = 0;
-    for (const x of mods) if (x.m.init) x.m.init(ctx, S, { sc, seed });
+    const evOn = eventsOn(sc, seed); let S = R.createState(sc, evOn ? { seed, events: true } : { seed }); const rng = C.makeRng(seed * 7919 + 13), rngA = C.makeRng(seed * 104729 + 7); let n = 0;
+    for (const x of mods) if (x.m.init) x.m.init(ctx, S, { sc, seed, events: evOn });
     while (S.phase !== 'over' && n < MAX) {
       const side = R.toAct(S); const a = pick(S, side, side === 'US' ? lvUS : lvGE, rng); if (!a) { ctx.viol('HARNESS', 'sin acción ' + n); break; }
       const prev = S, r = R.apply(S, a, rngA, { validate: true }); if (!r.ok) { ctx.viol('HARNESS', 'apply rechaza: ' + R.canon(a).slice(0, 90)); break; }
-      cur.tag = `s${sc} seed${seed} ${lvUS}/${lvGE} paso${n}`;
-      for (const x of mods) if (x.m.step) x.m.step(ctx, { prev, action: a, next: r.state, events: r.events, side, n, sc, seed });
+      cur.tag = `s${sc} seed${seed} ${lvUS}/${lvGE}${evOn ? ' +ev' : ''} paso${n}`;
+      for (const x of mods) if (x.m.step) x.m.step(ctx, { prev, action: a, next: r.state, events: r.events, side, n, sc, seed, evOn });
       S = r.state; n++; steps++;
     }
     cur.tag = `s${sc} seed${seed} final`;
-    for (const x of mods) if (x.m.end) x.m.end(ctx, S, { sc, seed, steps: n, over: S.phase === 'over' });
+    for (const x of mods) if (x.m.end) x.m.end(ctx, S, { sc, seed, evOn, steps: n, over: S.phase === 'over' });
     if (S.phase !== 'over') ctx.viol('HARNESS', `no terminó en ${MAX} pasos`);
   } catch (e) { errs++; ctx.viol('HARNESS', 'excepción: ' + String(e.stack || e).split('\n').slice(0, 3).join(' | ')); }
   games++;

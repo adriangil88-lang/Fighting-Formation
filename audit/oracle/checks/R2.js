@@ -179,9 +179,10 @@ function turnEnd(ctx, real, eff) {
   if (turns.length) {
     // humo vigente justo antes de avanzar: el de `prev` + lo creado/agotado por este mismo paso antes del evento `turn`
     const sm = smokeHexes(prev.markers); const it = events.findIndex((x) => x.e === 'turn');
-    events.slice(0, it).forEach((x) => { if (x.e === 'smoke') sm[x.hex] = Math.max(sm[x.hex] || 0, x.strength); if (x.e === 'smokeDepleted') delete sm[x.hex]; });
+    events.slice(0, it).forEach((x) => { if (x.e === 'smoke') sm[x.hex] = Math.max(sm[x.hex] || 0, x.strength); if (x.e === 'smokeDepleted') delete sm[x.hex];
+      if (x.e === 'breezeRoll') { const mv = events.filter((y) => y.e === 'smokeMoved'); const nw = {}; for (const h of Object.keys(sm)) { const d = mv.find((y) => y.from === h); if (d) nw[d.to] = Math.max(nw[d.to] || 0, sm[h]); } for (const h of Object.keys(sm)) delete sm[h]; Object.assign(sm, nw); } });   // evento Breeze (50): el humo se desplaza (verificado en P4)
     const reliable = ['endOrder', 'doneUnit'].includes(action.type); // la última acción no ha movido/capturado Command
-    M.te = { turn0: prev.turn, newTurn: prev.turn + 1, smoke0: sm, base: reliable ? snapMarkers(prev) : null, units0: Object.fromEntries(Object.values(prev.units).map((u) => [u.id, { loc: u.loc, force: u.force, side: u.side }])), elim: [], rank: 0, reseeded: false, cnc0: null, sniperNo: false, rolled: null, init0: next.init, enemy: null };
+    M.te = { turn0: prev.turn, newTurn: prev.turn + 1, smoke0: sm, base: reliable ? snapMarkers(prev) : null, units0: Object.fromEntries(Object.values(prev.units).map((u) => [u.id, { loc: u.loc, force: u.force, side: u.side }])), elim: [], pre: events.slice(0, it).filter((x) => x.e === 'commandEliminated' || x.e === 'commandCaptured').map((x) => x.marker), rank: 0, reseeded: false, cnc0: null, sniperNo: false, rolled: null, init0: next.init, enemy: null };
   }
   const te = M.te; if (!te) return;
   const newTurn = te.newTurn;
@@ -227,7 +228,7 @@ function turnEnd(ctx, real, eff) {
     if (el.length || cn.length) { const victim = oth(te.sniperSide), tgt = te.rolled && te.rolled.marker;
       const good = (el.length + cn.length) === 1 && (!el.length || (el[0].marker === tgt && !next.markers[tgt] && next.cmdRadius[victim] === te.cnc0[victim])) && (!cn.length || (cn[0].side === victim && next.cmdRadius[victim] === Math.max(0, te.cnc0[victim] - 1) && !!next.markers[tgt]));
       rep(ctx, '21.12-g', good, `efecto del Sniper: eliminados ${JSON.stringify(el)}, C&C ${JSON.stringify(cn)}, objetivo ${tgt}, C&C ${JSON.stringify(te.cnc0)}->${JSON.stringify(next.cmdRadius)}`); } }
-  if (te.sniperNo && !pend && te.cnc0 && !te.seqDone) rep(ctx, '21.12-f', !te.elim.length && next.cmdRadius.US === te.cnc0.US && next.cmdRadius.GE === te.cnc0.GE, `Sniper sin efecto pero cambió Command/C&C (${JSON.stringify(next.cmdRadius)} vs ${JSON.stringify(te.cnc0)}; eliminados ${te.elim})`);
+  if (te.sniperNo && !pend && te.cnc0 && !te.seqDone) rep(ctx, '21.12-f', !te.elim.filter((m) => !(te.pre || []).includes(m)).length && next.cmdRadius.US === te.cnc0.US && next.cmdRadius.GE === te.cnc0.GE, `Sniper sin efecto pero cambió Command/C&C (${JSON.stringify(next.cmdRadius)} vs ${JSON.stringify(te.cnc0)}; eliminados ${te.elim})`);
   // ---- b) humo ya depurado en todo punto posterior (refuerzos, reseed...)
   const reinfNow = evs(events, 'reinforcements').length || (next.placement && next.placement.why === 'reinforce') || pend === 'reinfElect' || evs(events, 'reinfRoll').length;
   const afterSniper = reinfNow || evs(events, 'reseedRoll').length || pend === 'cunningPlan' || te.reseeded;

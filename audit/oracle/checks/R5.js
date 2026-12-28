@@ -430,6 +430,7 @@ function minesEvent(ctx, eff, x) {
   rep(ctx, ['34.T-mines', '34.21-f'], x.tn === T.tn, `${tag}: TN ${x.tn}, esperado ${T.tn} (fila Mines, ${t.side === 'US' ? 'tabla alemana' : 'tabla US'} columna ${T.col})`);
   const col = (u) => isVeh(u) && u.column; const fortOf = (S, u) => u && u.fort && S.markers[u.fort] && FORT_BEN.has(S.markers[u.fort].type);
   const opts = new Set(); for (const [S, u] of [[prev, prev.units[x.unit]], [next, next.units[x.unit]]]) if (u) { let n = 0; if (col(u)) n += 1; if (fortOf(S, u)) n -= 1; opts.add(sizeOf(n)); }
+  if (eff.events.some((y) => (y.e === 'advance' || y.e === 'move') && y.unit === x.unit && y.from === x.hex) && t && prev.units[x.unit]) opts.add(sizeOf(col(prev.units[x.unit]) ? 1 : 0));   // ambigüedad (P2 43.3-f): al SALIR del hex de Mines la unidad ya no está dentro de la fortificación
   rep(ctx, ['34.22-a', '34.T-mines'], opts.has(x.size), `${tag}: dado ${x.size}, esperado ${[...opts]}`);
   if (Array.isArray(x.dice) && x.dice.length === 2) rep(ctx, ['34.232-c', '34.T-mines'], x.hit === (x.dice[0] + x.dice[1] >= x.tn), `${tag}: dados ${x.dice} TN ${x.tn}: hit=${x.hit}`);
 }

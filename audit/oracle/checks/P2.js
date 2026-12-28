@@ -228,6 +228,7 @@ function minesStep(ctx, eff) {
     const t = prev.units[x.unit] || next.units[x.unit]; if (!t) continue; const T = R5.tnOf(null, t, true);
     if (!T.known) { ctx.skip('43.3-f', 'Mines sin celda ' + T.why); continue; }
     const optsS = new Set(); for (const [S, q] of [[prev, prev.units[x.unit]], [next, next.units[x.unit]]]) if (q) { let net = 0; if (isVeh(q) && q.column) net += 1; if (fortMk(S, q)) net -= 1; optsS.add(SZ(net)); }
+    if (mv.some((o) => o.unit === x.unit && o.from === x.hex)) optsS.add(SZ(isVeh(t) && t.column ? 1 : 0));   // ambigüedad: la unidad que SALE del hex de Mines ya no está "dentro" de la fortificación al ser atacada (se acepta con y sin el -1D)
     const dk = Array.isArray(x.dice) && x.dice.length === 2 && x.dice.every((v) => Number.isInteger(v) && v >= 1 && v <= x.size);
     rep(ctx, ['43.3-f'], x.tn === T.tn && optsS.has(x.size) && dk, `${x.unit}: mines TN ${x.tn}/${T.tn}, dado 2d${x.size} (esperado ${[...optsS]}), dados ${JSON.stringify(x.dice)}`);
     if (dk) {
@@ -258,6 +259,7 @@ function wireStep(ctx, eff) {
   for (const mk of Object.values(next.markers)) {
     if (!['wire', 'roadblock', 'mines'].includes(mk.type) || !mkOn(mk) || prev.markers[mk.id]) continue;
     const via = prev.phase !== 'play' || evs(events, 'reveal').some((x) => x.content === mk.type && x.hex === mk.hex);
+    if (action.type === 'fateReroll' && !via) { ctx.skip(mk.type === 'wire' ? '43.6-a' : '43.5-a', 'fateReroll: la repetición deshace/rehace el revelado de la tirada original (el estado previo ya contiene sus efectos)'); continue; }
     rep(ctx, mk.type === 'mines' ? '43.3-a' : mk.type === 'wire' ? '43.6-a' : '43.5-a', via, `marcador ${mk.type} ${mk.id} en ${mk.hex} aparece sin revelado ni despliegue (acción ${action.type})`);
   }
   const acts = action.type === 'move' ? action.units.map((id) => [id, action.to]) : action.type === 'advance' && action.to ? [[action.unit, action.to]] : [];

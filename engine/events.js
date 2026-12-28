@@ -67,7 +67,7 @@ function install(api) {
         const taken = new Set();
         for (const k of C.markerList(S).filter((x) => x.type === 'smoke' && x.hex)) {
           const nb = m.neighbors(k.hex, { onMapOnly: false }).find((n) => n.dir === dir);
-          if (!nb || !m.has(nb.label)) { delete S.markers[k.id]; log.push({ e: 'smokeBlown', marker: k.id }); } else { k.hex = nb.label; taken.add(k.id); }
+          if (!nb || !m.has(nb.label)) { delete S.markers[k.id]; log.push({ e: 'smokeBlown', marker: k.id, from: k.hex }); } else { log.push({ e: 'smokeMoved', marker: k.id, from: k.hex, to: nb.label }); k.hex = nb.label; taken.add(k.id); }
         }
         return false;
       }
@@ -88,7 +88,7 @@ function install(api) {
       case 'Steady On': {
         const inPlay = C.unitList(S).some((u) => u.hero) ? ['Hero'] : []; if (C.unitList(S).some((u) => u.malfunction)) inPlay.push('Weapon Malfunction');
         const back = E.removed.filter((x) => !inPlay.includes(x) && x !== 'Steady On');
-        E.removed = E.removed.filter((x) => !back.includes(x)); E.cup = C.shuffle(E.cup.concat(back), rng); return false;
+        E.removed = E.removed.filter((x) => !back.includes(x)); E.cup = C.shuffle(E.cup.concat(back), rng); log.push({ e: 'steadyOn', returned: back.slice() }); return false;
       }
       case 'Cunning Plan': E.cunning = true; return false;
       case 'Dash': case 'Snap Shot': { if (inlineOptions(S, h, ev === 'Dash' ? ['Move', 'Advance', 'Assault'] : ['Fire']).length) { win(S, ev, h); return true; } return false; }
@@ -122,11 +122,11 @@ function install(api) {
   };
   H$('eventChoice', (S, a, rng, log, side) => {
     const P = S.pending; const ev = P.ev; S.pending = null;
-    const flip = () => { S.fate = other(S.fate); log.push({ e: 'fateGiven', side: other(S.fate), why: ev }); };
+    const flip = () => { S.fate = other(S.fate); log.push({ e: 'fateGiven', side: other(S.fate), why: ev }); log.push({ e: 'fate', to: S.fate, why: 'event ' + ev }); };
     switch (ev) {
       case 'Command Confusion': if (a.cancel) flip(); else { S.init = 0; log.push({ e: 'initiative', side, cost: 0, why: ev, pos: 0 }); } break;
       case 'Dogfight': if (a.cancel) flip(); else { S.air = other(S.air); log.push({ e: 'airSupport', side: S.air }); } break;
-      case 'Medic': if (a.unit) { flip(); C.removeHitMarker(S, S.units[a.unit], log); } break;
+      case 'Medic': if (a.unit) { flip(); log.push({ e: 'eventMedic', unit: a.unit, hit: S.units[a.unit].hit }); C.removeHitMarker(S, S.units[a.unit], log); } break;
       case 'Corps Assets': case 'Field Promotion': {
         if (a.buy) {
           if (ev === 'Corps Assets') { C.pay(S, side, side === 'GE' ? 11 : 12, log, ev); drawCards(S, side, side === 'GE' ? 4 : 5, rng, log); }
@@ -154,8 +154,8 @@ function install(api) {
         if (nxt.length) { win(S, ev, nxt[0], { stage: 1, cmd: P.cmd, order: P.order }); return; }   // el rival puede hacer lo mismo
         break;
       }
-      case 'Hero': if (a.unit) { C.pay(S, side, 1, log, ev); S.units[a.unit].hero = true; } break;
-      case 'Weapon Malfunction': if (a.unit) { C.pay(S, side, 1, log, ev); S.units[a.unit].malfunction = true; } break;
+      case 'Hero': if (a.unit) { C.pay(S, side, 1, log, ev); S.units[a.unit].hero = true; log.push({ e: 'eventChit', ev, unit: a.unit }); } break;
+      case 'Weapon Malfunction': if (a.unit) { C.pay(S, side, 1, log, ev); S.units[a.unit].malfunction = true; log.push({ e: 'eventChit', ev, unit: a.unit }); } break;
     }
     finish(S, rng, log);
   });
