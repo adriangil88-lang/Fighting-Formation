@@ -99,7 +99,8 @@ function deployZone(S, u) {
       const t = C.terrainAt(S, h);
       if (!((T.TYPES[t.type] ? T.TYPES[t.type].cover : 0) > 0) && us.some((x) => L.hasLOS(m, x.hex, h, { smoke: {} }).los)) continue;
     }
-    if (C.isVeh(u) && u.loc === 'pending') { const t = C.terrainForCost(S, h); const c = T.entryCost(C.modeOf(u), t, { alongRoad: true }); if (c === Infinity) continue;   // 24.10: en un hex de edificio/bosque con carretera el vehículo puede estar (En Columna, 24.101) if (S.scenario === 8 && FORT8.includes(h)) continue;
+    if (S.scenario === 8 && C.isVeh(u) && u.loc === 'pending' && FORT8.includes(h)) continue; // 8.C: no se coloca ningún vehículo en un hex del Fuerte
+    if (C.isVeh(u) && u.loc === 'pending') { const t = C.terrainForCost(S, h); const c = T.entryCost(C.modeOf(u), t, { alongRoad: true }); if (c === Infinity) continue;   // 24.10: en un hex de edificio/bosque con carretera el vehículo puede estar (En Columna, 24.101)
       if (C.columnTerrain(S, h) && C.columnLoad(S, h) + (C.isPlatoon(u) ? 3 : 1) > 3) continue; } // 24.102: límite En Columna también al desplegar
     if ((EXT.deploy || []).some((f) => f(S, u, h))) continue; // scen.js: s8 F (Mack Truck), s12 C (Tigers no se apilan)
     out.push(h);
@@ -763,7 +764,7 @@ H$('hideFort', (S, a, rng, log) => {
   finishPlacementIfDone(S, rng, log);
 });
 H$('hide', (S, a, rng, log) => {
-  const u = S.units[a.unit], mk = S.markers[a.marker]; u.hex = mk.hex; u.hidden = mk.id; u.loc = 'map'; log.push({ e: 'hide', unit: u.id, marker: mk.id });
+  const u = S.units[a.unit], mk = S.markers[a.marker]; u.hex = mk.hex; u.hidden = mk.id; u.loc = 'map'; C.settleColumn(S, u); log.push({ e: 'hide', unit: u.id, marker: mk.id }); // 24.91/24.101: un vehículo bajo un Hidden en un edificio/bosque también está En Columna
   finishPlacementIfDone(S, rng, log);
 });
 

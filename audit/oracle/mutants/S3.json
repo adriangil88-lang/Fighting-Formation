@@ -1,0 +1,945 @@
+[
+ {
+  "name": "Turno inicial +1",
+  "file": "engine/state.js",
+  "find": "turn: scn.turn,",
+  "replace": "turn: scn.turn + 1,",
+  "expectCheck": "sc8-turn",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Sniper invertido",
+  "file": "engine/state.js",
+  "find": "sniper: scn.sniper,",
+  "replace": "sniper: scn.sniper === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc8-sniper",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Initiative invertida",
+  "file": "engine/state.js",
+  "find": "scn.initiative.side === 'US' ? scn.initiative.pos : scn.initiative.side === 'GE' ? -scn.initiative.pos : 0",
+  "replace": "scn.initiative.side === 'US' ? -scn.initiative.pos : scn.initiative.side === 'GE' ? scn.initiative.pos : 0",
+  "expectCheck": "sc8-init",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Air Support invertido",
+  "file": "engine/state.js",
+  "find": "air: scn.airSupport,",
+  "replace": "air: scn.airSupport === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc8-air",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fate invertido",
+  "file": "engine/state.js",
+  "find": "fate: scn.fate,",
+  "replace": "fate: scn.fate === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc8-fate",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Radio de Command US +1",
+  "file": "engine/state.js",
+  "find": "cmdRadius: { US: scn.commandRadius.US, GE: scn.commandRadius.GE },",
+  "replace": "cmdRadius: { US: scn.commandRadius.US + 1, GE: scn.commandRadius.GE },",
+  "expectCheck": "sc8-cmd",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Un cubo menos en la matriz",
+  "file": "engine/state.js",
+  "find": "for (const c of scn.orderCubes) S.matrix[c === 'R' ? C.dieRoll(rng, 10) : c]++;",
+  "replace": "for (const c of scn.orderCubes.slice(1)) S.matrix[c === 'R' ? C.dieRoll(rng, 10) : c]++;",
+  "expectCheck": "sc8-cubes",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Carta nombrada no se reparte",
+  "file": "engine/state.js",
+  "find": "for (const id of spec.cards) { const k = deck.indexOf(id);",
+  "replace": "for (const id of spec.cards.slice(1)) { const k = deck.indexOf(id);",
+  "expectCheck": "sc8-assets",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Una carta aleatoria de menos",
+  "file": "engine/state.js",
+  "find": "for (let i = 0; i < spec.random; i++) hand.push(deck.shift());",
+  "replace": "for (let i = 0; i < Math.max(0, spec.random - 1); i++) hand.push(deck.shift());",
+  "expectCheck": "sc8-assets",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "VP inicial del 11 con signo contrario",
+  "file": "engine/state.js",
+  "find": "S.vp = scn.vpMarker.side === 'US' ? scn.vpMarker.pos : scn.vpMarker.side === 'GE' ? -scn.vpMarker.pos : 0;",
+  "replace": "S.vp = scn.vpMarker.side === 'US' ? -scn.vpMarker.pos : scn.vpMarker.side === 'GE' ? scn.vpMarker.pos : 0;",
+  "expectCheck": "sc11-vp",
+  "alsoDirected": true,
+  "sc": "8,9,10,11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Llegada de I Co. (11) un turno antes",
+  "file": "data/scenarios/s11.json",
+  "find": "\"arrivalTurn\": 7,",
+  "replace": "\"arrivalTurn\": 6,",
+  "expectCheck": "sc11-reinf",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Llegada de Lt. Shaw (11) un turno antes",
+  "file": "data/scenarios/s11.json",
+  "find": "\"arrivalTurn\": 12,",
+  "replace": "\"arrivalTurn\": 11,",
+  "expectCheck": "sc11-reinf",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Llegada de F&G (11) un turno después",
+  "file": "data/scenarios/s11.json",
+  "find": "\"arrivalTurn\": 10,",
+  "replace": "\"arrivalTurn\": 11,",
+  "expectCheck": "sc11-reinf",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "B Squadron (8) llega en el turno 7",
+  "file": "data/scenarios/s8.json",
+  "find": "\"arrivalTurn\": 8,",
+  "replace": "\"arrivalTurn\": 7,",
+  "expectCheck": "sc8-reinf",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Blindados (10) llegan en el turno 10",
+  "file": "data/scenarios/s10.json",
+  "find": "\"arrivalTurn\": 11,",
+  "replace": "\"arrivalTurn\": 10,",
+  "expectCheck": "sc10-reinf",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Un Recon menos (9)",
+  "file": "data/scenarios/s9.json",
+  "find": "\"key\": \"US_Recon_PL\",\n     \"count\": 6,",
+  "replace": "\"key\": \"US_Recon_PL\",\n     \"count\": 5,",
+  "expectCheck": "sc9.F3.1",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Una FlaKvierling menos (8)",
+  "file": "data/scenarios/s8.json",
+  "find": "\"key\": \"GE_2cm_FlaKvierling\",\n     \"count\": 3,",
+  "replace": "\"key\": \"GE_2cm_FlaKvierling\",\n     \"count\": 2,",
+  "expectCheck": "sc8.F2.1",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Lone Tank en otro hex (11)",
+  "file": "data/scenarios/s11.json",
+  "find": "\"hex\": \"R21\"",
+  "replace": "\"hex\": \"R20\"",
+  "expectCheck": "sc11-dep-lone",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Un M4A3 (105) menos (11)",
+  "file": "data/scenarios/s11.json",
+  "find": "\"key\": \"US_M4A3_105\",\n     \"count\": 1,",
+  "replace": "\"key\": \"US_M4A3_105\",\n     \"count\": 0,",
+  "expectCheck": "sc11.F5.1",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Sighting del 8 con 27 en vez de 28",
+  "file": "data/scenarios/s8.json",
+  "find": "\"type\": \"Sighting\",\n     \"count\": 28",
+  "replace": "\"type\": \"Sighting\",\n     \"count\": 27",
+  "expectCheck": "sc8-A",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Mack con otro Morale: unidad cambiada por otra",
+  "file": "data/scenarios/s8.json",
+  "find": "\"key\": \"US_Mack_Truck_PL\",",
+  "replace": "\"key\": \"US_M10_GMC_PL\",",
+  "expectCheck": "sc8.F5.1",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Campo minado sin un hex (E5)",
+  "file": "data/extra.json",
+  "find": "\"E4\",\"E5\",\"E6\",\"E7\"",
+  "replace": "\"E4\",\"E6\",\"E7\"",
+  "expectCheck": "sc8-F-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "Disco B (A4|A5) fuera de la lista",
+  "file": "data/extra.json",
+  "find": "\"s9B\":[\"A4|A5\",\"F4|F5\"",
+  "replace": "\"s9B\":[\"F4|F5\"",
+  "expectCheck": "sc9-B-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "Disco B (K6|K7) de más: arroyo normal sin él",
+  "file": "data/extra.json",
+  "find": "\"K6|K7\",\"P10|P9\"]",
+  "replace": "\"P10|P9\"]",
+  "expectCheck": "sc9-B-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "F: el Mack entra al campo minado",
+  "file": "engine/scen.js",
+  "find": "if (isMack(u)) return { ok: false, why: 's8 F: Mack Truck may not enter the AV minefield' };",
+  "replace": "",
+  "expectCheck": "sc8-F-d",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: el doble coste no se cobra",
+  "file": "engine/scen.js",
+  "find": "if (S.special.s8Double && u.side === 'US') res.cost *= 2;",
+  "replace": "",
+  "expectCheck": "sc8-F-c",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: exento sin doble coste",
+  "file": "engine/scen.js",
+  "find": "if (S.special.s8Double && u.combinedArms && u.side === 'US') { log.push",
+  "replace": "if (u.combinedArms && u.side === 'US') { log.push",
+  "expectCheck": "sc8-F-c",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: AT 19 en vez de 20",
+  "file": "engine/scen.js",
+  "find": "const at = a[0] + a[1] + 20;",
+  "replace": "const at = a[0] + a[1] + 19;",
+  "expectCheck": "sc8-F-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: defensa frontal",
+  "file": "engine/scen.js",
+  "find": "Array.isArray(a) ? a[a.length - 1] : a;",
+  "replace": "Array.isArray(a) ? a[0] : a;",
+  "expectCheck": "sc8-F-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: con cover 3",
+  "file": "engine/scen.js",
+  "find": "CB.defenseRoll(d, dv, 0);",
+  "replace": "CB.defenseRoll(d, dv, 3);",
+  "expectCheck": "sc8-F-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: impacto invertido",
+  "file": "engine/scen.js",
+  "find": "const hit = CB.isHit(r.dt, at);\n    log.push({ e: 'avMinefield'",
+  "replace": "const hit = !CB.isHit(r.dt, at);\n    log.push({ e: 'avMinefield'",
+  "expectCheck": "sc8-F-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: la infantería también sufre el ataque",
+  "file": "engine/scen.js",
+  "find": "if (S.scenario !== 8 || !C.isVeh(u) || !inMinefield8(to)) return;",
+  "replace": "if (S.scenario !== 8 || !inMinefield8(to)) return;",
+  "expectCheck": "sc8-F-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: los vehículos no sufren el ataque",
+  "file": "engine/scen.js",
+  "find": "if (S.scenario !== 8 || !C.isVeh(u) || !inMinefield8(to)) return;",
+  "replace": "if (S.scenario !== 8 || !C.isVeh(u) || true) return;",
+  "expectCheck": "sc8-F-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "F: el doble coste se cobra a todos los vehículos del bando",
+  "file": "engine/scen.js",
+  "find": "if (S.special.s8Double && u.side === 'US') res.cost *= 2;",
+  "replace": "if (S.special.s8Double && u.side === 'US') res.cost *= 3;",
+  "expectCheck": "sc8-F-c",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "E: la FlaKvierling no tira dos veces",
+  "file": "engine/scen.js",
+  "find": "if (S.scenario !== 8 || !isFlak(u) || first.auto) return first;",
+  "replace": "return first;",
+  "expectCheck": "sc8-E-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "E: se queda con la peor tirada",
+  "file": "engine/scen.js",
+  "find": "const best = score(second) > score(first) ? second : first;",
+  "replace": "const best = score(second) < score(first) ? second : first;",
+  "expectCheck": "sc8-E-c",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "E: todas las unidades tiran dos veces",
+  "file": "engine/scen.js",
+  "find": "if (S.scenario !== 8 || !isFlak(u) || first.auto) return first;",
+  "replace": "if (S.scenario !== 8 || first.auto) return first;",
+  "expectCheck": "sc8-E-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "E: la FlaKvierling se puede mover",
+  "file": "engine/scen.js",
+  "find": "const isStatic = (S, u) => !!u && S.scenario === 8 && (!!u.static || isFlak(u));",
+  "replace": "const isStatic = (S, u) => !!u && S.scenario === 8 && (!!u.static);",
+  "expectCheck": "sc8-E-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "C: el cañón del Fuerte no es estático",
+  "file": "engine/scen.js",
+  "find": "(isFlak(u) || (C.isGun(u) && FORT8.includes(u.hex)))) u.static = true;",
+  "replace": "(isFlak(u))) u.static = true;",
+  "expectCheck": "sc8-C-g",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "C: el cañón del Fuerte dispara a otro hex del Fuerte",
+  "file": "engine/scen.js",
+  "find": "if (FORT8.includes(target)) return 'fort gun may not fire into another Fort hex';",
+  "replace": "",
+  "expectCheck": "sc8-C-f",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "C: el cañón del Fuerte dispara a través del Fuerte",
+  "file": "engine/scen.js",
+  "find": "h !== u.hex && h !== target && FORT8.includes(h)) return",
+  "replace": "false && FORT8.includes(h)) return",
+  "expectCheck": "sc8-C-f",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "D: Trenchlines sin máximo de 1 PM",
+  "file": "engine/scen.js",
+  "find": "res.cost = Math.min(res.cost, 1); res.trenchline = true;",
+  "replace": "res.trenchline = true;",
+  "expectCheck": "sc8-D-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "D: Trenchlines no vale sólo con Entrenchment (sin Pillbox)",
+  "file": "engine/scen.js",
+  "find": "(dest.type === 'entrenchments' || dest.type === 'pillbox')) { res.cost",
+  "replace": "(dest.type === 'entrenchments')) { res.cost",
+  "expectCheck": "sc8-D-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "D: Trenchlines también al entrar al Fuerte",
+  "file": "engine/scen.js",
+  "find": "if (C.isInf(u) && u.fort && !FORT8.includes(u.hex) && !FORT8.includes(to)) {",
+  "replace": "if (C.isInf(u) && u.fort) {",
+  "expectCheck": "sc8-D-d",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "D: Trenchlines también con cambio de nivel",
+  "file": "engine/scen.js",
+  "find": "(tt.level || 0) === (tf.level || 0)) {",
+  "replace": "true) {",
+  "expectCheck": "sc8-D-c",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "D: sí se puede hacer Op Fire contra el movimiento",
+  "file": "engine/scen.js",
+  "find": "if (tr && S.pending && S.pending.type === 'opFire' && S.pending.actor === tr) {",
+  "replace": "if (false) {",
+  "expectCheck": "sc8-D-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "B: Observer Difficulty no resta",
+  "file": "engine/scen.js",
+  "find": "return -hindranceBetween(S, play.spotterHex, play.sr);",
+  "replace": "return 0;",
+  "expectCheck": "sc8-B-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "B: Observer Difficulty resta el doble",
+  "file": "engine/scen.js",
+  "find": "return -hindranceBetween(S, play.spotterHex, play.sr);",
+  "replace": "return -2 * hindranceBetween(S, play.spotterHex, play.sr);",
+  "expectCheck": "sc8-B-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "B: Observer Difficulty también al US",
+  "file": "engine/scen.js",
+  "find": "if (S.scenario !== 8 || play.side !== 'GE' || !play.spotterHex || !play.sr) return 0;",
+  "replace": "if (S.scenario !== 8 || !play.spotterHex || !play.sr) return 0;",
+  "expectCheck": "sc8-B-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "B: Observer Difficulty también a los barrages aéreos",
+  "file": "engine/scen.js",
+  "find": "if (c.air && !play.smoke) return 0; // sólo barrages de artillería y de humo",
+  "replace": "",
+  "expectCheck": "sc8-B-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Bridgehead: el Engineer no abre el B",
+  "file": "engine/scen.js",
+  "find": "return (C.unitsAt(S, a).some(isEngineer) || C.unitsAt(S, b).some(isEngineer)) ? null : undefined;",
+  "replace": "return undefined;",
+  "expectCheck": "sc9-B-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Bridgehead: el B siempre es abierto",
+  "file": "engine/scen.js",
+  "find": "return (C.unitsAt(S, a).some(isEngineer) || C.unitsAt(S, b).some(isEngineer)) ? null : undefined;",
+  "replace": "return null;",
+  "expectCheck": "sc9-B-c",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Bridgehead: sólo cuenta el Engineer del hex de origen",
+  "file": "engine/scen.js",
+  "find": "return (C.unitsAt(S, a).some(isEngineer) || C.unitsAt(S, b).some(isEngineer)) ? null : undefined;",
+  "replace": "return (C.unitsAt(S, a).some(isEngineer)) ? null : undefined;",
+  "expectCheck": "sc9-B-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Bridgehead: sólo los hexsides B de arroyo, otro hexside cuenta como B",
+  "file": "engine/scen.js",
+  "find": "e.type !== 'stream' || !X.bHexsides9.has(e.key)",
+  "replace": "e.type !== 'stream'",
+  "expectCheck": "sc9-B-c",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire sin control de I1",
+  "file": "engine/scen.js",
+  "find": "win.fof || S.control.I1 !== 'GE') return [];",
+  "replace": "win.fof) return [];",
+  "expectCheck": "sc11-B-a",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire a cualquier distancia",
+  "file": "engine/scen.js",
+  "find": "m.distance(actor.hex, 'H0') > 10 ||",
+  "replace": "false ||",
+  "expectCheck": "sc11-B-c",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire a 9 hexes",
+  "file": "engine/scen.js",
+  "find": "m.distance(actor.hex, 'H0') > 10 ||",
+  "replace": "m.distance(actor.hex, 'H0') > 9 ||",
+  "expectCheck": "sc11-B-c",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire más de una por ventana",
+  "file": "engine/scen.js",
+  "find": "win.type !== 'opFire' || win.fof ||",
+  "replace": "win.type !== 'opFire' ||",
+  "expectCheck": "sc11-B-d",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire también con orden Fire",
+  "file": "engine/scen.js",
+  "find": "if (S.scenario !== 11 || side !== 'GE' || win.type !== 'opFire'",
+  "replace": "if (S.scenario !== 11 || side !== 'GE' || (win.type !== 'opFire' && win.type !== 'returnFire')",
+  "expectCheck": "sc11-B-c",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire no cuesta Iniciativa",
+  "file": "engine/scen.js",
+  "find": "C.pay(S, side, fofCost(S), log, 'fields of fire');",
+  "replace": "",
+  "expectCheck": "sc11-B-e",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire cuesta siempre 2",
+  "file": "engine/scen.js",
+  "find": "const fofCost = (S) => C.CMD_COST[C.cmdStatus(S, { hex: 'I1', side: 'GE' })];",
+  "replace": "const fofCost = (S) => 2;",
+  "expectCheck": "sc11-B-e",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire (resolución) con la fila Rifle",
+  "file": "engine/scen.js",
+  "find": "const d = CB.makeDice(rng); const tn = CB.meleeTarget('GE', 'MG', FIRE.meleeCol(t));",
+  "replace": "const d = CB.makeDice(rng); const tn = CB.meleeTarget('GE', 'Rifle', FIRE.meleeCol(t));",
+  "expectCheck": "sc11-B-b",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire sin la hindrance",
+  "file": "engine/scen.js",
+  "find": "const hind = Math.max(1, C.smokeMap(S)[t.hex] || 0);\n    const rep = { e: 'fieldsOfFire'",
+  "replace": "const hind = 0;\n    const rep = { e: 'fieldsOfFire'",
+  "expectCheck": "sc11-B-b",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire sin el -1D fortificado",
+  "file": "engine/scen.js",
+  "find": "targetFortified: !!(fort && C.FORT_TYPES.includes(fort.type))",
+  "replace": "targetFortified: false",
+  "expectCheck": "sc11-B-b",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fields of Fire sin el +1D En Columna",
+  "file": "engine/scen.js",
+  "find": "targetInColumn: C.isVeh(t) && !!t.column,",
+  "replace": "targetInColumn: false,",
+  "expectCheck": "sc11-B-b",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Victoria s9 GE a 34 VP",
+  "file": "engine/victory.js",
+  "find": "geWinAt: 33",
+  "replace": "geWinAt: 34",
+  "expectCheck": "sc9-vc-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Victoria s9 GE a 32 VP",
+  "file": "engine/victory.js",
+  "find": "geWinAt: 33",
+  "replace": "geWinAt: 32",
+  "expectCheck": "sc9-vc-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s9 plataforma vehículo N del arroyo 3 pts",
+  "file": "engine/victory.js",
+  "find": "C.isVeh(u) ? (C.isPlatoon(u) ? 9 : 3)",
+  "replace": "C.isVeh(u) ? (C.isPlatoon(u) ? 3 : 3)",
+  "expectCheck": "sc9-vc-d",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s9 infantería pelotón N del arroyo 1 pt",
+  "file": "engine/victory.js",
+  "find": "(C.isPlatoon(u) ? 3 : 1);",
+  "replace": "(C.isPlatoon(u) ? 1 : 1);",
+  "expectCheck": "sc9-vc-d",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s9 escuadra N del arroyo 3 pts",
+  "file": "engine/victory.js",
+  "find": "(C.isPlatoon(u) ? 3 : 1);",
+  "replace": "(C.isPlatoon(u) ? 3 : 3);",
+  "expectCheck": "sc9-vc-d",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s9 sin puntos N del arroyo",
+  "file": "engine/victory.js",
+  "find": "if (c.endNorthOfStream) {",
+  "replace": "if (false) {",
+  "expectCheck": "sc9-vc-d",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s8 victoria inmediata exige no fresca",
+  "file": "engine/victory.js",
+  "find": "C.isInf(x) && C.isFresh(x));\n    if (u) setWinner(S, 'US'",
+  "replace": "C.isInf(x));\n    if (u) setWinner(S, 'US'",
+  "expectCheck": "sc8-vc-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s8 victoria en L15 en vez de L16",
+  "file": "engine/victory.js",
+  "find": "C.unitsAt(S, 'L16').find(",
+  "replace": "C.unitsAt(S, 'L15').find(",
+  "expectCheck": "sc8-vc-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s8 muerte súbita sin exigir fresca",
+  "file": "engine/victory.js",
+  "find": "u.side === 'US' && C.isInf(u) && C.isFresh(u)) && !here.some",
+  "replace": "u.side === 'US' && C.isInf(u)) && !here.some",
+  "expectCheck": "sc8-vc-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s8 muerte súbita ignora GE en el hex",
+  "file": "engine/victory.js",
+  "find": "&& !here.some((u) => u.side === 'GE'); });",
+  "replace": "; });",
+  "expectCheck": "sc8-vc-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s8 Fuerte sin M16",
+  "file": "engine/victory.js",
+  "find": "'L16', 'M15', 'M16'];\n    const ok",
+  "replace": "'L16', 'M15'];\n    const ok",
+  "expectCheck": "sc8-vc-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s10 salida: pelotón 2",
+  "file": "engine/victory.js",
+  "find": "exit: { side: 'US', edge: 'S', pl: 3, sq: 1, freshOnly: true } }",
+  "replace": "exit: { side: 'US', edge: 'S', pl: 2, sq: 1, freshOnly: true } }",
+  "expectCheck": "sc10-exit",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s10 salida: escuadra 2",
+  "file": "engine/victory.js",
+  "find": "exit: { side: 'US', edge: 'S', pl: 3, sq: 1, freshOnly: true } }",
+  "replace": "exit: { side: 'US', edge: 'S', pl: 3, sq: 2, freshOnly: true } }",
+  "expectCheck": "sc10-exit",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s10 salida sin exigir fresca",
+  "file": "engine/victory.js",
+  "find": "exit: { side: 'US', edge: 'S', pl: 3, sq: 1, freshOnly: true } }",
+  "replace": "exit: { side: 'US', edge: 'S', pl: 3, sq: 1, freshOnly: false } }",
+  "expectCheck": "sc10-exit",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s10 salida por el borde N",
+  "file": "engine/victory.js",
+  "find": "exit: { side: 'US', edge: 'S', pl: 3, sq: 1, freshOnly: true } }",
+  "replace": "exit: { side: 'US', edge: 'N', pl: 3, sq: 1, freshOnly: true } }",
+  "expectCheck": "sc10-exit",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s11 objetivo US 2 VP",
+  "file": "engine/victory.js",
+  "find": "11: { vp: true, objVP: { US: 3 }",
+  "replace": "11: { vp: true, objVP: { US: 2 }",
+  "expectCheck": "sc11-vc",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2",
+  "checks": "R2"
+ },
+ {
+  "name": "s9 baja de vehículo vale 2",
+  "file": "engine/victory.js",
+  "find": "9: { vp: true, elim: { gain: 'GE', veh: 3, gun: 0, inf: 1 }",
+  "replace": "9: { vp: true, elim: { gain: 'GE', veh: 2, gun: 0, inf: 1 }",
+  "expectCheck": "sc9-vc",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2",
+  "checks": "R2"
+ },
+ {
+  "name": "s10 baja de cañón vale 0",
+  "file": "engine/victory.js",
+  "find": "10: { vp: true, elim: { gain: 'GE', veh: 3, gun: 2, inf: 1 }",
+  "replace": "10: { vp: true, elim: { gain: 'GE', veh: 3, gun: 0, inf: 1 }",
+  "expectCheck": "sc10-vc",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2",
+  "checks": "R2"
+ },
+ {
+  "name": "11.C bonus +12 también en otros hexes",
+  "file": "engine/rules.js",
+  "find": "['I14', 'K14'].includes(play.spotterHex)",
+  "replace": "['I14', 'K14', 'H14'].includes(play.spotterHex)",
+  "expectCheck": "sc11-C-a",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "11.C bonus +12 también aéreo",
+  "file": "engine/rules.js",
+  "find": "!c.air && play.spotterHex",
+  "replace": "play.spotterHex",
+  "expectCheck": "sc11-C-a",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "11.C bonus +6",
+  "file": "engine/rules.js",
+  "find": "req.accBonus += 12; // 11.C",
+  "replace": "req.accBonus += 6; // 11.C",
+  "expectCheck": "sc11-C-a",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Hide: vehículo oculto sin En Columna",
+  "file": "engine/rules.js",
+  "find": "C.settleColumn(S, u); log.push({ e: 'hide'",
+  "replace": "log.push({ e: 'hide'",
+  "expectCheck": "sc9-col",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "Fort: vehículo GE se ofrece en el Fuerte",
+  "file": "engine/rules.js",
+  "find": "if (S.scenario === 8 && C.isVeh(u) && u.loc === 'pending' && FORT8.includes(h)) continue;",
+  "replace": "",
+  "expectCheck": "sc8-C-b",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fort cover 7",
+  "file": "engine/shots.js",
+  "find": "best = Math.max(best, ctx.barrage ? 11 : 8); // s8 C",
+  "replace": "best = Math.max(best, ctx.barrage ? 11 : 7); // s8 C",
+  "expectCheck": "sc8-C-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fort cover vs barrage (fire.js) 8",
+  "file": "engine/fire.js",
+  "find": "best = Math.max(best, 11); // s8 C",
+  "replace": "best = Math.max(best, 8); // s8 C",
+  "expectCheck": "sc8-C-a",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Zona lettered excluye extremo superior",
+  "file": "engine/zones.js",
+  "find": "map.get(l).row >= m[1] && map.get(l).row <= m[2]",
+  "replace": "map.get(l).row >= m[1] && map.get(l).row < m[2]",
+  "expectCheck": "sc10-dep-a",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Zona lettered excluye extremo inferior",
+  "file": "engine/zones.js",
+  "find": "map.get(l).row >= m[1] && map.get(l).row <= m[2]",
+  "replace": "map.get(l).row > m[1] && map.get(l).row <= m[2]",
+  "expectCheck": "sc10-dep-a",
+  "alsoDirected": true,
+  "sc": "10",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Zona \"except hex row\" invertida",
+  "file": "engine/zones.js",
+  "find": "map.get(l).num !== +m[1]",
+  "replace": "map.get(l).num === +m[1]",
+  "expectCheck": "sc9-dep-a",
+  "alsoDirected": true,
+  "sc": "9",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Control inicial de s11 con el bando contrario",
+  "file": "data/scenarios/s11.json",
+  "find": "\"initialControl\": \"GE\"",
+  "replace": "\"initialControl\": \"US\"",
+  "expectCheck": "sc11-obj",
+  "alsoDirected": true,
+  "sc": "11",
+  "seeds": "1"
+ }
+]

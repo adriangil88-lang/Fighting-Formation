@@ -646,5 +646,85 @@
   "motivo": "¿'Rifle unit' es sólo la unidad llamada Rifle o cualquier escuadra de fusileros (Veteran, Green, Engineer...)? La regla 7.B repite 'Rifle unit' y las cartas distinguen Rifle/Veteran/Green. Lectura: sólo las unidades llamadas Rifle (escuadra o pelotón). Si fuera la otra lectura, el control no pasaría a US fijo con Veteran/Green, y el check sc7-D-c sólo se exige cuando hay enemigos presentes (donde 22.3 ya impide el cambio).",
   "que_se_comprueba_en_su_lugar": "S2:sc7-D-a (Rifle => control US fijado), sc7-D-b (no vuelve) y S2:sc7-D-a2-WEAK (se observó la entrada de una unidad que no es Rifle en un objetivo).",
   "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc8-B-a2",
+  "bloque": "S3",
+  "regla": "Escenario 8.B Observer Difficulty: \"German artillery and smoke barrages must subtract the hindrance (between the Command marker and the Sighting marker) from the Accuracy roll\"",
+  "motivo": "El texto dice \"Sighting marker\" pero el barrage no usa marcadores Sighting: el marcador que tiene el spotter y la línea de visión hacia el que se mide es el SR (Spotting Round, 26.1). Se lee \"Sighting marker\" = SR; la otra lectura (un Sighting real) no tiene sentido porque el barrage no apunta a un Sighting. La hindrance exacta puede ser un intervalo [min,max] cuando el trazado de LOS roza obstáculos (24.54).",
+  "que_se_comprueba_en_su_lugar": "S3:sc8-B-a2-WEAK (el bono de precisión del barrage alemán de artillería/humo es base - hindrance con la hindrance en el intervalo [mínimo seguro, máximo posible] de la LOS spotter->SR; los barrages US y los aéreos no restan nada: sc8-B-b)",
+  "fuente": "scenarios.txt 2795-2800; rulebook 26.1, 26.2, 24.54"
+ },
+ {
+  "id": "sc8-C-c2",
+  "bloque": "S3",
+  "regla": "Escenario 8.C: \"Fort hexes are buildings in every respect except that they have the cover of a Bunker [43.12]\"",
+  "motivo": "En melé (33) no hay cover pero sí el -1D por unidad fortificada (marcador de fuerte). Un hex del Fuerte \"es un edificio en todo salvo el cover de Bunker\": no tiene marcador Bunker, así que no se aplica el -1D de fortificación en melé. La lectura contraria (-1D por el Bunker \"virtual\") no se sostiene en el texto, que sólo habla del cover.",
+  "que_se_comprueba_en_su_lugar": "S3:sc8-C-c2-WEAK (el cover 8/11 de las unidades en el Fuerte se verifica por sc8-C-c; la melé en el Fuerte la verifica R5 con las reglas generales, sin marcador no hay -1D)",
+  "fuente": "scenarios.txt 2830-2836; rulebook 43.12, 33"
+ },
+ {
+  "id": "sc8-E-c",
+  "bloque": "S3",
+  "regla": "Escenario 8.E: \"the German player rolls the dice twice, selecting one result to use and ignoring the other\"",
+  "motivo": "El jugador alemán elige cuál de las dos tiradas usa. El motor elige automáticamente la mejor (el resultado favorable al alemán). Ofrecer la elección exigiría partir la resolución síncrona del fuego en dos pasos (tirar, preguntar, resolver) y no hay otro criterio razonable que el de maximizar el resultado: nunca conviene un resultado peor para el atacante en esta regla (se tira dos veces precisamente para ignorar la peor). Queda como decisión del jugador no ofrecida; no cambia el resultado posible.",
+  "que_se_comprueba_en_su_lugar": "S3:sc8-E-c-WEAK (el resultado usado es una de las dos tiradas y no es estrictamente peor que la descartada: acierta si alguna acierta y, con ambas aciertos, el mayor total)",
+  "fuente": "scenarios.txt 2845-2850"
+ },
+ {
+  "id": "sc9-dep-a2",
+  "bloque": "S3",
+  "regla": "Escenario 9 Deployment: \"183rd and attached units—Any hexes except hex row 12\"",
+  "motivo": "\"Hex row 12\" no se define: el mapa 9 tiene letras A..R en vertical y números 1..12 en horizontal. Se lee \"hex row 12\" = los hexes cuyo número es 12 (A12..R12), que es el borde Sur de la imagen (brújula a la derecha), donde empieza el US (\"along the south edge\"): así los alemanes no empiezan pegados a los americanos. La lectura por letra (la fila 12 no existe: sólo hay A..R) no es posible.",
+  "que_se_comprueba_en_su_lugar": "S3:sc9-dep-a2-WEAK (el alemán no se coloca en hexes numerados 12) y sc9-dep-a/b (zonas exactas)",
+  "fuente": "scenarios.txt 3175-3180; mapa 9"
+ },
+ {
+  "id": "sc11-dep-lone2",
+  "bloque": "S3",
+  "regla": "Escenario 11 Forces: \"Lone Tank — Pz IV H: R21\"",
+  "motivo": "El facing del Lone Tank no está impreso. Se acepta cualquiera (el escenario sólo fija el hex).",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-dep-lone2-WEAK (hex R21 exacto y sólo un Pz IV H alemán en el mapa al empezar)",
+  "fuente": "scenarios.txt 3720; pág. 25"
+ },
+ {
+  "id": "sc11-dep-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment, Note: \"Each unit in the US forces list maps to a marked entry area along the west map edge\"",
+  "motivo": "La nota sugiere que cada caja Forces entra por su franja, pero las líneas Deployment dan la unión (S: las cuatro franjas; 2: 115th; 3: 175th y 115th...). Las cajas no indican qué franja es de cada unidad. Se acepta cualquier colocación dentro de la unión indicada por la línea Deployment de la unidad (no se exige una franja concreta por caja).",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-dep-a2-WEAK y sc11-dep-b..f (la zona ofrecida es la unión exacta de los rótulos de cada línea Deployment)",
+  "fuente": "scenarios.txt 3668-3680; mapa 11"
+ },
+ {
+  "id": "sc11-reinf-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment: \"2 / 3 / 5 / 7 US Forces\" (números en círculo)",
+  "motivo": "Los círculos 2, 3, 5 y 7 podrían ser turnos absolutos (entrarían a la vez que empieza la partida o ya pasados, pues el escenario empieza en el turno 5) o turnos tras el inicio. Sólo la lectura \"turnos tras el inicio\" (turnos 7, 8, 10 y 12) da refuerzos coherentes con la Victory/Sudden Death del 13.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-reinf-a2-WEAK (los refuerzos llegan exactamente en los turnos 7, 8, 10 y 12) y sc11-reinf",
+  "fuente": "scenarios.txt 3665-3680; rulebook 60.53"
+ },
+ {
+  "id": "sc11-B-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11.B: \"Only one such Op Fire per activity involving US MP expenditure is allowed\"",
+  "motivo": "\"Activity involving US MP expenditure\" no se define con precisión: se lee como cada gasto de PM que abre una ventana de Op Fire (cada movimiento o pivote en el sitio), con un Fields of Fire como máximo por ventana.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-B-a2-WEAK (al menos un Fields of Fire se ha resuelto en una ventana de Op Fire por gasto de PM) y sc11-B-d (nunca dos en la misma ventana)",
+  "fuente": "scenarios.txt 3700-3710"
+ },
+ {
+  "id": "sc11-B-t",
+  "bloque": "S3",
+  "regla": "Escenario 11.B: \"initiative is spent as normal\"",
+  "motivo": "No hay unidad tiradora (el Op Fire sale del Haystacks, hex I1). El coste \"normal\" de Op Fire depende del estado de Command de la unidad que dispara (34.32a: 0 Mission, 1 Tactical, 2 fuera). Se lee que el estado de Command es el del hex I1 (como si hubiera una unidad alemana en él).",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-B-t-WEAK (la Iniciativa pagada = coste según el estado de Command del hex I1: Mission 0, Tactical 1, ninguno 2) y sc11-B-e",
+  "fuente": "scenarios.txt 3705-3710; rulebook 34.32a"
+ },
+ {
+  "id": "sc11-C-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11.C: \"If a US artillery or smoke barrage uses a spotter occupying either the Castle (I14) or the Church (K14), add 12 to the accuracy roll\"",
+  "motivo": "\"Artillery or smoke barrage\" no menciona los barrages aéreos (Fighter / Fighter Bomber) que no usan spotter ni tirada de precisión con bono (base 0). Se lee que sólo las Batteries y el Light Mortars de artillería reciben el +12 y los aéreos no.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-C-a2-WEAK (los barrages aéreos conservan bono 0) y sc11-C-a / sc11-C-b (+12 sólo con spotter en I14/K14, sólo US)",
+  "fuente": "scenarios.txt 3712-3716"
  }
 ]
