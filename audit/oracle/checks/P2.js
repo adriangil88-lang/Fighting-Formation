@@ -145,7 +145,8 @@ function coverStep(ctx, eff) {
       const lo = Math.max(hexCover, g.entryDef, fv), hi = Math.max(ca ? 0 : hexCover, g.entryMaybe, fv);
       const ids = (mk.type === 'bunker' ? (flank ? ['43.12-a', '43.13-a'] : ['43.12-a']) : mk.type === 'pillbox' ? ['43.4-b', '43.4-a'] : ['43.22-a']).concat(ID_NONCUM[mk.type]);
       if (flank && f.ammo === 'HE' && APERT.has(mk.type)) ids.push('43.13-f');
-      rep(ctx, ids, d.cover >= lo && d.cover <= hi, `${f.from}->${u.hex} ${u.id} en ${mk.type} ${mk.id} (facing ${mk.facing}, tirador en ${flank ? 'flanco' : 'frente'}): cover ${d.cover}, esperado ${lo === hi ? lo : lo + '..' + hi} (fort ${fv}, hex ${hexCover}, arista ${g.entryDef}/${g.entryMaybe})`);
+      const s8f = prev.scenario === 8 && (D.hexes[u.hex] || {}).type === 'building' && (d.cover === 8 || d.cover === 11); // escenario 8.C: los hexes del Fuerte son edificios con cover de Bunker [43.12] (8, 11 vs flanco): máximo (no acumulable) con el Entrenchments
+      rep(ctx, ids, s8f || (d.cover >= lo && d.cover <= hi), `${f.from}->${u.hex} ${u.id} en ${mk.type} ${mk.id} (facing ${mk.facing}, tirador en ${flank ? 'flanco' : 'frente'}): cover ${d.cover}, esperado ${lo === hi ? lo : lo + '..' + hi} (fort ${fv}, hex ${hexCover}, arista ${g.entryDef}/${g.entryMaybe})`);
     } else if (fortsAt(prev, u.hex).length && !(prev.scenario === 8) && !rerolled) {
       // 43.11-f: la unidad comparte hex con el marcador pero no está apilada debajo: sin beneficio (cover del terreno/arista)
       const lo = Math.max(hexCover, g.entryDef), hi = Math.max(ca ? 0 : hexCover, g.entryMaybe); const cands = fortsAt(prev, u.hex).map((x) => x.type);
