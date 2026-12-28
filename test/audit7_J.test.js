@@ -254,8 +254,8 @@ ok(3, 'S Company A / 10 Company B—Any green map edge hexes labeled US Entry A 
   const S = mk(3); assert.deepStrictEqual(sorted(zoneOf(S, 1)), ['R1', 'R2', 'R3', 'R4', 'R5']); assert.deepStrictEqual(sorted(zoneOf(S, 2)), ['N1', 'O1', 'P1', 'Q1']); assert.strictEqual(zoneOf(S, 3).size, 9);
 });
 ok(3, '11 Reinforcing Paras—Any road hex along the west map edge (mapa 3: W = fila A arriba)', () => { const S = mk(3); const z = zoneOf(S, 4); assert.ok(z.size >= 3 && allRow(z, 'A')); for (const h of z) assert.ok(C.getMap(S).get(h).terrain.road, h); });
-ok(5, 'III Bn./heavy weapons: green; 156th PGR / Supporting tanks: any gray map edge hexes (bandas grises de la imagen, extra.json)', () => {
-  const S = mk(5); assert.ok(zoneOf(S, 5).size === 18 && zoneOf(S, 6).size === 18); assert.ok(zoneOf(S, 4).size === 17 && zoneOf(S, 2).size === 8);
+ok(5, 'III Bn./heavy weapons: green; 156th PGR / Supporting tanks: any gray map edge hexes (bandas grises de la imagen, extra.json; S2: A=12, B=10, gris=20)', () => {
+  const S = mk(5); assert.ok(zoneOf(S, 5).size === 20 && zoneOf(S, 6).size === 20); assert.ok(zoneOf(S, 4).size === 22 && zoneOf(S, 2).size === 12);
 });
 ok(6, 'S German Forces: tres grupos, W / S / E (mapa 6 compás a la derecha: W = fila A, S = columna 12 impresa)', () => {
   const S = mk(6); const z = R.forceZone(S, 2); assert.ok(z.groups && Object.keys(z.groups).join() === 'W,S,E'); assert.ok(allRow(z.groups.W, 'A'));

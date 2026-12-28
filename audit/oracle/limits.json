@@ -558,5 +558,93 @@
   "motivo": "El texto no dice qué pasa si la Initiative cambia de lado entre las tres órdenes (el GE parte con 12 de ventaja y el coste de una orden Asset no la agota, pero con costes altos puede cruzar el 0) ni si no hay orden Asset disponible (sin cubo en las filas que dan Asset o sin cartas). Lectura simple: las tres primeras órdenes del propio GE son Asset mientras exista alguna Asset ofrecida; si no existe ninguna, se salta la obligación.",
   "que_se_comprueba_en_su_lugar": "S1:sc2-B-d (la orden elegida es Asset) y S1:sc2-B-d2-WEAK (no se ofrece una orden no-Asset al GE mientras queden Asset forzadas y se ofrezca alguna Asset); cuando no hay ninguna Asset ofrecida se anota skip en sc2-B-d.",
   "fuente": "scenarios.txt escenario 2 Special Rules B"
+ },
+ {
+  "id": "sc4-dep-b2",
+  "bloque": "S2",
+  "regla": "Escenario 4 Deployment: \"any green map edge hexes labeled US Entry A\" (franja verde del mapa 4)",
+  "motivo": "La franja verde se lee de la imagen del mapa 4 (data/FF-29_Map-04.jpg); el hex P1 sólo toca el borde por un lado y no es evidente si está dentro de la franja. El motor lo incluye en Entry A (P1,Q1,R1..R4).",
+  "que_se_comprueba_en_su_lugar": "S2:sc4-dep-b (todo hex ofrecido es de la franja; P1 se acepta como 'maybe') y S2:sc4-dep-b2-WEAK (se observó una colocación en un hex 'maybe').",
+  "fuente": "scenarios.txt 1331-1700 + mapa 4"
+ },
+ {
+  "id": "sc4-B-d2",
+  "bloque": "S2",
+  "regla": "Escenario 4.B: \"relocate the unit up to 2 hexes away from its current position, but no closer to any on-map US unit\"",
+  "motivo": "El texto no dice nada sobre el terreno de destino (impasable, edificio, apilamiento, facing) ni si 'up to 2 hexes' se mide por camino o en línea recta. Lectura: distancia hexagonal ≤2, hex sin unidad enemiga, el motor puede excluir hexes no válidos para un cañón (impasables, apilamiento).",
+  "que_se_comprueba_en_su_lugar": "S2:sc4-B-d/e (ningún destino ofrecido incumple ≤2 ni 'más cerca') y S2:sc4-B-d2-WEAK (todo hex libre dentro de ≤2 y no más cerca se ofrece; si el motor excluyera alguno por terreno saldría como violación débil a revisar).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc5-A-a2",
+  "bloque": "S2",
+  "regla": "Escenario 5.A: \"the US player can only perform Move orders\"",
+  "motivo": "Si ningún cubo disponible da una orden Move (todas las filas de la matriz son Asset/Fire/Rally) el texto no se puede cumplir ni permite pasar; el motor (rules.js: fallback 'if (f.length) res = f') ofrece entonces las órdenes restantes a coste 0. Lectura aceptada: no dejar al jugador sin jugada.",
+  "que_se_comprueba_en_su_lugar": "S2:sc5-A-a (cuando se ofrece alguna Move, TODAS las ofertas son Move) y S2:sc5-A-a2-WEAK (sin Move las ofertas son sólo Asset/Fire/Rally).",
+  "fuente": "scenarios.txt 1830-1845; R2 ya lo anotó"
+ },
+ {
+  "id": "sc5-A-d",
+  "bloque": "S2",
+  "regla": "Escenario 5.A: \"As long as no German unit is on the map\"",
+  "motivo": "'On the map' se lee como unidad GE con loc 'map' (las JagdPz apartadas, las unidades pendientes y las futuras no cuentan; las ocultas ya colocadas sí). Si un GE sale del mapa la restricción no vuelve (no ocurre en el escenario 5).",
+  "que_se_comprueba_en_su_lugar": "S2:sc5-A-a/b/c (mientras no haya GE en el mapa) y S2:sc5-A-d-WEAK (se observó el paso de 'ninguno' a 'alguno').",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc5-B-a2",
+  "bloque": "S2",
+  "regla": "Escenario 5.B: \"At any time after the first MP of the game has been spent, the German player may place ...\"",
+  "motivo": "'At any time' no concreta la ventana: el motor la ofrece en las ventanas de reacción (Op Fire / Return Fire) del GE, sea cual sea la orden, y uno cada vez. Sólo si la colocación ocurre durante una orden Move/Assault del US se abren los 3 disparos inmediatos.",
+  "que_se_comprueba_en_su_lugar": "S2:sc5-B-a (nunca antes del primer PM) y S2:sc5-B-a2-WEAK (se observó una colocación fuera de una orden Move/Assault del US).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc5-B-g",
+  "bloque": "S2",
+  "regla": "Escenario 5.B: \"any hex within LOS of a US unit if that LOS crosses a Bocage hexside of the placement hex\"",
+  "motivo": "La geometría exacta de 'la LOS cruza un hexside Bocage del hex de colocación' es ambigua cuando la cuerda roza un vértice, discurre a lo largo del hexside o hay elevación/depresión (la decisión de LOS la toma el bloque de LOS). El oráculo calcula 3 resultados (def/maybe/no) y sólo exige 'no' como violación.",
+  "que_se_comprueba_en_su_lugar": "S2:sc5-B-b (hex 'no' = violación; 'def' = ok) y S2:sc5-B-g-WEAK (se observaron casos ambiguos y se aceptaron).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc5-C-a2",
+  "bloque": "S2",
+  "regla": "Escenario 5.C: \"cannot play an asset for an artillery or smoke barrage during turn 9\"",
+  "motivo": "No se dice si los ataques aéreos (Fighter / Fighter Bomber, 'aircraft barrage') ni Smoke Grenades cuentan como 'artillery or smoke barrage'. Lectura: sólo los assets de artillería/mortero (Light/Medium/Heavy/SuperHeavy/Mortar Battery, Light Mortars) en sus modos barrage/humo/WP; el avión y Smoke Grenades siguen permitidos (el título 'No LOS From Observation Post' habla de observación de artillería).",
+  "que_se_comprueba_en_su_lugar": "S2:sc5-C-a (los barrages de artillería/humo no se ofrecen ni se juegan en el turno 9) y S2:sc5-C-a2-WEAK (se observó que Fighter/FB/Smoke Grenades se ofrecieron o jugaron en el turno 9).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc7-dep-c2",
+  "bloque": "S2",
+  "regla": "Escenario 7 Deployment: \"7th Company—Any building or communication trench hexes east of the F7-H3 antitank ditch\"",
+  "motivo": "'East of the ditch' sobre una línea quebrada F7-H3 es ambiguo para los hexes que la tocan o están a caballo (p.ej. G8, C5). El oráculo clasifica los hexes en seguros ('def') y dudosos ('maybe') y sólo exige que no se ofrezcan hexes claramente al oeste o no edificio/Comm Trench; el motor excluye G8 y las filas anteriores a G.",
+  "que_se_comprueba_en_su_lugar": "S2:sc7-dep-c ('no' = violación; 'def' = ok) y S2:sc7-dep-c2-WEAK (se observó una colocación en un hex dudoso).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc7-B-t",
+  "bloque": "S2",
+  "regla": "Escenario 7.B: \"Once per game, at any time, the US player may discard a Command and Control asset ...\"",
+  "motivo": "'At any time' no se concreta: el motor lo ofrece en cualquier momento de decisión del US sin ventana pendiente (y no en el turno alemán ni dentro de una ventana de reacción). No se puede probar que fuera de esos momentos sea exigible.",
+  "que_se_comprueba_en_su_lugar": "S2:sc7-B-a/b/c/d/e (condiciones, una vez, descarte C&C, Wire adyacente a Rifle, se elimina uno) y S2:sc7-B-t-WEAK (se observó el uso real de cutWire).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc7-C-t",
+  "bloque": "S2",
+  "regla": "Escenario 7.C: \"Once per game, at any time, the US player may discard a Command and Control asset to place the Comm Trench marker ...\"",
+  "motivo": "Igual que sc7-B-t: 'at any time' sin concretar ventanas.",
+  "que_se_comprueba_en_su_lugar": "S2:sc7-C-a..g y S2:sc7-C-t-WEAK (se observó el uso real de commTrench).",
+  "fuente": "scenarios.txt (Special Rules)"
+ },
+ {
+  "id": "sc7-D-a2",
+  "bloque": "S2",
+  "regla": "Escenario 7.D: \"If a US Rifle unit (only) enters an objective hex\"",
+  "motivo": "¿'Rifle unit' es sólo la unidad llamada Rifle o cualquier escuadra de fusileros (Veteran, Green, Engineer...)? La regla 7.B repite 'Rifle unit' y las cartas distinguen Rifle/Veteran/Green. Lectura: sólo las unidades llamadas Rifle (escuadra o pelotón). Si fuera la otra lectura, el control no pasaría a US fijo con Veteran/Green, y el check sc7-D-c sólo se exige cuando hay enemigos presentes (donde 22.3 ya impide el cambio).",
+  "que_se_comprueba_en_su_lugar": "S2:sc7-D-a (Rifle => control US fijado), sc7-D-b (no vuelve) y S2:sc7-D-a2-WEAK (se observó la entrada de una unidad que no es Rifle en un objetivo).",
+  "fuente": "scenarios.txt (Special Rules)"
  }
 ]

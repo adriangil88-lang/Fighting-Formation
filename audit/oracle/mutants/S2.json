@@ -1,0 +1,742 @@
+[
+ {
+  "name": "Turno inicial +1",
+  "file": "engine/state.js",
+  "find": "turn: scn.turn,",
+  "replace": "turn: scn.turn + 1,",
+  "expectCheck": "sc4-turn",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Sniper invertido",
+  "file": "engine/state.js",
+  "find": "sniper: scn.sniper,",
+  "replace": "sniper: scn.sniper === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc4-sniper",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Initiative invertida",
+  "file": "engine/state.js",
+  "find": "scn.initiative.side === 'US' ? scn.initiative.pos : scn.initiative.side === 'GE' ? -scn.initiative.pos : 0",
+  "replace": "scn.initiative.side === 'US' ? -scn.initiative.pos : scn.initiative.side === 'GE' ? scn.initiative.pos : 0",
+  "expectCheck": "sc4-init",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Air Support invertido",
+  "file": "engine/state.js",
+  "find": "air: scn.airSupport,",
+  "replace": "air: scn.airSupport === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc4-air",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fate invertido",
+  "file": "engine/state.js",
+  "find": "fate: scn.fate,",
+  "replace": "fate: scn.fate === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc4-fate",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Radio de Command US +1",
+  "file": "engine/state.js",
+  "find": "cmdRadius: { US: scn.commandRadius.US, GE: scn.commandRadius.GE },",
+  "replace": "cmdRadius: { US: scn.commandRadius.US + 1, GE: scn.commandRadius.GE },",
+  "expectCheck": "sc4-cmd",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Un cubo menos en la matriz",
+  "file": "engine/state.js",
+  "find": "for (const c of scn.orderCubes) S.matrix[c === 'R' ? C.dieRoll(rng, 10) : c]++;",
+  "replace": "for (const c of scn.orderCubes.slice(1)) S.matrix[c === 'R' ? C.dieRoll(rng, 10) : c]++;",
+  "expectCheck": "sc4-cubes",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Carta nombrada no se reparte",
+  "file": "engine/state.js",
+  "find": "for (const id of spec.cards) { const k = deck.indexOf(id); if (k >= 0) { deck.splice(k, 1); hand.push(id); } }",
+  "replace": "for (const id of spec.cards.slice(1)) { const k = deck.indexOf(id); if (k >= 0) { deck.splice(k, 1); hand.push(id); } }",
+  "expectCheck": "sc4-assets",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Una carta aleatoria de menos",
+  "file": "engine/state.js",
+  "find": "for (let i = 0; i < spec.random; i++) hand.push(deck.shift());",
+  "replace": "for (let i = 0; i < Math.max(0, spec.random - 1); i++) hand.push(deck.shift());",
+  "expectCheck": "sc4-assets",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Control inicial con el bando contrario",
+  "file": "engine/state.js",
+  "find": "S.special.initControl = /German/.test(t) ? 'GE' : 'US';",
+  "replace": "S.special.initControl = /German/.test(t) ? 'US' : 'GE';",
+  "expectCheck": "sc4-obj",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.A deja de activarse",
+  "file": "engine/state.js",
+  "find": "if (scn.id === 5) S.special.moveToContact = true;",
+  "replace": "if (scn.id === 99) S.special.moveToContact = true;",
+  "expectCheck": "sc5-A-set",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.C en el turno 10 en vez del 9",
+  "file": "engine/state.js",
+  "find": "S.special.noBarrageTurn = { side: 'US', turn: 9 };",
+  "replace": "S.special.noBarrageTurn = { side: 'US', turn: 10 };",
+  "expectCheck": "sc5-C-a",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.C para el GE en vez del US",
+  "file": "engine/state.js",
+  "find": "S.special.noBarrageTurn = { side: 'US', turn: 9 };",
+  "replace": "S.special.noBarrageTurn = { side: 'GE', turn: 9 };",
+  "expectCheck": "sc5-C-a",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.A/7.D no se activan",
+  "file": "engine/state.js",
+  "find": "if (scn.id === 7) { S.special.s7A = true; S.special.s7D = true; }",
+  "replace": "",
+  "expectCheck": "sc7-A-set",
+  "alsoDirected": true,
+  "sc": "4,5,6,7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.A: ofrece todas las órdenes aunque haya Move",
+  "file": "engine/rules.js",
+  "find": "if (freeMove(S, side)) { const f = out.filter((o) => o.order === 'Move'); if (f.length) res = f; }",
+  "replace": "if (freeMove(S, side)) { const f = out.filter((o) => o.order === 'Move'); if (false) res = f; }",
+  "expectCheck": "sc5-A-a",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.A: la orden cuesta Initiative",
+  "file": "engine/rules.js",
+  "find": "const cost = freeMove(S, side) ? 0 : a.row;",
+  "replace": "const cost = a.row;",
+  "expectCheck": "sc5-A-b",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.A: la activación cuesta Initiative",
+  "file": "engine/rules.js",
+  "find": "H$('activate', (S, a, rng, log, side) => {\n  const u = S.units[a.unit]; const O = S.order;\n  const cost = freeMove(S, side) ? 0 : C.activationCost(S, u);",
+  "replace": "H$('activate', (S, a, rng, log, side) => {\n  const u = S.units[a.unit]; const O = S.order;\n  const cost = C.activationCost(S, u);",
+  "expectCheck": "sc5-A-c",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.A: Move to Contact sigue con un GE en el mapa",
+  "file": "engine/rules.js",
+  "find": "const noGEOnMap = (S) => !C.unitList(S).some((u) => u.side === 'GE' && C.onMap(u));",
+  "replace": "const noGEOnMap = (S) => true;",
+  "expectCheck": "sc5-A-d-WEAK",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2,3,4"
+ },
+ {
+  "name": "5.B: placeConcealed antes del primer PM",
+  "file": "engine/rules.js",
+  "find": "if (S.scenario === 5 && !S.mpSpent && !(P && P.type === 'opFire')) return out;",
+  "replace": "",
+  "expectCheck": "sc5-B-a",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: placeConcealed ante cualquier LOS (sin bocage)",
+  "file": "engine/rules.js",
+  "find": "(S.scenario !== 5 || L.trace(m, h, x.hex, 0).crossings.some((c) => c.type === 'bocage' && (c.u === h || c.v === h))));",
+  "replace": "true);",
+  "expectCheck": "sc5-B-b",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: el JagdPz IV falla por hindrance",
+  "file": "engine/rules.js",
+  "find": "noHindrance: r.concealed > 0,",
+  "replace": "noHindrance: false,",
+  "expectCheck": "sc5-B-e",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: el JagdPz IV se vuelve Spent",
+  "file": "engine/rules.js",
+  "find": "neverSpent: r.concealed > 0 }",
+  "replace": "neverSpent: false }",
+  "expectCheck": "sc5-B-e",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: cuatro disparos libres en vez de tres",
+  "file": "engine/rules.js",
+  "find": "if (P && P.type === 'opFire') u.concealed = 3;",
+  "replace": "if (P && P.type === 'opFire') u.concealed = 4;",
+  "expectCheck": "sc5-B-d",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: sólo un disparo libre",
+  "file": "engine/rules.js",
+  "find": "if (P && P.type === 'opFire') u.concealed = 3;",
+  "replace": "if (P && P.type === 'opFire') u.concealed = 1;",
+  "expectCheck": "sc5-B-d",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: disparos libres también fuera de Move/Assault",
+  "file": "engine/rules.js",
+  "find": "if (P && P.type === 'opFire') u.concealed = 3;",
+  "replace": "u.concealed = 3;",
+  "expectCheck": "sc5-B-f",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.B: el PM del pivote no cuenta como PM gastado",
+  "file": "engine/rules.js",
+  "find": "function noteMover(S, ids) {\n  S.mpSpent = true;",
+  "replace": "function noteMover(S, ids) {\n  S.mpSpent = ids.length > 9;",
+  "expectCheck": "sc5-B-a",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.C: el barrage se ofrece en el turno 9",
+  "file": "engine/rules.js",
+  "find": "S.special.noBarrageTurn.turn === S.turn && !c.air) continue; // 5.C",
+  "replace": "S.special.noBarrageTurn.turn === S.turn && false) continue; // 5.C",
+  "expectCheck": "sc5-C-a",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "5.C: la restricción dura todos los turnos",
+  "file": "engine/rules.js",
+  "find": "S.special.noBarrageTurn.turn === S.turn && !c.air) continue; // 5.C",
+  "replace": "S.special.noBarrageTurn.turn <= S.turn && !c.air) continue; // 5.C",
+  "expectCheck": "sc5-C-b",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2,3,4,5,6"
+ },
+ {
+  "name": "4.B: Elusive se ofrece sin Battery",
+  "file": "engine/scen.js",
+  "find": "S.hands.GE.some((id) => A.isBattery(asset(id)))) {\n        S.pending = { type: 'elusiveTD'",
+  "replace": "true) {\n        S.pending = { type: 'elusiveTD'",
+  "expectCheck": "sc4-B-a",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: Elusive contra cualquier unidad GE",
+  "file": "engine/scen.js",
+  "find": "if (t && t.side === 'GE' && isPak43(t) &&",
+  "replace": "if (t && t.side === 'GE' &&",
+  "expectCheck": "sc4-B-a",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: el descarte Elusive no cuesta la carta",
+  "file": "engine/scen.js",
+  "find": "const P = S.pending; discardCard(S, 'GE', a.card, log, '4.B elusive');",
+  "replace": "const P = S.pending;",
+  "expectCheck": "sc4-B-c",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: la reubicación permite 3 hexes",
+  "file": "engine/scen.js",
+  "find": "for (const h of m.within(u.hex, 2)) {\n      if (h === u.hex || C.unitsAt(S, h).some((x) => x.side !== u.side)) continue;",
+  "replace": "for (const h of m.within(u.hex, 3)) {\n      if (h === u.hex || C.unitsAt(S, h).some((x) => x.side !== u.side)) continue;",
+  "expectCheck": "sc4-B-d",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: la reubicación permite acercarse a un US",
+  "file": "engine/scen.js",
+  "find": "      if (us.some((v) => m.distance(h, v.hex) < m.distance(u.hex, v.hex))) continue; // no más cerca de ninguna unidad US\n",
+  "replace": "",
+  "expectCheck": "sc4-B-e",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: la reubicación sólo se compara con el US más cercano... (permite acercarse a los demás)",
+  "file": "engine/scen.js",
+  "find": "if (us.some((v) => m.distance(h, v.hex) < m.distance(u.hex, v.hex))) continue; // no más cerca de ninguna unidad US",
+  "replace": "if (us.length && m.distance(h, us[0].hex) < m.distance(u.hex, us[0].hex)) continue;",
+  "expectCheck": "sc4-B-e",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: no se ofrece quedarse en el sitio",
+  "file": "engine/scen.js",
+  "find": "return [{ type: 'elusiveMove', unit: u.id, to: null }].concat(elusiveHexes(S, u)",
+  "replace": "return [].concat(elusiveHexes(S, u)",
+  "expectCheck": "sc4-B-d",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: sólo se ofrece descartar la primera Battery",
+  "file": "engine/scen.js",
+  "find": "const out = S.hands.GE.filter((id) => A.isBattery(asset(id))).map((card) => ({ type: 'elusiveDiscard', card }));",
+  "replace": "const out = S.hands.GE.filter((id) => A.isBattery(asset(id))).slice(0, 1).map((card) => ({ type: 'elusiveDiscard', card }));",
+  "expectCheck": "sc4-B-b",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.B: no se puede rehusar",
+  "file": "engine/scen.js",
+  "find": "    out.push({ type: 'elusivePass' });\n",
+  "replace": "",
+  "expectCheck": "sc4-B-b",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.C: el FB se ofrece ante cualquier Battery",
+  "file": "engine/rules.js",
+  "find": "if (S.scenario === 4 && P.card && asset(P.card).type === 'HeavyBattery' && side === 'US') for",
+  "replace": "if (S.scenario === 4 && P.card && side === 'US') for",
+  "expectCheck": "sc4-C-c",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.C: la Battery cancelada no se retira",
+  "file": "engine/rules.js",
+  "find": "if (k >= 0) { S.discards[P.play.side].splice(k, 1); S.removed.push(P.card); }",
+  "replace": "",
+  "expectCheck": "sc4-C-b",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.C: el FB no se descarta",
+  "file": "engine/rules.js",
+  "find": "if (c.type === 'Counterbattery') discardCard(S, side, a.card, log, 'counterbattery'); else discardCard(S, side, a.card, log, '4.C fighter-bomber as counterbattery');",
+  "replace": "if (c.type === 'Counterbattery') discardCard(S, side, a.card, log, 'counterbattery');",
+  "expectCheck": "sc4-C-b",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "4.C: el FB no se ofrece en la ventana",
+  "file": "engine/rules.js",
+  "find": "if (S.scenario === 4 && P.card && asset(P.card).type === 'HeavyBattery' && side === 'US') for",
+  "replace": "if (false) for",
+  "expectCheck": "sc4-C-a",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.A: alcance impreso 2 en vez de 1",
+  "file": "engine/shots.js",
+  "find": "if (S.special.s7A && u.side === 'GE' && S.special.s7A !== 'done') r = 1;",
+  "replace": "if (S.special.s7A && u.side === 'GE' && S.special.s7A !== 'done') r = 2;",
+  "expectCheck": "sc7-A-a",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "7.A: la restricción no se aplica",
+  "file": "engine/shots.js",
+  "find": "if (S.special.s7A && u.side === 'GE' && S.special.s7A !== 'done') r = 1;",
+  "replace": "",
+  "expectCheck": "sc7-A-a",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "7.A: la restricción nunca termina",
+  "file": "engine/rules.js",
+  "find": "if (S.special.s7A === true && side === 'GE') S.special.s7A = 'done'; // 7.A",
+  "replace": "",
+  "expectCheck": "sc7-A-b",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.A: la restricción termina con la primera orden de cualquier bando",
+  "file": "engine/rules.js",
+  "find": "if (S.special.s7A === true && side === 'GE') S.special.s7A = 'done'; // 7.A",
+  "replace": "if (S.special.s7A === true) S.special.s7A = 'done'; // 7.A",
+  "expectCheck": "sc7-A-a",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "7.A: la restricción afecta también al US",
+  "file": "engine/shots.js",
+  "find": "if (S.special.s7A && u.side === 'GE' && S.special.s7A !== 'done') r = 1;",
+  "replace": "if (S.special.s7A && S.special.s7A !== 'done') r = 1;",
+  "expectCheck": "sc7-A-a",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "7.B: el Wire puede cortarse más de una vez",
+  "file": "engine/scen.js",
+  "find": "delete S.markers[a.marker]; S.once.s7B = true;",
+  "replace": "delete S.markers[a.marker];",
+  "expectCheck": "sc7-B-b",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.B: no hace falta que el Wire sea adyacente a un Rifle",
+  "file": "engine/scen.js",
+  "find": "if (rifles.some((u) => m.distance(u.hex, w.hex) === 1))",
+  "replace": "if (rifles.length)",
+  "expectCheck": "sc7-B-d",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.B: Wire a 2 hexes del Rifle",
+  "file": "engine/scen.js",
+  "find": "if (rifles.some((u) => m.distance(u.hex, w.hex) === 1))",
+  "replace": "if (rifles.some((u) => m.distance(u.hex, w.hex) <= 2))",
+  "expectCheck": "sc7-B-d",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.B: cualquier infantería vale como Rifle",
+  "file": "engine/scen.js",
+  "find": "const rifles = C.unitList(S).filter((u) => u.side === 'US' && C.onMap(u) && isRifleUnit(u));",
+  "replace": "const rifles = C.unitList(S).filter((u) => u.side === 'US' && C.onMap(u) && C.isInf(u));",
+  "expectCheck": "sc7-B-d",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.B: el C&C no se descarta",
+  "file": "engine/scen.js",
+  "find": "discardCard(S, 'US', a.card, log, '7.B Mulligan'); delete",
+  "replace": "delete",
+  "expectCheck": "sc7-B-c",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.B: el Wire no se elimina",
+  "file": "engine/scen.js",
+  "find": "discardCard(S, 'US', a.card, log, '7.B Mulligan'); delete S.markers[a.marker];",
+  "replace": "discardCard(S, 'US', a.card, log, '7.B Mulligan');",
+  "expectCheck": "sc7-B-e",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.B: se ofrece con cualquier carta",
+  "file": "engine/scen.js",
+  "find": "const cards = cardsOf(S, 'US', 'CommandControl'); if (!cards.length) return [];",
+  "replace": "const cards = S.hands.US.slice(); if (!cards.length) return [];",
+  "expectCheck": "sc7-B-c",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.C: no hace falta Rifle",
+  "file": "engine/scen.js",
+  "find": "        if (!rifles.some((u) => u.hex === a || u.hex === n.label)) continue;\n",
+  "replace": "",
+  "expectCheck": "sc7-C-e",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.C: hexes sin Comm Trench",
+  "file": "engine/scen.js",
+  "find": "if (!th.has(n.label) || a > n.label ||",
+  "replace": "if (a > n.label ||",
+  "expectCheck": "sc7-C-d",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.C: el hexside no se convierte en Comm Trench",
+  "file": "engine/scen.js",
+  "find": "mk.edge = key; S.breaches[key] = 'trench';",
+  "replace": "mk.edge = key;",
+  "expectCheck": "sc7-C-f",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.C: el marcador no se coloca",
+  "file": "engine/scen.js",
+  "find": "mk.loc = 'map'; mk.hex = a.a; mk.edge = key;",
+  "replace": "mk.edge = key;",
+  "expectCheck": "sc7-C-f",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.C: se ofrece con hexes ya conectados",
+  "file": "engine/scen.js",
+  "find": "|| m.edges[n.edge] === 'trench' || m.edges[n.edge] === 'tankObstacle' || S.breaches[n.edge] === 'trench') continue;",
+  "replace": ") continue;",
+  "expectCheck": "sc7-C-d",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.D: cualquier unidad US fija el control",
+  "file": "engine/victory.js",
+  "find": "/^US_Rifle/.test(u.key)",
+  "replace": "/^US_/.test(u.key)",
+  "expectCheck": "sc7-D-c",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.D: el control fijado puede volver a GE",
+  "file": "engine/victory.js",
+  "find": "nw = 'US'; S.lockedControl[h] = true; } // s7 D",
+  "replace": "nw = 'US'; } // s7 D",
+  "expectCheck": "sc7-D-b",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7.D: Rifle sólo si no hay enemigos presentes",
+  "file": "engine/victory.js",
+  "find": "here.some((u) => u.side === 'US' && /^US_Rifle/.test(u.key)))",
+  "replace": "here.some((u) => u.side === 'US' && /^US_Rifle/.test(u.key)) && here.every((u) => u.side === 'US'))",
+  "expectCheck": "sc7-D-a",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2,3"
+ },
+ {
+  "name": "Entry A del mapa 5 sin A2-A6",
+  "file": "data/extra.json",
+  "find": "\"5\":{\"A\":[\"A1\",\"A2\",\"A3\",\"A4\",\"A5\",\"A6\",\"B1\"",
+  "replace": "\"5\":{\"A\":[\"A1\",\"B1\"",
+  "expectCheck": "sc5-dep-b",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Entry A del mapa 5 incluye H1",
+  "file": "data/extra.json",
+  "find": "\"G1\"],\"B\":[\"H1\",\"I1\"",
+  "replace": "\"G1\",\"H1\"],\"B\":[\"H1\",\"I1\"",
+  "expectCheck": "sc5-dep-b",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Entry B del mapa 5 sin H1",
+  "file": "data/extra.json",
+  "find": "\"B\":[\"H1\",\"I1\"",
+  "replace": "\"B\":[\"I1\"",
+  "expectCheck": "sc5-dep-c",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Franja gris del mapa 5 sin H12/I12",
+  "file": "data/extra.json",
+  "find": "\"German\":[\"H12\",\"I12\",\"J12\"",
+  "replace": "\"German\":[\"J12\"",
+  "expectCheck": "sc5-dep-e",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Franja gris del mapa 5 incluye R2",
+  "file": "data/extra.json",
+  "find": "\"R11\"]},\"11\"",
+  "replace": "\"R11\",\"R2\"]},\"11\"",
+  "expectCheck": "sc5-dep-e",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Entry B del mapa 4 sin R10",
+  "file": "data/extra.json",
+  "find": "\"B\":[\"R7\",\"R8\",\"R9\",\"R10\"]},\"5\"",
+  "replace": "\"B\":[\"R7\",\"R8\",\"R9\"]},\"5\"",
+  "expectCheck": "sc4-dep-c",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Entry A del mapa 4 incluye R5",
+  "file": "data/extra.json",
+  "find": "\"4\":{\"A\":[\"P1\",\"Q1\",\"R1\",\"R2\",\"R3\",\"R4\"]",
+  "replace": "\"4\":{\"A\":[\"P1\",\"Q1\",\"R1\",\"R2\",\"R3\",\"R4\",\"R5\"]",
+  "expectCheck": "sc4-dep-b",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "\"any green map edge hexes\" sólo Entry A",
+  "file": "engine/zones.js",
+  "find": "names = ['A', 'B'];",
+  "replace": "names = ['A'];",
+  "expectCheck": "sc5-dep-d",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7th Company también al oeste del foso",
+  "file": "engine/zones.js",
+  "find": "l.charCodeAt(0) >= 71 && l !== 'G8'",
+  "replace": "l.charCodeAt(0) >= 65 && l !== 'G8'",
+  "expectCheck": "sc7-dep-c",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "7th Company en cualquier hex (no sólo edificio/trinchera)",
+  "file": "engine/zones.js",
+  "find": "['building', 'commTrench'].includes(map.get(l).terrain.type) && l.charCodeAt(0) >= 71",
+  "replace": "l.charCodeAt(0) >= 71",
+  "expectCheck": "sc7-dep-c",
+  "alsoDirected": true,
+  "sc": "7",
+  "seeds": "1,2"
+ },
+ {
+  "name": "sc6: los bordes O/S/E rotados (mapa sin brújula a la derecha)",
+  "file": "engine/zones.js",
+  "find": "const COMPASS_RIGHT = new Set([0, 1, 3, 4, 5, 6, 7, 9, 11]);",
+  "replace": "const COMPASS_RIGHT = new Set([0, 1, 3, 4, 5, 7, 9, 11]);",
+  "expectCheck": "sc6-dep-b",
+  "alsoDirected": true,
+  "sc": "6",
+  "seeds": "1,2"
+ },
+ {
+  "name": "sc4: refuerzos de la Company C en el turno 10",
+  "file": "data/scenarios/s4.json",
+  "find": "\"arrivalTurn\": 11",
+  "replace": "\"arrivalTurn\": 10",
+  "expectCheck": "sc4-reinf",
+  "alsoDirected": true,
+  "sc": "4",
+  "seeds": "1,2"
+ },
+ {
+  "name": "sc5: tanques de apoyo en el turno 10",
+  "file": "data/scenarios/s5.json",
+  "find": "\"arrivalTurn\": 11",
+  "replace": "\"arrivalTurn\": 10",
+  "expectCheck": "sc5-reinf",
+  "alsoDirected": true,
+  "sc": "5",
+  "seeds": "1,2"
+ }
+]

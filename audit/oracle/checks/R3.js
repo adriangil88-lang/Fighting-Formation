@@ -261,7 +261,7 @@ function losElev(ctx, eff) {
   const { prev, next, events } = eff; let L; try { L = R.API.L; } catch (e) { L = null; } if (!L) return; const m = mapOf(prev.map);
   const sm = (S) => { const o = {}; for (const k of Object.values(S.markers)) if (k.type === 'smoke' && k.hex) o[k.hex] = Math.max(o[k.hex] || 0, k.strength); return o; };
   const sP = sm(prev), sN = sm(next); if (JSON.stringify(sP) !== JSON.stringify(sN)) return;
-  for (const x of events) { if (x.e !== 'fire' || x.hindrance == null) continue; const u = prev.units[x.unit]; if (!u || u.insideCrater || u.fort) continue; const from = x.from || u.hex, tgt = x.target;
+  for (const x of events) { if (x.e !== 'fire' || x.hindrance == null) continue; const u = prev.units[x.unit]; if (!u || u.insideCrater || u.fort) continue; if (u.concealed > 0) continue; /* 1.B/5.B/12.B: los 3 disparos libres de hindrance los verifican S1/S2 */ const from = x.from || u.hex, tgt = x.target;
     if (typeof tgt !== 'string' || !m.labels.includes(from) || !m.labels.includes(tgt)) continue; if (!LO.evalLOS(m, from, tgt, sP).elev) continue;
     const o = TO.evalLOSE(m, from, tgt, sP);
     rep(ctx, [o.why || '24.52-a', '24.5-b'], !o.blockedDef, `fire ${x.unit} ${from}->${tgt}: disparo con LOS bloqueada (${o.why})`);
