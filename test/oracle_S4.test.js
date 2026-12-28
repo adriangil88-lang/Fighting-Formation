@@ -56,4 +56,11 @@ for (const seed of [1, 2, 3]) { let S = R.createState(12, { seed }); const rng =
   const m = C.getMap(S); const edge = m.labels.filter((l) => m.neighbors(l).some((q) => !q.label));
   const o = new Set(legal(S, 'GE').filter((a) => a.type === 'deploy').map((a) => a.hex)); assert(o.size > 30, 'oferta GE: ' + o.size);
   for (const hx of o) assert(edge.every((e) => m.distance(hx, e) >= 3), 'GE a distancia <= 2 del borde: ' + hx); }
+// (7) 6.52/6.1-a: ningún Hidden queda vacío tras el despliegue (regresión s9 semilla 27, con zonas por grupo + `hide` restringido a la zona)
+for (const [sc, seed, lv] of [[9, 27, 'random'], [9, 1, 'easy'], [10, 2, 'easy'], [11, 3, 'easy'], [12, 6, 'easy'], [12, 7, 'easy']]) { let S = R.createState(sc, { seed }); const rng = C.makeRng(seed), ra = C.makeRng(seed + 1); let n = 0;
+  while (S.phase !== 'play' && S.phase !== 'over' && n++ < 1500) S = R.apply(S, AI.choose(S, R.toAct(S), lv, rng, {}), ra, { validate: true }).state;
+  const empty = Object.values(S.markers).filter((m) => m.type === 'sighting' && m.content === 'hidden' && m.hex && !Object.values(S.units).some((u) => u.hidden === m.id));
+  assert.strictEqual(empty.length, 0, `s${sc} semilla ${seed}: Hidden vacíos ${empty.map((m) => m.id)}`); }
+{ const h = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--sc', '9', '--seeds', '27', '--lv', 'random', '--checks', 'R1'], { encoding: 'utf8' }); // partida exacta que dejó un Hidden vacío (6.1-a)
+  assert(/0 reglas con violaciones/.test(h.stdout), h.stdout.slice(-500)); }
 console.log('oracle_S4.test: OK');

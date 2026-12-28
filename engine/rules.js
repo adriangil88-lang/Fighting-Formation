@@ -157,7 +157,7 @@ function legalActions(S, side) {
 }
 
 // ---------------------------------------------------------------- despliegue
-/** s12: cada Hidden (6.52) debe poder llenarse con alguna unidad cuya zona de despliegue contenga su hex (emparejamiento); los Hidden aún sin colocar valen para cualquier unidad */
+/** (antes sólo s12; el s9 seed 27 dejó un Hidden vacío) cada Hidden (6.52) debe poder llenarse con alguna unidad cuya zona de despliegue contenga su hex (emparejamiento); los Hidden aún sin colocar valen para cualquier unidad */
 function hiddenMatchOk(S, side, units, hexes, nFree, zc) {
   if (units.length < hexes.length + nFree) return false;
   zc = zc || {}; const zs = (u) => { const k = u.force + u.key; return zc[k] || (zc[k] = new Set(deployZone(S, u))); };
@@ -174,7 +174,7 @@ function genPlacement(S, side) {
   const unfilledHidden = C.markerList(S).filter((m) => m.side === side && m.type === 'sighting' && m.content === 'hidden' && !C.unitList(S).some((x) => x.hidden === m.id)).length;
   const hid = C.markerList(S).filter((m) => m.side === side && m.type === 'sighting' && m.content === 'hidden' && !C.unitList(S).some((x) => x.hidden === m.id));
   const hidPlaced = hid.filter((m) => m.hex && m.loc === 'map').map((m) => m.hex), hidFree = hid.length - hidPlaced.length;
-  const s12 = S.scenario === 12 && hid.length > 0; const zcache = {};
+  const s12 = hid.length > 0; const zcache = {};
   for (const u of pendU) {
     if (pendU.length <= unfilledHidden) break;
     if (s12 && !hiddenMatchOk(S, side, pendU.filter((x) => x !== u), hidPlaced, hidFree, zcache)) continue;
@@ -198,7 +198,7 @@ function genPlacement(S, side) {
       hexes = hexes.filter((h) => { if (C.unitsAt(S, h).some((v) => v.side !== m.side)) return false; const t = C.terrainAt(S, h); return (T.TYPES[t.type] ? T.TYPES[t.type].cover : 0) > 0 || !us1.some((x) => L.hasLOS(mp1, x.hex, h, { smoke: {} }).los); });
     }
     if (S.scenario === 8 && m.type === 'pillbox') { const mp = C.getMap(S); hexes = hexes.filter((h) => FORT8.every((f) => mp.distance(f, h) >= 3)); } // 8: Pillboxes a >=3 hexes de todo hex del Fuerte
-    if (S.scenario === 12 && m.type === 'sighting' && m.content === 'hidden') hexes = hexes.filter((h) => hiddenMatchOk(S, side, pendU, hidPlaced.concat([h]), Math.max(0, hidFree - 1), zcache));
+    if (m.type === 'sighting' && m.content === 'hidden') hexes = hexes.filter((h) => hiddenMatchOk(S, side, pendU, hidPlaced.concat([h]), Math.max(0, hidFree - 1), zcache));
     for (const h of hexes) out.push({ type: 'placeMarker', marker: m.id, hex: h, facing: null });
   }
   // ocultar unidades pendientes bajo marcadores Hidden propios ya colocados
