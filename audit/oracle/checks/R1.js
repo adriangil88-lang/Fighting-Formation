@@ -489,7 +489,7 @@ function fortSmoke(ctx, eff) {
       if (!expl) { good = false; msg += ` ${m.id}(${m.type}@${m.hex}) acción ${action.type}`; } }
     rep(ctx, '7-d', good, 'fortificación eliminada sin asset/barrage:' + msg); }
   // 8.1-a: Smoke nuevo sólo con evento smoke
-  { let good = true, msg = ''; for (const m of Object.values(next.markers)) if (m.type === 'smoke' && !prev.markers[m.id]) { if (!evs(events, 'smoke').some((x) => x.hex === m.hex && (x.strength === m.strength || (m.strength === 2 && evs(events, 'turn').length)))) { good = false; msg += ` ${m.id}@${m.hex}/${m.strength}`; } }
+  { let good = true, msg = ''; for (const m of Object.values(next.markers)) if (m.type === 'smoke' && !prev.markers[m.id]) { const mvd = evs(events, 'smokeMoved').find((y) => y.marker === m.id); const oh = mvd ? mvd.from : m.hex; if (!evs(events, 'smoke').some((x) => x.hex === oh && (x.strength === m.strength || (m.strength === 2 && evs(events, 'turn').length)))) { good = false; msg += ` ${m.id}@${m.hex}/${m.strength}`; } }
     for (const x of evs(events, 'smoke')) if (x.strength !== 5 && x.strength !== 2) { good = false; msg += ` evento ${x.strength}`; }
     rep(ctx, '8.1-a', good, 'Smoke sin origen:' + msg); }
   // 8.3-a: fin de turno: agotados fuera, completos pasan a agotados (se comprueba cuando el paso no crea ni agota Smoke por otra vía)
@@ -550,7 +550,7 @@ function assets(ctx, real, eff) {
       const need = x.cards.length; let good = true, msg = '';
       for (let i = 0; i < k; i++) if (x.cards[i] !== prev.decks[s][i]) { good = false; msg += ' orden del mazo'; break; }
       if (need > prev.decks[s].length) { if (!rs) { good = false; msg += ' sin reshuffle'; } for (let i = k; i < need; i++) if (!prev.discards[s].includes(x.cards[i])) { good = false; msg += ' carta fuera del descarte'; } }
-      else if (rs) { good = false; msg += ' reshuffle innecesario'; }
+      else if (rs && !(need === prev.decks[s].length && prev.discards[s].length)) { good = false; msg += ' reshuffle innecesario'; }   // robar la última carta agota la pila: se baraja de inmediato (R6 38-c)
       if (rs) { const dup = next.discards[s].filter((c) => next.decks[s].includes(c) || next.hands[s].includes(c)); if (dup.length) { good = false; msg += ` cartas duplicadas tras barajar (${dup})`; } }
       rep(ctx, '10-h', good, `robo de ${s}: mazo ${prev.decks[s].length}, descarte ${prev.discards[s].length}, robadas ${need}:` + msg); } }
   // 10-g: enabler -> a lo alto del descarte y sin efecto impreso

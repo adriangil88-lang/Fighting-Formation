@@ -272,7 +272,7 @@ function orderStep(ctx, eff) {
     const reseeded = events.some((x) => x.e === 'reseedRoll' || x.e === 'turn');   // si el cubo era el último y la orden cierra el turno (Regiment), el nuevo turno resiembra la Matrix
     rep(ctx, '30-b', prev.matrix[action.row] >= 1 && (reseeded || next.matrix[action.row] === prev.matrix[action.row] - 1), `cubo de la fila ${action.row}: ${prev.matrix[action.row]} -> ${next.matrix[action.row]}`);
     { const exp = Math.max(-20, Math.min(20, prev.init + (side === 'US' ? -action.row : action.row))); const free = prev.scenario === 5 && next.init === prev.init;
-      if (free) ctx.skip('30-c', 'escenario 5.A: Move gratis'); else rep(ctx, '30-c', next.init === exp, `iniciativa ${prev.init} -> ${next.init}, esperada ${exp} (fila ${action.row})`); }
+      if (free) ctx.skip('30-c', 'escenario 5.A: Move gratis'); else rep(ctx, '30-c', next.init === exp || (events.some((y) => y.e === 'initiative' && y.why === 'Command Confusion') && next.init === 0), `iniciativa ${prev.init} -> ${next.init}, esperada ${exp} (fila ${action.row})`); }
     const mx = MATRIX[side]; const below = []; for (let k = 1; k <= action.row; k++) below.push(mx[k]);
     if (action.order === 'Sniper') { const sr = +Object.keys(mx).find((k) => mx[k] === 'Sniper'); const ths = []; for (let k = 1; k < sr; k++) ths.push(mx[k]); rep(ctx, '30-d', action.row >= sr && ths.includes(action.then), `Sniper(${side}) fila ${action.row} then ${action.then}`); }
     else rep(ctx, '30-d', below.includes(action.order), `${side} fila ${action.row}: orden ${action.order} no está en la caja ni debajo`);

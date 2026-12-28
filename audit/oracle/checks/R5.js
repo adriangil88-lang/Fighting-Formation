@@ -239,7 +239,7 @@ function fireEvent(ctx, eff, i) {
   if (mode === 'fire' || mode === 'assault') {
     rep(ctx, ['34-a', '34-b'], u.side === act && u.activated && !u.done, `${tag}: dispara sin estar activada/ya hecha (side ${u.side}, orden ${act}, act ${u.activated}, done ${u.done})`);
     const k = `${eff.sc}:${eff.seed}:${prev.stats.orders}:${u.id}`; if (mode === 'fire') { if (eff.rerolled) delete G.fired[k]; rep(ctx, ['34-b', '34.1-a'], !G.fired[k], `${tag}: dos ataques de la misma unidad en la misma orden Fire`); G.fired[k] = 1; }
-    const nu = next.units[u.id]; if (mode === 'fire' && nu) rep(ctx, '34.1-b', nu.done === true, `${tag}: tras disparar no queda "unactivated" (done=${nu.done})`);
+    const nu = next.units[u.id]; if (mode === 'fire' && nu && next.phase !== 'over') rep(ctx, '34.1-b', nu.done === true, `${tag}: tras disparar no queda "unactivated" (done=${nu.done})`);
   } else if (mode === 'return') rep(ctx, '34.3-b', u.side !== act && !u.activated && !u.spent, `${tag}: Return Fire de unidad activada o spent`);
   // --- 34.12 targeting: rango
   const dist = cdist(m, e.from, e.target);

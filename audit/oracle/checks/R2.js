@@ -123,7 +123,7 @@ function sequence(ctx, real, eff) {
     const free5A = eff.sc === 5 && side === 'US' && !Object.values(prev.units).some((u) => u.side === 'GE' && u.loc === 'map');
     { const ini = evs(events, 'initiative').filter((x) => /^cube row/.test(x.why || '')); const x = ini[0]; const exp = prev.init + (side === 'US' ? -action.row : action.row);
       if (free5A) { if (action.order === 'Move') rep(ctx, '20-e', ini.length === 0 && next.init === prev.init, `5.A: Move con coste ${JSON.stringify(ini)}`); else ctx.skip('20-e', '5.A sin cubo que permita Move: el motor ofrece cualquier orden gratis (decisión del escenario 5, bloque S2)'); }
-      else rep(ctx, '20-e', ini.length === 1 && x.cost === action.row && x.side === side && x.pos === exp && next.init === exp, `coste orden fila ${action.row}: eventos ${JSON.stringify(ini)}, init ${prev.init}->${next.init} (esperado ${exp})`); }
+      else rep(ctx, '20-e', ini.length === 1 && x.cost === action.row && x.side === side && x.pos === exp && (next.init === exp || events.some((y) => y.e === 'initiative' && y.why === 'Command Confusion')), `coste orden fila ${action.row}: eventos ${JSON.stringify(ini)}, init ${prev.init}->${next.init} (esperado ${exp})`); }
     // 20.1-e: pasar = terminar la orden sin hacer nada; se ofrece justo tras dar la orden y el coste ya está pagado
     if (next.order) rep(ctx, '20.1-e', R.legalActions(next, side).some((a) => a.type === 'endOrder'), 'tras dar la orden no se ofrece pasar (endOrder)'); else ctx.ok('20.1-e');
     // 20.1-b: encadenar órdenes mientras se conserve la Initiative

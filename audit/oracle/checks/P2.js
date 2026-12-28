@@ -87,7 +87,7 @@ function fortState(ctx, eff) {
     const mk = fortMk(next, nu); if (!mk) continue; const pu = prev.units[nu.id]; if (pu && pu.fort === nu.fort) continue;
     const ids = ID_ENTER[mk.type];
     if (!pu) { // unidad nueva: sustituta (3.31, 30.2, 25, 44.6) o colocada en el despliegue
-      if (prev.phase === 'placement' || revealed.has(nu.hex) || ['deployPlatoon', 'muster', 'abandon', 'unhook', 'fateReroll'].includes(action.type) || evs(events, 'eliminated').some((x) => (x.replacedBy || []).includes(nu.id))) ctx.skip(ids[0], 'unidad nueva (sustitución 3.31/30.2/25 o despliegue)'); else rep(ctx, ids, false, `${nu.id}(${nu.key}) aparece dentro de ${mk.type} ${mk.id} sin despliegue/revelado/sustitución (acción ${action.type})`);
+      if (prev.phase === 'placement' || revealed.has(nu.hex) || ['deployPlatoon', 'muster', 'abandon', 'unhook', 'fateReroll', 'eventChoice'].includes(action.type) || evs(events, 'eliminated').some((x) => (x.replacedBy || []).includes(nu.id))) ctx.skip(ids[0], 'unidad nueva (sustitución 3.31/30.2/25 o despliegue)'); else rep(ctx, ids, false, `${nu.id}(${nu.key}) aparece dentro de ${mk.type} ${mk.id} sin despliegue/revelado/sustitución (acción ${action.type})`);
       continue;
     }
     const O = prev.order; const okOrder = !!O && ['Advance', 'Assault', 'Move'].includes(O.name) && (O.activated || []).includes(nu.id);

@@ -59,7 +59,7 @@ function stepInfo(S, u, to, orderName) {
   const alongRoad = !!(tt.road && tf.road && tt.roadSides.includes(DIRN[opp(dir)]) && tf.roadSides.includes(DIRN[dir]));
   const connectedTrench = et === 'trench' && mode === 'leg';
   const harm = harmfulAt(S, to);
-  const forts = harm.filter((x) => x.type === 'wire' || x.type === 'roadblock').map((x) => x.type);
+  const forts = [...new Set(harm.filter((x) => x.type === 'wire' || x.type === 'roadblock').map((x) => x.type))];   // 43.5/43.6: "a hex containing a Roadblock/Wire": el coste se dobla UNA vez aunque haya dos marcadores del mismo tipo
   const levelUp = Math.max(0, (tt.level || 0) - (tf.level || 0));
   let cost = T.entryCost(mode, C.terrainForCost(S, to), { alongRoad, hexsides, levelUp, forts: connectedTrench ? [] : forts, connectedTrench });
   // Minas: sin efecto sobre el movimiento (sólo atacan al entrar/salir, 43.3; ni Rulebook ni Playbook las prohíben a las ruedas)
