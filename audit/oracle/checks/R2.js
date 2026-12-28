@@ -179,7 +179,7 @@ function turnEnd(ctx, real, eff) {
   if (turns.length) {
     // humo vigente justo antes de avanzar: el de `prev` + lo creado/agotado por este mismo paso antes del evento `turn`
     const sm = smokeHexes(prev.markers); const it = events.findIndex((x) => x.e === 'turn');
-    events.slice(0, it).forEach((x) => { if (x.e === 'smoke') sm[x.hex] = Math.max(sm[x.hex] || 0, x.strength); if (x.e === 'smokeDepleted') delete sm[x.hex];
+    events.slice(0, it).forEach((x) => { if (x.e === 'smoke') sm[x.hex] = Math.max(sm[x.hex] || 0, x.strength); if (x.e === 'smokeDepleted') sm[x.hex] = 2; // 45.15: el Smoke de la orden pasa a 2 (no desaparece) al acabar la orden, antes del paso b)
       if (x.e === 'breezeRoll') { const mv = events.filter((y) => y.e === 'smokeMoved'); const nw = {}; for (const h of Object.keys(sm)) { const d = mv.find((y) => y.from === h); if (d) nw[d.to] = Math.max(nw[d.to] || 0, sm[h]); } for (const h of Object.keys(sm)) delete sm[h]; Object.assign(sm, nw); } });   // evento Breeze (50): el humo se desplaza (verificado en P4)
     const reliable = ['endOrder', 'doneUnit'].includes(action.type); // la última acción no ha movido/capturado Command
     M.te = { turn0: prev.turn, newTurn: prev.turn + 1, smoke0: sm, base: reliable ? snapMarkers(prev) : null, units0: Object.fromEntries(Object.values(prev.units).map((u) => [u.id, { loc: u.loc, force: u.force, side: u.side }])), elim: [], pre: events.slice(0, it).filter((x) => x.e === 'commandEliminated' || x.e === 'commandCaptured').map((x) => x.marker), rank: 0, reseeded: false, cnc0: null, sniperNo: false, rolled: null, init0: next.init, enemy: null };

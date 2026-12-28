@@ -90,6 +90,7 @@ function fortState(ctx, eff) {
       if (prev.phase === 'placement' || revealed.has(nu.hex) || ['deployPlatoon', 'muster', 'abandon', 'unhook', 'fateReroll', 'eventChoice'].includes(action.type) || evs(events, 'eliminated').some((x) => (x.replacedBy || []).includes(nu.id))) ctx.skip(ids[0], 'unidad nueva (sustitución 3.31/30.2/25 o despliegue)'); else rep(ctx, ids, false, `${nu.id}(${nu.key}) aparece dentro de ${mk.type} ${mk.id} sin despliegue/revelado/sustitución (acción ${action.type})`);
       continue;
     }
+    if (action.type === 'fateReroll') { ctx.skip(ids[0], 'fateReroll: restaura el estado previo a la tirada y la repite; el fort cambia por la restauración (9.1)'); continue; }
     const O = prev.order; const okOrder = !!O && ['Advance', 'Assault', 'Move'].includes(O.name) && (O.activated || []).includes(nu.id);
     const moved = events.some((x) => (x.e === 'move' || x.e === 'advance') && x.unit === nu.id && x.to === mk.hex);
     const good = prev.phase === 'placement' || (revealed.has(nu.hex)) || (okOrder && (action.type === 'enterFort' && action.unit === nu.id || moved));

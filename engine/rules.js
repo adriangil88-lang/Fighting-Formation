@@ -168,9 +168,9 @@ function genPlacement(S, side) {
     for (const h of deployZone(S, u)) out.push({ type: 'deploy', unit: u.id, hex: h, facing: C.isLong(u) ? null : null });
   }
   const pendM = C.markerList(S).filter((m) => m.side === side && m.loc === 'pending' && m.type !== 'command'); // 21.12d: loc 'pending' de un Command es la caja Pending (no se coloca en el mapa hasta el siguiente Regroup)
-  // 60.51: durante el despliegue cada jugador puede desplegar [30.21] pelotones asignados hasta el nº de sus Command Available (sin contar los de refuerzo)
+  // 60.51: durante el despliegue INICIAL ("During setup", no en la colocación de refuerzos) cada jugador puede desplegar [30.21] pelotones asignados hasta el nº de sus Command Available (sin contar los de refuerzo)
   { const cap = C.commandMarkers(S, side, 'available').length, used = (S.setupDeployed && S.setupDeployed[side]) || 0;
-    if (used < cap) for (const u of C.unitList(S).filter((x) => x.side === side && x.loc === 'map' && x.hex && !x.hidden && C.isPlatoon(x) && !!C.UNITS[C.squadKeyOf(x.key)])) out.push({ type: 'setupDeploy', unit: u.id }); }
+    if (used < cap && S.placement && S.placement.why === 'setup') for (const u of C.unitList(S).filter((x) => x.side === side && x.loc === 'map' && x.hex && !x.hidden && C.isPlatoon(x) && !!C.UNITS[C.squadKeyOf(x.key)])) out.push({ type: 'setupDeploy', unit: u.id }); }
   const mseen = new Set();
   for (const m of pendM) {
     const k = m.force + m.type + (m.content || ''); if (mseen.has(k)) continue; mseen.add(k);
@@ -599,6 +599,7 @@ function genAdvance(S, side, out) {
       for (let f = 0; f < 6; f++) if (f !== u.facing) out.push({ type: 'advance', unit: u.id, to: null, facing: f, carry: [] }); // sólo pivotar
       out.push({ type: 'advance', unit: u.id, to: null, facing: u.facing, carry: [] });
     }
+    if (u.insideCrater && u.craterUsed) continue; // 42.42-b: quien entró en el cráter en esta orden Advance no puede salir de él (no se puede entrar y salir en la misma orden)
     for (const n of m.neighbors(u.hex, { onMapOnly: true })) {
       const info = MV.stepInfo(S, u, n.label, 'Advance'); if (!info.ok) continue;
       if (C.isLong(u)) {

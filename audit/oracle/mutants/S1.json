@@ -1,0 +1,382 @@
+[
+ {
+  "name": "SD +1 (init)",
+  "file": "engine/state.js",
+  "find": "suddenDeath: scn.suddenDeath,",
+  "replace": "suddenDeath: scn.suddenDeath + 1,",
+  "expectCheck": "sc0-turn",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Turno inicial +1",
+  "file": "engine/state.js",
+  "find": "turn: scn.turn,",
+  "replace": "turn: scn.turn + 1,",
+  "expectCheck": "sc0-turn",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Iniciativa con signo invertido",
+  "file": "engine/state.js",
+  "find": "scn.initiative.side === 'US' ? scn.initiative.pos : scn.initiative.side === 'GE' ? -scn.initiative.pos : 0",
+  "replace": "scn.initiative.side === 'US' ? -scn.initiative.pos : scn.initiative.side === 'GE' ? scn.initiative.pos : 0",
+  "expectCheck": "sc0-init",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Francotirador invertido",
+  "file": "engine/state.js",
+  "find": "sniper: scn.sniper,",
+  "replace": "sniper: scn.sniper === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc0-sniper",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Apoyo aéreo invertido",
+  "file": "engine/state.js",
+  "find": "air: scn.airSupport,",
+  "replace": "air: scn.airSupport === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc0-air",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Fate invertido",
+  "file": "engine/state.js",
+  "find": "fate: scn.fate,",
+  "replace": "fate: scn.fate === 'US' ? 'GE' : 'US',",
+  "expectCheck": "sc0-fate",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Radio de mando US +1",
+  "file": "engine/state.js",
+  "find": "US: scn.commandRadius.US,",
+  "replace": "US: scn.commandRadius.US + 1,",
+  "expectCheck": "sc0-cmdRadius",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Radio de mando GE +1",
+  "file": "engine/state.js",
+  "find": "GE: scn.commandRadius.GE }",
+  "replace": "GE: scn.commandRadius.GE + 1 }",
+  "expectCheck": "sc0-cmdRadius",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "VP desactivados (vpOn siempre false)",
+  "file": "engine/state.js",
+  "find": "if (scn.vpMarker) { S.vpOn = true;",
+  "replace": "if (scn.vpMarker) { S.vpOn = false;",
+  "expectCheck": "sc0-vp",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Cubo R siempre 1",
+  "file": "engine/state.js",
+  "find": "S.matrix[c === 'R' ? C.dieRoll(rng, 10) : c]++",
+  "replace": "S.matrix[c === 'R' ? 1 : c]++",
+  "expectCheck": "60.35-c",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Cubo R 1d6 en vez de 1d10",
+  "file": "engine/state.js",
+  "find": "C.dieRoll(rng, 10) : c]++",
+  "replace": "C.dieRoll(rng, 6) : c]++",
+  "expectCheck": "60.35-c",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Cubo fijo desplazado +1",
+  "file": "engine/state.js",
+  "find": "S.matrix[c === 'R' ? C.dieRoll(rng, 10) : c]++",
+  "replace": "S.matrix[c === 'R' ? C.dieRoll(rng, 10) : Math.min(10, c + 1)]++",
+  "expectCheck": "sc0-cubes",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Carta listada no se entrega",
+  "file": "engine/state.js",
+  "find": "for (const id of spec.cards) { const k = deck.indexOf(id); if (k >= 0) { deck.splice(k, 1); hand.push(id); } }",
+  "replace": "for (const id of spec.cards.slice(1)) { const k = deck.indexOf(id); if (k >= 0) { deck.splice(k, 1); hand.push(id); } }",
+  "expectCheck": "60.38",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Una carta aleatoria de más",
+  "file": "engine/state.js",
+  "find": "i < spec.random; i++) hand.push",
+  "replace": "i < spec.random + 1; i++) hand.push",
+  "expectCheck": "60.38",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Una carta aleatoria de menos",
+  "file": "engine/state.js",
+  "find": "i < spec.random; i++) hand.push",
+  "replace": "i < spec.random - 1; i++) hand.push",
+  "expectCheck": "60.38",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "2.B: pool incluye carta 37",
+  "file": "engine/state.js",
+  "find": "[38, 39, 40, 41, 42, 43, 44, 45]",
+  "replace": "[37, 39, 40, 41, 42, 43, 44, 45]",
+  "expectCheck": "sc2-B",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "2.B: sólo 2 Asset forzadas",
+  "file": "engine/state.js",
+  "find": "S.special.forceAsset = { GE: 3 };",
+  "replace": "S.special.forceAsset = { GE: 2 };",
+  "expectCheck": "sc2-B-d",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "2.B: no hay Asset forzada",
+  "file": "engine/state.js",
+  "find": "S.special.forceAsset = { GE: 3 };",
+  "replace": "S.special.forceAsset = { GE: 0 };",
+  "expectCheck": "sc2-B-d",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "2.B: roba 3 más además de la regla",
+  "file": "engine/state.js",
+  "find": "if (!(scn.id === 2 && side === 'GE')) for",
+  "replace": "for",
+  "expectCheck": "60.38",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Mazo sin barajar",
+  "file": "engine/state.js",
+  "find": "deck = C.shuffle(deck, rng);\n    if (!(scn.id",
+  "replace": "\n    if (!(scn.id",
+  "expectCheck": "60.38",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Sin pista tras reforzar: setupDeploy en refuerzos",
+  "file": "engine/rules.js",
+  "find": "S.placement && S.placement.why === 'setup')",
+  "replace": "true)",
+  "expectCheck": "60.51-a",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "setupDeploy cap +1",
+  "file": "engine/rules.js",
+  "find": "const cap = C.commandMarkers(S, side, 'available').length,",
+  "replace": "const cap = C.commandMarkers(S, side, 'available').length + 1,",
+  "expectCheck": "60.51",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Concealed: 3 → 5 Op Fire",
+  "file": "engine/rules.js",
+  "find": "u.concealed = 3;",
+  "replace": "u.concealed = 5;",
+  "expectCheck": "sc1-B-b",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Concealed: 3 → 2 Op Fire",
+  "file": "engine/rules.js",
+  "find": "u.concealed = 3;",
+  "replace": "u.concealed = 2;",
+  "expectCheck": "sc1-B-b",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Concealed: nunca",
+  "file": "engine/rules.js",
+  "find": "if (P && P.type === 'opFire') u.concealed = 3;",
+  "replace": "",
+  "expectCheck": "sc1-B-b",
+  "alsoDirected": true,
+  "sc": "0,1,2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Refuerzos con arrivalTurn+1",
+  "file": "engine/rules.js",
+  "find": "f.arrivalTurn !== S.turn",
+  "replace": "f.arrivalTurn + 1 !== S.turn",
+  "expectCheck": "60.53-a",
+  "alsoDirected": true,
+  "sc": "2,3",
+  "seeds": "1,2"
+ },
+ {
+  "name": "s1: radio de mando US 3→4",
+  "file": "data/scenarios/s1.json",
+  "find": "\"US\": 3,\n  \"GE\": 3",
+  "replace": "\"US\": 4,\n  \"GE\": 3",
+  "expectCheck": "sc1-cmdRadius",
+  "alsoDirected": true,
+  "sc": "1",
+  "seeds": "1"
+ },
+ {
+  "name": "s1: sorpresa GE llegada turno 13→12",
+  "file": "data/scenarios/s1.json",
+  "find": "\"arrivalTurn\": 13",
+  "replace": "\"arrivalTurn\": 12",
+  "expectCheck": "60.53-a",
+  "alsoDirected": true,
+  "sc": "1",
+  "seeds": "1"
+ },
+ {
+  "name": "s1: llegada 14→15",
+  "file": "data/scenarios/s1.json",
+  "find": "\"arrivalTurn\": 14",
+  "replace": "\"arrivalTurn\": 15",
+  "expectCheck": "60.53-a",
+  "alsoDirected": true,
+  "sc": "1",
+  "seeds": "1"
+ },
+ {
+  "name": "s2: llegada 7→8",
+  "file": "data/scenarios/s2.json",
+  "find": "\"arrivalTurn\": 7",
+  "replace": "\"arrivalTurn\": 6",
+  "expectCheck": "60.53-a",
+  "alsoDirected": true,
+  "sc": "2",
+  "seeds": "1"
+ },
+ {
+  "name": "s2: zona dist 5→6",
+  "file": "data/scenarios/s2.json",
+  "find": "\"dist\": 5,",
+  "replace": "\"dist\": 6,",
+  "expectCheck": "sc2-zone",
+  "alsoDirected": true,
+  "sc": "2",
+  "seeds": "1"
+ },
+ {
+  "name": "s2: excludeMapEdge false",
+  "file": "data/scenarios/s2.json",
+  "find": "\"excludeMapEdge\": true",
+  "replace": "\"excludeMapEdge\": false",
+  "expectCheck": "sc2-zone",
+  "alsoDirected": true,
+  "sc": "2",
+  "seeds": "1"
+ },
+ {
+  "name": "s2: borde E→N en zona",
+  "file": "data/scenarios/s2.json",
+  "find": "\"edge\": \"E\"",
+  "replace": "\"edge\": \"N\"",
+  "expectCheck": "sc2-zone",
+  "alsoDirected": true,
+  "sc": "2",
+  "seeds": "1"
+ },
+ {
+  "name": "s1: edge E→W",
+  "file": "data/scenarios/s1.json",
+  "find": "\"edge\": \"E\"",
+  "replace": "\"edge\": \"W\"",
+  "expectCheck": "sc1-zone",
+  "alsoDirected": true,
+  "sc": "1",
+  "seeds": "1"
+ },
+ {
+  "name": "s1: escuadra extra (count 10→11)",
+  "file": "data/scenarios/s1.json",
+  "find": "\"count\": 10,",
+  "replace": "\"count\": 11,",
+  "expectCheck": "sc1-forces",
+  "alsoDirected": true,
+  "sc": "1",
+  "seeds": "1"
+ },
+ {
+  "name": "s2: count 10→9",
+  "file": "data/scenarios/s2.json",
+  "find": "\"count\": 10\n",
+  "replace": "\"count\": 9\n",
+  "expectCheck": "sc2-forces",
+  "alsoDirected": true,
+  "sc": "2",
+  "seeds": "1"
+ },
+ {
+  "name": "s1: carta aleatoria GE 1→2",
+  "file": "data/scenarios/s1.json",
+  "find": "\"random\": 1\n  }\n },\n \"fate\"",
+  "replace": "\"random\": 2\n  }\n },\n \"fate\"",
+  "expectCheck": "60.38",
+  "alsoDirected": true,
+  "sc": "1",
+  "seeds": "1"
+ },
+ {
+  "name": "VP: marcador neutro (side 0) arranca en +1",
+  "file": "engine/state.js",
+  "find": "scn.vpMarker.side === 'GE' ? -scn.vpMarker.pos : 0;",
+  "replace": "scn.vpMarker.side === 'GE' ? -scn.vpMarker.pos : 1;",
+  "expectCheck": "60.34-c",
+  "alsoDirected": true,
+  "sc": "3",
+  "seeds": "1"
+ }
+]

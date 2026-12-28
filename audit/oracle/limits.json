@@ -502,5 +502,61 @@
   "motivo": "\"13\" no tiene cabecera de regla con ese número (probable número de página); \"60.52\" es una regla de despliegue de escenarios (Scenarios 60.5) cuya cabecera no aparece en el texto extraído (las vecinas 60.51 y 60.53 sí).",
   "que_se_comprueba_en_su_lugar": "P4:IX-b-WEAK: como mucho esas dos referencias del índice sin cabecera.",
   "fuente": "playbook INDEX; scenarios 60.5"
+ },
+ {
+  "id": "60.23-a",
+  "bloque": "S1",
+  "regla": "\"place all 80 hit markers into an opaque container\" (60.23)",
+  "motivo": "El texto de montaje cuenta 80 marcadores de impacto; el módulo VASSAL con el que se digitalizó el juego trae 78 (engine/hits.js: 15 tipos, total 78; la identidad exacta de los dos marcadores que faltan no puede deducirse de las fuentes: R1 5.2-f ya declara las cuentas por tipo como sólo-imagen). No es corregible sin inventar dos marcadores.",
+  "que_se_comprueba_en_su_lugar": "S1:60.23-a-WEAK: el cup inicial contiene entre 78 y 80 marcadores y sólo los 15 tipos conocidos (se observa 78); el desajuste de 2 marcadores queda anotado para el bloque D (si se aporta el recuento impreso de la hoja de contadores).",
+  "fuente": "scenarios.txt 60.23; engine/hits.js; R1 5.2-f"
+ },
+ {
+  "id": "60.35-c",
+  "bloque": "S1",
+  "regla": "\"roll 1d10 and place it in the box matching the result\" (cubos R, 60.35)",
+  "motivo": "La uniformidad exacta de una tirada 1d10 no es verificable partida a partida; una prueba estadística sufre pseudo-réplica (el RNG de createState se siembra por semilla y los cubos R de distintos escenarios de la misma semilla son la misma secuencia) y necesita muchas semillas.",
+  "que_se_comprueba_en_su_lugar": "S1:60.35-c-WEAK (finish): con ≥60 cubos R de semillas distintas (se toma la secuencia más larga por semilla, sin repetir) ji-cuadrado de uniformidad sobre las 10 cajas, umbral holgado (p≈0.0001). Cada R siempre cae en una caja 1..10 (60.35-b).",
+  "fuente": "scenarios.txt 60.35"
+ },
+ {
+  "id": "60.38-d",
+  "bloque": "S1",
+  "regla": "\"shuffle together all remaining assets ... draw pile\" (60.38): barajado",
+  "motivo": "El orden aleatorio del mazo lo decide el generador del motor; no hay forma de comprobar el azar de una sola barajada.",
+  "que_se_comprueba_en_su_lugar": "S1:60.38-d-WEAK: el mazo inicial de cada bando no queda en el orden de numeración (la barajada se aplicó), y composición exacta en 60.38-b.",
+  "fuente": "scenarios.txt 60.38"
+ },
+ {
+  "id": "sc0-sr-j2",
+  "bloque": "S1",
+  "regla": "\"Make sure the vehicles set up with defined front arcs\" (escenario 0)",
+  "motivo": "El texto exige que los vehículos tengan arco frontal definido pero no dice hacia dónde apuntan; el PDF no fija el facing y la caja Forces sólo da hexes (data/FACING_NOTES.md). Lectura por filosofía de diseño: cada vehículo mira hacia el rival más cercano.",
+  "que_se_comprueba_en_su_lugar": "S1:sc0-sr-j (facing entero 0..5 en todo vehículo) y S1:sc0-sr-j2-WEAK: ningún vehículo de inicio queda de espaldas al rival más cercano (separación angular ≤ 1 hexside).",
+  "fuente": "scenarios.txt sc0 Situation Report; data/FACING_NOTES.md"
+ },
+ {
+  "id": "60.5-e2",
+  "bloque": "S1",
+  "regla": "\"Infantry and gun units may set up inside allotted Bunkers, Pillboxes and Entrenchments, within stacking limits\" (60.5): carácter optativo",
+  "motivo": "\"May\" es una elección del jugador; el motor mete automáticamente (autoFort, al acabar la colocación del último bando) a cada infantería/cañón en el fuerte propio de su hex si cabe, sin ofrecer la opción de quedarse fuera. Ofrecerla exigiría un subestado nuevo de colocación (decisión por unidad y fuerte); se deja registrado: estar dentro nunca empeora la posición (cobertura del fuerte, 43) y la unidad puede salir gratis en su primera orden (43.11/43.21, P2).",
+  "que_se_comprueba_en_su_lugar": "S1:60.5-e2-WEAK: tras la colocación ningún fuerte supera su capacidad (3 escuadras) y toda unidad dentro de un fuerte está en su hex (S1:60.5-e); la salida gratuita la verifica P2 43.11-c/43.21-c.",
+  "fuente": "scenarios.txt 60.5; playbook 43.11, 43.21"
+ },
+ {
+  "id": "sc1-B-a2",
+  "bloque": "S1",
+  "regla": "\"At any time during a US Assault or Move order, the German player may place the 8.8cm PaK 43 ...\" (escenario 1.B): momentos de colocación",
+  "motivo": "\"At any time\" es literal; el motor lo ofrece sólo en las ventanas de Op Fire del GE durante la orden Move/Assault del US (justo tras un gasto de PM: es cuando el GE tiene opción de actuar y existe \"el último enemigo en gastar un PM\" al que disparar). Fuera de esas ventanas el GE no tiene turno de acción, y en una ventana de Return Fire (Fire/Assault) no hay un PM recién gastado. Lectura por filosofía de diseño: una emboscada. Colocarlo sin posibilidad de disparar no aporta nada y rompería el diseño de la ventana.",
+  "que_se_comprueba_en_su_lugar": "S1:sc1-B-a (toda colocación real: orden Move/Assault del US, hex de edificio/bosque, unidad del bando GE aparte) y S1:sc1-B-a2-WEAK: en cada ventana de Op Fire del GE con el cañón aparte y orden Move/Assault del US se ofrecen placeConcealed en hexes de edificio/bosque sin unidades US.",
+  "fuente": "scenarios.txt escenario 1 Special Rules B; rulebook 35.6"
+ },
+ {
+  "id": "sc2-B-d2",
+  "bloque": "S1",
+  "regla": "\"The German player must begin the game by conducting three Asset orders in a row\" (escenario 2.B): \"in a row\"",
+  "motivo": "El texto no dice qué pasa si la Initiative cambia de lado entre las tres órdenes (el GE parte con 12 de ventaja y el coste de una orden Asset no la agota, pero con costes altos puede cruzar el 0) ni si no hay orden Asset disponible (sin cubo en las filas que dan Asset o sin cartas). Lectura simple: las tres primeras órdenes del propio GE son Asset mientras exista alguna Asset ofrecida; si no existe ninguna, se salta la obligación.",
+  "que_se_comprueba_en_su_lugar": "S1:sc2-B-d (la orden elegida es Asset) y S1:sc2-B-d2-WEAK (no se ofrece una orden no-Asset al GE mientras queden Asset forzadas y se ofrezca alguna Asset); cuando no hay ninguna Asset ofrecida se anota skip en sc2-B-d.",
+  "fuente": "scenarios.txt escenario 2 Special Rules B"
  }
 ]

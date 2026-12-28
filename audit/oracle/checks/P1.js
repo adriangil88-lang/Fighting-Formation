@@ -247,8 +247,8 @@ function craterStep(ctx, eff) {
   }
   // 42.42-b: en Advance no se entra y sale en la misma orden (por unidad)
   if (O && O.name === 'Advance') { const key = eff.sc + ':' + eff.seed + ':' + prev.stats.orders;
-    for (const e of evs(events, 'insideCrater')) { const g = G.advCr = G.advCr || {}; const k2 = key + ':' + e.unit; g[k2] = (g[k2] || 0) + 1; rep(ctx, '42.42-b', g[k2] <= 1, `${e.unit}: ${g[k2]} cambios de cobertura de cráter en la misma orden Advance`); }
-    for (const e of evs(events, 'advance')) { const u = prev.units[e.unit]; if (u && u.insideCrater && e.to && e.to !== e.from) { const g = G.advCr = G.advCr || {}; const k2 = key + ':' + e.unit; g[k2] = (g[k2] || 0) + 1; rep(ctx, '42.42-b', g[k2] <= 1, `${e.unit}: sale del cráter avanzando tras haber cambiado de cobertura en la misma orden`); } } }
+    if (action.type !== 'fateReroll') for (const e of evs(events, 'insideCrater')) { const g = G.advCr = G.advCr || {}; const k2 = key + ':' + e.unit; g[k2] = (g[k2] || 0) + 1; rep(ctx, '42.42-b', g[k2] <= 1, `${e.unit}: ${g[k2]} cambios de cobertura de cráter en la misma orden Advance`); }
+    if (action.type !== 'fateReroll') for (const e of evs(events, 'advance')) { const u = prev.units[e.unit]; if (u && u.insideCrater && e.to && e.to !== e.from) { const g = G.advCr = G.advCr || {}; const k2 = key + ':' + e.unit; g[k2] = (g[k2] || 0) + 1; rep(ctx, '42.42-b', g[k2] <= 1, `${e.unit}: sale del cráter avanzando tras haber cambiado de cobertura en la misma orden`); } } }
   // 42.42-a (ofertas): cada 7 pasos
   if (next.order && !next.pending && n % 7 === 0 && next.order.side === R.toAct(next)) { const la = R.legalActions(next, next.order.side);
     for (const u of Object.values(next.units)) { if (!onMapU(u) || !u.activated || u.side !== next.order.side) continue; const o = next.order.name; const cr = !!(D.hexes[u.hex] && D.hexes[u.hex].craters);
