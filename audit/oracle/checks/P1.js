@@ -176,12 +176,13 @@ function moveStep(ctx, eff) {
     if (!mv && !bogged) continue;
     const ex = mine(prev, mode, veh, from, to, u.insideCrater); const tag = `${action.type} ${id}(${u.key}) ${from}->${to}`;
     const f = ex.feature; const wr = wireRoad(prev, from).length || wireRoad(prev, to).length; const special = [8, 12].includes(prev.scenario);
+    const bridge9 = prev.scenario === 9 && f === 'stream' && Object.values(prev.units).some((q) => onMapU(q) && (q.hex === from || q.hex === to) && /Engineer/.test(q.key));   // 9.B Bridgehead: un Engineer en uno de los hexes abre el stream (bloque S)
     if (veh && mv) { const D0 = TO.load(prev.map); const dn = m.neighbors(from, { onMapOnly: true }).find((x) => x.label === to); const art = dn && ((D0.fas[from] || []).includes(TO.DIRN[dn.dir]) || (D0.fas[to] || []).includes(TO.DIRN[TO.opp(dn.dir)]));
       rep(ctx, '42.92-a', !art || !!ex.along, `${tag}: un vehículo cruza un hexside cubierto por arte de bosque/edificio sin carretera`);
       const bt = D0.hexes[to].type; if (nu && bt === 'woods') rep(ctx, '42.92-b', !!nu.column, `${tag}: vehículo en woods sin En Columna`); }
     // ---- legalidad y recargo de hexside
     if (!ex.ok) { rep(ctx, f ? { bocage: ['42.1-c', '42.1-a'], stream: ['42.7-b'], tankObstacle: ['42.8-b'], trench: ['42.3-b'] }[f] || ['42.1-c'] : ['42.9-b'], false, `${tag}: movimiento a un hex/arista impasable (${ex.why})`); continue; }
-    if (action.type === 'move' && mv && !action.breach && !(wr && !ex.trench) && !(special && veh)) {
+    if (action.type === 'move' && mv && !action.breach && !(wr && !ex.trench) && !(special && veh) && !bridge9) {
       const exp = ex.cost * (mv.reverse ? 3 : 1); const idl = f && SUR[f] && !ex.along ? { bocage: ['42.1-a', '42.1-b'], stream: ['42.7-a', '42.7-b'], tankObstacle: ['42.8-a'], trench: [] }[f] : [];
       const ids = [];
       if (f === 'bocage' && !ex.along) ids.push(mode === 'leg' ? '42.1-a' : '42.1-b'); else if (f === 'stream' && !ex.along) ids.push(mode === 'leg' ? '42.7-a' : '42.7-b'); else if (f === 'tankObstacle' && !ex.along) ids.push('42.8-a');

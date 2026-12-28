@@ -16,8 +16,10 @@ assert.strictEqual(d.status, 0, d.stdout + d.stderr);
 assert(/0 falladas, 0 violaciones/.test(d.stdout), d.stdout.slice(-400));
 const src = fs.readFileSync(path.join(__dirname, '../audit/oracle/directed/P3.js'), 'utf8');
 assert(/rocketX/.test(src) && /preRegistered|airSecond/.test(src));
+// Bug real de motor 35.1 (s11 seed10 random, paso 760): una unidad del grupo que ya no puede moverse (Pinned/Immobilized tras Op Fire) ha completado su movimiento y no debe bloquear al resto. El harness R6 de abajo (11/10) lo detecta si se revierte `moveFinished` en engine/rules.js
+assert(/moveFinished = \(u\) => u\.mp <= 1e-9 \|\| C\.cannotMove\(u\)/.test(rulesSrc));
 // Falsos positivos del oráculo corregidos tras la validación del coordinador (replays deterministas): P1 41.21-c con fateReroll de un WP (s8 seed2 random) y R6 35.6-a tras chooseMeleeTarget en Assault (s2 seed7 random)
-for (const [sc, seed, chk] of [[8, 2, 'P1'], [2, 7, 'R6'], [4, 8, 'P3'], [12, 7, 'P3'], [11, 8, 'P1']]) {
+for (const [sc, seed, chk] of [[8, 2, 'P1'], [2, 7, 'R6'], [4, 8, 'P3'], [12, 7, 'P3'], [11, 8, 'P1'], [3, 9, 'R2'], [8, 9, 'R6'], [11, 10, 'R6'], [3, 10, 'P3']]) {
   const h = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', chk, '--sc', String(sc), '--seeds', String(seed), '--lv', 'random'], { encoding: 'utf8', maxBuffer: 1 << 26 });
   assert(/0 reglas con violaciones/.test(h.stdout), chk + ' s' + sc + ' seed' + seed + ': ' + h.stdout.slice(-500));
 }

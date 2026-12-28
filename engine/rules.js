@@ -986,13 +986,15 @@ function relocate(S, u, to, info, rng, log, opts) {
 function noteMover(S, ids) {
   S.mpSpent = true; // 5.B: "after the first MP of the game has been spent"
   const O = S.order; if (!O || (O.name !== 'Move' && O.name !== 'Assault')) return;
-  const g = O.grp; const alive = g ? g.moved.filter((id) => S.units[id] && !S.units[id].done) : [];
+  const g = O.grp; const alive = g ? g.moved.filter((id) => S.units[id] && !S.units[id].done && !moveFinished(S.units[id])) : [];
   if (!alive.length) O.grp = { start: S.units[ids[0]].hex, moved: ids.slice() };
   else for (const id of ids) if (!g.moved.includes(id)) g.moved.push(id);
 }
+/** 35.1: el movimiento de una unidad que ya no puede seguir moviendo (sin MP, o Pinned/Immobilized tras Op Fire) está completado: no bloquea a las demás aunque el jugador no pulse «terminada» */
+const moveFinished = (u) => u.mp <= 1e-9 || C.cannotMove(u);
 function moverFilter(S, act) {
   const g = S.order && S.order.grp; if (!g) return act;
-  const mid = g.moved.filter((id) => S.units[id] && !S.units[id].done); if (!mid.length) return act;
+  const mid = g.moved.filter((id) => S.units[id] && !S.units[id].done && !moveFinished(S.units[id])); if (!mid.length) return act;
   return act.filter((u) => mid.includes(u.id) || (u.hex === g.start && !g.moved.includes(u.id)));
 }
 H$('move', (S, a, rng, log, side) => {

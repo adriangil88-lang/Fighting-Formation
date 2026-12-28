@@ -246,8 +246,8 @@
   "replace": "S.order.activated) { const u = S.units[id]; if (u && u.side === side && (C.isInf(u)",
   "expectCheck": "45.15-g",
   "alsoDirected": true,
-  "sc": "3,7",
-  "seeds": "1"
+  "sc": "2,3,7,9,11",
+  "seeds": "1,2,3"
  },
  {
   "name": "Smoke Grenades en Fire",

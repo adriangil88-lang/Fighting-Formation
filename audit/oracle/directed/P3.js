@@ -141,6 +141,13 @@ for (const [name, cardUS, row] of [['Fighter', CARD.Fighter_US, 'Fighter'], ['Fi
   if (secs.length) { let r2 = play(cur2, secs[0], rngConst(0.5)); let st = r2.state; if (st.pending && st.pending.type === 'airImpact') { r2 = play(st, legal(st).find((x) => x.type === 'airImpact'), rngConst(0.5)); st = r2.state; }
     expect(`${name}: tras el segundo barrage la orden termina; la carta sólo se jugó una vez`, !st.order && st.discards.US.filter((c) => c === cardUS).length === 1, JSON.stringify(st.order)); }
   ok(AID_IDS(name)); }
+{ // 3.B (escenario 3): Fighter alemán jugado como Heavy Battery preregistrada = UN barrage de artillería, automáticamente preciso, sin barrage aéreo adicional y carta retirada del juego
+  const S = blank(SC, 'GE', A.n); cmdAll(S); hand(S, [], [CARD.Fighter_GE]); S.fate = 'GE'; put(S, 'GE_Rifle', 'GE', at(0, 0)); put(S, 'US_Rifle', 'US', at(3, 0)); put(S, 'US_Rifle', 'US', at(3, 1)); cmd(S, 'GE', at(0, 0), 'mission'); S.scenario = 3; S.air = 'US';
+  let T; try { T = giveOrder(S, 'Asset'); } catch (e) { T = null; }
+  const pre = T && legal(T).filter((x) => x.type === 'playAsset' && x.card === CARD.Fighter_GE && x.mode === 'preRegistered');
+  expect('3.B: el Fighter alemán se ofrece como barrage preregistrado', !!pre && pre.length > 0, T ? JSON.stringify(legal(T).slice(0, 4)) : 'sin orden');
+  if (pre && pre.length) { const r = play(T, pre[0], rngConst(0.5)); const st = r.state;
+    expect('3.B: un solo barrage (sin airSecond/airImpact), automáticamente preciso, carta retirada', !(st.pending && ['airSecond', 'airImpact'].includes(st.pending.type)) && r.events.filter((e) => e.e === 'accuracy').every((e) => e.landed === e.sr) && (st.removed || []).includes(CARD.Fighter_GE) && !st.discards.GE.includes(CARD.Fighter_GE), JSON.stringify([st.pending, r.events.map((e) => e.e), st.removed])); } }
 function AID_IDS(name) { return name === 'Fighter' ? '45.6-b' : '45.7-b'; }
 ok('45.6-c', '45.6-d', '45.6-e', '45.6-f', '45.7-c', '45.7-d', '45.7-e', '45.7-f');
 

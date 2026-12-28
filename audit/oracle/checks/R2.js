@@ -188,7 +188,7 @@ function turnEnd(ctx, real, eff) {
   if (real.action.type === 'fateReroll') te.rank = 0; // una tirada repetida re-resuelve de nuevo los pasos posteriores (21.12-b: el orden se exige dentro de la nueva secuencia)
   for (const x of events) { const r = RANK[x.e]; if (r === undefined) continue; if (r < te.rank) ctx.viol('21.12-b', `evento ${x.e} (paso ${r}) tras uno posterior (${te.rank})`); te.rank = Math.max(te.rank, r); }
   ctx.ok('21.12-b');
-  for (const x of evs(events, 'commandEliminated').concat(evs(events, 'commandCaptured'))) te.elim.push(x.marker);
+  if (!te.reseeded && !(next.placement && real.action.type === 'deploy')) for (const x of evs(events, 'commandEliminated').concat(evs(events, 'commandCaptured'))) te.elim.push(x.marker);   // sólo los anteriores al Regroup/Reseed (una captura al desplegar refuerzos es posterior)
   // ---- a) Sudden Death (21.22)
   const sds = evs(events, 'suddenDeath');
   if (turns.length) { const sdSpace = scnOf(sc).suddenDeath; const need = newTurn >= sdSpace;
@@ -227,13 +227,15 @@ function turnEnd(ctx, real, eff) {
     if (el.length || cn.length) { const victim = oth(te.sniperSide), tgt = te.rolled && te.rolled.marker;
       const good = (el.length + cn.length) === 1 && (!el.length || (el[0].marker === tgt && !next.markers[tgt] && next.cmdRadius[victim] === te.cnc0[victim])) && (!cn.length || (cn[0].side === victim && next.cmdRadius[victim] === Math.max(0, te.cnc0[victim] - 1) && !!next.markers[tgt]));
       rep(ctx, '21.12-g', good, `efecto del Sniper: eliminados ${JSON.stringify(el)}, C&C ${JSON.stringify(cn)}, objetivo ${tgt}, C&C ${JSON.stringify(te.cnc0)}->${JSON.stringify(next.cmdRadius)}`); } }
-  if (te.sniperNo && !pend && te.cnc0) rep(ctx, '21.12-f', !te.elim.length && next.cmdRadius.US === te.cnc0.US && next.cmdRadius.GE === te.cnc0.GE, `Sniper sin efecto pero cambió Command/C&C (${JSON.stringify(next.cmdRadius)} vs ${JSON.stringify(te.cnc0)}; eliminados ${te.elim})`);
+  if (te.sniperNo && !pend && te.cnc0 && !te.seqDone) rep(ctx, '21.12-f', !te.elim.length && next.cmdRadius.US === te.cnc0.US && next.cmdRadius.GE === te.cnc0.GE, `Sniper sin efecto pero cambió Command/C&C (${JSON.stringify(next.cmdRadius)} vs ${JSON.stringify(te.cnc0)}; eliminados ${te.elim})`);
   // ---- b) humo ya depurado en todo punto posterior (refuerzos, reseed...)
   const reinfNow = evs(events, 'reinforcements').length || (next.placement && next.placement.why === 'reinforce') || pend === 'reinfElect' || evs(events, 'reinfRoll').length;
   const afterSniper = reinfNow || evs(events, 'reseedRoll').length || pend === 'cunningPlan' || te.reseeded;
-  if (afterSniper) { rep(ctx, ['21.12-d', '21.12-b'], sameSmoke(smokeNowHex(next), expectSmoke(te.smoke0)), `Smoke tras el paso b): ${JSON.stringify(smokeNowHex(next))} esperado ${JSON.stringify(expectSmoke(te.smoke0))}`); }
+  if (afterSniper && !te.seqDone) { rep(ctx, ['21.12-d', '21.12-b'], sameSmoke(smokeNowHex(next), expectSmoke(te.smoke0)), `Smoke tras el paso b): ${JSON.stringify(smokeNowHex(next))} esperado ${JSON.stringify(expectSmoke(te.smoke0))}`); }
+  const seqEnds = afterSniper && !pend && !next.placement && !evs(events, 'reinforcements').length;   // acabada la secuencia (y su colocación de refuerzos) el humo vuelve a crearse con normalidad
   // ---- d) regroup (visible en las pausas posteriores y al completarse la secuencia)
-  if (afterSniper && !pend) {
+  if (afterSniper && !pend && !te.regChecked && !['placeCommand', 'deploy', 'placeMines', 'placeConcealed'].includes(action.type)) {   // el Regroup se comprueba una sola vez: después los jugadores colocan sus Command de refuerzo/regroup (placeCommand) y los marcadores ya no coinciden con el Regroup
+    te.regChecked = true;
     if (!te.base) ctx.skip('21.12-i', 'la última acción pudo mover/capturar Command en el mismo paso (base no fiable)');
     else { const exp = expectRegroup(te.base, te.elim, newTurn, sc); const bad = markersMatch(next, exp, true); const f = (id) => rep(ctx, id, bad.length === 0, 'Regroup: ' + bad.slice(0, 4).join('; ')); f('21.12-i'); f('21.12-j'); f('21.12-k'); } }
   // ---- e) refuerzos (21.12-l/m): llegan el turno indicado, no antes ni después
@@ -251,12 +253,14 @@ function turnEnd(ctx, real, eff) {
   // ---- f) reseed (21.12-n)
   const rs = evs(events, 'reseedRoll');
   if (rs.length) { te.reseeded = true; const hist = new Array(11).fill(0); let good = rs.length === 10 && rs.every((x, i) => x.i === i && Array.isArray(x.roll) && x.roll.length === 1 && Number.isInteger(x.roll[0]) && x.roll[0] >= 1 && x.roll[0] <= 10);
-    if (good) for (const x of rs) { hist[x.roll[0]]++; G.rs[x.roll[0]]++; G.rsN++; }
+    if (good) { const sig = rs.map((x) => x.roll[0]).join(','); G.rsSeen = G.rsSeen || new Set(); G.rsFirst = G.rsFirst || {}; if (G.rsFirst[real.seed] == null) G.rsFirst[real.seed] = real.sc; const dup = G.rsSeen.has(sig) || G.rsFirst[real.seed] !== real.sc; G.rsSeen.add(sig);   // además sólo se cuenta el primer escenario de cada semilla   // el flujo de dados de una semilla se repite entre escenarios: no contar dos veces la misma secuencia (pseudo-replicación)
+      for (const x of rs) { hist[x.roll[0]]++; if (!dup) { G.rs[x.roll[0]]++; G.rsN += 0; } } if (!dup) G.rsN += rs.length; }
     for (let i = 1; i <= 10; i++) if (next.matrix[i] !== hist[i]) good = false; if (next.matrix[0] !== 0 || next.used !== 0) good = false;
     rep(ctx, '21.12-n', good, `reseed: tiradas ${JSON.stringify(rs.map((x) => x.roll))}; Matrix ${JSON.stringify(next.matrix)} usados ${next.used}`);
     // 21.12-o: la partida se reanuda donde estaba (peón sin cambios, mismo titular)
     if (!next.pending && !next.placement && next.phase === 'play') { const holdNow = holderOf(next);
       rep(ctx, '21.12-o', next.init === te.init0 && !next.turnEnd && !next.order && R.toAct(next) === holdNow, `tras el fin de turno: init ${te.init0}->${next.init}; actúa ${R.toAct(next)}; titular ${holdNow}`); M.te = null; } }
+  if (seqEnds) te.seqDone = true;
 }
 
 // ---- 21.3 / 22: victoria

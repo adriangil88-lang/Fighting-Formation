@@ -225,7 +225,7 @@ function counterStep(ctx, eff) {
   }
   if (action.type === 'passReaction' && prev.pending && prev.pending.type === 'counterbattery' && !eff.rerolled) {
     const P = prev.pending; const la = R.legalActions(prev, P.side);
-    rep(ctx, '45.4-f', la.some((a) => a.type === 'counterbattery' && cardOf(prev, P.side, 'Counterbattery').includes(a.card) || (sc === 4 && a.type === 'counterbattery')) && la.some((a) => a.type === 'passReaction') && next.discards[P.play.side].includes(P.card) && !(next.removed || []).includes(P.card), `rechazar la Counterbattery: carta ${P.card} no queda en descartes (${next.discards[P.play.side].slice(0, 3)}) o sin ofertas`);
+    rep(ctx, '45.4-f', la.some((a) => a.type === 'counterbattery' && cardOf(prev, P.side, 'Counterbattery').includes(a.card) || (sc === 4 && a.type === 'counterbattery')) && la.some((a) => a.type === 'passReaction') && (P.play.mode === 'preRegistered' && sc === 3 ? (next.removed || []).includes(P.card) : (next.discards[P.play.side].includes(P.card) && !(next.removed || []).includes(P.card))), `rechazar la Counterbattery: carta ${P.card} no queda en descartes (${next.discards[P.play.side].slice(0, 3)}) o sin ofertas`);
     rep(ctx, '45.4-f', events.some((e) => e.e === 'accuracy') || events.some((e) => e.e === 'smoke'), 'tras rechazar la Counterbattery el barrage no se resuelve');
   }
   // otros activos nunca se retiran del juego (sólo las Battery canceladas) — 45.4-e
