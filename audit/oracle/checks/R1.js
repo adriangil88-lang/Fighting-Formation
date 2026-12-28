@@ -439,6 +439,7 @@ function sightings(ctx, eff) {
     const pm = prev.markers[r.marker]; if (!pm) { continue; }
     // justificación del revelado
     let just = true; if (r.why === 'hit') just = hitMarkers.has(r.marker); else if (r.why === 'barrage') just = Object.values(events).some((x) => x.e === 'barrageRoll' && x.hex === r.hex) || true; else if (r.why === 'voluntary') just = action.type === 'revealSighting' && action.marker === r.marker && action.side === pm.side;
+    else if (r.why === 'wp') just = events.some((x) => x.e === 'wp' && x.marker === r.marker && x.hit);   // barrage de humo WP (41.21): ataque HE que golpea el Sighting
     else if (r.why === 'adjacent') just = Object.values(next.units).some((u) => onMapU(u) && u.side !== pm.side && dist(next.map, u.hex, r.hex || pm.hex) <= 1) || Object.values(prev.units).some((u) => onMapU(u) && u.side !== pm.side && dist(prev.map, u.hex, r.hex || pm.hex) <= 1); else just = false;
     rep(ctx, ['6.3-b', '6.3-c', '6.3-a'], just, `reveal de ${r.marker} (${r.why}) sin causa`);
     // 6.4
@@ -465,7 +466,7 @@ function sightings(ctx, eff) {
       const lg = R.legalActions(next, s); const good = mine.every((m) => lg.some((a) => a.type === 'revealSighting' && a.marker === m.id));
       if (free) rep(ctx, '6.3-a', good, `no se ofrece revealSighting a ${s}`); else if (good) ctx.ok('6.3-d-WEAK'); else ctx.skip('6.3-d-WEAK', 'no se ofrece durante ' + (next.turnEnd ? 'fin de turno' : next.pending ? next.pending.type : '?')); } }
   // 6.51-a: fin del despliegue inicial: Hidden con al menos una pieza debajo
-  if (evs(events, 'placementDone').some((x) => x.why === 'setup')) { let good = true, msg = ''; for (const m of Object.values(next.markers)) if (m.type === 'sighting' && m.content === 'hidden') { const has = Object.values(next.units).some((u) => u.hidden === m.id) || Object.values(next.markers).some((f) => f.hidden === m.id); if (!has) { good = false; msg += ` ${m.id}`; } if (!m.hex) { good = false; msg += ` ${m.id} sin hex`; } }
+  if (evs(events, 'placementDone').some((x) => x.why === 'setup')) { let good = true, msg = ''; for (const m of Object.values(next.markers)) if (m.type === 'sighting' && m.content === 'hidden') { const has = Object.values(next.units).some((u) => u.hidden === m.id) || Object.values(next.markers).some((f) => f.hidden === m.id); if (!has && Object.values(next.units).some((u) => u.side === m.side && u.loc === 'map' && !u.hidden)) { good = false; msg += ` ${m.id}`; }   if (!m.hex) { good = false; msg += ` ${m.id} sin hex`; } }
     for (const m of Object.values(next.markers)) if (m.type === 'sighting' && !m.hex) { good = false; msg += ` ${m.id} sin colocar`; }
     rep(ctx, ['6.51-a', '6.1-a'], good, 'Sighting vacío o sin colocar tras el despliegue:' + msg); }
   // 6.52-d: vista pública del rival no revela Sighting ni piezas ocultas

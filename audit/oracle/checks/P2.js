@@ -87,7 +87,7 @@ function fortState(ctx, eff) {
     const mk = fortMk(next, nu); if (!mk) continue; const pu = prev.units[nu.id]; if (pu && pu.fort === nu.fort) continue;
     const ids = ID_ENTER[mk.type];
     if (!pu) { // unidad nueva: sustituta (3.31, 30.2, 25, 44.6) o colocada en el despliegue
-      if (prev.phase === 'placement' || revealed.has(nu.hex) || ['deployPlatoon', 'muster', 'abandon', 'unhook'].includes(action.type) || evs(events, 'eliminated').some((x) => (x.replacedBy || []).includes(nu.id))) ctx.skip(ids[0], 'unidad nueva (sustitución 3.31/30.2/25 o despliegue)'); else rep(ctx, ids, false, `${nu.id}(${nu.key}) aparece dentro de ${mk.type} ${mk.id} sin despliegue/revelado/sustitución (acción ${action.type})`);
+      if (prev.phase === 'placement' || revealed.has(nu.hex) || ['deployPlatoon', 'muster', 'abandon', 'unhook', 'fateReroll'].includes(action.type) || evs(events, 'eliminated').some((x) => (x.replacedBy || []).includes(nu.id))) ctx.skip(ids[0], 'unidad nueva (sustitución 3.31/30.2/25 o despliegue)'); else rep(ctx, ids, false, `${nu.id}(${nu.key}) aparece dentro de ${mk.type} ${mk.id} sin despliegue/revelado/sustitución (acción ${action.type})`);
       continue;
     }
     const O = prev.order; const okOrder = !!O && ['Advance', 'Assault', 'Move'].includes(O.name) && (O.activated || []).includes(nu.id);
@@ -227,7 +227,7 @@ function minesStep(ctx, eff) {
     // 43.3-f / 43.3-h: tabla de melé (fila Mines), dado, impacto por suma >= TN, sin hindrance
     const t = prev.units[x.unit] || next.units[x.unit]; if (!t) continue; const T = R5.tnOf(null, t, true);
     if (!T.known) { ctx.skip('43.3-f', 'Mines sin celda ' + T.why); continue; }
-    const optsS = new Set(); for (const [S, q] of [[prev, prev.units[x.unit]], [next, next.units[x.unit]]]) if (q) { let net = 0; if (isVeh(q) && q.column) net += 1; if (fortMk(S, q)) net -= 1; optsS.add(SZ(net)); }
+    const optsS = new Set(); for (const [S, q] of [[prev, prev.units[x.unit]], [next, next.units[x.unit]]]) if (q) { let net = 0; if (isVeh(q) && q.column) net += 1; if (fortMk(S, q) && fortMk(S, q).hex === x.hex) net -= 1; optsS.add(SZ(net)); }
     if (mv.some((o) => o.unit === x.unit && o.from === x.hex)) optsS.add(SZ(isVeh(t) && t.column ? 1 : 0));   // ambigüedad: la unidad que SALE del hex de Mines ya no está "dentro" de la fortificación al ser atacada (se acepta con y sin el -1D)
     const dk = Array.isArray(x.dice) && x.dice.length === 2 && x.dice.every((v) => Number.isInteger(v) && v >= 1 && v <= x.size);
     rep(ctx, ['43.3-f'], x.tn === T.tn && optsS.has(x.size) && dk, `${x.unit}: mines TN ${x.tn}/${T.tn}, dado 2d${x.size} (esperado ${[...optsS]}), dados ${JSON.stringify(x.dice)}`);

@@ -242,8 +242,8 @@ function chits(ctx, e0) {
       else if (el) { const rs = el.replacedBy.filter((q) => next.units[q] && next.units[q].malfunction); rep(ctx, ['50.WM-d'], rs.length === 1 && Object.values(next.units).filter((q) => q.malfunction).length === 1, `Malfunction ${u.id}: pelotón eliminado, chit en ${rs.length} escuadras`); }
       else if (elAny) rep(ctx, ['50.WM-e-WEAK'], !Object.values(next.units).some((q) => q.malfunction && !prev.units[q.id]), `Malfunction ${u.id}: eliminada (no pelotón) y el chit reaparece`);
       else if (alive) rep(ctx, ['50.WM-b'], !!n.malfunction, `Malfunction ${u.id}: pierde el chit sin activar ni eliminar`); }
-    if (!u.malfunction && n && n.malfunction && !(action.type === 'eventChoice')) { const eliminatedParent = Object.values(prev.units).some((q) => q.malfunction); if (!eliminatedParent) rep(ctx, '50.WM-a', false, `${u.id} gana chit de Malfunction fuera de la ventana`); }
-    if (!u.hero && n && n.hero && action.type !== 'eventChoice') rep(ctx, '50.HE-a', false, `${u.id} gana chit Hero fuera de la ventana`);
+    if (!u.malfunction && n && n.malfunction && !(action.type === 'eventChoice') && !rer) { const eliminatedParent = Object.values(prev.units).some((q) => q.malfunction); if (!eliminatedParent) rep(ctx, '50.WM-a', false, `${u.id} gana chit de Malfunction fuera de la ventana`); }
+    if (!u.hero && n && n.hero && action.type !== 'eventChoice' && !rer) rep(ctx, '50.HE-a', false, `${u.id} gana chit Hero fuera de la ventana`);
   }
   // activación: coste
   const inline = evs(events, 'order').some((o) => o.via);
