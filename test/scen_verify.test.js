@@ -194,7 +194,8 @@ ok('zonas de entrada de refuerzos y despliegue (bandas verdes de los mapas 3,4,5
   const X = require('../engine/extra'); const m = (n) => Object.fromEntries(Object.entries(X.entryAreas(n)).map(([k, v]) => [k, [...v]]));
   assert.deepStrictEqual(m(3).A, ['R1', 'R2', 'R3', 'R4', 'R5']); assert.deepStrictEqual(m(3).B, ['N1', 'O1', 'P1', 'Q1']);
   assert.deepStrictEqual(m(4).A, ['P1', 'Q1', 'R1', 'R2', 'R3', 'R4']); assert.deepStrictEqual(m(4).B, ['R7', 'R8', 'R9', 'R10']);
-  assert.strictEqual(m(5).A.length, 8); assert.strictEqual(m(5).B.length, 9); assert.deepStrictEqual(m(5).A.concat(m(5).B), 'ABCDEFGHIJKLMNOPQ'.split('').map((l) => l + '1'));
+  // mapa 5 (imagen FF-29_Map-05, S2): Entry A = A1-A6 (borde superior) + B1..G1; Entry B = H1..Q1 (scenarios.txt sc5: "green map edge hexes labeled US Entry A / B")
+  assert.strictEqual(m(5).A.length, 12); assert.strictEqual(m(5).B.length, 10); assert.deepStrictEqual(m(5).A.concat(m(5).B).sort(), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].concat('BCDEFGHIJKLMNOPQ'.split('').map((l) => l + '1')).sort());
   assert.deepStrictEqual(Object.keys(m(11)).sort(), ['115th Infantry', '175th Infantry', 'A/747', 'C/747', 'Lt. Shaw']);
   assert.deepStrictEqual(Object.keys(m(12)).sort(), ['A', 'B']);
   // los grupos de refuerzo usan la banda del PDF

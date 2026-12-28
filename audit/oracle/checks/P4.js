@@ -290,6 +290,7 @@ function step(ctx, e0) {
   conserve(ctx, next);
   let ini = prev.init, fate = prev.fate; let removed = 0;
   // 50.2-a: ninguna orden nueva entre el robo y el avance del marcador
+  if (action.type === 'fateReroll' && G.drawn === 1 && next.events.cup.length === prev.events.cup.length + 1 && !events.some((y) => y.e === 'event')) { G.drawn = 0; G.draws--; /* la re-tirada restaura el estado previo al fin de turno: el chit vuelve a la copa y se robará de nuevo al acabar la orden */ }
   if (G.drawn === 1 && action.type === 'giveOrder') rep(ctx, '50.2-a', false, 'se da una orden después de robar el chit y antes de avanzar el Turn marker');
   events.forEach((x, i) => {
     if (x.e === 'initiative') ini = x.pos;

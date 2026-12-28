@@ -327,7 +327,7 @@ function specialStep(ctx, eff) {
     }
     if (e.special === 'LMG') { // alcance impreso +1 (sólo infantería: sin arcos ni pivote). neto = banda de alcance (+1D adyacente, -1D Assault)
       const p = st[1] + 1; const cands = [p]; if (prev.scenario === 7 && u.side === 'GE' && prev.special && prev.special.s7A) cands.push(2);
-      const sizes = cands.map((pp) => { if (d > 3 * pp) return -1; let net = d > 2 * pp ? -2 : d > pp ? -1 : 0; if (d === 1) net += 1; if (e.mode === 'assault') net -= 1; if (e.mode === 'opfire' && e.ammo === 'AP') net -= 1; if (events.some((x) => x.e === 'rocketBonus' && x.unit === e.unit)) net += 1; return SZ(net); });
+      const sizes = cands.map((pp) => { if (d > 3 * pp) return -1; let net = d > 2 * pp ? -2 : d > pp ? -1 : 0; if (d === 1) net += 1; if (e.mode === 'assault') net -= 1; if (e.mode === 'opfire' && e.ammo === 'AP') net -= 1; net += events.filter((x) => x.e === 'rocketBonus' && x.unit === e.unit).length; /* +1D por carta de cohete (P3 10.b: varias se acumulan) */ return SZ(net); });
       if (isInf(u)) rep(ctx, ['44.4-d', '44.4-e'], sizes.includes(e.size), `LMG ${u.id}: alcance ${d}, impreso ${st[1]}+1, dado 2d${e.size}, esperado ${sizes} (${e.mode})`);
     }
   }
