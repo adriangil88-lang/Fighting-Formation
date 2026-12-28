@@ -200,7 +200,7 @@ function onChoice(ctx, e0, cur) {
       break; }
     case 'Reserves': {
       if (action.reserve) { const k = action.reserve; const nw = Object.values(next.units).filter((u) => !prev.units[u.id]);
-        rep(ctx, [id(ev, 'a'), id(ev, 'b'), id(ev, 'c'), id(ev, 'd')], paid === reserveCost(k) && payer === sd && nw.length === 1 && nw[0].key === k && nw[0].hex === action.hex && nw[0].side === sd && !nw[0].hit && !nw[0].activated && reserveKeys(next.scenario, sd).includes(k) && ((cur.cmd || {})[sd] || []).includes(action.hex), `Reserves ${k} en ${action.hex}: pagó ${paid} esperado ${reserveCost(k)}, nuevas ${JSON.stringify(nw.map((u) => [u.key, u.hex]))}`); }
+        rep(ctx, [id(ev, 'a'), id(ev, 'b'), id(ev, 'c'), id(ev, 'd')], paid === reserveCost(k) && (reserveCost(k) === 0 || payer === sd) && nw.length === 1 && nw[0].key === k && nw[0].hex === action.hex && nw[0].side === sd && !nw[0].hit && !nw[0].activated && reserveKeys(next.scenario, sd).includes(k) && ((cur.cmd || {})[sd] || []).includes(action.hex), `Reserves ${k} en ${action.hex}: pagó ${paid} esperado ${reserveCost(k)}, nuevas ${JSON.stringify(nw.map((u) => [u.key, u.hex]))}`); }
       else rep(ctx, [id(ev, 'a')], !ini.length && Object.keys(next.units).length === Object.keys(prev.units).length, 'Reserves declinado paga/crea');
       if (!P.stage) { const order = cur.order || []; const nxt = order.filter((s) => s !== sd); rep(ctx, [id(ev, 'e')], nxt.length === 0 || (!!pending2 && pending2.side === nxt[0]), `Reserves: el rival (${nxt}) no recibe su ventana tras ${action.reserve ? 'comprar' : 'declinar'}`); }
       break; }

@@ -941,5 +941,15 @@
   "alsoDirected": true,
   "sc": "11",
   "seeds": "1"
+ },
+ {
+  "name": "setupDeploy: las escuadras no heredan static",
+  "file": "engine/rules.js",
+  "find": "loc: 'map', ...(u.static ? { static: true } : {}) }); ids.push(q.id); if (i === 0 && u.hit) { q.hit = u.hit; u.hit = null; } }\n  S.setupDeployed",
+  "replace": "loc: 'map' }); ids.push(q.id); if (i === 0 && u.hit) { q.hit = u.hit; u.hit = null; } }\n  S.setupDeployed",
+  "expectCheck": "sc8-C-g",
+  "alsoDirected": true,
+  "sc": "8",
+  "seeds": "14"
  }
 ]

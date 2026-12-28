@@ -373,6 +373,12 @@ function realEnd(S, mode) { const n = J(S); const log = []; if (mode === 'imm') 
   for (const [sc, key, exp] of [[9, 'US_M5A1_PL', 3], [9, 'US_Recon_PL', 1], [9, 'US_M5A1', 3], [10, 'US_M5A1_PL', 3], [10, 'US_Recon_PL', 1], [10, 'US_M1_57mm_AT_Gun_PL', 2], [11, 'US_M5A1_PL', 3], [11, 'US_Recon_PL', 1], [11, 'US_Recon', 1]]) {
     if (!require('../../../engine/units.json')[key]) { expect(`existe ${key}`, false); continue; } const S = sceneBase(sc, () => false); const u = put(S, key, 'US', mp(S).labels.find((h) => mp(S).get(h).terrain.type === 'open')); const log = []; const v0 = S.vp; C.eliminateUnit(S, u.id, log, { byAttack: true }); expect(`sc${sc} baja de ${key}: ${exp} VP al GE`, v0 - S.vp === exp, `${v0}->${S.vp} ${JS(log.filter((e) => e.e === 'vp'))}`); }
   { const S = sceneBase(11, () => false); put(S, 'US_Recon_PL', 'US', 'O2'); const log = []; const v0 = S.vp; V.updateControl(S, log); expect('sc11: un objetivo pasa a US: +3 VP', S.vp - v0 === 3, `${v0}->${S.vp} ${JS(log)}`); } }
+{ cur = 'D14l setupDeploy de un cañón estático del Fuerte: las escuadras siguen estáticas (8.C)'; let done = false;
+  for (let seed = 1; seed <= 30 && !done; seed++) { let S = R.createState(8, { seed }); const rng = C.makeRng(seed), ra = C.makeRng(seed + 1); let n = 0;
+    while (S.placement && n++ < 900) { const side = R.toAct(S), all = legal(S, side); const sd = all.find((a) => a.type === 'setupDeploy' && S.units[a.unit].static);
+      if (sd) { const r = play(S, sd, rc(0.5)); const ev = r.events.find((e) => e.e === 'setupDeploy'); expect('las 3 escuadras son estáticas', !!ev && ev.squads.length === 3 && ev.squads.every((id) => r.state.units[id].static === true), JS(ev)); done = true; break; }
+      const pk = all.find((a) => a.type === 'deploy' && FORTS.has(a.hex) && S.units[a.unit] && require('../../../engine/core').isGun(S.units[a.unit])); S = play(S, pk || AI.choose(S, side, 'easy', rng, {}), ra).state; } }
+  expect('se ofreció setupDeploy de un cañón estático', done); }
 const summary = () => { console.log('IDs evaluados con ok:', Object.keys(okc).filter((k) => !k.startsWith('directed:')).length);
   if (viols.length) { console.log('violaciones del check durante los dirigidos:'); for (const v of viols.slice(0, 40)) console.log('  ' + v); }
   console.log(`dirigidos: ${Object.keys(okc).filter((k) => k.startsWith('directed:')).length} expectativas cumplidas, ${fails} falladas, ${viols.length} violaciones`); };

@@ -735,7 +735,7 @@ H$('deploy', (S, a, rng, log) => {
 });
 H$('setupDeploy', (S, a, rng, log, side) => {
   const u = S.units[a.unit]; const sk = C.squadKeyOf(u.key); const ids = [];
-  for (let i = 0; i < 3; i++) { const q = C.spawnUnit(S, sk, u.side, u.hex, { facing: u.facing, column: u.column, fort: u.fort, insideCrater: u.insideCrater, force: u.force, loc: 'map' }); ids.push(q.id); if (i === 0 && u.hit) { q.hit = u.hit; u.hit = null; } }
+  for (let i = 0; i < 3; i++) { const q = C.spawnUnit(S, sk, u.side, u.hex, { facing: u.facing, column: u.column, fort: u.fort, insideCrater: u.insideCrater, force: u.force, loc: 'map', ...(u.static ? { static: true } : {}) }); ids.push(q.id); if (i === 0 && u.hit) { q.hit = u.hit; u.hit = null; } }
   S.setupDeployed = S.setupDeployed || {}; S.setupDeployed[side] = (S.setupDeployed[side] || 0) + 1;
   delete S.units[u.id]; log.push({ e: 'setupDeploy', unit: u.id, squads: ids });
 });
@@ -812,7 +812,7 @@ H$('activate', (S, a, rng, log, side) => {
 H$('deployPlatoon', (S, a, rng, log) => {
   const u = S.units[a.unit]; const sk = C.squadKeyOf(u.key);
   const ids = [];
-  for (let i = 0; i < 3; i++) { const q = C.spawnUnit(S, sk, u.side, u.hex, { facing: u.facing, activated: true, mp: u.mp, column: u.column, fort: u.fort, insideCrater: u.insideCrater, force: u.force, loc: 'map' }); ids.push(q.id); if (i === 0 && u.hit) { q.hit = u.hit; u.hit = null; } }
+  for (let i = 0; i < 3; i++) { const q = C.spawnUnit(S, sk, u.side, u.hex, { facing: u.facing, activated: true, mp: u.mp, column: u.column, fort: u.fort, insideCrater: u.insideCrater, force: u.force, loc: 'map', ...(u.static ? { static: true } : {}) }); ids.push(q.id); if (i === 0 && u.hit) { q.hit = u.hit; u.hit = null; } }
   const k = S.order.activated.indexOf(u.id); S.order.activated.splice(k, 1, ...ids);
   S.order.dm = S.order.dm || {}; for (const i of ids) S.order.dm[i] = true; // 30.2: se despliega/reagrupa al activarse; lo resultante no vuelve a hacerlo en la misma orden (evita ciclo sin coste ni progreso)
   delete S.units[u.id]; log.push({ e: 'deployPlatoon', unit: u.id, squads: ids });
@@ -820,7 +820,7 @@ H$('deployPlatoon', (S, a, rng, log) => {
 H$('muster', (S, a, rng, log) => {
   const us = a.units.map((id) => S.units[id]); const pk = C.platoonKeyOf(us[0].key);
   const wasIn = us.find((x) => x.fort); // 43.11: el pelotón hereda el fort sólo si cabe (1 PL = 3 escuadras) una vez retiradas las 3 escuadras
-  const p = C.spawnUnit(S, pk, us[0].side, us[0].hex, { facing: a.facing != null ? a.facing : us[0].facing, activated: true, mp: Math.min(...us.map((x) => x.mp)), fort: null, force: us[0].force, loc: 'map', column: us.some((x) => x.column), insideCrater: us.every((x) => x.insideCrater) });
+  const p = C.spawnUnit(S, pk, us[0].side, us[0].hex, { facing: a.facing != null ? a.facing : us[0].facing, activated: true, mp: Math.min(...us.map((x) => x.mp)), fort: null, force: us[0].force, loc: 'map', column: us.some((x) => x.column), insideCrater: us.every((x) => x.insideCrater), ...(us.some((x) => x.static) ? { static: true } : {}) });
   const k = S.order.activated.indexOf(us[0].id);
   for (const q of us) { const j = S.order.activated.indexOf(q.id); if (j >= 0) S.order.activated.splice(j, 1); delete S.units[q.id]; }
   const fm = wasIn && S.markers[wasIn.fort];

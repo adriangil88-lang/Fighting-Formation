@@ -30,3 +30,14 @@ const v = C.spawnUnit(S8, 'GE_Stug_III_PL', 'GE', null, { loc: 'pending', force:
 const hs = R.legalActions(S8, 'GE').filter((a) => a.type === 'deploy' && a.unit === v.id).map((a) => a.hex);
 assert(hs.length > 0 && !hs.some((x) => FORT.has(x)), 'vehículo GE en el Fuerte: ' + hs.filter((x) => FORT.has(x)));
 console.log('oracle_S3.test: OK');
+
+// (4) 8.C: el cañón estático del Fuerte conserva `static` al desplegarse el pelotón en escuadras (setupDeploy); antes las escuadras resultantes disparaban a/a través del Fuerte
+{ let done = false;
+  for (let seed = 1; seed <= 30 && !done; seed++) { let S = R.createState(8, { seed }); const rng = C.makeRng(seed), ra = C.makeRng(seed + 1); let n = 0;
+    while (S.placement && n++ < 900) { const side = R.toAct(S), all = R.legalActions(S, side);
+      const sd = all.find((a) => a.type === 'setupDeploy' && S.units[a.unit].static);
+      if (sd) { const r = R.apply(S, sd, ra, { validate: true }); const ev = r.events.find((e) => e.e === 'setupDeploy'); assert(ev && ev.squads.length === 3 && ev.squads.every((id) => r.state.units[id].static === true), 'las escuadras heredan static'); done = true; break; }
+      const pk = all.find((a) => a.type === 'deploy' && FORT.has(a.hex) && S.units[a.unit] && C.isGun(S.units[a.unit]));
+      S = R.apply(S, pk || AI.choose(S, side, 'easy', rng, {}), ra, { validate: true }).state; } }
+  assert(done, 'no se llegó a ofrecer setupDeploy de un cañón estático en el Fuerte'); }
+console.log('oracle_S3.test (static): OK');
