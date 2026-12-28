@@ -48,6 +48,8 @@ const MOVE_ORD = new Set(['Move', 'Assault']);
 
 const G = { ever: {}, win: null, lastNext: null, grp: {}, rn: {}, ralled: {}, pos: null, sniperRows: {}, nMove: 0, lim: {}, ca: {} };
 const ordKey = (e) => `${e.sc}:${e.seed}:${e.prev.stats.orders}`;
+// 35.1: tras un fateReroll de una tirada anterior de la orden el motor restaura/rehace el grupo y el oráculo no puede reconstruirlo sin copiar su estado: se omiten (skip) los checks de grupo en el resto de esa orden
+const repG = (ctx, eff, ids, ok, msg) => (G.rr === ordKey(eff) ? ctx.skip([].concat(ids)[0], 'fateReroll en la orden: grupo de movimiento no reconstruible') : rep(ctx, ids, ok, msg));
 const SPECIAL_SC = (S) => S.special && Object.keys(S.special).length && [4, 6, 12].includes(S.scenario);
 
 // ================================================================== init: posiciones de la Order Matrix OBSERVADAS (sólo para -WEAK; la posición exacta está en la imagen: limits.json 37-b3, 38-e)
@@ -159,7 +161,7 @@ function offerScan(ctx, eff) {
   for (const a of moves.concat(pivs)) {
     const ids = a.units || [a.unit];
     if (mid.length) for (const id of ids) { const u = next.units[id]; const joiner = u.hex === g.start && !g.moved.includes(id);
-      if (joiner) ctx.skip('35-f', 'unidad aún en el hex de salida del grupo (lectura: puede unirse; ver informe)'); else rep(ctx, ['35-f'], mid.includes(id), `se ofrece mover a ${id} (${u.hex}) mientras el grupo de ${mid} no ha terminado (salida ${g.start})`); }
+      if (joiner) ctx.skip('35-f', 'unidad aún en el hex de salida del grupo (lectura: puede unirse; ver informe)'); else repG(ctx, eff, ['35-f'], mid.includes(id), `se ofrece mover a ${id} (${u.hex}) mientras el grupo de ${mid} no ha terminado (salida ${g.start})`); }
     for (const id of ids) { const u = next.units[id]; rep(ctx, ['35-j', 'SO-b'], !hitM(u), `se ofrece mover/pivotar a ${id} con hit M (${u.hit})`); rep(ctx, '35-a', u.activated && !u.done && u.side === side, `se ofrece mover a ${id} no activada o hecha`); }
   }
   for (const a of moves) {
@@ -191,7 +193,7 @@ function offerScan(ctx, eff) {
       if (nEn && Object.values(next.markers).some((mk) => mk.hex === nb.label && mkOn(mk) && mk.type !== 'command')) continue;
       if (Object.values(next.markers).some((mk) => mkOn(mk) && (mk.hex === nb.label || mk.hex === u.hex) && ['mines', 'sighting', 'obstacleBreach'].includes(mk.type))) continue;
       const hit = moves.some((a) => a.units.includes(u.id) && a.to === nb.label);
-      rep(ctx, ['35.1-f', '35.1-b'].concat(nEn ? ['35.4-a'] : []), hit, `${u.id}(${u.key}) mp ${u.mp} puede entrar en ${nb.label} (coste ${cost}${nEn ? ', melé' : ''}) pero no se ofrece`); } }
+      repG(ctx, eff, ['35.1-f', '35.1-b'].concat(nEn ? ['35.4-a'] : []), hit, `${u.id}(${u.key}) mp ${u.mp} puede entrar en ${nb.label} (coste ${cost}${nEn ? ', melé' : ''}) pero no se ofrece`); } }
   // pivote estacionario: 5 facings si hay 1 MP (35.23-b)
   for (const id of O.activated) { const u = next.units[id]; if (!u || u.done || !u.activated || !isLong(u) || u.static || hitM(u) || u.mp < 1 - 1e-9 || (mid.length && !mid.includes(id))) continue;
     const fs = new Set(pivs.filter((a) => a.unit === id).map((a) => a.facing)); rep(ctx, ['35.23-a', '35.23-b', 'TC-a'], fs.size === 5 && !fs.has(u.facing), `${id}: facings de pivote estacionario ofrecidos ${[...fs]} (esperados los 5 distintos de ${u.facing})`); }
@@ -201,11 +203,11 @@ function offerScan(ctx, eff) {
 function trackGroup(ctx, eff) {
   const { prev, next, events, action } = eff; if (eff.rerolled) return; const key = ordKey(eff);
   if (action.type === 'move') { const ids = action.units; const g = G.grp[key]; const alive = g ? g.moved.filter((id) => prev.units[id] && prev.units[id].activated && !prev.units[id].done && prev.units[id].mp > 1e-9 && !hitM(prev.units[id])) : [];
-    for (const id of ids) { const x = prev.units[id]; if (alive.length && !alive.includes(id)) { if (x.hex === g.start && !g.moved.includes(id)) ctx.skip('35-f', 'unidad aún en el hex de salida del grupo (lectura: puede unirse; ver informe)'); else rep(ctx, '35-f', false, `se movió ${id} (${x.hex}) con el grupo ${alive} sin terminar`); } else if (alive.length) ctx.ok('35-f'); }
+    for (const id of ids) { const x = prev.units[id]; if (alive.length && !alive.includes(id)) { if (x.hex === g.start && !g.moved.includes(id)) ctx.skip('35-f', 'unidad aún en el hex de salida del grupo (lectura: puede unirse; ver informe)'); else repG(ctx, eff, '35-f', false, `se movió ${id} (${x.hex}) con el grupo ${alive} sin terminar`); } else if (alive.length) ctx.ok('35-f'); }
     if (!alive.length) G.grp[key] = { start: prev.units[ids[0]].hex, moved: ids.slice() }; else for (const id of ids) if (!g.moved.includes(id)) g.moved.push(id);
     if (ids.length > 1) { rep(ctx, '35-g', ids.every((i) => prev.units[i].hex === prev.units[ids[0]].hex), 'grupo en hexes distintos'); } }
   if (action.type === 'pivot' || action.type === 'insideCrater' || action.type === 'unhook' || action.type === 'breachObstacle') { const id = action.unit; const g = G.grp[key]; const alive = g ? g.moved.filter((i) => prev.units[i] && prev.units[i].activated && !prev.units[i].done && prev.units[i].mp > 1e-9 && !hitM(prev.units[i])) : [];
-    if (!alive.length) G.grp[key] = { start: prev.units[id].hex, moved: [id] }; else if (!g.moved.includes(id)) { const x = prev.units[id]; if (!alive.includes(id) && !(x && x.hex === g.start)) rep(ctx, '35-f', false, `${action.type} de ${id} con el grupo ${alive} sin terminar`); g.moved.push(id); } }
+    if (!alive.length) G.grp[key] = { start: prev.units[id].hex, moved: [id] }; else if (!g.moved.includes(id)) { const x = prev.units[id]; if (!alive.includes(id) && !(x && x.hex === g.start)) repG(ctx, eff, '35-f', false, `${action.type} de ${id} con el grupo ${alive} sin terminar`); g.moved.push(id); } }
   if (!eff.rerolled) { const g = G.grp[key]; // las escuadras de un pelotón desplegado / el pelotón reagrupado heredan su pertenencia al grupo
     if (g) { for (const x of evs(events, 'eliminated')) { const k = g.moved.indexOf(x.unit); if (k >= 0 && (x.replacedBy || []).length) g.moved.splice(k, 1, ...x.replacedBy); }
       for (const x of evs(events, 'deployPlatoon')) { const k = g.moved.indexOf(x.unit); if (k >= 0) g.moved.splice(k, 1, ...x.squads); }
@@ -273,7 +275,7 @@ function opFireStep(ctx, eff) {
           else if (d.cover > 0) { hexside = true; ctx.skip('35.3-c', 'cover de hexside contra fuego directo (Chart): P1'); }
           else if (d.cover !== -1) bad += ` ${q.id}: cover ${d.cover} en terreno abierto en movimiento (esperado -1 ó 0 por 35.3);`; else ctx.ok('TC-c'); }
         const w = cSq + 3 * cPl; rep(ctx, ['35.3-a', '35.3-c'].concat(pl ? ['35.3-b'] : []), !bad && w <= sq + 3 * pl && cPl <= pl, `Combined Arms: cover 0 en ${cSq} escuadras y ${cPl} pelotones con ${sq} blindados-escuadra y ${pl} blindados-pelotón en el grupo;${bad}`);
-        const inf = grp.filter((q) => isInf(q) && (pl > 0 || !isPl(q))); if ((sq + pl) > 0 && !hexside && inf.length && inf.every((q) => defs.some((d) => d.unit === q.id))) rep(ctx, '35.3-d-WEAK', cSq + cPl > 0, `Combined Arms: ${inf.length} unidades de infantería con blindado en el grupo y ninguna reclama cover 0`); } }
+        const inf = grp.filter((q) => isInf(q) && (pl > 0 || !isPl(q))); if ((sq + pl) > 0 && !hexside && inf.length && !grp.some((q) => (G.repl || {})[q.id]) && inf.every((q) => defs.some((d) => d.unit === q.id))) rep(ctx, '35.3-d-WEAK', cSq + cPl > 0, `Combined Arms: ${inf.length} unidades de infantería con blindado en el grupo y ninguna reclama cover 0`); } }
     // el Op Fire no consume MP del actor ni abre otra ventana de otro tipo
     if (!next.pending && next.order) rep(ctx, '35.64-a', R.legalActions(next, next.order.side).length > 0, `tras el Op Fire el activo no tiene acciones (orden ${next.order.name})`);
   }
@@ -421,10 +423,10 @@ function breachObstacle(ctx, eff) {
 
 // ================================================================== step / fin
 function step(ctx, e0) {
-  if (e0.prev !== G.lastNext) { G.win = null; G.ret = {}; G.ever = {}; if (e0.action.type !== 'fateReroll') { G.grp = {}; G.ralled = {}; } } G.lastNext = e0.next;
+  if (e0.prev !== G.lastNext) { G.win = null; G.ret = {}; G.ever = {}; if (e0.action.type !== 'fateReroll') { G.grp = {}; G.ralled = {}; G.repl = {}; } } G.lastNext = e0.next;
   let eff = e0;
   if (e0.action.type === 'fateReroll' && e0.prev.lastRoll) { const L = e0.prev.lastRoll; eff = { prev: JSON.parse(L.pre), action: L.action, next: e0.next, events: e0.events, side: L.side, n: e0.n, sc: e0.sc, seed: e0.seed, rerolled: true }; }
-  const { action } = eff;
+  const { action } = eff; if (e0.action.type === 'fateReroll') G.rr = ordKey(eff);
   try {
     if (action.type === 'move') moveEvents(ctx, eff);
     if (action.type === 'pivot' && eff.prev.order && MOVE_ORD.has(eff.prev.order.name)) pivotEvents(ctx, eff);
@@ -432,7 +434,8 @@ function step(ctx, e0) {
     // los MP sólo bajan en una orden (salvo activar/desplegar/unhook)
     if (!['activate', 'deployPlatoon', 'muster', 'unhook', 'giveOrder'].includes(action.type) && eff.prev.order && eff.next.order && eff.prev.stats.orders === eff.next.stats.orders) for (const u of Object.values(eff.prev.units)) { const nu = eff.next.units[u.id]; if (nu && onMapU(nu) && nu.mp > u.mp + 1e-9) rep(ctx, ['35-e'], false, `${u.id}: MP suben ${u.mp} -> ${nu.mp} con ${action.type}`); }
     breachObstacle(ctx, eff);
-    for (const x of evs(eff.events, 'eliminated')) if ((x.replacedBy || []).length) for (const g of Object.values(G.grp)) { const k = g.moved.indexOf(x.unit); if (k >= 0) g.moved.splice(k, 1, ...x.replacedBy); }   // un pelotón eliminado se sustituye por sus escuadras (o desaparece) dentro del grupo en movimiento: 35.1 sigue aplicando a las escuadras
+    for (const x of evs(eff.events, 'eliminated')) if ((x.replacedBy || []).length) for (const g of Object.values(G.grp)) { const k = g.moved.indexOf(x.unit); if (k >= 0) g.moved.splice(k, 1, ...x.replacedBy); }
+    for (const x of evs(eff.events, 'eliminated')) for (const id of x.replacedBy || []) (G.repl = G.repl || {})[id] = 1;   // 3.31: sustitutas de un pelotón del grupo: la elegibilidad de 35.3 se fijó con el pelotón al mover   // un pelotón eliminado se sustituye por sus escuadras (o desaparece) dentro del grupo en movimiento: 35.1 sigue aplicando a las escuadras
     trackGroup(ctx, eff); opFireStep(ctx, eff); rallyStep(ctx, eff); sniperSupportStep(ctx, eff); fortStep(ctx, eff);
     offerScan(ctx, eff); orderOffers(ctx, eff);
   } catch (er) { ctx.viol('HARNESS', 'R6 ' + (er.stack || er).toString().split('\n').slice(0, 3).join(' | ')); }

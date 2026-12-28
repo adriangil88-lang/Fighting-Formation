@@ -491,7 +491,7 @@
   "id": "50.AM-d",
   "bloque": "P4",
   "regla": "Weapon Malfunction sobre una unidad enemiga oculta",
-  "motivo": "\"Any opposing unit in play\" no distingue unidades ocultas (Sighting). El motor ofrece también las ocultas (lectura literal); queda sin verificar si el diseño pretende lo contrario.",
+  "motivo": "(Ampliado en S1) Hero (50.HE-a) tiene la misma lectura: una unidad propia oculta bajo un marcador Hidden está en juego pero el motor no la ofrece (revelaría el secreto, 60.52-b); el check P4 acepta con o sin ellas. \"Any opposing unit in play\" no distingue unidades ocultas (Sighting). El motor ofrece también las ocultas (lectura literal); queda sin verificar si el diseño pretende lo contrario.",
   "que_se_comprueba_en_su_lugar": "P4:50.AM-d-WEAK: las unidades enemigas visibles se ofrecen siempre y nunca se ofrece una unidad que no esté en el mapa.",
   "fuente": "playbook 50 Weapon Malfunction; rulebook 6"
  },

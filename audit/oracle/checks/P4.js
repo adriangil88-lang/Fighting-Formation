@@ -66,7 +66,7 @@ function expectedWindow(S, P, cur) {
     case 'Medic': return { side: cur.fate, acts: frUnits(S, cur.fate).filter((u) => u.hit).map((u) => ({ type: 'eventChoice', unit: u.id })) };
     case 'Corps Assets': { const sd = P.stage ? oth(h) : h; return { side: sd, acts: spendOk(sd, init, CA[sd].cost) ? [{ type: 'eventChoice', buy: true }] : [] }; }
     case 'Field Promotion': { const sd = P.stage ? oth(h) : h; const X = Math.max(S.cmdRadius[sd], 0); return { side: sd, acts: spendOk(sd, init, X) ? [{ type: 'eventChoice', buy: true }] : [] }; }
-    case 'Hero': return { side: h, acts: spendOk(h, init, 1) ? frUnits(S, h).map((u) => ({ type: 'eventChoice', unit: u.id })) : [] };
+    case 'Hero': { const ok1 = spendOk(h, init, 1); const vis = (u) => !u.hidden; const all = Object.values(S.units).filter((u) => u.side === h && u.loc === 'map' && !!u.hex); return { side: h, acts: ok1 ? all.filter(vis).map((u) => ({ type: 'eventChoice', unit: u.id })) : [], upper: ok1 ? all.map((u) => ({ type: 'eventChoice', unit: u.id })) : [] }; }   // 50.AM-d-WEAK: una unidad propia oculta bajo un marcador Hidden está "en juego" pero el motor no la ofrece (secreto, 60.52-b): se acepta con o sin ellas
     case 'Weapon Malfunction': return { side: h, acts: spendOk(h, init, 1) ? frUnits(S, oth(h)).filter((u) => !u.hidden).map((u) => ({ type: 'eventChoice', unit: u.id })) : [], upper: frUnits(S, oth(h)).map((u) => ({ type: 'eventChoice', unit: u.id })) };
     case 'Dash': case 'Snap Shot': {
       const orders = ev === 'Dash' ? ['Move', 'Advance', 'Assault'] : ['Fire']; const lo = [], up = [];

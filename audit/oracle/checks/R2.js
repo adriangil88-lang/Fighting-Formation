@@ -145,7 +145,7 @@ function sequence(ctx, real, eff) {
       if (empty && turns.length === 0 && paused) M.pendingTE = true; else if (turns.length) M.pendingTE = false; M.cubesAfterGive = null; } }
   else if (turns.length) rep(ctx, '21.12-a', M.pendingTE, 'el marcador de turno avanzó sin que se acabara una orden que dejó 0 cubos'), M.pendingTE = false;
   if (turns.length) { rep(ctx, '21.12-a', next.turn === prev.turn + turns.length && turns.every((x, i) => x.turn === prev.turn + i + 1), `turno ${prev.turn}->${next.turn} con ${turns.length} eventos`);
-    rep(ctx, '20-a', M.orders === 10, `turno con ${M.orders} órdenes`); M.orders = 0; }
+    if (real.action.type === 'fateReroll' && M.orders === 0) ctx.skip('20-a', 'fateReroll: la repetición reproduce el fin de turno ya contado'); else { rep(ctx, '20-a', M.orders === 10, `turno con ${M.orders} órdenes`); M.orders = 0; } }
   // 20.2-a: ventanas de reacción: el que puede reaccionar puede declinar y hay opción de reaccionar
   if (next.pending && (next.pending.type === 'returnFire' || next.pending.type === 'opFire') && next.phase === 'play') { const rs = next.pending.side; const la = R.legalActions(next, rs);
     rep(ctx, '20.2-a', la.some((a) => a.type === 'passReaction'), `ventana ${next.pending.type} de ${rs}: opciones ${[...new Set(la.map((a) => a.type))]}`); }

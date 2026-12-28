@@ -493,7 +493,7 @@ function fortSmoke(ctx, eff) {
     for (const x of evs(events, 'smoke')) if (x.strength !== 5 && x.strength !== 2) { good = false; msg += ` evento ${x.strength}`; }
     rep(ctx, '8.1-a', good, 'Smoke sin origen:' + msg); }
   // 8.3-a: fin de turno: agotados fuera, completos pasan a agotados (se comprueba cuando el paso no crea ni agota Smoke por otra vía)
-  if (evs(events, 'turn').length && next.phase !== 'over' && !evs(events, 'smoke').length && !evs(events, 'smokeDepleted').length) {
+  if (evs(events, 'turn').length && next.phase !== 'over' && !evs(events, 'smoke').length && !evs(events, 'smokeDepleted').length && !evs(events, 'breezeRoll').length) {   // Breeze (50.BR, verificado en P4) mueve/retira el humo en el mismo paso
     let good = true, msg = ''; for (const m of Object.values(prev.markers)) if (m.type === 'smoke') { const n = next.markers[m.id]; if (m.strength === 2) { if (n) { good = false; msg += ` ${m.id} agotado sigue`; } } else if (!n || n.strength !== 2) { good = false; msg += ` ${m.id} completo -> ${n && n.strength}`; } }
     for (const m of Object.values(next.markers)) if (m.type === 'smoke' && !prev.markers[m.id]) { good = false; msg += ' smoke nuevo'; }
     rep(ctx, '8.3-a', good, 'fin de turno Smoke:' + msg); }
