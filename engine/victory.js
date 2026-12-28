@@ -125,7 +125,7 @@ function finalOutcome(S) {
   if (c.kind === 'buildingsRoad') {
     // aprox.: "hex de edificio con carretera mejorada" = edificio con carretera (los datos no distinguen la carretera gris)
     const m = C.getMap(S);
-    const held = C.unitList(S).some((u) => u.side === 'US' && C.onMap(u) && C.isFresh(u) && m.get(u.hex).terrain.type === 'building' && X.improvedHex12(u.hex));
+    const held = C.unitList(S).some((u) => u.side === 'US' && u.hex && u.loc === 'map' && C.isFresh(u) && m.get(u.hex).terrain.type === 'building' && X.improvedHex12(u.hex)); // una unidad oculta bajo un Hidden sigue estando en su hex (cuenta; C.onMap la excluiría)
     return held ? { winner: 'US', reason: 'fresh US unit in a building hex with improved road' } : { winner: 'GE', reason: 'no fresh US unit in building+road hex' };
   }
   let net = S.vp;

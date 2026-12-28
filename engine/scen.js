@@ -125,7 +125,9 @@ function install(api) {
   const markPlaced = (S, u) => { if (S.scenario === 8 && u && C.isLong(u) && u.hex && (isFlak(u) || (C.isGun(u) && FORT8.includes(u.hex)))) u.static = true; };
   for (const t of ['deploy', 'hide']) { const o = HANDLERS[t]; HANDLERS[t] = (S, a, rng, log, side) => { o(S, a, rng, log, side); markPlaced(S, S.units[a.unit]); }; }
   EXT.deploy = EXT.deploy || [];
-  EXT.deploy.push((S, u, h) => (S.scenario === 8 && isMack(u) && inMinefield8(h)) || (S.scenario === 12 && isTiger(u) && C.unitsAt(S, h).some(isTiger)));
+  // 12 (Deployment): los tres Tigers iniciales ocupan O23, O24 y P24; el US (que coloca antes) no puede ocupar esos hexes (un hex enemigo no se comparte)
+  const TIGER12_HEXES = ['O23', 'O24', 'P24'];
+  EXT.deploy.push((S, u, h) => (S.scenario === 8 && isMack(u) && inMinefield8(h)) || (S.scenario === 12 && isTiger(u) && C.unitsAt(S, h).some(isTiger)) || (S.scenario === 12 && u.side === 'US' && u.loc === 'pending' && S.placement && S.placement.why === 'setup' && TIGER12_HEXES.includes(h)));
   // B: Observer Difficulty
   (EXT.barrage = EXT.barrage || []).push((S, play, c) => {
     if (S.scenario !== 8 || play.side !== 'GE' || !play.spotterHex || !play.sr) return 0;

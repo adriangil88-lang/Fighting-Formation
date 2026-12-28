@@ -130,14 +130,14 @@ function resolveZone(map, scn, force, opts = {}) {
   if (scn.id === 13) {
     const axis = opts.axis || 'A1';
     if (/US entry area/i.test(t) || /designated US Entry/i.test(t)) return out(cornerEdges(map, axis), true, 'eje de avance por defecto ' + axis);
-    if (/not within two hexes of a map edge/i.test(t)) return out(S((l) => g.dist[l] >= 2));
+    if (/not within two hexes of a map edge/i.test(t)) return out(S((l) => g.dist[l] >= 3)); // 13: "within two hexes" es inclusivo (como "within 6 hexes" de 13.B): a distancia <= 2 de un hex de borde queda excluido
   }
   if (/not along a map edge/i.test(t)) {
     if (/on or north of/i.test(t)) return out(S((l) => !g.edge.any.has(l) && map.get(l).row <= 'M'), true, 'carretera Aldenhoven-Jülich aproximada por fila M');
     if (/on or south of/i.test(t)) return out(S((l) => !g.edge.any.has(l) && map.get(l).row >= 'M'), true, 'carretera Aldenhoven-Jülich aproximada por fila M');
     return out(S((l) => !g.edge.any.has(l)));
   }
-  if (/not within two hexes of a map edge/i.test(t)) return out(S((l) => g.dist[l] >= 2));
+  if (/not within two hexes of a map edge/i.test(t)) return out(S((l) => g.dist[l] >= 3));
   let m;
   if ((m = /lettered ([A-Z]) through ([A-Z])/i.exec(t))) return out(S((l) => map.get(l).row >= m[1] && map.get(l).row <= m[2]));
   if ((m = /except hex row (\d+)/i.exec(t))) return out(S((l) => map.get(l).num !== +m[1]), true, '"hex row" interpretado como número de columna');

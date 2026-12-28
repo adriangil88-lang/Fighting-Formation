@@ -49,8 +49,8 @@
  },
  "fate": "US",
  "setupOrder": [
-  "US",
-  "GE"
+  "GE",
+  "US"
  ],
  "victory": {
   "text": "The US player gains 7 VPs for each of the seven objectives under their control (and loses 7 VPs if an objective reverts to German control). The US player gains 3 VPs for each fresh US platoon (1 VP for each fresh US squad) they exit off the designated exit map edge area. The German player gains VPs for elimination of US units: 3 VPs per vehicle, 2 VPs per gun, 1 VP per infantry.",

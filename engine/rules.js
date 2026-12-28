@@ -191,7 +191,7 @@ function genPlacement(S, side) {
   for (const mk of C.markerList(S).filter((m) => m.side === side && m.type === 'sighting' && m.content === 'hidden' && m.hex))
     for (const u of pendU) {
       if (C.unitList(S).some((x) => x.hidden === mk.id) && pendU.length - 1 < unfilledHidden) continue; // otro Hidden quedaría vacío (6.52)
-      if (C.isVeh(u) && !deployZone(S, u).includes(mk.hex)) continue;
+      if (!deployZone(S, u).includes(mk.hex)) continue; // 60.52/6.52: la unidad oculta está donde su zona de despliegue lo permite (no en la del marcador Hidden de otro grupo, p. ej. s12 III Bn bajo un Hidden al norte de la carretera)
       const k = 'h' + u.force + u.key + mk.id; if (!seen.has(k)) { seen.add(k); out.push({ type: 'hide', unit: u.id, marker: mk.id }); }
     }
   // fortificaciones beneficiosas ocultas bajo un Hiding marker junto a unidades (6.52, 7)

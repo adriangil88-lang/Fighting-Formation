@@ -726,5 +726,117 @@
   "motivo": "\"Artillery or smoke barrage\" no menciona los barrages aéreos (Fighter / Fighter Bomber) que no usan spotter ni tirada de precisión con bono (base 0). Se lee que sólo las Batteries y el Light Mortars de artillería reciben el +12 y los aéreos no.",
   "que_se_comprueba_en_su_lugar": "S3:sc11-C-a2-WEAK (los barrages aéreos conservan bono 0) y sc11-C-a / sc11-C-b (+12 sólo con spotter en I14/K14, sólo US)",
   "fuente": "scenarios.txt 3712-3716"
+ },
+ {
+  "id": "sc12-vc-c",
+  "bloque": "S4",
+  "regla": "Escenario 12 Victory: \"the German player wins if there are no fresh US units in any building hex containing an improved road\"",
+  "motivo": "\"Fresh\" no se define en la regla: se lee como unidad sin hit marker (misma lectura que en 8.vc y 21.3). \"Building hex containing an improved road\" no distingue si la carretera cruza el hex o sólo roza un hexside: la imagen se mide hex a hex (hexsides cruzados por el trazo gris, muestreados en el punto medio); los hexes con trazo dudoso se aceptan en ambos sentidos. Las unidades US ocultas bajo un marcador Hidden cuentan (no se anulan por estar ocultas).",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-vc-c-WEAK (en el recuento final el ganador es GE sólo si seguro no hay unidad US fresca en hex de edificio con carretera (sin dudosos) y US sólo si seguro la hay; con hexes dudosos se acepta cualquiera de los dos)",
+  "fuente": "scenarios.txt 4009-4012; imagen del mapa 12; 21.3"
+ },
+ {
+  "id": "sc12-dep-a2",
+  "bloque": "S4",
+  "regla": "Escenario 12 Deployment: \"on or north / on or south of the Aldenhoven–Jülich road\"",
+  "motivo": "La carretera sólo está dibujada en la imagen del mapa 12: el reparto Norte/Sur de cada hex se calcula con el trazado detectado (B1…N22, O23, O24, P24). Los hexes por los que la carretera pasa justo en el límite (137 \"maybe\") se aceptan en ambas zonas porque \"on\" las incluye en ambas.",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-dep-a2-WEAK (toda colocación de infantería de I Bn / III Bn cae en su zona norte/sur con los hexes dudosos aceptados en ambas; los 159 norte y 145 sur seguros se comprueban exactos (sc12-dep-a/b))",
+  "fuente": "scenarios.txt 4060-4066; lib/detect_s4.py"
+ },
+ {
+  "id": "sc12-dep-h",
+  "bloque": "S4",
+  "regla": "Escenario 12 Deployment: \"Remaining US Forces—Any hexes not along a map edge\" (marcadores Sighting/Entrenchment)",
+  "motivo": "La caja sitúa los marcadores (8 Wire, 8 Hidden, 6 False, 10 Entrenchments) en la caja de la 821st TD Bn.; el despliegue sólo menciona las fuerzas. Se lee que los marcadores se colocan en la zona del grupo que los contiene (cualquier hex que no sea de borde).",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-dep-h-WEAK (los marcadores del 821st TD Bn. sólo se ofrecen/colocan en hexes que no son de borde del mapa 12)",
+  "fuente": "scenarios.txt 4066-4067"
+ },
+ {
+  "id": "sc12-B-a2",
+  "bloque": "S4",
+  "regla": "Escenario 12.B: \"At any time during a German Assault or Move order, the US player may place a set-aside 57mm AT Gun\"",
+  "motivo": "\"At any time\" se materializa en la ventana de Op Fire que se abre tras cada gasto de PM de una orden alemana; fuera de ella no hay ninguna ventana en la que el US actúe durante la orden alemana. Se comprueba que la colocación se ofrece en cada ventana de Op Fire de una orden Assault/Move GE mientras queden cañones aparte y exista algún edificio/bosque libre.",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-B-a2-WEAK (ofertas de placeConcealed en todas las ventanas de Op Fire de órdenes GE Assault/Move)",
+  "fuente": "scenarios.txt 4076-4082"
+ },
+ {
+  "id": "sc12-C-b2",
+  "bloque": "S4",
+  "regla": "Escenario 12.C: \"A Tiger may never enter a hex occupied by another vehicle In Column, and vice versa\"",
+  "motivo": "\"Vice versa\" puede leerse como (a) otro vehículo no entra en un hex con un Tiger En Columna, o (b) la regla simétrica de la frase. Se aplica (a). Un Tiger fuera de columna no impide la entrada, igual que para el resto de vehículos.",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-C-b2-WEAK (ningún vehículo no-Tiger entra en un hex con un Tiger En Columna y a la inversa (sc12-C-b))",
+  "fuente": "scenarios.txt 4083-4084"
+ },
+ {
+  "id": "sc12-C-c2",
+  "bloque": "S4",
+  "regla": "Escenario 12.C: \"it must conduct a Bog Check as if it were a bocage hexside [42.11]\"",
+  "motivo": "Se lee que el Tiger realiza el Bog Check del bocage (42.11) pero no paga el recargo de PM de cruzar bocage (que depende de un hexside bocage real); por tanto el coste de PM de la entrada es el del terreno.",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-C-c2-WEAK (el coste en PM del cruce de un Tiger es el del terreno destino (sin recargo de bocage))",
+  "fuente": "scenarios.txt 4084-4088; 42.11"
+ },
+ {
+  "id": "sc12-place",
+  "bloque": "S4",
+  "regla": "Escenario 12 Deployment: zonas de colocación de la infantería",
+  "motivo": "La colocación es una elección libre del jugador: no se exige que cada hex de la zona tenga oferta (una unidad no puede ir a un hex si otro de su zona y apilamiento lo impide). Sólo se comprueba que si hay alguna oferta de colocación de infantería, la zona está cubierta salvo hexes ocupados.",
+  "que_se_comprueba_en_su_lugar": "S4:sc12-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)",
+  "fuente": "scenarios.txt 4057-4072"
+ },
+ {
+  "id": "sc13-place",
+  "bloque": "S4",
+  "regla": "Escenario 13 Deployment: zonas de colocación de la infantería",
+  "motivo": "Igual que sc12-place para el escenario 13.",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)",
+  "fuente": "scenarios.txt 4450-4462"
+ },
+ {
+  "id": "sc13-dep-c2",
+  "bloque": "S4",
+  "regla": "Escenario 13 Deployment: \"in any hexes not within two hexes of a map edge\"",
+  "motivo": "\"Within two hexes\" se lee inclusivo: a distancia 0, 1 ó 2 del borde queda prohibido (se permite desde distancia 3), como \"within 6 hexes\" de 13.B. La lectura alternativa (permitir distancia 2) existe; el oráculo comprueba la inclusiva en las zonas de colocación (exacto) y el WEAK acepta >= 2.",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-dep-c2-WEAK (ninguna unidad ni marcador GE se coloca a distancia < 2 del borde en el escenario 13 (en el check exacto, < 3))",
+  "fuente": "scenarios.txt 4455-4458"
+ },
+ {
+  "id": "sc13-dep-secret",
+  "bloque": "S4",
+  "regla": "Escenario 13 Deployment: \"then secretly selects the units entering at start ...\"",
+  "motivo": "\"Secretly\" no afecta al motor (no existe información oculta entre el reparto US y el GE). Se comprueba el orden (el US reparte antes y el GE después; nada del GE consta antes).",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-dep-secret-WEAK (el reparto del GE no consta en el estado antes de que lo elija)",
+  "fuente": "scenarios.txt 4450-4454"
+ },
+ {
+  "id": "sc13-D-a2",
+  "bloque": "S4",
+  "regla": "Escenario 13.D US Deployment: \"Separate the entire force into two groups\"",
+  "motivo": "El texto permite repartir libremente cada unidad; el motor ofrece el reparto por caja Forces (compañía, Heavy Weapons, Cannon Co., Tank Bn.). Cada subconjunto de cajas con >=1 compañía completa se ofrece, pero no los repartos a nivel de unidad dentro de una caja.",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-D-a2-WEAK (se ofrecen exactamente todos los subconjuntos de cajas con al menos una compañía completa)",
+  "fuente": "scenarios.txt 4507-4512"
+ },
+ {
+  "id": "sc13-E-a2",
+  "bloque": "S4",
+  "regla": "Escenario 13.E German Deployment: \"Separate the entire force into two groups\"",
+  "motivo": "Igual que sc13-D-a2 para el bando alemán (compañías reducidas 1st-4th; los recursos de despliegue no se reparten, empiezan en el mapa).",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-E-a2-WEAK (se ofrecen exactamente todos los subconjuntos de compañías con al menos una compañía completa)",
+  "fuente": "scenarios.txt 4667-4672"
+ },
+ {
+  "id": "sc13-F-a2",
+  "bloque": "S4",
+  "regla": "Escenario 13.F: \"a random 2d10 die roll\"",
+  "motivo": "Una tirada 2d10 aleatoria no puede comprobarse individualmente: sólo se comprueba el rango de cada dado (1..10) y, con muestra suficiente, que la media de las tiradas de refuerzo está en 11 ± 5 desviaciones (estadístico débil).",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-F-a2-WEAK (media de todas las tiradas de refuerzo del escenario 13 ≈ 11)",
+  "fuente": "scenarios.txt 4499-4504"
+ },
+ {
+  "id": "sc13-F-f",
+  "bloque": "S4",
+  "regla": "Escenario 13.F: \"If the result is less than the game turn\"",
+  "motivo": "La tirada se hace \"during Game Turn Advancement (21.12e)\": se lee como el número del turno NUEVO (el marcador ya avanzado). La lectura alternativa (turno saliente) no se admite. Se comprueba que el turno del evento de tirada coincide con el turno nuevo y que la tirada se supera si total < turno nuevo.",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-F-f-WEAK (la tirada se compara con el número de turno al que se pasa)",
+  "fuente": "scenarios.txt 4499-4505; 21.12e"
  }
 ]

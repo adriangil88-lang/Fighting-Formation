@@ -1,0 +1,427 @@
+[
+ {
+  "name": "F13 también al norte de la carretera",
+  "edits": [
+   {
+    "file": "data/extra.json",
+    "find": "\"north\":[\"C1\",",
+    "replace": "\"north\":[\"F13\",\"C1\","
+   }
+  ],
+  "expectCheck": "sc12-dep-a",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "N16 y P15 también al sur",
+  "edits": [
+   {
+    "file": "data/extra.json",
+    "find": "\"south\":[\"A1\",",
+    "replace": "\"south\":[\"N16\",\"P15\",\"A1\","
+   }
+  ],
+  "expectCheck": "sc12-dep-b",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Entry Area A sin L24, N24, P24",
+  "edits": [
+   {
+    "file": "data/extra.json",
+    "find": "\"M25\",\"L24\",\"N24\",\"P24\"]",
+    "replace": "\"M25\"]"
+   }
+  ],
+  "expectCheck": "sc12-dep-f",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Entry Area B sin G1",
+  "edits": [
+   {
+    "file": "data/extra.json",
+    "find": "\"F1\",\"G1\"]}",
+    "replace": "\"F1\"]}"
+   }
+  ],
+  "expectCheck": "sc12-dep-e",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "zona GE del 13 a distancia >= 2",
+  "edits": [
+   {
+    "file": "engine/zones.js",
+    "find": ">= 3)); // 13:",
+    "replace": ">= 2)); // 13:"
+   },
+   {
+    "file": "engine/zones.js",
+    "find": "g.dist[l] >= 3));",
+    "replace": "g.dist[l] >= 2));"
+   }
+  ],
+  "expectCheck": "sc13-dep-c",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "hide: la unidad oculta ignora su zona (infantería)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (!deployZone(S, u).includes(mk.hex)) continue;",
+    "replace": "if (C.isVeh(u) && !deployZone(S, u).includes(mk.hex)) continue;"
+   }
+  ],
+  "expectCheck": "sc12-dep-b",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "sc13: coloca primero el US",
+  "edits": [
+   {
+    "file": "data/scenarios/s13.json",
+    "find": "\"GE\",\n  \"US\"\n ],\n \"victory\"",
+    "replace": "\"US\",\n  \"GE\"\n ],\n \"victory\""
+   }
+  ],
+  "expectCheck": "sc13-order",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "sc12: el US puede ocupar los hexes de los Tigers",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "const TIGER12_HEXES = ['O23', 'O24', 'P24'];",
+    "replace": "const TIGER12_HEXES = [];"
+   }
+  ],
+  "expectCheck": "sc12-dep-d",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Tigers se apilan",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (here.some(isTiger)) return { ok: false, why: 's12 C: Tigers may not stack' };",
+    "replace": "if (false) return { ok: false, why: 's12 C: Tigers may not stack' };"
+   }
+  ],
+  "expectCheck": "sc12-C-a",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Tiger entra en hex con vehículo En Columna",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (here.some((x) => x.column)) return { ok: false, why: 's12 C: Tiger may not enter",
+    "replace": "if (false) return { ok: false, why: 's12 C: Tiger may not enter"
+   }
+  ],
+  "expectCheck": "sc12-C-b",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "vehículo entra en hex con Tiger En Columna",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "} else if (here.some((x) => isTiger(x) && x.column)) return",
+    "replace": "} else if (false) return"
+   }
+  ],
+  "expectCheck": "sc12-C-b",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "Bog Check del Tiger invertido (en carretera sí, fuera no)",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (!X.improvedCrossing12(C.getMap(S), u.hex, to)) res.bog = 'bocage';",
+    "replace": "if (X.improvedCrossing12(C.getMap(S), u.hex, to)) res.bog = 'bocage';"
+   }
+  ],
+  "expectCheck": "sc12-C-c",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "el Tiger nunca hace Bog Check",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "res.bog = 'bocage'; // 12.C",
+    "replace": "res.bog = null; // 12.C"
+   }
+  ],
+  "expectCheck": "sc12-C-c",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "el 57mm oculto sólo tiene 2 disparos libres",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (P && P.type === 'opFire') u.concealed = 3;",
+    "replace": "if (P && P.type === 'opFire') u.concealed = 2;"
+   }
+  ],
+  "expectCheck": "sc12-B-e",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "el 57mm oculto no tiene disparos libres",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (P && P.type === 'opFire') u.concealed = 3;",
+    "replace": "if (P && P.type === 'opFire') u.concealed = 0;"
+   }
+  ],
+  "expectCheck": "sc12-B-e",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "victoria 12: cualquier edificio vale (sin carretera)",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "&& X.improvedHex12(u.hex)); // una unidad oculta",
+    "replace": "&& true); // una unidad oculta"
+   }
+  ],
+  "expectCheck": "sc12-vc-a",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "victoria 12: las unidades ocultas no cuentan",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "u.side === 'US' && u.hex && u.loc === 'map' && C.isFresh(u) && m.get(u.hex).terrain.type === 'building'",
+    "replace": "u.side === 'US' && C.onMap(u) && C.isFresh(u) && m.get(u.hex).terrain.type === 'building'"
+   }
+  ],
+  "expectCheck": "sc12-vc-a",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "victoria 12: cuentan las unidades con hit marker",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "u.loc === 'map' && C.isFresh(u) && m.get(u.hex).terrain.type === 'building'",
+    "replace": "u.loc === 'map' && m.get(u.hex).terrain.type === 'building'"
+   }
+  ],
+  "expectCheck": "sc12-vc-b",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "refuerzos 12: Entry B llega en el turno 8",
+  "edits": [
+   {
+    "file": "data/scenarios/s12.json",
+    "find": "\"arrivalTurn\": 7,",
+    "replace": "\"arrivalTurn\": 8,"
+   }
+  ],
+  "expectCheck": "sc12-reinf",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "turno inicial del 12 +1",
+  "edits": [
+   {
+    "file": "data/scenarios/s12.json",
+    "find": "\"map\": 12,\n \"turn\": 5,",
+    "replace": "\"map\": 12,\n \"turn\": 6,"
+   }
+  ],
+  "expectCheck": "sc12-turn",
+  "alsoDirected": true,
+  "sc": "12",
+  "seeds": "1,2"
+ },
+ {
+  "name": "turno inicial del 13 +1",
+  "edits": [
+   {
+    "file": "data/scenarios/s13.json",
+    "find": "\"map\": 13,\n \"turn\": 3,",
+    "replace": "\"map\": 13,\n \"turn\": 4,"
+   }
+  ],
+  "expectCheck": "sc13-turn",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13.F: la tirada pasa con total <= turno",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "ok: r < S.turn });\n            if (r < S.turn) { S.pending = { type: 'reinfElect'",
+    "replace": "ok: r <= S.turn });\n            if (r <= S.turn) { S.pending = { type: 'reinfElect'"
+   }
+  ],
+  "expectCheck": "sc13-F-b",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13.F: tira primero el US",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "['GE', 'US'][te.ri++]",
+    "replace": "['US', 'GE'][te.ri++]"
+   }
+  ],
+  "expectCheck": "sc13-F-e",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13.F: rechazar también trae los refuerzos",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (a.take) { reinforceSide(S, side, log); return; }",
+    "replace": "reinforceSide(S, side, log); return;"
+   }
+  ],
+  "expectCheck": "sc13-F-c",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13: salida de pelotón +2 VP",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "area: 'corner', pl: 3, sq: 1",
+    "replace": "area: 'corner', pl: 2, sq: 1"
+   }
+  ],
+  "expectCheck": "sc13-vc-b",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13: salida sin exigir unidad fresca",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "if (ex.freshOnly && !C.isFresh(u)) return { vp: 0, ok: true };",
+    "replace": "/* sin freshOnly */"
+   }
+  ],
+  "expectCheck": "sc13-vc-b",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13: objetivos valen 6 VP",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "13: { vp: true, objVP: { US: 7 }",
+    "replace": "13: { vp: true, objVP: { US: 6 }"
+   }
+  ],
+  "expectCheck": "sc13-vc-a",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13: cañón eliminado vale 1 VP",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "gun: 2, inf: 1 }, exit: { side: 'US', area: 'corner'",
+    "replace": "gun: 1, inf: 1 }, exit: { side: 'US', area: 'corner'"
+   }
+  ],
+  "expectCheck": "sc13-vc-a",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13: el área de salida son 5 hexes del borde",
+  "edits": [
+   {
+    "file": "engine/victory.js",
+    "find": "return Z.cornerArea(C.getMap(S), opp, 6);",
+    "replace": "return Z.cornerArea(C.getMap(S), opp, 5);"
+   }
+  ],
+  "expectCheck": "sc13-B-c",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ },
+ {
+  "name": "13: el reparto permite cmd mayor que el total",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "Math.max(0, Math.min(total, a.cmd == null ? 0 : a.cmd | 0))",
+    "replace": "Math.max(0, a.cmd == null ? 0 : a.cmd | 0)"
+   }
+  ],
+  "expectCheck": "sc13-D-c",
+  "alsoDirected": true,
+  "sc": "13",
+  "seeds": "1,2"
+ }
+]
