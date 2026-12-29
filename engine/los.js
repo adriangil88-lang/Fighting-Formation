@@ -342,8 +342,8 @@ function targetingArc(map, unit, from, to) {
   if (zone === null || zone === 'front') return { zone: zone || 'front', needsPivot: false, pivotFacing: f, pivotSteps: 0, diceMod: 0, canFireWithoutPivot: true };
   const opts = H.facingsCovering(ca, cb).sort((a, b) => H.pivotSteps(f, a) - H.pivotSteps(f, b));
   const pf = opts[0];
-  if (unit.arc === 'loose') return { zone, needsPivot: false, looseFlankShot: true, pivotFacing: f, pivotSteps: 0, diceMod: -1, canFireWithoutPivot: true, pivotAlt: { pivotFacing: pf, pivotSteps: H.pivotSteps(f, pf), diceMod: -2 } };
-  return { zone, needsPivot: true, pivotFacing: pf, pivotSteps: H.pivotSteps(f, pf), diceMod: -2, canFireWithoutPivot: false };
+  if (unit.arc === 'loose') return { zone, needsPivot: false, looseFlankShot: true, pivotFacing: f, pivotSteps: 0, diceMod: -1, canFireWithoutPivot: true, pivotAlt: { pivotFacing: pf, pivotSteps: H.pivotSteps(f, pf), diceMod: -2 }, pivotOpts: opts };
+  return { zone, needsPivot: true, pivotFacing: pf, pivotSteps: H.pivotSteps(f, pf), diceMod: -2, canFireWithoutPivot: false, pivotOpts: opts }; // pivotOpts: todos los facings que ponen el hex en el arco frontal (34.121: el dueño decide)
 }
 
 module.exports = { hasLOS, canSpot, sightingRevealedByProximity, visibleHexes, targetingArc, trace, clip };

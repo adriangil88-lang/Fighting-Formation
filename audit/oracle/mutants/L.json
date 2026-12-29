@@ -1,0 +1,227 @@
+[
+ {
+  "name": "60.5-e2: el motor mete solo en fuertes (vuelve el cierre automático)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "  if (fs.length) { P.stage = 'fort';",
+    "replace": "  for (const sd of fs) for (const u of C.unitList(S)) if (u.side === sd && u.hex && u.loc === 'map' && !u.hidden && !u.fort && !C.isVeh(u)) autoFort(S, u);\n  if (false) { P.stage = 'fort';"
+   }
+  ],
+  "expectCheck": "L.60.5-e2-a",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "60.5-e2: se ofrece fortDone sin permitir entrar (sin enterFort)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "out.push(...fortOptions(S, side)); out.push({ type: 'fortDone' });",
+    "replace": "out.push({ type: 'fortDone' });"
+   }
+  ],
+  "expectCheck": "L.60.5-e2-b",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "60.5-e2: fortOptions ignora la capacidad del fuerte",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "for (const m of MV.fortMarkersAt(S, u.hex)) if (MV.fortCapacityLeft(S, m, u.side) >= (C.isPlatoon(u) ? 3 : 1)) out.push({ type: 'enterFort'",
+    "replace": "for (const m of MV.fortMarkersAt(S, u.hex)) if (MV.fortCapacityLeft(S, m, u.side) >= 0) out.push({ type: 'enterFort'"
+   }
+  ],
+  "expectCheck": "L.60.5-e2-c",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "60.5-e2: fortOptions admite vehículos",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "u.fort || C.isVeh(u)) continue;",
+    "replace": "u.fort) continue;"
+   }
+  ],
+  "expectCheck": "L.60.5-e2-d",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "43.21-c: Reserves entra solo en las Entrenchments",
+  "edits": [
+   {
+    "file": "engine/events.js",
+    "find": "C.settleColumn(S, u); log.push({ e: 'reserves'",
+    "replace": "C.settleColumn(S, u); autoFort(S, u); log.push({ e: 'reserves'"
+   }
+  ],
+  "expectCheck": "L.43.21-c",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "sc8-E-c: la ventana flakPick nunca se abre (usa siempre la 1.ª)",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (!same) throw new FlakWindow(",
+    "replace": "if (false) throw new FlakWindow("
+   }
+  ],
+  "expectCheck": "L.sc8-E-c-a",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "sc8-E-c: flakUse ignorado (siempre la 1.ª tirada)",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "return Object.assign({}, use ? second : first,",
+    "replace": "return Object.assign({}, first,"
+   }
+  ],
+  "expectCheck": "L.sc8-E-c-c",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "sc8-E-c: se elige siempre la 2.ª tirada sin ventana",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (!same) throw new FlakWindow(",
+    "replace": "if (!same) { use = 1; } else if (false) throw new FlakWindow("
+   }
+  ],
+  "expectCheck": "L.sc8-E-c-a",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "34.121-e: pivotTo ignora la elección pf",
+  "edits": [
+   {
+    "file": "engine/shots.js",
+    "find": "pivotTo = o.pf; }",
+    "replace": "}"
+   }
+  ],
+  "expectCheck": "L.34.121-e-a",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "34.121-e: no se ofrecen variantes pf (el motor decide el facing)",
+  "edits": [
+   {
+    "file": "engine/shots.js",
+    "find": "if (o.info.pivoted && o.info.pivotOpts && o.info.pivotOpts.length > 1)",
+    "replace": "if (false)"
+   }
+  ],
+  "expectCheck": "L.34.121-e-a",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "6.3-d: revealSighting sólo sin ventana pendiente",
+  "edits": [
+   {
+    "file": "engine/events.js",
+    "find": "if (S.phase !== 'play' || S.placement) return [];",
+    "replace": "if (S.phase !== 'play' || S.placement || S.pending) return [];"
+   }
+  ],
+  "expectCheck": "R1:6.3-d-WEAK",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "1.12-b: Matrix US con Rally y Move intercambiados",
+  "edits": [
+   {
+    "file": "engine/tables.js",
+    "find": "3: 'Rally', 2: 'Fire', 1: 'Asset' },\n  GE",
+    "replace": "3: 'Move', 2: 'Fire', 1: 'Asset', 4: 'Rally' },\n  GE"
+   }
+  ],
+  "expectCheck": "L.1.12-b",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8",
+  "seeds": "1"
+ },
+ {
+  "name": "1.12-b: Matrix GE con Assault y Advance intercambiados",
+  "edits": [
+   {
+    "file": "engine/tables.js",
+    "find": "6: 'Advance', 5: 'Assault', 4: 'Rally'",
+    "replace": "6: 'Assault', 5: 'Advance', 4: 'Rally'"
+   }
+  ],
+  "expectCheck": "L.1.12-b",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8",
+  "seeds": "1"
+ },
+ {
+  "name": "60.35-c: dado d10 sesgado (menos 10s)",
+  "edits": [
+   {
+    "file": "engine/core.js",
+    "find": "const dieRoll = (rng, n) => 1 + Math.floor(rng() * n);",
+    "replace": "const dieRoll = (rng, n) => 1 + Math.floor(Math.pow(rng(), 1.3) * n);"
+   }
+  ],
+  "expectCheck": "directed:L D7",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3,8,12,13",
+  "seeds": "1"
+ },
+ {
+  "name": "60.38-d: el mazo inicial no se baraja",
+  "edits": [
+   {
+    "file": "engine/core.js",
+    "find": "function shuffle(arr, rng) { const a = arr.slice();",
+    "replace": "function shuffle(arr, rng) { return arr.slice(); const a = arr.slice();"
+   }
+  ],
+  "expectCheck": "directed:L D7",
+  "alsoDirected": true,
+  "checks": "L",
+  "sc": "3",
+  "seeds": "1"
+ }
+]

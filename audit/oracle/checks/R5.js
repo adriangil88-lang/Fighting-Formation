@@ -259,9 +259,9 @@ function fireEvent(ctx, eff, i) {
     if (piv) {
       rep(ctx, ['34.121-c', '34.121-d'], !hitM(u) && zone === 'flank', `${tag}: pivote de targeting con hit marker M (${u.hit}) o con el objetivo en el arco frontal`);
       rep(ctx, '34.121-d', piv.from === u.facing && zoneOf(m, piv.to, u.hex, e.target) === 'front', `${tag}: el pivote ${piv.from}->${piv.to} no deja el objetivo en el arco frontal`);
-      // WEAK: giro mínimo (el texto no limita el nº de hexsides del pivote; lectura más simple: el menor giro que sirva)
+      // WEAK: giro mínimo por defecto (L: el dueño puede elegir otro facing que sirva con `pf`: se exige entonces exactamente ese facing, en checks/L.js)
       const steps = (a, b) => { const d = ((a - b) % 6 + 6) % 6; return Math.min(d, 6 - d); }; let best = 9; for (let f = 0; f < 6; f++) if (zoneOf(m, f, u.hex, e.target) === 'front') best = Math.min(best, steps(f, u.facing));
-      rep(ctx, '34.121-e-WEAK', steps(piv.from, piv.to) === best, `${tag}: pivote de ${steps(piv.from, piv.to)} hexsides; el mínimo que sirve es ${best}`);
+      rep(ctx, '34.121-e-WEAK', steps(piv.from, piv.to) === best || action.pf != null, `${tag}: pivote de ${steps(piv.from, piv.to)} hexsides; el mínimo que sirve es ${best}`);
     }
   }
   // --- 34.13 dados de ataque

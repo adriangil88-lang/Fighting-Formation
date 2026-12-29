@@ -30,7 +30,7 @@ function pick(S, side, lv, rng) {
   return AI.choose(S, side, lv, rng, {});
 }
 const LV = ['random', 'easy', 'medium', 'hard'];
-const t00 = Date.now(); let games = 0, steps = 0, errs = 0;
+const t00 = Date.now(); let games = 0, steps = 0, errs = 0; let hold = null;
 for (const sc of scs) for (const seed of seeds) {
   const lvUS = lvArg === 'mix' ? LV[(seed + sc) % 3] : lvArg, lvGE = lvArg === 'mix' ? LV[(seed + sc + 1) % 3] : lvArg;
   cur = { tag: `s${sc} seed${seed} ${lvUS}/${lvGE}${eventsOn(sc, seed) ? ' +ev' : ''}` };
@@ -41,6 +41,20 @@ for (const sc of scs) for (const seed of seeds) {
       const side = R.toAct(S); const a = pick(S, side, side === 'US' ? lvUS : lvGE, rng); if (!a) { ctx.viol('HARNESS', 'sin acción ' + n); break; }
       const prev = S, r = R.apply(S, a, rngA, { validate: true }); if (!r.ok) { ctx.viol('HARNESS', 'apply rechaza: ' + R.canon(a).slice(0, 90)); break; }
       cur.tag = `s${sc} seed${seed} ${lvUS}/${lvGE}${evOn ? ' +ev' : ''} paso${n}`;
+      // Ventana flakPick (8.E: el alemán elige una de las dos tiradas del FlaKvierling): la acción original se resuelve en dos pasos del motor. Los módulos ven UNA transición atómica
+      // (estado previo a la acción -> acción original -> estado final, con los eventos de las dos fases); el paso de apertura sólo lo ven los módulos con `window`.
+      const opens = r.state.pending && r.state.pending.type === 'flakPick';
+      if (opens) {
+        if (!(prev.pending && prev.pending.type === 'flakPick')) hold = { prev, action: a, side, events: r.events.slice() }; else hold.events = hold.events.concat(r.events);
+        for (const x of mods) if (x.m.window) x.m.window(ctx, { prev, action: a, next: r.state, events: r.events, side, n, sc, seed, evOn, hold });
+        S = r.state; n++; steps++; continue;
+      }
+      if (hold && a.type === 'flakPick') {
+        const h = hold; hold = null; const ev = h.events.concat(r.events); const fw = { prev: S, pick: a };
+        for (const x of mods) if (x.m.step) x.m.step(ctx, { prev: h.prev, action: h.action, next: r.state, events: ev, side: h.side, n, sc, seed, evOn, flak: fw });
+        S = r.state; n++; steps++; continue;
+      }
+      hold = null;
       for (const x of mods) if (x.m.step) x.m.step(ctx, { prev, action: a, next: r.state, events: r.events, side, n, sc, seed, evOn });
       S = r.state; n++; steps++;
     }

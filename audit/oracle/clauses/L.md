@@ -1,0 +1,391 @@
+# Bloque L — cierre de límites
+
+Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
+
+## convertida / estadistico (5)
+
+- **34.16-f** (R5): 34.16: 'draw a hit marker at random from the draw cup'
+  - cierre: Hit marker al azar: frecuencia de cada tipo = su proporción en la copa (χ²).
+  - checks: directed:L D7
+- **50.2-c** (P4): El chit se roba "blindly" y "at random" de la copa
+  - cierre: Chit del evento al azar: 1.ª posición de la copa uniforme sobre los 14 chits (χ²).
+  - checks: directed:L D7
+- **60.35-c** (S1): "roll 1d10 and place it in the box matching the result" (cubos R, 60.35)
+  - cierre: Cubos R: uniformidad del sorteo con semillas independientes (χ², p=0.0001).
+  - checks: directed:L D7
+- **60.38-d** (S1): "shuffle together all remaining assets ... draw pile" (60.38): barajado
+  - cierre: Mazo inicial barajado: 1.ª carta uniforme y posición media ≈ (n-1)/2 (χ²).
+  - checks: directed:L D7
+- **sc13-F-a2** (S4): Escenario 13.F: "a random 2d10 die roll"
+  - cierre: 2d10 de refuerzos del escenario 13: dados uniformes 1..10 y media 11 (χ²).
+  - checks: directed:L D7
+
+## convertida / fuente-imagen (5)
+
+- **1.12-b** (R1): Order Matrix: el cubo da la orden de su caja o cualquiera situada por debajo (1.12); posición de cada orden en la Matrix de EE.UU. y de Alemania
+  - cierre: Order Matrix transcrita de FF-29_Track.jpg (vmod): el check L compara fila a fila las órdenes ofrecidas.
+  - checks: L.1.12-b, directed:L D1
+- **30-d-SniperGE** (R4): Order Matrix (imagen del Track Display): la casilla 'Sniper' alemana dice 'then perform an Advance, Assault, Move, Fire or Asset order' (sin Rally); el reglamento 37 dice 'any one order that is below their side's Sniper order on the Matrix' (Rally está por debajo del Sniper alemán, fila 4 < 7)
+  - cierre: Tras el Sniper alemán: el reglamento 2024 (37, Summary of Orders) prevalece sobre la imagen 2019 (que omite Rally): se ofrece Rally; check exacto.
+  - checks: L.30-d-SniperGE
+- **37-b3** (R6): Posición de la orden Sniper en la Order Matrix de cada bando (y, por tanto, cuáles son "las órdenes por debajo")
+  - cierre: Sniper: «cualquier orden por debajo del Sniper» exacta con la Matrix de la imagen (US y GE).
+  - checks: L.37-b3, directed:L D1
+- **38-e** (R6): Posición de Battalion/Regiment/Division (órdenes de Support) en la Order Matrix de cada bando
+  - cierre: Filas de la Matrix para Rally/Advance/Sniper exactas (Track.jpg).
+  - checks: L.38-e, directed:L D1
+- **41.31-d** (P1): Design Notes 41.31: posición de las órdenes en la Order Matrix de EE.UU. distinta de la alemana (Assault US más caro que Move/Advance; Move US algo más caro que el alemán; Rally US más fácil)
+  - cierre: Costes relativos de Assault/Move/Advance (Playbook 41.31) verificados exactos con las posiciones de la Matrix.
+  - checks: L.41.31-d, L.38-e-t
+
+## convertida / lectura-decidida-exacta (1)
+
+- **43.3-l** (P2): Mines: si el pelotón que entra en un hex minado es eliminado por las Mines de su hex de origen, sus dos escuadras ocupan el hex de entrada: ¿las ataca también ese hex?
+  - cierre: Escuadras sustitutas de un pelotón eliminado al salir de Mines no son atacadas de nuevo por las Mines del hex de entrada (un solo ataque).
+  - checks: directed:L D8
+
+## convertida / mecanica-nueva (5)
+
+- **6.3-d** (R1): "A Sighting marker can be revealed by its owner at any time" — contextos residuales
+  - cierre: revealSighting se ofrece en cualquier momento de la partida (también con ventana pendiente y entre turnos), no sólo en ciertos contextos.
+  - checks: directed:L D6, R1:6.3-d-WEAK
+- **34.121-e** (R5): 34.121: cuántos hexsides puede girar el pivote de targeting
+  - cierre: Elección del facing al disparar (pivote a elegir): fireOptions ofrece una variante `pf` por cada facing que deja el blanco en el arco frontal; el check exige que lo ofrecido sea exactamente ese conjunto.
+  - checks: L.34.121-e-a, L.34.121-e-b, L.34.121-e-n, directed:L D5
+- **60.5-e2** (S1): "Infantry and gun units may set up inside allotted Bunkers, Pillboxes and Entrenchments, within stacking limits" (60.5): carácter optativo
+  - cierre: Etapa de fuertes (60.5) tras la colocación: el jugador elige qué unidades entran en cada Bunker/Pillbox/Entrenchments (acción enterFort/fortDone, popup OK al humano); el motor ya no entra solo.
+  - checks: L.60.5-e2-a, L.60.5-e2-b, L.60.5-e2-c, L.60.5-e2-d, L.60.5-e2-e, directed:L D2
+- **sc8-E-c** (S3): Escenario 8.E: "the German player rolls the dice twice, selecting one result to use and ignoring the other"
+  - cierre: FlaKvierling (8.E): ventana flakPick: el jugador ve las dos tiradas y elige la que se aplica (compatible con Fate).
+  - checks: L.sc8-E-c-a, L.sc8-E-c-b, L.sc8-E-c-c, L.sc8-E-c-d, L.sc8-E-c-e, directed:L D4
+- **43.21-c** (P2): Reserves y Entrenchments: ¿la unidad de Reservas aparece dentro de las Entrenchments de su hex?
+  - cierre: Reserves (43.21-c, lectura literal): la unidad llega al hex pero no entra automáticamente en las Entrenchments; sólo entra activada con enterFort.
+  - checks: L.43.21-c, directed:L D3
+
+## irreductible / cobertura-observada (36)
+
+- **sc0-sr-j2** (S1): "Make sure the vehicles set up with defined front arcs" (escenario 0)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S1:sc0-sr-j (facing entero 0..5 en todo vehículo) y S1:sc0-sr-j2-WEAK: ningún vehículo de inicio queda de espaldas al rival más cercano (separación angular ≤ 1 hexside).
+- **sc1-B-a2** (S1): "At any time during a US Assault or Move order, the German player may place the 8.8cm PaK 43 ..." (escenario 1.B): momentos de colocación
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S1:sc1-B-a (toda colocación real: orden Move/Assault del US, hex de edificio/bosque, unidad del bando GE aparte) y S1:sc1-B-a2-WEAK: en cada ventana de Op Fire del GE con el cañón aparte y orden Move/Assault del US se ofrecen placeConcealed en hexes de edificio/bosque sin unidades US.
+- **sc2-B-d2** (S1): "The German player must begin the game by conducting three Asset orders in a row" (escenario 2.B): "in a row"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S1:sc2-B-d (la orden elegida es Asset) y S1:sc2-B-d2-WEAK (no se ofrece una orden no-Asset al GE mientras queden Asset forzadas y se ofrezca alguna Asset); cuando no hay ninguna Asset ofrecida se anota skip en sc2-B-d.
+- **sc4-dep-b2** (S2): Escenario 4 Deployment: "any green map edge hexes labeled US Entry A" (franja verde del mapa 4)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc4-dep-b (todo hex ofrecido es de la franja; P1 se acepta como 'maybe') y S2:sc4-dep-b2-WEAK (se observó una colocación en un hex 'maybe').
+- **sc4-B-d2** (S2): Escenario 4.B: "relocate the unit up to 2 hexes away from its current position, but no closer to any on-map US unit"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc4-B-d/e (ningún destino ofrecido incumple ≤2 ni 'más cerca') y S2:sc4-B-d2-WEAK (todo hex libre dentro de ≤2 y no más cerca se ofrece; si el motor excluyera alguno por terreno saldría como violación débil a revisar).
+- **sc5-A-a2** (S2): Escenario 5.A: "the US player can only perform Move orders"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc5-A-a (cuando se ofrece alguna Move, TODAS las ofertas son Move) y S2:sc5-A-a2-WEAK (sin Move las ofertas son sólo Asset/Fire/Rally).
+- **sc5-A-d** (S2): Escenario 5.A: "As long as no German unit is on the map"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc5-A-a/b/c (mientras no haya GE en el mapa) y S2:sc5-A-d-WEAK (se observó el paso de 'ninguno' a 'alguno').
+- **sc5-B-a2** (S2): Escenario 5.B: "At any time after the first MP of the game has been spent, the German player may place ..."
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc5-B-a (nunca antes del primer PM) y S2:sc5-B-a2-WEAK (se observó una colocación fuera de una orden Move/Assault del US).
+- **sc5-B-g** (S2): Escenario 5.B: "any hex within LOS of a US unit if that LOS crosses a Bocage hexside of the placement hex"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc5-B-b (hex 'no' = violación; 'def' = ok) y S2:sc5-B-g-WEAK (se observaron casos ambiguos y se aceptaron).
+- **sc5-C-a2** (S2): Escenario 5.C: "cannot play an asset for an artillery or smoke barrage during turn 9"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc5-C-a (los barrages de artillería/humo no se ofrecen ni se juegan en el turno 9) y S2:sc5-C-a2-WEAK (se observó que Fighter/FB/Smoke Grenades se ofrecieron o jugaron en el turno 9).
+- **sc7-dep-c2** (S2): Escenario 7 Deployment: "7th Company—Any building or communication trench hexes east of the F7-H3 antitank ditch"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc7-dep-c ('no' = violación; 'def' = ok) y S2:sc7-dep-c2-WEAK (se observó una colocación en un hex dudoso).
+- **sc7-B-t** (S2): Escenario 7.B: "Once per game, at any time, the US player may discard a Command and Control asset ..."
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc7-B-a/b/c/d/e (condiciones, una vez, descarte C&C, Wire adyacente a Rifle, se elimina uno) y S2:sc7-B-t-WEAK (se observó el uso real de cutWire).
+- **sc7-C-t** (S2): Escenario 7.C: "Once per game, at any time, the US player may discard a Command and Control asset to place the Comm Trench marker ..."
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc7-C-a..g y S2:sc7-C-t-WEAK (se observó el uso real de commTrench).
+- **sc7-D-a2** (S2): Escenario 7.D: "If a US Rifle unit (only) enters an objective hex"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc7-D-a (Rifle => control US fijado), sc7-D-b (no vuelve) y S2:sc7-D-a2-WEAK (se observó la entrada de una unidad que no es Rifle en un objetivo).
+- **sc8-B-a2** (S3): Escenario 8.B Observer Difficulty: "German artillery and smoke barrages must subtract the hindrance (between the Command marker and the Sighting marker) from the Accuracy roll"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc8-B-a2-WEAK (el bono de precisión del barrage alemán de artillería/humo es base - hindrance con la hindrance en el intervalo [mínimo seguro, máximo posible] de la LOS spotter->SR; los barrages US y los aéreos no restan nada: sc8-B-b)
+- **sc8-C-c2** (S3): Escenario 8.C: "Fort hexes are buildings in every respect except that they have the cover of a Bunker [43.12]"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc8-C-c2-WEAK (el cover 8/11 de las unidades en el Fuerte se verifica por sc8-C-c; la melé en el Fuerte la verifica R5 con las reglas generales, sin marcador no hay -1D)
+- **sc9-dep-a2** (S3): Escenario 9 Deployment: "183rd and attached units—Any hexes except hex row 12"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc9-dep-a2-WEAK (el alemán no se coloca en hexes numerados 12) y sc9-dep-a/b (zonas exactas)
+- **sc11-dep-lone2** (S3): Escenario 11 Forces: "Lone Tank — Pz IV H: R21"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-dep-lone2-WEAK (hex R21 exacto y sólo un Pz IV H alemán en el mapa al empezar)
+- **sc11-dep-a2** (S3): Escenario 11 Deployment, Note: "Each unit in the US forces list maps to a marked entry area along the west map edge"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-dep-a2-WEAK y sc11-dep-b..f (la zona ofrecida es la unión exacta de los rótulos de cada línea Deployment)
+- **sc11-reinf-a2** (S3): Escenario 11 Deployment: "2 / 3 / 5 / 7 US Forces" (números en círculo)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-reinf-a2-WEAK (los refuerzos llegan exactamente en los turnos 7, 8, 10 y 12) y sc11-reinf
+- **sc11-B-a2** (S3): Escenario 11.B: "Only one such Op Fire per activity involving US MP expenditure is allowed"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-B-a2-WEAK (al menos un Fields of Fire se ha resuelto en una ventana de Op Fire por gasto de PM) y sc11-B-d (nunca dos en la misma ventana)
+- **sc11-B-t** (S3): Escenario 11.B: "initiative is spent as normal"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-B-t-WEAK (la Iniciativa pagada = coste según el estado de Command del hex I1: Mission 0, Tactical 1, ninguno 2) y sc11-B-e
+- **sc11-C-a2** (S3): Escenario 11.C: "If a US artillery or smoke barrage uses a spotter occupying either the Castle (I14) or the Church (K14), add 12 to the accuracy roll"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-C-a2-WEAK (los barrages aéreos conservan bono 0) y sc11-C-a / sc11-C-b (+12 sólo con spotter en I14/K14, sólo US)
+- **sc12-vc-c** (S4): Escenario 12 Victory: "the German player wins if there are no fresh US units in any building hex containing an improved road"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-vc-c-WEAK (en el recuento final el ganador es GE sólo si seguro no hay unidad US fresca en hex de edificio con carretera (sin dudosos) y US sólo si seguro la hay; con hexes dudosos se acepta cualquiera de los dos)
+- **sc12-dep-a2** (S4): Escenario 12 Deployment: "on or north / on or south of the Aldenhoven–Jülich road"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-dep-a2-WEAK (toda colocación de infantería de I Bn / III Bn cae en su zona norte/sur con los hexes dudosos aceptados en ambas; los 159 norte y 145 sur seguros se comprueban exactos (sc12-dep-a/b))
+- **sc12-dep-h** (S4): Escenario 12 Deployment: "Remaining US Forces—Any hexes not along a map edge" (marcadores Sighting/Entrenchment)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-dep-h-WEAK (los marcadores del 821st TD Bn. sólo se ofrecen/colocan en hexes que no son de borde del mapa 12)
+- **sc12-B-a2** (S4): Escenario 12.B: "At any time during a German Assault or Move order, the US player may place a set-aside 57mm AT Gun"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-B-a2-WEAK (ofertas de placeConcealed en todas las ventanas de Op Fire de órdenes GE Assault/Move)
+- **sc12-C-b2** (S4): Escenario 12.C: "A Tiger may never enter a hex occupied by another vehicle In Column, and vice versa"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-C-b2-WEAK (ningún vehículo no-Tiger entra en un hex con un Tiger En Columna y a la inversa (sc12-C-b))
+- **sc12-C-c2** (S4): Escenario 12.C: "it must conduct a Bog Check as if it were a bocage hexside [42.11]"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-C-c2-WEAK (el coste en PM del cruce de un Tiger es el del terreno destino (sin recargo de bocage))
+- **sc12-place** (S4): Escenario 12 Deployment: zonas de colocación de la infantería
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc12-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)
+- **sc13-place** (S4): Escenario 13 Deployment: zonas de colocación de la infantería
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc13-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)
+- **sc13-dep-c2** (S4): Escenario 13 Deployment: "in any hexes not within two hexes of a map edge"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc13-dep-c2-WEAK (ninguna unidad ni marcador GE se coloca a distancia < 2 del borde en el escenario 13 (en el check exacto, < 3))
+- **sc13-dep-secret** (S4): Escenario 13 Deployment: "then secretly selects the units entering at start ..."
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc13-dep-secret-WEAK (el reparto del GE no consta en el estado antes de que lo elija)
+- **sc13-D-a2** (S4): Escenario 13.D US Deployment: "Separate the entire force into two groups"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc13-D-a2-WEAK (se ofrecen exactamente todos los subconjuntos de cajas con al menos una compañía completa)
+- **sc13-E-a2** (S4): Escenario 13.E German Deployment: "Separate the entire force into two groups"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc13-E-a2-WEAK (se ofrecen exactamente todos los subconjuntos de compañías con al menos una compañía completa)
+- **sc13-F-f** (S4): Escenario 13.F: "If the result is less than the game turn"
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S4:sc13-F-f-WEAK (la tirada se compara con el número de turno al que se pasa)
+
+## irreductible / irreductible-arte (18)
+
+- **3.3-c** (R1): "Squads and platoons act identically for all game purposes except as noted in the following two rules" (3.31, 3.32)
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R1:3.3-c-WEAK: para cada unidad con versión _PL y squad el tipo de unidad, arco, modo de movimiento y letras de acción especial coinciden (misma mecánica); y las diferencias de comportamiento declaradas (3.31 eliminación, 3.32 cargas en columna/fortificación) se comprueban en R1:3.31-* y bloques R3/P2.
+- **4.2-f** (R1): "A player may, at any time, place any number of available Command" — momentos residuales sin ventana de acción
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R1:4.2-f-WEAK: justo antes de cada activación, Op Fire o Return Fire el jugador que paga tenía abierta la colocación de Command (placeProbe acepta el hex); R1:4.2-a/4.1-d en los contextos listados.
+- **23.1-i** (R2): El 'arte físico' del terreno (23.1: 'physical depiction of a terrain obstacle or hindrance') decide si la cuerda lo toca
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R2:23.1-i-WEAK: geometría propia (../lib/los_oracle.js) que clasifica cada hex intermedio como int/clip/edge/vtx; lo seguro (cuerda por el interior con tramo >= 0.25 de circunradio, hex sin carretera) se exige exacto (bloqueo y hindrance); lo ambiguo (rozamientos, esquinas, hexes con carretera) se acepta en cualquiera de las dos lecturas (cotas lo/hi). Estático sobre pares de los 14 mapas + cada disparo de las partidas.
+- **24.1-c** (R3): Jerarquía de tipos: si un hex contiene dos o más Terrain Types, manda el más alto de la Chart (Building > Comm. Trench > Crater > Woods > Rough > Field > Open)
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.1-c-WEAK (estático, 14 mapas): todos los tipos de hex pertenecen a la Chart; ningún hex lleva a la vez Crater y un tipo superior; el motor aplica coste/cover/LOS del tipo único (R3:24.1-b/24.1-d/24.1-e en los 14 mapas, 3 modos, cada par de hexes adyacentes). Verificación del dato contra la imagen queda para el bloque D (FF-29_Map-NN.jpg, FF-29_Terrain.jpg).
+- **24.1-f** (R3): El Terrain Type de un hex lo define el tipo más alto presente aunque no domine el hex ni comparta el punto central
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.1-f-WEAK: el tipo registrado de cada hex es el de la Chart y los cráteres sólo constan en hexes 'open' (con Crater por encima de Woods/Rough/Field no hay conflicto de precedencia en los datos); el comportamiento del motor depende sólo de ese tipo (24.1-d).
+- **24.5-c** (R3): El nivel de un hex con varios niveles es el del punto central
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.5-c-WEAK: cada hex tiene un nivel entero único en {-1..4} y los niveles de hexes adyacentes no difieren en más de 2; el motor usa ese nivel para costes (24.55), FP (24.56) y los obstáculos (24.52/24.53).
+- **24.511-a** (R3): Un hex con más de un nivel es un hex 'Crest'; su nivel es el del punto central
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.511-a-WEAK: en los mapas con niveles existen hexes de borde (con vecino de nivel inferior) y las fronteras del raster coinciden con ellos; las reglas 24.512/24.513 se aplican en el oráculo sobre ese mismo raster (código propio, tolerancia de 1/4 de hex para 'seguro' y 1 muestra para 'posible').
+- **24.511-b** (R3): En cada hex Crest, el borde físico de cada colina o depresión es una Crest Line
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.511-b-WEAK: los saltos de nivel entre hexes adyacentes de los datos son <= 2 (una Crest Line cada uno) y el raster tiene sus fronteras; el oráculo calcula las crestas cruzadas por la cuerda con su propio muestreo.
+- **24.512-a** (R3): Sólo se puede trazar LOS al hex Crest inicial de cada nivel por encima del sighter
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.512-a-WEAK: con el raster de niveles, un sighter de nivel inferior no ve un hex más alto si la cuerda pisa, en un hex intermedio, terreno de nivel >= el del objetivo en un tramo >= 1/4 de hex (seguro); entre 1 muestra y 1/4 de hex se acepta cualquier resultado del motor. 0 discrepancias en los mapas con colinas (estático).
+- **24.512-b** (R3): LOS a un hex de nivel inferior sólo si no pasa por una Crest Line de igual o mayor altura en un hex intermedio
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.512-b-WEAK: mismo muestreo desde el lado del observador alto; resultados del motor fuera de [cota segura, cota posible] se reportan como violación.
+- **24.52-c** (R3): La LOS sólo se bloquea si 'toca claramente' parte de la representación física del obstáculo
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.52-c-WEAK: geometría propia (lib/los_oracle.js: int/clip/edge/vtx): sólo lo que la cuerda toca por el interior del hex con un tramo >= 1/4 de circunradio y sin carretera se exige exactamente; el resto admite ambos resultados. Estático sobre pares con elevación en los 6 mapas con niveles.
+- **24.8-e** (R3): LOS por carretera: clara si va 'directamente por el dibujo de la carretera'; si no, vale el terreno del hex
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.8-e-WEAK: un hex intermedio con carretera y obstáculo se trata como 'ambiguo' (el motor puede verlo o no); un hex de obstáculo sin carretera tocado por el interior bloquea siempre (estático sobre elevación, 6 mapas; dinámico en cada disparo).
+- **24.9-f-s8** (R3): Escenario 8.C: los diez hexes del Fuerte son edificios 'con el cover de un Bunker' (8; 11 vs barrage)
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R3:24.9-f-s8-WEAK: en el escenario 8 cualquier edificio con cover 8 (directo) u 11 (barrage) se acepta como Fort, y el número de hexes distintos donde ocurre es <= 10.
+- **36-j** (R6): Número de rally (círculo de la esquina) y color (negro/rojo) de cada una de las 15 caras de hit marker
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R6:36-i (los cuatro marcadores del texto: número y color exactos, en infantería y vehículo según su cara); R6:36-j-WEAK (el número y el color de cada marcador son estables en todas las tiradas de la partida); directed D6 recorre las 15 caras x 2 tipos de unidad comprobando éxito justo en el objetivo, fallo por 1 y la consecuencia según el color que el propio marcador declara (negro: sin efecto; rojo: eliminación).
+- **D.X-entry4-WEAK** (D): extra.json entry 4: hex P1
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.X-entry4-WEAK: P1 es el único dudoso y está incluido
+- **D.X-s12-paved-WEAK** (D): extra.json: lados pavimentados del escenario 12
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.X-s12-paved-n/WEAK: <=4 lados extra
+- **D.X-s12-aj-WEAK** (D): extra.json ajPath (35 hexes) vs imagen (31)
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.X-s12-aj-WEAK: lo que extra añade es 'maybe', y la imagen añade <=8
+- **D.T-doubt-WEAK** (D): Terreno: Q1 mapa 11 (vagones), C5 mapa 8 (torre de agua), arbustos mapa 8 (N16/K13/I14), niveles G6 mapa 5 y L2 mapa 6 tapados por arte, intrusiones marginales 'cualquier parte del hex'
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.T-doubt-WEAK: Q1 y C5 'open', tipos válidos; D.T-review: las 52 discrepancias de tipo están todas revisadas
+
+## irreductible / irreductible-fuente (6)
+
+- **60.23-a** (S1): "place all 80 hit markers into an opaque container" (60.23)
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: S1:60.23-a-WEAK: el cup inicial contiene entre 78 y 80 marcadores y sólo los 15 tipos conocidos (se observa 78); el desajuste de 2 marcadores queda anotado para el bloque D (si se aporta el recuento impreso de la hoja de contadores).
+- **D.U-eng-WEAK** (D): Engineer: moral del dorso
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.U-eng (=11 exacto, Playbook) y D.U-eng-WEAK (10 u 11, igual en ambas); D.U-defense acepta 11 para Engineer
+- **D.U-m5a1-WEAK** (D): US_M5A1_PL dorso: imagen del vmod errónea
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.U-m5a1-WEAK: dorso entre frente del pelotón y escuadra+3, y D.U-inv (ningún dorso con menos FP)
+- **D.U-arc-none-WEAK** (D): Arco de fuego de AA Jeep y Mack Truck
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.U-arc-none-WEAK: valores válidos y Mack Truck sin FP
+- **D.U-m5-3in-WEAK** (D): M5 3-inch Gun_PL: incremento HE +2 frente / +3 dorso
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.U-m5-3in-WEAK: incrementos exactos 2/3; D.U-pl-delta excluye sólo esta celda
+- **D.H-78-WEAK** (D): Copa de hit markers: 78 (vmod buildFile.xml) vs 80 (escenarios 60.23)
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: D.H-78 (78 exactos = vmod) y D.H-78-WEAK (78..80)
+
+## irreductible / irreductible-navegador (1)
+
+- **b.UI** (R1b): Interfaz web (web/src/app.js, names.js): ventanas y herramientas de las reglas 23.1-d, 35.3-d, 41.21
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R1b:b.UI-WEAK (dirigidos D1/D7/D8): la lógica pura del asistente de acciones de app.js (diffFields/distinct/hexOfValue) se extrae y se ejecuta sobre las acciones legales reales: cada paso tiene título y etiquetas distintas sin 'undefined'; la ventana WP de 41.21 y la elección de 35.3-d se resuelven hasta el final; la consulta de LOS (R.losCheck) es pura y coincide con el oráculo; análisis estático de que el botón y el manejador existen.
+
+## irreductible / lectura-decidida (43)
+
+- **5.2-f** (R1): Identidad, símbolos F/M, números de rally (negro/rojo) y recuentos de los 78 hit markers
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1:5.2-b/5.2-c y R1:5.2-f-WEAK: para los 4 marcadores impresos se comprueba (i) que su portador no realiza acciones prohibidas por su F/M y (ii) que el objetivo y color del rally coinciden con lo impreso; R1:5.3-b conserva el nº de marcadores por tipo (cup+unidades = inicial) y R1:5-b comprueba que el sorteo es proporcional al contenido del cup. La identidad/recuento exactos van al bloque D.
+- **9.1-g** (R1): 9.1: se puede cancelar "the last single die or dice roll that was made" (sólo la última), antes de implementar sus resultados
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1:9.1-a comprueba que la repetición de la última tirada se ofrece sólo al poseedor; R1:9.1-g-WEAK que las repeticiones por grupo apuntan sólo a tiradas de la misma acción y anteriores a la última (nunca de acciones anteriores); R1:9.1-c que en el reseed se repite un solo dado (no los diez). Se informa del nº de ofertas excedentes con skip. [R1b: reabierto y mantenido: ver b.9.1-g (b.9.1-g-WEAK compara los dados de las tiradas anteriores).]
+- **10-b** (R1): Cartas con dos habilidades (dos órdenes, dos reacciones u orden+reacción): sólo una por jugada; tipo ORDEN/REACCIÓN de cada carta
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1:10-b-WEAK: cada jugada de activo (playAsset/playReaction/...) retira de la mano exactamente las cartas que indican los eventos discard/cardRemoved (una carta por jugada, nunca dos habilidades de la misma carta); R1:10-i conserva las cartas.
+- **10-e** (R1): Varias reacciones ante la misma situación; efectos acumulativos
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1:10-e-WEAK: se registra evidencia de que, tras jugar una reacción, la ventana sigue abierta (se pueden encadenar reacciones); la acumulación numérica concreta se audita en P3.
+- **21.3-j** (R2): Condiciones de victoria exactas de los escenarios 8 (infantería US fresca en uno de los diez hexes Fort sin unidad alemana) y 12 (unidad US fresca en un hex de edificio con carretera mejorada)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R2:21.3-j-WEAK: si al acabar por Sudden Death gana el US en s8, existe una unidad de infantería US fresca en un hex de edificio sin unidades GE; en s12, una unidad US fresca en un hex de edificio con carretera. (Sólo la implicación necesaria; la exactitud se audita en los bloques S3/S4 con las imágenes.) [R1b: CERRADO por los bloques de escenario: sc8-vc-b/sc8-vc-c (S3), sc9-vc-c (S3) y sc12-vc-a (S4) con las posiciones leídas de las imágenes.]
+- **23.1-d** (R2): Una comprobación de LOS puede hacerla en cualquier momento cualquiera de los dos jugadores
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo). [R1b: CERRADO: la UI tiene la herramienta «Comprobar línea de visión (LOS)» (R.losCheck, consulta pura); R1b:b.23.1-d/b.23.1-d-ui. Lo que queda (render del navegador) está en b.UI.]
+- **26.2-f** (R4): Accuracy Grid: tirada modificada < 1 (escenario 8.B Observer Difficulty resta el hindrance de la tirada de precisión de la artillería alemana)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla). [R1b: ampliado con dirigido (precisión −15 aterriza en la celda 1; en el escenario 8 no se produce con las precisiones impresas) — ver b.26.2-f.]
+- **26.T-c** (R4): Barrage Table: Light Mortars contra '11 Morale': la imagen del módulo (copyright 2019, borrador 'GMTxxxx') dice 25; el Playbook 2024 (42.91, ejemplo del air burst: 'target number of 24 (24; +2 woods cover; -2 air burst)' y 30 con Pillbox) da 24
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:26.T-c-WEAK: la base de Light Mortars vs Morale 11 observada en partidas (TN - cover + air burst) es única y vale 24 o 25; la comprobación principal (26.3-d) exige 24 (Playbook). Cambiar a 25 si el equipo prefiere la imagen: una celda en engine/tables.js y en R4.js.
+- **26.T-d** (R4): Barrage Table: columnas '9..13 Morale' y de blindados por nombre; piezas sin columna impresa: GE Conscripts (moral 8 < 9) y SdKfz 124 Wespe (no figura en la tabla; es chasis Pz II como el Marder)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:26.T-d-WEAK: Conscripts (moral 8) usa la columna 9 (la más baja: lectura más simple/conservadora) y el Wespe la de Nashorn/Marder (misma plataforma); se verifica que el motor aplica exactamente esas columnas y el check principal (26.3-b) las acepta (col 9 para moral<9).
+- **26.1-b-AirSupport** (R4): 26.1 spotter: 'unless the asset or special action specifies otherwise' (Air Support/Piper Cub 41.22: sin spotter en el mapa; aviación propia; Light Mortars: unidad fresca)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:26.1-b: Command amigo en el mapa o, sólo para Light Mortars, una unidad amiga en el mapa; spotter null (Air Support) se registra con skip. LOS del SR se comprueba cuando hay spotter. El resto: P1 (41.22) y P3 (45.x).
+- **26.1-c-impasable** (R4): 26.1: 'The SR can be placed into a hex normally impassable to units'
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:26.1-c (dirigido D5): SR en un hex de comm trench (impasable a vehículos) es aceptado y resuelto; en general el motor no exige transitabilidad del hex del SR (srValid sólo mira LOS).
+- **34.1-f** (R5): 34.1: 'one shot at any hex within both its range and LOS'
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.1-f-WEAK: toda acción fire ofrecida (salvo SMOKE) apunta a un hex con unidad enemiga válida (AP: con armadura; HE: con moral o Sighting enemigo). La completitud (todo hex con enemigo, LOS segura y dado >= 2d6 se ofrece) se comprueba por muestreo en R5:34.11-b/c.
+- **34.13-n** (R5): 34.13: 'each game's Playbook may include additional modifiers'
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.13-n-WEAK: los disparos con acción especial o Bazooka coinciden con el dado esperado modelando esos modificadores desde el Player Aid (APCR +9-rango, HEAT +8, LMG +1 alcance, rocket +1D); los disparos de activos (assetShot) y cañones ocultos se omiten con ctx.skip.
+- **34.T-jagdpanther** (R5): Melee Tables (US Table): columna Jagdpanther
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.T-jagdpanther-WEAK (dirigido D1c con una unidad sintética): mi oráculo reconoce el hueco (no inventa valor) y las celdas impresas de vehículos (13/10/10/9/15) se verifican (init, celda a celda). Latente y sin efecto hoy: engine/fire.js meleeRow/meleeCol no tienen regex para Jagdpanther, Pz III ni Tiger II (no existen en units.json); si se añadieran, caerían en 'Rifle'. No hay forma de ejercerlo con las 14 partidas de escenario. [R1b: las filas/columnas PzIII, TigerII y Jagdpanther se asignan ahora explícitamente en engine/fire.js (antes caían en Rifle); ver b.34.T-jagdpanther.]
+- **34.T-Mack** (R5): Melee Tables: US Mack Truck sin fila/columna propia
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.T-Mack-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).
+- **34.T-AAJeep** (R5): Melee Tables: US AA Jeep sin fila/columna propia
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.T-AAJeep-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).
+- **34.T-Recon** (R5): Melee Tables: US Recon sin fila/columna propia
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.T-Recon-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).
+- **34.T-GEVeteran** (R5): Melee Tables: GE Veteran sin fila/columna propia
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.T-GEVeteran-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).
+- **34.T-Wespe** (R5): Melee Tables: GE SdKfz 124 Wespe sin fila/columna propia
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R5:34.T-Wespe-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).
+- **35.3-d** (R6): Combined Arms (35.3): "up to one friendly infantry squad ... may claim an alternate cover of 0" — cuál de las escuadras (o pelotón) elegibles lo reclama cuando hay más candidatas que el cupo
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R6:35.3-d-WEAK: si hay blindado en el grupo y todas las unidades de infantería elegibles reciben una tirada de defensa, al menos una reclama cover 0; R6:35.3-a/35.3-b (cota superior exacta del cupo: 1 escuadra por escuadra blindada; 1 pelotón o 3 escuadras por pelotón blindado; nunca guns ni otros vehículos); dirigido D2 con 7 composiciones de grupo. [R1b: CERRADO como elección del jugador: el motor ofrece ahora una variante `ca` por cada reparto maximal y aplica la elegida; exacto en R1b:b.35.3-d/b.35.3-d-ui.]
+- **41.31-c** (P1): Design Notes 41.31: para el jugador de EE.UU. es más fácil y más rentable adquirir cartas de asset
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P1:41.31-c-WEAK: EE.UU. roba estrictamente más que Alemania con Division, Regiment y Battalion (tabla propia 41.31); P1:41.31-a: robo real por orden (hasta agotar mazo).
+- **41.31-e** (P1): Design Notes 41.31: infantería de EE.UU. con moral algo menor en su cara activada y/o mayor sin activar, y mayor potencia de fuego que la alemana comparable
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P1:41.31-e-WEAK: Rifle US vs Rifle GE: moral activada US <= GE, moral sin activar US >= GE y FP US > GE. La tabla completa de contadores se audita en el bloque D.
+- **42.11-g** (P1): Bog Check de bocage cuando la oruga cruza el hexside A LO LARGO de una carretera (42.1 sólo exceptúa el coste de las ruedas 'except along a road')
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P1:42.11-g-WEAK: por carretera el vehículo oruga hace como mucho un Bog Check (lectura alternativa tolerada); el coste es siempre el de carretera (P1:42.1-c, estático y dinámico).
+- **42.42-g** (P1): Una unidad Inside Crater sólo es inmune a fuego DIRECTO ('unaffected by all direct fire attacks'): barrage, melé y WP/Mines la afectan
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P1:42.42-g-WEAK: los barrageRoll sobre unidades Inside Crater existen y tienen TN entero; el fuego directo sí las excluye (P1:42.42-e).
+- **43.6-e** (P2): Roadblock (infantería/cañón) y Wire (oruga) duplican el coste de movimiento: ¿se duplica sólo el coste del hex o también los extras de hexside/nivel?
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P2:43.6-e-WEAK: el coste observado está entre el coste base y 2x ese coste (Wire/Roadblock aplicable), y es exactamente el doble cuando no hay hexside ni nivel; la matriz dirigida D5 fija el caso sin extras.
+- **45-e** (P3): Correspondencia id de carta (1-54) <-> título del activo (Let's Go, Bazooka, Command & Control, Counterbattery...)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45-c y 45.x-a (init): los recuentos por tipo y bando del catálogo coinciden con el texto (34 US + 20 GE = 54; 16 tipos); P3:45-e-WEAK: anclas del texto de escenarios (cartas 4 y 24 al EE.UU., 49 al alemán; cartas 38-45 = las ocho Battery alemanas) y ids 1..54 únicos.
+- **45-f** (P3): Reacciones sin condición de momento propia (Bazooka, Panzerfaust, RPzB): "at any time so long as the condition or prerequisite listed on the card is met" (10.b)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45-f-WEAK: cuando la carta está en la mano del jugador y hay una orden propia abierta o una ventana de Op/Return Fire, las jugadas legales cumplen los requisitos de la carta (45.2-c/d, 45.13-c/d, 45.14-c/d, completas); nunca se ofrecen en otras ventanas (smokePlace, counterbattery, airSecond, ...).
+- **45.1-f** (P3): "the US player selects any one infantry unit with a hit marker on it": ¿también infantería enemiga?
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45.1-f-WEAK/45.1-c: lo ofrecido es exactamente la infantería US en el mapa con hit marker (subconjunto de la lectura literal; nunca vehículos, cañones ni unidades frescas) y pasar siempre se ofrece.
+- **45.2-h** (P3): Bazooka/Panzerfaust/RPzB opción AP: "Make an AP direct fire attack ... at a range of 1 or 2 hexes" — ¿cualquier hex en alcance o sólo con blindados enemigos?
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45.2-h-WEAK: toda jugada AP ofrecida apunta a un hex con blindados enemigos, a alcance permitido y con LOS (la completitud para esos hexes se comprueba en 45.2-d/45.13-d/45.14-d).
+- **45.8-e** (P3): Heavy Battery: "Smoke—Some Heavy Battery assets give that player the option of performing a smoke barrage": ¿cuáles de las cuatro cartas?
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45.8-e-WEAK (init): al menos una y no todas las Heavy Battery (entre ambos bandos) tienen la opción, y ninguna carta sin párrafo Smoke (Light Battery, Super Heavy, Light Mortars, Fighter, Fighter Bomber...) la tiene; P3:45.8-c/d y 45.9-c: el humo sólo se ofrece/juega en Heavy/Medium/Mortar Battery.
+- **45.11-e** (P3): Medium Battery: "Smoke—Some Medium Battery assets give the player the option of performing a smoke barrage": ¿cuáles de las seis cartas?
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45.11-e-WEAK (init): al menos una y no todas las Medium Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.
+- **45.12-e** (P3): Mortar Battery: "Smoke—Some Mortar Battery assets give the player the option of performing a smoke barrage": ¿cuáles de las seis cartas?
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P3:45.12-e-WEAK (init): al menos una y no todas las Mortar Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.
+- **50.BR-d** (P4): Humo que sale del mapa con Breeze
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:50.BR-d-WEAK: cada humo se desplaza al vecino exacto salvo que ese vecino no exista, y sólo entonces desaparece.
+- **50.WM-e** (P4): Weapon Malfunction sobre una unidad que no es pelotón y es eliminada
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:50.WM-e-WEAK: el chit no reaparece en otra unidad.
+- **50.AM-a** (P4): Dash/Snap Shot sobre una unidad con Hero
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:50.AM-a-WEAK: el coste en línea es 1+2·Malfunction (se acepta también 0+2·Malfunction si la unidad es Hero).
+- **50.AM-b** (P4): Orden en línea de Dash/Snap Shot: desplegar/reunir/abandonar
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:50.AM-b-WEAK: la orden en línea tiene exactamente una unidad activada y no hay evento de despliegue.
+- **50.AM-c** (P4): Hero/Weapon Malfunction y el coste de Return Fire/Op Fire
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:50.AM-c-WEAK: el coste de Return/Op Fire de unidades con chit sigue en 0..2 (la fórmula exacta por estado de mando: R1 4.32-b).
+- **50.AM-d** (P4): Weapon Malfunction sobre una unidad enemiga oculta
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:50.AM-d-WEAK: las unidades enemigas visibles se ofrecen siempre y nunca se ofrece una unidad que no esté en el mapa.
+- **IX-b** (P4): Referencias "13" y "60.52" del índice del Playbook
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: P4:IX-b-WEAK: como mucho esas dos referencias del índice sin cabecera.
+- **b.9.1-g** (R1b): 9.1: se puede cancelar 'the last single die or dice roll that was made' (sólo la última), antes de implementar sus resultados
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1:9.1-a/9.1-b/9.1-c/9.1-d/9.1-e/9.1-f exactos (última tirada, sólo el titular, un dado del reseed, Fate pasa al rival, ilimitado) y R1b:b.9.1-g-WEAK: toda repetición por grupo conserva las tiradas anteriores a la elegida (comparación de los dados de los eventos antes/después), es UNA repetición (un evento fateReroll) y Fate pasa al rival (dirigido D9 con un disparo real de ataque+defensa y negativo sintético).
+- **b.26.2-f** (R1b): 26.2 Accuracy Grid: tirada de precisión modificada < 1 (escenario 8.B resta el hindrance a la artillería alemana)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1b:b.26.2-f-WEAK (dirigido D4): con precisión −15 el SR aterriza donde el 1 de la rejilla (cálculo propio de R4); para cada carta alemana de artillería y hindrance 1/2/5 la tirada modificada mínima es >= 1 y el bonus es exactamente precisión − hindrance (b.8B-a/b.8B-b, también en barrage de humo; el barrage US no resta).
+- **b.34.T-jagdpanther** (R1b): Melee Tables: columna Jagdpanther frente a infantería/cañón US, y filas/columnas Pz III, Tiger II y Jagdpanther sin contador en units.json
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1b:b.34.T-jagdpanther-WEAK (dirigido D5 con unidades sintéticas): se reconocen los huecos (no se inventa valor) y las celdas impresas de las tres filas/columnas nuevas se comparan una a una con la transcripción de FF-29_Melee.jpg (b.34.T-names, b.34.T-cells).
+- **b.35-f2** (R1b): 35 Move: 'the movement of one unit must be completed before another activated unit can begin moving' / 'activated units that begin their movement in the same hex may choose to move together ... all members of that group must end their movement before any other unit or group begins moving'
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R1b:b.35-f (directed D2: con una unidad a medio mover no se ofrece otra de OTRO hex; doneUnit libera a todas), b.35-g (se ofrece el movimiento conjunto; tras moverse juntos nadie de fuera) y b.35-f2-WEAK: sólo se acepta la unión de una unidad aún en el hex de salida del grupo.
+

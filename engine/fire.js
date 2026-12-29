@@ -183,9 +183,11 @@ function resolveDirect(S, u, info, shot, rng, log) {
   const fp = (shot.fp != null ? shot.fp : info.fp) + (info.fpElev || 0);
   const hind = shot.noHindrance ? 0 : info.hindrance;
   const rep = { e: 'fire', unit: u.id, key: u.key, from: u.hex, target: shot.target, ammo: info.ammo, mode: shot.mode, special: shot.special || null, range: info.range, size, hindrance: hind, fp };
-  const atk = SC.bestOfTwo(S, u, shot, CB.attackRoll(d, size, hind, fp), () => CB.attackRoll(d, size, hind, fp));
+  const p0 = rng.pos ? rng.pos() : 0; // posición del primer dado (s8 E: ventana flakPick)
+  const atk = SC.bestOfTwo(S, u, shot, CB.attackRoll(d, size, hind, fp), () => CB.attackRoll(d, size, hind, fp), rng, p0);
   rep.dice = atk.dice;
-  if (atk.twice) rep.twice = atk.twice; // s8 E: las dos tiradas del FlaKvierling
+  if (atk.twice) { rep.twice = atk.twice; rep.pick = atk.pick; }
+  if (atk.twice && rng.hint) rng.hint(p0 + (atk.pick ? atk.twice[0].length : 0)); // el grupo de Fate es la tirada elegida // s8 E: las dos tiradas del FlaKvierling y la elegida
   let spent = false;
   if ((shot.mode === 'opfire' || shot.mode === 'return') && !shot.neverSpent && !atk.auto && CB.becomesSpent(atk.dice, rof)) { u.spent = true; spent = true; } // 34.33 / 35.63
   rep.spent = spent;
@@ -234,7 +236,7 @@ function directFire(S, shot, rng, log) {
   const bad = (why) => { log.push({ e: 'fireInvalid', unit: u.id, why }); return { resolved: false }; };
   if (special) { const w = specialInvalid(S, u, shot, special); if (w) return bad(w); }
   let ammo = shot.ammo; if (!ammo) { const f = C.face(u); ammo = f.ap ? 'AP' : 'HE'; }
-  const info = SH.shotInfo(S, u, shot.target, { ammo, mode: shot.mode, special, pivot: shot.pivot });
+  const info = SH.shotInfo(S, u, shot.target, { ammo, mode: shot.mode, special, pivot: shot.pivot, pf: shot.pf });
   if (!info.ok) return bad(info.why);
   if (special === 'FLAME') { // 44.2: el efecto precede al ataque, que continúa "como siempre"
     flameEffect(S, u, shot.flameTarget, rng, log);

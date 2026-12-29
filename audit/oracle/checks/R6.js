@@ -408,7 +408,7 @@ function supportStep(ctx, eff, name) {
 // ================================================================== fortificaciones (Player Aid)
 function fortStep(ctx, eff) {
   const { prev, next, action, side } = eff;
-  if (action.type === 'enterFort') { const O = prev.order; const u = prev.units[action.unit]; rep(ctx, 'PA-1', !!O && ['Advance', 'Assault', 'Move'].includes(O.name) && u.activated, `enterFort de ${action.unit} en orden ${O && O.name} (activada ${u.activated})`); }
+  if (action.type === 'enterFort') { const O = prev.order; const u = prev.units[action.unit]; rep(ctx, 'PA-1', prev.phase === 'placement' || (!!O && ['Advance', 'Assault', 'Move'].includes(O.name) && u.activated), `enterFort de ${action.unit} en orden ${O && O.name} (activada ${u.activated})`); }
   if (['enterFort', 'leaveFort'].includes(action.type) || (eff.n % 5) === 0) {
     const cap = {}; for (const u of Object.values(next.units)) { if (!u.fort) continue; rep(ctx, 'PA-3', isInf(u) || isGun(u), `${u.id}(${u.key}) vehículo dentro de un fort`); cap[u.fort] = cap[u.fort] || { n: 0, sides: new Set() }; cap[u.fort].n += isPl(u) ? 3 : 1; cap[u.fort].sides.add(u.side); }
     for (const k of Object.keys(cap)) rep(ctx, 'PA-4', cap[k].n <= 3 && cap[k].sides.size === 1, `fort ${k}: ocupación ${cap[k].n} (máx. 3 escuadras / 1 pelotón), bandos ${[...cap[k].sides]}`); }

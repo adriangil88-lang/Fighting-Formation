@@ -245,7 +245,7 @@ function step(ctx, e) {
 }
 
 // ================================================================== colocación (60.5-a, 60.5-c, 60.51, 60.52, escenarios)
-const PLACEOK = new Set(['deploy', 'placeMarker', 'hide', 'hideFort', 'setupDeploy', 'skipPlacement', 'placeBreach', 'fateReroll', 'faceRevealed', 'revealSighting']);
+const PLACEOK = new Set(['deploy', 'placeMarker', 'hide', 'hideFort', 'setupDeploy', 'skipPlacement', 'placeBreach', 'fateReroll', 'faceRevealed', 'revealSighting', 'enterFort', 'fortDone']);
 function placementStep(ctx, e) {
   const { prev, action, next, events, sc } = e; const P = prev.placement; if (!P) return; const T = TAB[sc]; const side = P.side;
   const g = groupOf(sc, side, P.why, prev.turn); const gid = g ? DEPID[sc] && DEPID[sc][ZNAME(g)] : null;

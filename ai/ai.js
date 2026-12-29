@@ -307,7 +307,7 @@
 
   // ------------------------------------------------------------------ contexto de decisión para los priors (barato, sin apply)
   const TACTICAL = new Set(['move', 'advance', 'fire', 'opFire', 'returnFire', 'melee', 'rally', 'playAsset', 'airBarrage', 'exit', 'sniperTarget', 'sniperResponse', 'insideCrater', 'counterbattery', 'letsGo', 'smokeGrenades', 'playReaction', 'fateReroll']);
-  const DETERMINISTIC_STRUCT = new Set(['activate', 'begin', 'endOrder', 'doneUnit', 'deployPlatoon', 'muster', 'placeCommand', 'passReaction', 'pivot', 'abandon', 'enterFort', 'leaveFort', 'deploy', 'hide', 'placeMarker', 'placeConcealed', 'skipPlacement']);
+  const DETERMINISTIC_STRUCT = new Set(['activate', 'begin', 'endOrder', 'doneUnit', 'deployPlatoon', 'muster', 'placeCommand', 'passReaction', 'pivot', 'abandon', 'flakPick', 'enterFort', 'fortDone', 'leaveFort', 'deploy', 'hide', 'placeMarker', 'placeConcealed', 'skipPlacement']);
   function actorUnit(S, a) { return S.units[a.unit || (a.units && a.units[0])] || null; }
 
   /** amenaza esperada sobre un hex por enemigos visibles (distancia, LOS estática, cobertura) */
@@ -480,6 +480,9 @@
         break;
       }
       case 'muster': { const u = S.units[a.units && a.units[0]]; if (S.scenario === 7 && side === 'US' && u && /^US_Rifle/.test(u.key) && pc.goal.list.length) s -= 4; else if (S.vpOn) s += 0.5 * P.wSplitVP; break; }
+      case 'flakPick': { // 8.E: elige la tirada del FlaKvierling que mejor resultado da (acierta > falla, mayor total, sin Spent)
+        const rs = S.pending && S.pending.rolls; if (!rs) break; const sc = (r) => (r.miss ? 0 : 100 + r.total) - (r.spent ? 1 : 0); s += 4 * (sc(rs[a.use]) - sc(rs[1 - a.use])) / 100; break; }
+      case 'fortDone': s -= 3; break;   // 60.5: entrar en los fuertes del despliegue es casi siempre mejor que no hacerlo (la opción sigue siendo del jugador)
       case 'enterFort': s += P.wFortEnter; break;   // 43.11: cobertura gratis (el movimiento posterior ya saca de la fortificación)
       case 'leaveFort': s -= 2.5 + P.wFortStay; break;   // casi nunca útil; mover/avanzar ya sale solo
       case 'giveOrder': {

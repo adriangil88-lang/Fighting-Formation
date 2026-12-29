@@ -16,8 +16,9 @@
 function recorder(base, replay) {
   const draws = []; const groups = []; let i = 0;
   const r = () => { const v = replay && i < replay.length && replay[i] != null ? replay[i] : base(); i++; draws.push(v); return v; };   // replay[i] == null -> tirada nueva
-  r.getState = base.getState; r.setState = base.setState;
-  r.mark = (n, name) => { const end = draws.length; const prev = groups.length ? groups[groups.length - 1].end : 0; groups.push({ start: Math.max(prev, n ? end - n : prev), end, e: name || null }); };
+  r.getState = base.getState; r.setState = base.setState; r.pos = () => draws.length;
+  let hint = null; r.hint = (p) => { hint = p; };   // s8 E: la tirada elegida (la 2.ª o la 1.ª del FlaKvierling) no es la última de la acción
+  r.mark = (n, name) => { if (hint != null) { groups.push({ start: hint, end: hint + (n || 0), e: name || null }); hint = null; return; } const end = draws.length; const prev = groups.length ? groups[groups.length - 1].end : 0; groups.push({ start: Math.max(prev, n ? end - n : prev), end, e: name || null }); };
   const count = (e) => (Array.isArray(e.dice) ? e.dice.length : Array.isArray(e.roll) ? e.roll.length : Array.isArray(e.rolls) ? [].concat(...e.rolls).length : (typeof e.roll === 'number' ? 1 : 0));
   const note = (e) => {
     if (!e || typeof e !== 'object' || !('dice' in e || 'roll' in e || 'rolls' in e)) return;

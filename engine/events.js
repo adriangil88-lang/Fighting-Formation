@@ -148,7 +148,7 @@ function install(api) {
           const k = scenarioKeys(S, side).find((x) => x.key === a.reserve);
           C.pay(S, side, k.cost, log, ev);
           const u = C.spawnUnit(S, a.reserve, side, a.hex, { force: k.force, loc: 'map', facing: C.UNITS[a.reserve].kind === 'inf' ? null : a.facing });
-          C.settleColumn(S, u); autoFort(S, u); log.push({ e: 'reserves', side, unit: u.id, key: a.reserve, hex: a.hex, cost: k.cost });
+          C.settleColumn(S, u); log.push({ e: 'reserves', side, unit: u.id, key: a.reserve, hex: a.hex, cost: k.cost });
           C.cleanup(S, log);
         }
         const nxt = P.order.filter((x) => x !== side && P.stage === 0 && reserveOptions(S, x, P.cmd[x]).length);
@@ -175,7 +175,7 @@ function install(api) {
   // Revelado voluntario de un Sighting (6.3): su dueño puede revelarlo en cualquier momento (p. ej. para activar de inmediato la unidad oculta)
   EXT.offTypes.add('revealSighting');
   EXT.off.push((S, side) => {
-    if (S.phase !== 'play' || S.placement || S.turnEnd || (S.pending && !['returnFire', 'opFire'].includes(S.pending.type))) return [];
+    if (S.phase !== 'play' || S.placement) return [];   // 6.3 "at any time": también durante ventanas pendientes y los pasos del fin de turno (L:6.3-d)
     return C.markerList(S).filter((m) => m.type === 'sighting' && m.side === side && m.hex).map((m) => ({ type: 'revealSighting', side, marker: m.id }));
   });
   H$('revealSighting', (S, a, rng, log) => { C.revealSighting(S, a.marker, log, 'voluntary'); });

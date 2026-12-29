@@ -16,6 +16,7 @@ const ST = require('./state');
 const T = require('./terrain');
 const X = require('./extra');
 const FATE = require('./fate');
+const SCN = require('./scen');
 
 // ---- módulo de combate: fire.js (el provisional fire_stub.js fue sustituido)
 let FIRE = require('./fire');
@@ -168,6 +169,7 @@ function hiddenMatchOk(S, side, units, hexes, nFree, zc) {
 }
 function genPlacement(S, side) {
   const out = [];
+  if (S.placement.stage === 'fort') { out.push(...fortOptions(S, side)); out.push({ type: 'fortDone' }); return out; }
   const seen = new Set();
   const pendU = C.unitList(S).filter((u) => u.side === side && u.loc === 'pending');
   // 6.51/6.52: cada marcador Hidden esconde "una o más" unidades: no puede quedar vacío => sólo se despliega a la vista si sobran unidades respecto a los Hidden sin rellenar (s11: 12 Hidden = 12 unidades, todas ocultas)
@@ -383,7 +385,7 @@ function reactionOptions(S, side, win) {
     for (const o of fo) {
       if (o.special === 'SMOKE') continue;
       if (forceAmmo && o.ammo !== forceAmmo) continue; // 34.31/35.61
-      out.push({ unit: r.id, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special });
+      out.push(Object.assign({ unit: r.id, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special }, o.pf != null ? { pf: o.pf } : {}));
     }
   }
   return out;
@@ -393,7 +395,7 @@ function reactionActions(S, side, win) {
   const out = [];
   for (const o of reactionOptions(S, side, win)) {
     if (o.melee) { out.push({ type: t, unit: o.unit, melee: true }); continue; }
-    const act = { type: t, unit: o.unit, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special };
+    const act = Object.assign({ type: t, unit: o.unit, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special }, o.pf != null ? { pf: o.pf } : {});
     out.push(act);
     for (const combo of rocketVariants(S, side, S.units[o.unit], o)) out.push(Object.assign({}, act, rocketFields(combo)));
   }
@@ -527,7 +529,7 @@ function genFire(S, side, out, assault) {
     }
     const specials = S.hands[side].length > 0;
     for (const o of SH.fireOptions(S, u, assault ? 'assault' : 'fire', null, specials)) {
-      const act = Object.assign({ type: 'fire', unit: u.id, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special, discard: null }, o.wp ? { wp: true } : {});
+      const act = Object.assign({ type: 'fire', unit: u.id, target: o.target, ammo: o.ammo, pivot: o.pivot, special: o.special, discard: null }, o.wp ? { wp: true } : {}, o.pf != null ? { pf: o.pf } : {});
       out.push(act);
       for (const combo of rocketVariants(S, side, u, o)) out.push(Object.assign({}, act, rocketFields(combo))); // 45.2b/45.13b/45.14b (cada carta jugada suma +1D: 10.b, efectos acumulativos)
     }
@@ -754,7 +756,29 @@ function finishPlacementIfDone(S, rng, log) {
   if (left) return;
   P.i++;
   if (P.i < P.order.length) { P.side = P.order[P.i]; return; }
-  for (const u of C.unitList(S)) if (u.hex && !u.hidden) autoFort(S, u);
+  // 60.5 "Infantry and gun units MAY set up inside allotted Bunkers, Pillboxes and Entrenchments": entrar es una elección del jugador (L:60.5-e2).
+  // Tras colocar el último bando, cada bando (en el orden de colocación) con alguna entrada posible decide qué unidades entran (enterFort) y termina con fortDone.
+  const fs = P.order.filter((sd) => fortOptions(S, sd).length);
+  if (fs.length) { P.stage = 'fort'; P.fortSides = fs; P.fi = 0; P.side = fs[0]; if (log) log.push({ e: 'fortStage', side: fs[0], options: fortOptions(S, fs[0]).length }); return; }
+  closePlacement(S, rng, log);
+}
+/** 60.5: unidades (infantería/cañón visibles en el mapa) que aún pueden entrar en una fortificación de su hex con sitio */
+function fortOptions(S, side) {
+  const out = [];
+  for (const u of C.unitList(S)) {
+    if (u.side !== side || !u.hex || u.loc !== 'map' || u.hidden || u.fort || C.isVeh(u)) continue;
+    for (const m of MV.fortMarkersAt(S, u.hex)) if (MV.fortCapacityLeft(S, m, u.side) >= (C.isPlatoon(u) ? 3 : 1)) out.push({ type: 'enterFort', unit: u.id, fort: m.id });
+  }
+  return out;
+}
+/** fin de la elección de fuertes de un bando: pasa al siguiente o cierra la colocación */
+function fortAdvance(S, rng, log) {
+  const P = S.placement; P.fi++;
+  if (P.fi < P.fortSides.length) { P.side = P.fortSides[P.fi]; if (log) log.push({ e: 'fortStage', side: P.side, options: fortOptions(S, P.side).length }); return; }
+  closePlacement(S, rng, log);
+}
+function closePlacement(S, rng, log) {
+  const P = S.placement;
   const why = P.why; S.placement = null; S.phase = 'play';
   if (log) log.push({ e: 'placementDone', why });
   if (why === 'reinforce') runTurnEnd(S, rng, log);
@@ -871,7 +895,9 @@ H$('muster', (S, a, rng, log) => {
 });
 H$('enterFort', (S, a, rng, log) => { // 43.11/43.21/43.4: entrar gratis en el fort del hex
   const u = S.units[a.unit]; u.fort = a.fort; log.push({ e: 'enterFort', unit: u.id, fort: a.fort });
+  if (S.phase === 'placement' && S.placement.stage === 'fort' && !fortOptions(S, S.placement.side).length) fortAdvance(S, rng, log); // nada más que elegir: el turno de fuertes del bando termina
 });
+H$('fortDone', (S, a, rng, log, side) => { log.push({ e: 'fortDone', side }); fortAdvance(S, rng, log); }); // 60.5: el bando no mete más unidades en fuertes
 H$('leaveFort', (S, a, rng, log) => { // 43.11/43.21/43.4: salir en cualquier momento
   const u = S.units[a.unit]; u.fort = null; (S.order.fortLeft = S.order.fortLeft || []).push(u.id); log.push({ e: 'leaveFort', unit: u.id });
 });
@@ -934,7 +960,7 @@ function doFire(S, a, rng, log, side) {
   if (a.flameTarget != null && !(a.special === 'FLAME' && SH.flameCandidates(S, u).includes(a.flameTarget))) fail('flameTarget: not a Flamethrower candidate');
   for (const rc of rocketCards(a)) { discardCard(S, side, rc, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: u.id, card: rc }); }
   if (assault) { u.mp -= 1; u.fired = true; if (u.mp <= 0) { u.mp = 0; u.done = true; } }   // 30.3
-  const shot = { attacker: u.id, target: a.target, ammo: a.ammo, mode: assault ? 'assault' : 'fire', special: a.special || null, pivot: !!a.pivot, wp: !!a.wp, flameTarget: a.flameTarget, bonusD: rocketCards(a).length };
+  const shot = { attacker: u.id, target: a.target, ammo: a.ammo, mode: assault ? 'assault' : 'fire', special: a.special || null, pivot: !!a.pivot, pf: a.pf, wp: !!a.wp, flameTarget: a.flameTarget, bonusD: rocketCards(a).length };
   fire('directFire')(S, shot, rng, log);
   C.cleanup(S, log);
   afterActivity(S, rng, log, u.id);
@@ -962,7 +988,7 @@ function doReaction(S, a, rng, log, side) {
   if (a.flameTarget != null && !(a.special === 'FLAME' && SH.flameCandidates(S, r).includes(a.flameTarget))) fail('flameTarget: not a Flamethrower candidate');
   for (const rc of rocketCards(a)) { discardCard(S, side, rc, log, 'rocket +1D'); log.push({ e: 'rocketBonus', unit: r.id, card: rc }); }
   if (a.melee) fire('meleeFire')(S, { attacker: r.id, target: P.actor, mode: P.type === 'opFire' ? 'opfire' : 'return' }, rng, log);
-  else fire('directFire')(S, { attacker: r.id, target: a.target, ammo: a.ammo, mode: P.type === 'opFire' ? 'opfire' : 'return', special: a.special || null, flameTarget: a.flameTarget, bonusD: rocketCards(a).length, pivot: !!a.pivot, noHindrance: r.concealed > 0, neverSpent: r.concealed > 0 }, rng, log);
+  else fire('directFire')(S, { attacker: r.id, target: a.target, ammo: a.ammo, mode: P.type === 'opFire' ? 'opfire' : 'return', special: a.special || null, flameTarget: a.flameTarget, bonusD: rocketCards(a).length, pivot: !!a.pivot, pf: a.pf, noHindrance: r.concealed > 0, neverSpent: r.concealed > 0 }, rng, log);
   C.cleanup(S, log);
   if (S.phase === 'over') return;
   if (P.type === 'returnFire') { closeWindow(S); return; } // sólo un Return Fire por ataque (34.32c)
@@ -1348,6 +1374,10 @@ EXT.off.push((S, side) => {
 });
 
 function runAction(S, action, side, rng, log) {
+  if (action.flakUse != null) S.flakUse = action.flakUse; // s8 E: elección del jugador ya hecha (ventana flakPick)
+  try { runAction0(S, action, side, rng, log); } finally { delete S.flakUse; }
+}
+function runAction0(S, action, side, rng, log) {
   S.mineMovers = [];
   HANDLERS[action.type](S, action, rng, log, side);
   // 30.3: cada unidad activada vuelve a su cara normal al terminar su actividad, tras el Return/Op Fire que la tenga por blanco
@@ -1356,6 +1386,15 @@ function runAction(S, action, side, rng, log) {
   // orden Asset terminada (autoEnd) sin ventanas pendientes
   if (S.order && S.order.autoEnd && !S.pending && S.phase === 'play') completeOrder(S, rng, log);
   if (S.phase === 'play' && !S.pending && S.minePlace && S.minePlace.length) openMinePlacement(S);
+}
+/** s8 E: estado con la ventana `flakPick` abierta (las dos tiradas del FlaKvierling ya hechas; la acción aún no se ha resuelto) */
+function openFlakWindow(Spre, action, side, info, rec, fateTo, log) {
+  const W = JSON.parse(JSON.stringify(Object.assign({}, Spre, { lastRoll: null })));
+  const un = W.units[info.unit];
+  W.pending = { type: 'flakPick', side: un.side, unit: info.unit, rolls: info.rolls, action, actor: side, pos0: info.pos0, pos1: info.pos1, draws: rec.draws.slice(0, info.pos1), prev: W.pending || null };
+  if (fateTo) W.fate = fateTo;
+  log.push({ e: 'flakRolls', unit: info.unit, rolls: info.rolls });
+  return { W, lr: { pre: JSON.stringify(Object.assign({}, Spre, { lastRoll: null })), action, side, draws: rec.draws.slice(0, info.pos1), cut: info.pos0, kind: action.type, groups: [{ start: info.pos0, end: info.pos1, e: 'fire' }] } };
 }
 function apply(S0, action, rng, opts = {}) {
   const own = !rng; let base = rng; if (own) { base = C.makeRng(1); base.setState(S0.rngState); }
@@ -1374,18 +1413,34 @@ function apply(S0, action, rng, opts = {}) {
       const L0 = S0.lastRoll; const holder = S0.fate;
       let rep = L0.draws.slice(0, L0.cut), ofK = L0.kind;
       if (action.group != null) { const g = (L0.groups || [])[action.group]; if (!g) fail('fateReroll: no such roll'); rep = L0.draws.slice(); for (let i = g.start; i < g.end; i++) rep[i] = null; ofK = g.e || L0.kind; }
+      let act = L0.action;
+      if (act.flakUse != null && L0.flak) { // 8.E: si se repite la propia tirada del FlaKvierling, se vuelven a tirar las dos y el alemán elige de nuevo
+        const gs0 = action.group != null ? (L0.groups || [])[action.group].start : L0.cut;
+        if (gs0 < L0.flak.pos1) { act = Object.assign({}, act); delete act.flakUse; rep = rep.slice(); if (action.group != null) { for (let i = L0.flak.pos0; i < L0.flak.pos1; i++) rep[i] = null; } else rep.length = Math.min(rep.length, L0.flak.pos0); }
+      }
       S = JSON.parse(L0.pre); clearRf(S); rec = FATE.recorder(base, rep); log = FATE.logFor(rec);
       log.push({ e: 'fateReroll', side: holder, of: ofK });
-      runAction(S, L0.action, L0.side, rec.r, log);
+      let fw = null;
+      try { runAction(S, act, L0.side, rec.r, log); } catch (e) { if (!(e instanceof SCN.FlakWindow)) throw e; fw = e.info; }
+      if (fw) { const o = openFlakWindow(JSON.parse(L0.pre), act, L0.side, fw, rec, other(holder), log); S = o.W; log.push({ e: 'fate', to: S.fate, why: 're-roll' }); lr = o.lr; S.stats.actions = S0.stats.actions; S.lastRoll = lr; S.stats.actions++; if (own) S.rngState = base.getState(); return { state: S, events: log, ok: true }; }
       S.fate = other(holder); log.push({ e: 'fate', to: S.fate, why: 're-roll' });
       if (S.phase === 'over' && S.result && /tie: Fate/.test(S.result.reason || '')) { S.result.winner = S.fate; for (const ev of log) if (ev.e === 'gameOver') ev.winner = S.fate; } // 9.1+21.3: la carta pasa ANTES de la repetición: quien desempata es quien la tiene al acabar la partida
-      lr = rec.groups.length ? { pre: L0.pre, action: L0.action, side: L0.side, draws: rec.draws.slice(), cut: rec.groups[rec.groups.length - 1].start, kind: L0.kind, groups: rec.groups.filter((g) => g.end > g.start).map((g) => ({ start: g.start, end: g.end, e: g.e })) } : null;
+      lr = rec.groups.length ? { pre: L0.pre, action: act, side: L0.side, draws: rec.draws.slice(), cut: rec.groups[rec.groups.length - 1].start, kind: L0.kind, groups: rec.groups.filter((g) => g.end > g.start).map((g) => ({ start: g.start, end: g.end, e: g.e })), flak: act.flakUse != null ? L0.flak : undefined } : null;
       S.stats.actions = S0.stats.actions;
+    } else if (action.type === 'flakPick') { // 8.E: el alemán elige una de las dos tiradas: se repite la acción reproduciendo las dos y usando la elegida
+      const Pd = S0.pending;
+      S = C.clone(Object.assign({}, S0, { lastRoll: null })); S.pending = Pd.prev || null; clearRf(S);
+      const pre = JSON.stringify(S); const act = Object.assign({}, Pd.action, { flakUse: action.use });
+      rec = FATE.recorder(base, Pd.draws.slice()); log = FATE.logFor(rec);
+      log.push({ e: 'flakPick', unit: Pd.unit, use: action.use, rolls: Pd.rolls });
+      runAction(S, act, Pd.actor, rec.r, log);
+      lr = rec.groups.length ? { pre, action: act, side: Pd.actor, draws: rec.draws.slice(), cut: rec.groups[rec.groups.length - 1].start, kind: act.type, groups: rec.groups.filter((g) => g.end > g.start).map((g) => ({ start: g.start, end: g.end, e: g.e })), flak: { pos0: Pd.pos0, pos1: Pd.pos1 } } : null;
     } else {
       S = C.clone(Object.assign({}, S0, { lastRoll: null })); rec = FATE.recorder(base); log = FATE.logFor(rec);
       if (!keepRf) clearRf(S);
-      runAction(S, action, side, rec.r, log);
-      lr = FATE.makeLastRoll(S0, action, side, rec);
+      let fw = null;
+      try { runAction(S, action, side, rec.r, log); lr = FATE.makeLastRoll(S0, action, side, rec); } catch (e) { if (!(e instanceof SCN.FlakWindow)) throw e; fw = e.info; }
+      if (fw) { const o = openFlakWindow(S0, action, side, fw, rec, null, log); S = o.W; lr = o.lr; }
     }
     S.lastRoll = lr;
     S.stats.actions++;

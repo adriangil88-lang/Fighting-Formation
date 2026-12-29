@@ -229,7 +229,7 @@ function step(ctx, e) {
 }
 
 // ================================================================== colocación (60.5, escenarios)
-const PLACEOK = new Set(['deploy', 'placeMarker', 'hide', 'hideFort', 'setupDeploy', 'skipPlacement', 'placeBreach', 'fateReroll', 'faceRevealed', 'revealSighting']);
+const PLACEOK = new Set(['deploy', 'placeMarker', 'hide', 'hideFort', 'setupDeploy', 'skipPlacement', 'placeBreach', 'enterFort', 'fortDone', 'fateReroll', 'faceRevealed', 'revealSighting']);
 function placementStep(ctx, e) {
   const { prev, action, next, events, sc } = e; const P = prev.placement; if (!P) return; const T = TAB[sc]; const side = P.side;
   const gk = P.why === 'setup' ? 'S' : String(prev.turn);
@@ -439,7 +439,8 @@ function flak(ctx, e) {
         rep(ctx, ['sc8-E-c'], usedIsOne, `resultado usado ${J(x.dice)} no es ninguna de las dos tiradas ${J(tw)}`);
         // el resultado usado no es peor que el ignorado: acierta si alguno acierta; con ambos aciertos, el mayor total
         const hitAny = sc2.some((q) => !q.miss); const better = !used.miss || !hitAny;
-        rep(ctx, ['sc8-E-c', 'sc8-E-c-WEAK'], usedIsOne && better && (used.miss || !sc2.some((q) => !q.miss && q.sum > used.sum)), `FlaKvierling: dos tiradas ${J(tw)} (hindrance ${hind}); usó ${J(x.dice)} (fallo=${used.miss}) existiendo un resultado mejor`);
+        // L: el jugador alemán ELIGE cuál de las dos usa (ventana flakPick): ya no se exige la mejor (la elección es suya); L:sc8-E-c comprueba la ventana y que se usa la elegida
+        void better; rep(ctx, ['sc8-E-c-WEAK'], usedIsOne, `FlaKvierling: dos tiradas ${J(tw)} (hindrance ${hind}); usó ${J(x.dice)}, que no es ninguna de las dos`);
         void rof; void fp; }
     } else if (tw) rep(ctx, ['sc8-E-b'], false, `${u.key} no es FlaKvierling pero tira dos veces`); }
 }

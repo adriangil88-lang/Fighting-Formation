@@ -220,7 +220,7 @@ function splitFlow(ctx, e) {
 }
 
 // ---------------------------------------------------------------- colocación (60.5; zonas de los cuadros Deployment)
-const PLACEOK = new Set(['deploy', 'placeMarker', 'hide', 'hideFort', 'setupDeploy', 'skipPlacement', 'fateReroll', 'faceRevealed', 'revealSighting', 'placeCommand']);
+const PLACEOK = new Set(['deploy', 'placeMarker', 'hide', 'hideFort', 'setupDeploy', 'skipPlacement', 'enterFort', 'fortDone', 'fateReroll', 'faceRevealed', 'revealSighting', 'placeCommand']);
 function placementStep(ctx, e) {
   const { prev, action, next, events, sc } = e; const P = prev.placement; if (!P) return; const side = P.side; const why = P.why;
   const offered = offers(prev, side);

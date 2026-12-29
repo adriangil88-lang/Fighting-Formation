@@ -25,7 +25,7 @@
     playAsset: 'Jugar carta', airBarrage: 'Ataque aéreo', sniperTarget: 'Objetivo del francotirador', sniperResponse: 'Respuesta al francotirador',
     returnFire: 'Fuego de respuesta', opFire: 'Fuego de oportunidad', chooseMeleeTarget: 'Elegir defensor de la melé', meleeTarget: 'Elegir defensor de la melé',
     counterbattery: 'Contrabatería', airImpact: 'Elegir hex de impacto aéreo', airSecond: 'Segunda pasada', letsGo: '¡Vamos!', playReaction: 'Jugar reacción', deploy: 'Desplegar', placeMarker: 'Colocar marcador',
-    placeBreach: 'Colocar brecha', fateReroll: 'Repetir tirada (Destino)', splitForce: 'Dividir fuerzas', hide: 'Ocultar unidad', placeConcealed: 'Colocar unidad oculta', skipPlacement: 'Saltar despliegue', giveOrder: 'Dar orden',
+    placeBreach: 'Colocar brecha', fateReroll: 'Repetir tirada (Destino)', splitForce: 'Dividir fuerzas', hide: 'Ocultar unidad', placeConcealed: 'Colocar unidad oculta', skipPlacement: 'Saltar despliegue', flakPick: 'Usar esta tirada del FlaKvierling', fortDone: 'Terminar de meter unidades en fortificaciones', giveOrder: 'Dar orden',
     begin: 'Comenzar orden', endOrder: 'Terminar orden', passReaction: 'Pasar',
     chooseAxis: 'Elegir eje de avance', hideFort: 'Ocultar fortificación', placeMines: 'Colocar minas', reinfElect: 'Refuerzos', eventChoice: 'Evento', cunningMove: 'Plan astuto (mover un cubo)',
     elusiveDiscard: 'Descartar batería (unidad escurridiza)', elusivePass: 'No usar la regla', elusiveMove: 'Mover unidad escurridiza', fieldsOfFire: 'Campos de fuego',
@@ -55,7 +55,7 @@
     'Weapon Malfunction': ['Fallo del arma', 'Por 1 de iniciativa, una unidad enemiga sufre un fallo del arma (activarla cuesta 2 más).'],
   };
   const evName = (n) => (EVENT[n] ? EVENT[n][0] : n);
-  const PRIMARY = { begin: 1, endOrder: 1, passReaction: 1, skipPlacement: 1, smokeDone: 1, elusivePass: 1 };
+  const PRIMARY = { fortDone: 1, begin: 1, endOrder: 1, passReaction: 1, skipPlacement: 1, smokeDone: 1, elusivePass: 1 };
 
   const units = () => global.FFEngine.require('./units.json');
   const hits = () => global.FFEngine.require('./hits.js');
@@ -94,6 +94,9 @@
     switch (field) {
       case 'ammo': return v === 'AP' ? 'Perforante (AP)' : v === 'HE' ? 'Explosiva (HE)' : String(v);
       case 'pivot': return v === true ? 'Girando para apuntar' : v === false || v === 0 ? 'Sin girar' : v === 1 ? 'Girar 60° a la derecha' : v === -1 ? 'Girar 60° a la izquierda' : String(v);
+      case 'pf': return v == null ? 'Giro mínimo (por defecto)' : `Girar para quedar mirando ${DIR_ARROW[v]} ${DIRS[v]}`;
+      case 'flakUse': return v ? '2.ª tirada' : '1.ª tirada';
+      case 'use': return v ? 'Usar la 2.ª tirada' : 'Usar la 1.ª tirada';
       case 'facing': return v == null ? 'Sin cambiar' : `Orientación ${DIR_ARROW[v]} ${DIRS[v]}`;
       case 'order': return ORDER[v] || v;
       case 'then': return v ? 'y luego ' + (ORDER[v] || v) : 'sin orden posterior';
@@ -144,7 +147,7 @@
     }
   }
   function fieldTitle(field) {
-    return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocketX: 'Cohetes adicionales (cada uno +1D)', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
+    return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', pf: 'Orientación final del giro de puntería (34.121)', use: 'Tirada elegida (8.E)', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocketX: 'Cohetes adicionales (cada uno +1D)', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
       carry: 'Marcador de mando', ca: 'Infantería que reclama cobertura 0 (35.3)', breach: 'Tipo de movimiento', smoke: 'Humo', wp: 'Proyectil', preplot: 'Momento', mode: 'Modo', choice: 'Elección', special: 'Disparo especial',
       marker: 'Marcador', spotter: 'Observador', edge: 'Arista', enter: 'Cráter', fateReturn: 'Destino', reinforce: 'Refuerzos', target: 'Objetivo', to: 'Destino', hex: 'Hex', sr: 'Hex de referencia',
       double: 'Movimiento doble', fort: 'Fortificación', corner: 'Esquina', take: 'Refuerzos', reserve: 'Unidad de reserva', key: 'Unidad', plusD: 'Bonificación', cmd: 'Mando', from: 'Origen', a: 'Primer hex', b: 'Segundo hex', cancel: 'Cancelar', skip: 'Decisión', buy: 'Pago' })[field] || field;
@@ -194,6 +197,10 @@
       case 'placeMarker': return { t: `Marcador ${MARKER[e.type] || e.type} colocado en ${e.hex}.` };
       case 'reveal': return { t: `Avistamiento en ${e.hex} revelado: ${e.content}.` };
       case 'placementDone': return { t: 'Despliegue terminado.' };
+      case 'flakRolls': return { t: `FlaKvierling (8.E): dos tiradas ${(e.rolls || []).map((r, i) => (i + 1) + '.ª [' + r.dice.join('+') + '] ' + (r.miss ? 'falla' : 'acierta con ' + r.total) + (r.spent ? ' (Spent)' : '')).join(' / ')}; el jugador alemán elige cuál usa.`, cls: 'roll' };
+      case 'flakPick': return { t: `El jugador alemán usa la ${e.use ? '2.ª' : '1.ª'} tirada del FlaKvierling.`, side: 'GE' };
+      case 'fortStage': return { t: `${sd(e.side)} decide qué unidades entran en las fortificaciones de su hex (60.5).`, side: e.side };
+      case 'fortDone': return { t: `${sd(e.side)} no mete más unidades en fortificaciones.`, side: e.side };
       case 'fate': return { t: `El Destino pasa a ${sd(e.to)}${e.why ? ' (' + e.why + ')' : ''}.`, side: e.to };
       case 'barrageRoll': return { t: `Bombardeo sobre ${e.unit ? U(e.unit) : (e.marker && S && S.markers[e.marker] ? MARKER[S.markers[e.marker].type] || 'un marcador' : e.piece === 'fort' ? 'una fortificación' : 'un avistamiento') + (e.hex ? ' en ' + e.hex : '')}: tirada ${dice(e.dice)} vs ${e.tn} → ${e.hit ? 'IMPACTO' : 'sin efecto'}.`, cls: 'roll' };
       case 'hit': return { t: `${U(e.unit)} recibe marcador: ${hitName(e.marker, isVehKey(e.key))}.`, side: sideOfUnit(S, e.unit), cls: 'hit' };

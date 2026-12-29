@@ -29,15 +29,25 @@ function fireBlock(S, u, target, los) {
   for (const st of (los && los.path) || []) for (const h of st.hexes) if (h !== u.hex && h !== target && FORT8.includes(h)) return 'fort gun may not fire through another Fort hex';
   return null;
 }
-/** s8 E: FlaKvierling, ataque directo (sólo): se tiran los dados dos veces y se usa un resultado (el mejor para el atacante: impacto > fallo, mayor total, no Spent). */
-function bestOfTwo(S, u, shot, first, again) {
+/** Aviso interno: el ataque del FlaKvierling ya tiró los dos resultados y el jugador alemán debe elegir (rules.apply abre la ventana flakPick). */
+class FlakWindow extends Error { constructor(info) { super('flakPick'); this.info = info; } }
+/** s8 E: FlaKvierling, ataque directo (sólo): "the German player rolls the dice twice, selecting one result to use and ignoring the other".
+ *  El jugador ELIGE (sc8-E-c): si los dos resultados difieren en algo (fallo/impacto, total, Spent) se lanza FlakWindow y rules.apply abre la ventana
+ *  `flakPick`; al elegir se repite la acción con `S.flakUse` = 0 | 1 (las dos tiradas se reproducen igual). Si son equivalentes se usa la primera. */
+function bestOfTwo(S, u, shot, first, again, rng, p0) {
   if (S.scenario !== 8 || !isFlak(u) || first.auto) return first;
   const second = again();
   const rof = C.def(u).front.rof || 0;
   const op = shot.mode === 'opfire' || shot.mode === 'return';
-  const score = (r) => (r.miss ? 0 : 1000) + (r.miss ? 0 : r.total) * 2 + (op && !shot.neverSpent && CB.becomesSpent(r.dice, rof) ? 0 : 1);
-  const best = score(second) > score(first) ? second : first;
-  return Object.assign({}, best, { twice: [first.dice, second.dice] });
+  const view = (r) => ({ dice: r.dice, miss: !!r.miss, total: r.miss ? null : r.total, spent: !!(op && !shot.neverSpent && !r.auto && CB.becomesSpent(r.dice, rof)) });
+  const rolls = [view(first), view(second)];
+  let use = S.flakUse;
+  if (use == null) {
+    const same = rolls[0].miss === rolls[1].miss && rolls[0].total === rolls[1].total && rolls[0].spent === rolls[1].spent;
+    if (!same) throw new FlakWindow({ unit: u.id, rolls, pos0: p0 || 0, pos1: rng && rng.pos ? rng.pos() : 0 });
+    use = 0;
+  }
+  return Object.assign({}, use ? second : first, { twice: [first.dice, second.dice], pick: use });
 }
 
 // ---------------------------------------------------------------- utilidades
@@ -155,6 +165,9 @@ function install(api) {
     }
     origReturn(S, a, rng, log, side);
   };
+  // s8 E: el alemán elige cuál de las dos tiradas del FlaKvierling usa (la lógica de repetición está en rules.apply)
+  EXT.pending.flakPick = (S, side, P) => [{ type: 'flakPick', use: 0 }, { type: 'flakPick', use: 1 }];
+  H$('flakPick', () => {});
   EXT.pending.elusiveTD = (S, side, P) => {
     const out = S.hands.GE.filter((id) => A.isBattery(asset(id))).map((card) => ({ type: 'elusiveDiscard', card }));
     out.push({ type: 'elusivePass' });
@@ -260,4 +273,4 @@ function install(api) {
 }
 /** s8 C: ¿`hex` es uno de los diez del Fuerte? (cover de Bunker: shots.coverFor / fire.barrageCover) */
 const isFortHex8 = (S, hex) => S.scenario === 8 && FORT8.includes(hex);
-module.exports = { install, isStatic, fireBlock, bestOfTwo, FORT8, flankDefense, isFortHex8 };
+module.exports = { install, isStatic, fireBlock, bestOfTwo, FlakWindow, FORT8, flankDefense, isFortHex8 };

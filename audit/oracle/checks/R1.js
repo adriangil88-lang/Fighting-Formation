@@ -461,10 +461,10 @@ function sightings(ctx, eff) {
         if (longs.length) { const lg = R.legalActions(next, owner).filter((a) => a.type === 'faceRevealed'); const good = longs.every((id) => [0, 1, 2, 3, 4, 5].every((f) => lg.some((a) => a.id === id && a.facing === f))); rep(ctx, '6.52-b', good, `no se ofrece orientar ${longs} (faceRevealed)`); } } }
   }
   // 6.3-a (E): el dueño puede revelar cuando quiera (muestreo). Contextos libres: entre órdenes, preparación/acción propia, ventanas Return/Op Fire.
-  if (next.phase === 'play' && Object.values(next.markers).some((m) => m.type === 'sighting' && m.hex) && eff.n % 7 === 0) { const free = !next.turnEnd && !next.placement && (!next.pending || ['returnFire', 'opFire'].includes(next.pending.type));
+  if (next.phase === 'play' && Object.values(next.markers).some((m) => m.type === 'sighting' && m.hex) && eff.n % 7 === 0) { const free = !next.placement; // L:6.3-d: «at any time» -> también en ventanas pendientes y fin de turno
     for (const s of ['US', 'GE']) { const mine = Object.values(next.markers).filter((m) => m.type === 'sighting' && m.hex && m.side === s); if (!mine.length) continue;
       const lg = R.legalActions(next, s); const good = mine.every((m) => lg.some((a) => a.type === 'revealSighting' && a.marker === m.id));
-      if (free) rep(ctx, '6.3-a', good, `no se ofrece revealSighting a ${s}`); else if (good) ctx.ok('6.3-d-WEAK'); else ctx.skip('6.3-d-WEAK', 'no se ofrece durante ' + (next.turnEnd ? 'fin de turno' : next.pending ? next.pending.type : '?')); } }
+      if (free) rep(ctx, ['6.3-a', '6.3-d-WEAK'], good, `no se ofrece revealSighting a ${s}`); else if (good) ctx.ok('6.3-d-WEAK'); else ctx.skip('6.3-d-WEAK', 'no se ofrece durante ' + (next.turnEnd ? 'fin de turno' : next.pending ? next.pending.type : '?')); } }
   // 6.51-a: fin del despliegue inicial: Hidden con al menos una pieza debajo
   if (evs(events, 'placementDone').some((x) => x.why === 'setup')) { let good = true, msg = ''; for (const m of Object.values(next.markers)) if (m.type === 'sighting' && m.content === 'hidden') { const has = Object.values(next.units).some((u) => u.hidden === m.id) || Object.values(next.markers).some((f) => f.hidden === m.id); if (!has && Object.values(next.units).some((u) => u.side === m.side && u.loc === 'map' && !u.hidden)) { good = false; msg += ` ${m.id}`; }   if (!m.hex) { good = false; msg += ` ${m.id} sin hex`; } }
     for (const m of Object.values(next.markers)) if (m.type === 'sighting' && !m.hex) { good = false; msg += ` ${m.id} sin colocar`; }

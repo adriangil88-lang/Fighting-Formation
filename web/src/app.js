@@ -340,6 +340,9 @@
         G.lastViewer = side; curtain(side); return;
       }
       G.lastViewer = side; refresh();
+      // 60.5: «pueden» entrar en fuertes: aviso con OK antes de pedir la elección (el motor ya no mete a nadie solo)
+      if (st.phase === 'placement' && st.placement && st.placement.stage === 'fort') { const fk = 'fort' + st.turn + st.placement.why + side + st.placement.fi; if (G.fortNote !== fk) { G.fortNote = fk;
+        modal({ title: 'Fortificaciones del despliegue (60.5)', body: h('div', h('p', 'Tus unidades de infantería y cañones que comparten hex con un búnker, casamata o trinchera (Entrenchments) con sitio pueden entrar en ella (1 pelotón o 3 escuadras).'), h('p', 'Elige qué unidades entran con «Entrar en la fortificación»; cuando termines pulsa «Terminar de meter unidades en fortificaciones». Entrar no cuesta nada, pero las unidades que se quedan fuera no reciben el beneficio de la fortificación (43.11).')), buttons: [{ label: 'OK', cls: 'pri' }] }); } }
       if (st.phase === 'split' && !ui.wiz) { const L = legal(); if (L.length) startWizard(L, 'División de fuerzas'); }
       return;
     }
@@ -976,9 +979,10 @@
     let msg = '';
     const p = st.pending, o = st.order;
     if (st.phase === 'split') msg = st.split && st.split.kind === 'axis' ? 'Elige la esquina del mapa que será la zona de entrada de EE. UU. (eje de avance).' : 'División de fuerzas (escenario 13): reparte los grupos entre «en el mapa» y «refuerzos» y asigna el mando.';
-    else if (st.phase === 'placement') msg = 'Despliegue: selecciona una pieza y colócala en un hex resaltado.';
+    else if (st.phase === 'placement') msg = st.placement && st.placement.stage === 'fort' ? 'Fortificaciones (60.5): elige qué unidades entran en la fortificación de su hex y pulsa «Terminar» cuando acabes.' : 'Despliegue: selecciona una pieza y colócala en un hex resaltado.';
     else if (p) {
       msg = ({ returnFire: 'Fuego de respuesta: puedes disparar con una unidad o pasar.', opFire: 'Fuego de oportunidad: elige una unidad que dispare contra la unidad que se mueve, o pasa.', meleeTarget: 'Melé: elige qué unidad defiende.', counterbattery: 'Contrabatería: puedes jugar una carta para cancelar el bombardeo.',
+        flakPick: 'FlaKvierling (8.E): se han hecho dos tiradas; elige cuál usar y se ignora la otra.',
         airSecond: 'Segunda pasada aérea: elige otro objetivo o pasa.', airImpact: 'Ataque aéreo: hexes ocupados equidistantes del impacto; elige cuál sufre el ataque (26.6).', letsGo: '¡Vamos!: puedes recuperar una unidad con impacto.', sniperTarget: 'Francotirador: elige el marcador de mando enemigo al que disparar.', sniperResponse: 'Francotirador: elige la consecuencia.',
         reinfElect: 'Refuerzos: has superado la tirada de 2d10 (' + (p.total != null ? 'menor que ' + p.total : 'menor que el turno') + '); puedes recibir ahora todos tus refuerzos o esperar.',
         cunningPlan: 'Plan astuto: puedes mover un cubo de la matriz de una fila a otra, o dejarlo como está.',

@@ -68,13 +68,14 @@ function shotInfo(S, u, target, o = {}) {
   if (!los.los) return Object.assign(bad('no LOS: ' + los.reasonCode), { los });
   const blk = SC.fireBlock(S, u, target, los); if (blk) return bad(blk); // s8 C: cañón en el Fuerte no dispara a/a través de otro hex del Fuerte
   // ---- arco de fuego (3.4, 34.121, 34.13)
-  let pivotTo = null, pivoted = false, flankLoose = false;
+  let pivotTo = null, pivoted = false, flankLoose = false, pivotOpts = null;
   if (C.isLong(u)) {
     const ar = L.targetingArc(m, { facing: u.facing, arc: C.def(u).arc }, u.hex, target);
-    if (ar.needsPivot) { if (C.cannotMove(u)) return bad('pivot needed, M hit'); pivotTo = ar.pivotFacing; pivoted = true; }
+    if (ar.needsPivot) { if (C.cannotMove(u)) return bad('pivot needed, M hit'); pivotTo = ar.pivotFacing; pivoted = true; pivotOpts = ar.pivotOpts; }
     else if (ar.looseFlankShot) {
-      if (o.pivot && ar.pivotAlt && !C.cannotMove(u)) { pivotTo = ar.pivotAlt.pivotFacing; pivoted = true; } else flankLoose = true;
+      if (o.pivot && ar.pivotAlt && !C.cannotMove(u)) { pivotTo = ar.pivotAlt.pivotFacing; pivoted = true; pivotOpts = ar.pivotOpts; } else flankLoose = true;
     }
+    if (pivoted && o.pf != null) { if (!(pivotOpts || []).includes(o.pf)) return bad('invalid targeting pivot facing'); pivotTo = o.pf; } // 34.121: el dueño elige el facing final (cualquiera que ponga el hex en el arco frontal)
     // bunker/pillbox: sólo arco frontal de la apertura -> ya aplicado en LOS (43.13)
   }
   if (pivoted && SC.isStatic(S, u)) return bad('static unit may not pivot'); // s8 C/E
@@ -84,7 +85,7 @@ function shotInfo(S, u, target, o = {}) {
   if (special === 'APCR') fp += 9 - range;      // 44.1: +8 a alcance 1 ... +1 a alcance 8
   if (special === 'HEAT') fp += 8;              // 44.3
   const fpElev = los.elevation.fpMod;           // 24.56
-  return { ok: true, ammo, mode, special, range, band, printed, fp, fpElev, size, netMod, los, pivotTo, pivoted, flankLoose, hindrance: los.hindrance,
+  return { ok: true, ammo, mode, special, range, band, printed, fp, fpElev, size, netMod, los, pivotTo, pivoted, pivotOpts, flankLoose, hindrance: los.hindrance,
     defenders: allDef.map((x) => x.id), sightings: allSg.map((x) => x.id), auto: size === 0 };
 }
 
@@ -133,6 +134,12 @@ function candidateTargets(S, u) {
   const maxR = Math.max(...['ap', 'he'].map((k) => { const x = C.face(u)[k]; return x ? x[1] * 3 + 3 : 0; }), 0);
   return [...out].filter((h) => h !== u.hex && m.distance(u.hex, h) <= maxR);
 }
+/** 34.121 "arcs may be pivoted ... at their owner's discretion": además de la opción con el giro mínimo, una variante `pf` por cada otro facing que pone el objetivo en el arco frontal */
+function pushPf(out, o, S, u, t, so) {
+  out.push(o);
+  if (o.info.pivoted && o.info.pivotOpts && o.info.pivotOpts.length > 1)
+    for (const f of o.info.pivotOpts) if (f !== o.info.pivotTo) { const i3 = shotInfo(S, u, t, Object.assign({}, so, { pf: f })); if (i3.ok) out.push(Object.assign({}, o, { pf: f, info: i3 })); }
+}
 /**
  * Todas las opciones de disparo directo legales de `u`: [{target, ammo, pivot, special, info}]
  * mode: fire | assault | opfire | return. forceAmmo: 'AP'|'HE' (Op/Return Fire, 35.61/34.31: AP vs blindado, HE vs moral; ambos -> elección)
@@ -148,7 +155,7 @@ function fireOptions(S, u, mode, targets, specials) {
         // 44.4: el LMG amplía el alcance impreso (+1): un blanco fuera del alcance base (3x) puede ser legal SÓLO con LMG
         const baseOk = info.ok && !(info.auto && !info.pivoted) && !(pivot && !info.pivoted);
         if (!baseOk && !(specials && !u.hit && (C.face(u).sp || '').includes('L') && ['fire', 'assault', 'opfire', 'return'].includes(mode))) continue;
-        if (baseOk) out.push({ target: t, ammo, pivot, special: null, info });
+        if (baseOk) pushPf(out, { target: t, ammo, pivot, special: null, info }, S, u, t, { ammo, mode, pivot });
         if (specials && !u.hit && (mode === 'fire' || mode === 'assault' || mode === 'opfire' || mode === 'return')) {
           const sp = C.face(u).sp || '';
           const list = [];
@@ -161,8 +168,8 @@ function fireOptions(S, u, mode, targets, specials) {
             if (!baseOk && s !== 'LMG') continue;
             const i2 = shotInfo(S, u, t, { ammo, mode, pivot, special: s });
             if (i2.ok && !i2.auto && (!pivot || i2.pivoted)) {
-              out.push({ target: t, ammo, pivot, special: s, info: i2 });
-              if (s === 'SMOKE' && u.side === 'US') out.push({ target: t, ammo, pivot, special: s, wp: true, info: i2 }); // 41.21: el US puede elegir WP también con la acción especial Smoke
+              pushPf(out, { target: t, ammo, pivot, special: s, info: i2 }, S, u, t, { ammo, mode, pivot, special: s });
+              if (s === 'SMOKE' && u.side === 'US') pushPf(out, { target: t, ammo, pivot, special: s, wp: true, info: i2 }, S, u, t, { ammo, mode, pivot, special: s }); // 41.21: el US puede elegir WP también con la acción especial Smoke
             }
           }
         }

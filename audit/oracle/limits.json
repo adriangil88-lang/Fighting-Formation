@@ -5,7 +5,15 @@
   "regla": "Order Matrix: el cubo da la orden de su caja o cualquiera situada por debajo (1.12); posición de cada orden en la Matrix de EE.UU. y de Alemania",
   "motivo": "La disposición de la Matrix (qué orden está en cada fila, por bando) sólo está en la imagen del Track Display (FF-29_Track.jpg del módulo VASSAL), que no está entre las fuentes del oráculo (rulebook/playbook/scenarios/playaid). El texto sólo da: coste = nº de la caja (30, R4), ejemplo genérico de Sniper (37) y las notas de diseño del Playbook 41.31.",
   "que_se_comprueba_en_su_lugar": "R1:1.12-b-WEAK: (a) estructura: las filas que ofrecen una orden forman el conjunto {h..10}∩filas con cubo (todo lo ofrecido en una fila se ofrece en toda fila superior: \"any single order listed below it\"); (b) Playbook 41.31 (notas de diseño): Assault de EE.UU. más caro que Move/Advance; Move de EE.UU. más caro que el alemán; Rally de EE.UU. más fácil que el alemán; (c) cantidades de Support 4/3/2 y 3/2/1 (Playbook 41.31) en R1:10-a2. La verificación exacta contra la imagen queda para el bloque D (si se aporta el JPG).",
-  "fuente": "rulebook 1.12, 30; playbook 41.31 (pp. 3-4); engine/DATA_VERIFY.md (verificada contra FF-29_Track.jpg por el equipo, no reproducible aquí)"
+  "fuente": "rulebook 1.12, 30; playbook 41.31 (pp. 3-4); engine/DATA_VERIFY.md (verificada contra FF-29_Track.jpg por el equipo, no reproducible aquí)",
+  "estado": "convertida",
+  "tipo_cierre": "fuente-imagen",
+  "cierre_L": "Order Matrix transcrita de FF-29_Track.jpg (vmod): el check L compara fila a fila las órdenes ofrecidas.",
+  "check_L": [
+   "L.1.12-b",
+   "directed:L D1"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "3.3-c",
@@ -13,7 +21,12 @@
   "regla": "\"Squads and platoons act identically for all game purposes except as noted in the following two rules\" (3.31, 3.32)",
   "motivo": "Es una afirmación global de diseño: no hay una regla concreta que comparar; las estadísticas de platoon y squad difieren legítimamente en los contadores (p. ej. Rifle PL 16/4/12 vs squad 10/5/12).",
   "que_se_comprueba_en_su_lugar": "R1:3.3-c-WEAK: para cada unidad con versión _PL y squad el tipo de unidad, arco, modo de movimiento y letras de acción especial coinciden (misma mecánica); y las diferencias de comportamiento declaradas (3.31 eliminación, 3.32 cargas en columna/fortificación) se comprueban en R1:3.31-* y bloques R3/P2.",
-  "fuente": "rulebook 3.3"
+  "fuente": "rulebook 3.3",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R1:3.3-c-WEAK: para cada unidad con versión _PL y squad el tipo de unidad, arco, modo de movimiento y letras de acción especial coinciden (misma mecánica); y las diferencias de comportamiento declaradas (3.31 eliminación, 3.32 cargas en columna/fortificación) se comprueban en R1:3.31-* y bloques R3/P2.",
+  "check_L": []
  },
  {
   "id": "4.2-f",
@@ -21,7 +34,12 @@
   "regla": "\"A player may, at any time, place any number of available Command\" — momentos residuales sin ventana de acción",
   "motivo": "El motor sólo da la acción placeCommand a quien tiene la decisión (propio turno: entre órdenes, preparación, acción; inactivo: ventanas Return/Op Fire). El texto dice \"en cualquier momento\" y el Play Hint habla de \"usually\" esos dos momentos. Colocar Command fuera de ellos (p. ej. durante la preparación del rival) no tiene más efecto que colocarlo en el siguiente momento disponible, porque el mando sólo se usa al activar o reaccionar.",
   "que_se_comprueba_en_su_lugar": "R1:4.2-f-WEAK: justo antes de cada activación, Op Fire o Return Fire el jugador que paga tenía abierta la colocación de Command (placeProbe acepta el hex); R1:4.2-a/4.1-d en los contextos listados.",
-  "fuente": "rulebook 4.2 (texto y Play Hint)"
+  "fuente": "rulebook 4.2 (texto y Play Hint)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R1:4.2-f-WEAK: justo antes de cada activación, Op Fire o Return Fire el jugador que paga tenía abierta la colocación de Command (placeProbe acepta el hex); R1:4.2-a/4.1-d en los contextos listados.",
+  "check_L": []
  },
  {
   "id": "5.2-f",
@@ -29,7 +47,12 @@
   "regla": "Identidad, símbolos F/M, números de rally (negro/rojo) y recuentos de los 78 hit markers",
   "motivo": "La tabla completa de marcadores (qué caras existen, sus F/M, rally y cuántos de cada) está en las imágenes del módulo VASSAL (Hit_Inf_*/Hit_Veh_*); el reglamento sólo imprime 4 de ellos (Pinned 8/M, Panicked 10/F, Stunned 12/F+M, Immobilized 18 rojo/M) y no da los recuentos.",
   "que_se_comprueba_en_su_lugar": "R1:5.2-b/5.2-c y R1:5.2-f-WEAK: para los 4 marcadores impresos se comprueba (i) que su portador no realiza acciones prohibidas por su F/M y (ii) que el objetivo y color del rally coinciden con lo impreso; R1:5.3-b conserva el nº de marcadores por tipo (cup+unidades = inicial) y R1:5-b comprueba que el sorteo es proporcional al contenido del cup. La identidad/recuento exactos van al bloque D.",
-  "fuente": "rulebook 5, 5.2, 36 (imágenes de marcadores en pp. 8 y 25); engine/DATA_VERIFY.md"
+  "fuente": "rulebook 5, 5.2, 36 (imágenes de marcadores en pp. 8 y 25); engine/DATA_VERIFY.md",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1:5.2-b/5.2-c y R1:5.2-f-WEAK: para los 4 marcadores impresos se comprueba (i) que su portador no realiza acciones prohibidas por su F/M y (ii) que el objetivo y color del rally coinciden con lo impreso; R1:5.3-b conserva el nº de marcadores por tipo (cup+unidades = inicial) y R1:5-b comprueba que el sorteo es proporcional al contenido del cup. La identidad/recuento exactos van al bloque D.",
+  "check_L": []
  },
  {
   "id": "6.3-d",
@@ -37,7 +60,15 @@
   "regla": "\"A Sighting marker can be revealed by its owner at any time\" — contextos residuales",
   "motivo": "revealSighting se ofrece entre órdenes, en preparación/acción y en ventanas Return/Op Fire, pero no durante los pasos del fin de turno ni en otras ventanas pendientes (meleeTarget, counterbattery, smokePlace...). El efecto es sólo de momento: se puede revelar en cuanto se cierra la ventana.",
   "que_se_comprueba_en_su_lugar": "R1:6.3-d-WEAK: en cada estado fuera de esos contextos restringidos se ofrece revealSighting a su dueño (si no, se registra skip con el contexto).",
-  "fuente": "rulebook 6.3"
+  "fuente": "rulebook 6.3",
+  "estado": "convertida",
+  "tipo_cierre": "mecanica-nueva",
+  "cierre_L": "revealSighting se ofrece en cualquier momento de la partida (también con ventana pendiente y entre turnos), no sólo en ciertos contextos.",
+  "check_L": [
+   "directed:L D6",
+   "R1:6.3-d-WEAK"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "9.1-g",
@@ -45,7 +76,12 @@
   "regla": "9.1: se puede cancelar \"the last single die or dice roll that was made\" (sólo la última), antes de implementar sus resultados",
   "motivo": "El motor resuelve cada acción de una vez (modelo atómico) y ofrece, además de repetir la última tirada, repetir cualquiera de las tiradas anteriores de la MISMA acción (fateReroll{group:i}; p. ej. la precisión de un barrage tras ver las tiradas de defensa, o cualquiera de los 10 dados del reseed). Eso permite decidir con información de tiradas posteriores, que el texto no permite. Corregirlo exige resolver las acciones tirada a tirada con ventana de Fate entre una y otra. Ya documentado en engine/AUDIT6_*/AUDIT7_* y PENDIENTES.",
   "que_se_comprueba_en_su_lugar": "R1:9.1-a comprueba que la repetición de la última tirada se ofrece sólo al poseedor; R1:9.1-g-WEAK que las repeticiones por grupo apuntan sólo a tiradas de la misma acción y anteriores a la última (nunca de acciones anteriores); R1:9.1-c que en el reseed se repite un solo dado (no los diez). Se informa del nº de ofertas excedentes con skip. [R1b: reabierto y mantenido: ver b.9.1-g (b.9.1-g-WEAK compara los dados de las tiradas anteriores).]",
-  "fuente": "rulebook 9.1; engine/RULES_DOUBTS.md #28; PENDIENTES.md \"9.1 Fate\""
+  "fuente": "rulebook 9.1; engine/RULES_DOUBTS.md #28; PENDIENTES.md \"9.1 Fate\"",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1:9.1-a comprueba que la repetición de la última tirada se ofrece sólo al poseedor; R1:9.1-g-WEAK que las repeticiones por grupo apuntan sólo a tiradas de la misma acción y anteriores a la última (nunca de acciones anteriores); R1:9.1-c que en el reseed se repite un solo dado (no los diez). Se informa del nº de ofertas excedentes con skip. [R1b: reabierto y mantenido: ver b.9.1-g (b.9.1-g-WEAK compara los dados de las tiradas anteriores).]",
+  "check_L": []
  },
  {
   "id": "10-b",
@@ -53,7 +89,12 @@
   "regla": "Cartas con dos habilidades (dos órdenes, dos reacciones u orden+reacción): sólo una por jugada; tipo ORDEN/REACCIÓN de cada carta",
   "motivo": "Qué carta es de orden, de reacción o de ambas está en el texto/imagen de cada carta (US29_cardNN.jpg), que pertenece al bloque P3 (Playbook 45); el reglamento no lo enumera.",
   "que_se_comprueba_en_su_lugar": "R1:10-b-WEAK: cada jugada de activo (playAsset/playReaction/...) retira de la mano exactamente las cartas que indican los eventos discard/cardRemoved (una carta por jugada, nunca dos habilidades de la misma carta); R1:10-i conserva las cartas.",
-  "fuente": "rulebook 10; playbook 45 (bloque P3)"
+  "fuente": "rulebook 10; playbook 45 (bloque P3)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1:10-b-WEAK: cada jugada de activo (playAsset/playReaction/...) retira de la mano exactamente las cartas que indican los eventos discard/cardRemoved (una carta por jugada, nunca dos habilidades de la misma carta); R1:10-i conserva las cartas.",
+  "check_L": []
  },
  {
   "id": "10-e",
@@ -61,7 +102,12 @@
   "regla": "Varias reacciones ante la misma situación; efectos acumulativos",
   "motivo": "Qué reacciones existen y cómo se acumulan depende de cada carta (Playbook 45, bloque P3).",
   "que_se_comprueba_en_su_lugar": "R1:10-e-WEAK: se registra evidencia de que, tras jugar una reacción, la ventana sigue abierta (se pueden encadenar reacciones); la acumulación numérica concreta se audita en P3.",
-  "fuente": "rulebook 10b"
+  "fuente": "rulebook 10b",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1:10-e-WEAK: se registra evidencia de que, tras jugar una reacción, la ventana sigue abierta (se pueden encadenar reacciones); la acumulación numérica concreta se audita en P3.",
+  "check_L": []
  },
  {
   "id": "21.3-j",
@@ -69,7 +115,12 @@
   "regla": "Condiciones de victoria exactas de los escenarios 8 (infantería US fresca en uno de los diez hexes Fort sin unidad alemana) y 12 (unidad US fresca en un hex de edificio con carretera mejorada)",
   "motivo": "La posición de los diez hexes Fort (s8) y qué carreteras son 'improved road' (s12, carretera gris del mapa) sólo están en las imágenes de mapa/Playbook; scenarios.txt no las enumera y data/terrain no distingue el tipo de carretera (data/TERRAIN_QA.md, mapa 12). El motor usa una lista fija (FORT) y una aproximación (carretera cualquiera) para s12.",
   "que_se_comprueba_en_su_lugar": "R2:21.3-j-WEAK: si al acabar por Sudden Death gana el US en s8, existe una unidad de infantería US fresca en un hex de edificio sin unidades GE; en s12, una unidad US fresca en un hex de edificio con carretera. (Sólo la implicación necesaria; la exactitud se audita en los bloques S3/S4 con las imágenes.) [R1b: CERRADO por los bloques de escenario: sc8-vc-b/sc8-vc-c (S3), sc9-vc-c (S3) y sc12-vc-a (S4) con las posiciones leídas de las imágenes.]",
-  "fuente": "rulebook 21.3; scenarios.txt 2784 (s8) y 4005 (s12); data/TERRAIN_QA.md"
+  "fuente": "rulebook 21.3; scenarios.txt 2784 (s8) y 4005 (s12); data/TERRAIN_QA.md",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R2:21.3-j-WEAK: si al acabar por Sudden Death gana el US en s8, existe una unidad de infantería US fresca en un hex de edificio sin unidades GE; en s12, una unidad US fresca en un hex de edificio con carretera. (Sólo la implicación necesaria; la exactitud se audita en los bloques S3/S4 con las imágenes.) [R1b: CERRADO por los bloques de escenario: sc8-vc-b/sc8-vc-c (S3), sc9-vc-c (S3) y sc12-vc-a (S4) con las posiciones leídas de las imágenes.]",
+  "check_L": []
  },
  {
   "id": "23.1-i",
@@ -77,7 +128,12 @@
   "regla": "El 'arte físico' del terreno (23.1: 'physical depiction of a terrain obstacle or hindrance') decide si la cuerda lo toca",
   "motivo": "Sólo se dispone del TIPO de cada hex (data/terrain/*.json) y no de los polígonos de arte; 24.1 dice que el tipo de un hex vale para todo el hex 'aunque no domine el hex', así que el modelo hex-completo es la lectura simple, pero una cuerda que sólo roza una esquina/borde o va por una carretera podría no tocar el arte.",
   "que_se_comprueba_en_su_lugar": "R2:23.1-i-WEAK: geometría propia (../lib/los_oracle.js) que clasifica cada hex intermedio como int/clip/edge/vtx; lo seguro (cuerda por el interior con tramo >= 0.25 de circunradio, hex sin carretera) se exige exacto (bloqueo y hindrance); lo ambiguo (rozamientos, esquinas, hexes con carretera) se acepta en cualquiera de las dos lecturas (cotas lo/hi). Estático sobre pares de los 14 mapas + cada disparo de las partidas.",
-  "fuente": "rulebook 23.1, 24.1, 24.8; data/terrain/*.json"
+  "fuente": "rulebook 23.1, 24.1, 24.8; data/terrain/*.json",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R2:23.1-i-WEAK: geometría propia (../lib/los_oracle.js) que clasifica cada hex intermedio como int/clip/edge/vtx; lo seguro (cuerda por el interior con tramo >= 0.25 de circunradio, hex sin carretera) se exige exacto (bloqueo y hindrance); lo ambiguo (rozamientos, esquinas, hexes con carretera) se acepta en cualquiera de las dos lecturas (cotas lo/hi). Estático sobre pares de los 14 mapas + cada disparo de las partidas.",
+  "check_L": []
  },
  {
   "id": "23.1-d",
@@ -85,7 +141,12 @@
   "regla": "Una comprobación de LOS puede hacerla en cualquier momento cualquiera de los dos jugadores",
   "motivo": "El motor expone hasLOS/visibleHexes como funciones puras sin coste, pero la interfaz web (web/src/app.js, board.js) no tiene una herramienta para comprobar la LOS entre dos hexes cualesquiera: sólo resalta los objetivos legales de cada acción y muestra el terreno al pasar el cursor. Añadirla es trabajo de UI/PWA (jugar/ y descargas/ son artefactos construidos), fuera del alcance de la auditoría de reglas de este bloque.",
   "que_se_comprueba_en_su_lugar": "R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo). [R1b: CERRADO: la UI tiene la herramienta «Comprobar línea de visión (LOS)» (R.losCheck, consulta pura); R1b:b.23.1-d/b.23.1-d-ui. Lo que queda (render del navegador) está en b.UI.]",
-  "fuente": "rulebook 23.1; web/src/app.js"
+  "fuente": "rulebook 23.1; web/src/app.js",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo). [R1b: CERRADO: la UI tiene la herramienta «Comprobar línea de visión (LOS)» (R.losCheck, consulta pura); R1b:b.23.1-d/b.23.1-d-ui. Lo que queda (render del navegador) está en b.UI.]",
+  "check_L": []
  },
  {
   "id": "24.1-c",
@@ -93,7 +154,12 @@
   "regla": "Jerarquía de tipos: si un hex contiene dos o más Terrain Types, manda el más alto de la Chart (Building > Comm. Trench > Crater > Woods > Rough > Field > Open)",
   "motivo": "El tipo de cada hex sale de data/terrain/*.json (clasificado por el equipo sobre el arte de los mapas JPG, con QA propia en data/TERRAIN_QA*.md). El oráculo no tiene otra fuente del ARTE para saber qué tipos coexisten en un hex, así que no puede recalcular la jerarquía: sólo puede comprobar que el motor trata cada hex según el único tipo que consta.",
   "que_se_comprueba_en_su_lugar": "R3:24.1-c-WEAK (estático, 14 mapas): todos los tipos de hex pertenecen a la Chart; ningún hex lleva a la vez Crater y un tipo superior; el motor aplica coste/cover/LOS del tipo único (R3:24.1-b/24.1-d/24.1-e en los 14 mapas, 3 modos, cada par de hexes adyacentes). Verificación del dato contra la imagen queda para el bloque D (FF-29_Map-NN.jpg, FF-29_Terrain.jpg).",
-  "fuente": "rulebook 24.1 y Terrain Chart p. 27; data/TERRAIN_QA.md"
+  "fuente": "rulebook 24.1 y Terrain Chart p. 27; data/TERRAIN_QA.md",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.1-c-WEAK (estático, 14 mapas): todos los tipos de hex pertenecen a la Chart; ningún hex lleva a la vez Crater y un tipo superior; el motor aplica coste/cover/LOS del tipo único (R3:24.1-b/24.1-d/24.1-e en los 14 mapas, 3 modos, cada par de hexes adyacentes). Verificación del dato contra la imagen queda para el bloque D (FF-29_Map-NN.jpg, FF-29_Terrain.jpg).",
+  "check_L": []
  },
  {
   "id": "24.1-f",
@@ -101,7 +167,12 @@
   "regla": "El Terrain Type de un hex lo define el tipo más alto presente aunque no domine el hex ni comparta el punto central",
   "motivo": "Igual que 24.1-c: sólo existe el resultado ya clasificado (tipo + centerOnArtwork), no los polígonos de arte; en particular no se puede verificar qué hexes tienen un tipo alto 'periférico'.",
   "que_se_comprueba_en_su_lugar": "R3:24.1-f-WEAK: el tipo registrado de cada hex es el de la Chart y los cráteres sólo constan en hexes 'open' (con Crater por encima de Woods/Rough/Field no hay conflicto de precedencia en los datos); el comportamiento del motor depende sólo de ese tipo (24.1-d).",
-  "fuente": "rulebook 24.1; data/terrain"
+  "fuente": "rulebook 24.1; data/terrain",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.1-f-WEAK: el tipo registrado de cada hex es el de la Chart y los cráteres sólo constan en hexes 'open' (con Crater por encima de Woods/Rough/Field no hay conflicto de precedencia en los datos); el comportamiento del motor depende sólo de ese tipo (24.1-d).",
+  "check_L": []
  },
  {
   "id": "24.5-c",
@@ -109,7 +180,12 @@
   "regla": "El nivel de un hex con varios niveles es el del punto central",
   "motivo": "data/terrain guarda un único nivel por hex (el del punto central, por construcción) pero no el arte; no hay forma de contrastar el punto central con la imagen.",
   "que_se_comprueba_en_su_lugar": "R3:24.5-c-WEAK: cada hex tiene un nivel entero único en {-1..4} y los niveles de hexes adyacentes no difieren en más de 2; el motor usa ese nivel para costes (24.55), FP (24.56) y los obstáculos (24.52/24.53).",
-  "fuente": "rulebook 24.5; data/terrain; engine/LOS_NOTES.md"
+  "fuente": "rulebook 24.5; data/terrain; engine/LOS_NOTES.md",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.5-c-WEAK: cada hex tiene un nivel entero único en {-1..4} y los niveles de hexes adyacentes no difieren en más de 2; el motor usa ese nivel para costes (24.55), FP (24.56) y los obstáculos (24.52/24.53).",
+  "check_L": []
  },
  {
   "id": "24.511-a",
@@ -117,7 +193,12 @@
   "regla": "Un hex con más de un nivel es un hex 'Crest'; su nivel es el del punto central",
   "motivo": "Qué hexes son Crest depende del arte de los mapas. Las fuentes de texto no los listan. El único dato es data/crest/mapNN.json, un raster de niveles extraído del arte por herramienta del equipo (tools/crest.py): es un dato de ENTRADA no verificable contra la imagen en este bloque.",
   "que_se_comprueba_en_su_lugar": "R3:24.511-a-WEAK: en los mapas con niveles existen hexes de borde (con vecino de nivel inferior) y las fronteras del raster coinciden con ellos; las reglas 24.512/24.513 se aplican en el oráculo sobre ese mismo raster (código propio, tolerancia de 1/4 de hex para 'seguro' y 1 muestra para 'posible').",
-  "fuente": "rulebook 24.511; data/crest/*.json; engine/LOS_NOTES.md (punto 5)"
+  "fuente": "rulebook 24.511; data/crest/*.json; engine/LOS_NOTES.md (punto 5)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.511-a-WEAK: en los mapas con niveles existen hexes de borde (con vecino de nivel inferior) y las fronteras del raster coinciden con ellos; las reglas 24.512/24.513 se aplican en el oráculo sobre ese mismo raster (código propio, tolerancia de 1/4 de hex para 'seguro' y 1 muestra para 'posible').",
+  "check_L": []
  },
  {
   "id": "24.511-b",
@@ -125,7 +206,12 @@
   "regla": "En cada hex Crest, el borde físico de cada colina o depresión es una Crest Line",
   "motivo": "Igual que 24.511-a: las Crest Lines son las fronteras del raster extraído del arte; no hay una segunda fuente independiente.",
   "que_se_comprueba_en_su_lugar": "R3:24.511-b-WEAK: los saltos de nivel entre hexes adyacentes de los datos son <= 2 (una Crest Line cada uno) y el raster tiene sus fronteras; el oráculo calcula las crestas cruzadas por la cuerda con su propio muestreo.",
-  "fuente": "rulebook 24.511; data/crest/*.json"
+  "fuente": "rulebook 24.511; data/crest/*.json",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.511-b-WEAK: los saltos de nivel entre hexes adyacentes de los datos son <= 2 (una Crest Line cada uno) y el raster tiene sus fronteras; el oráculo calcula las crestas cruzadas por la cuerda con su propio muestreo.",
+  "check_L": []
  },
  {
   "id": "24.512-a",
@@ -133,7 +219,12 @@
   "regla": "Sólo se puede trazar LOS al hex Crest inicial de cada nivel por encima del sighter",
   "motivo": "Depende de qué hex es el 'inicial' de cada colina (arte). Con el raster de niveles se puede aproximar, pero la tolerancia (cuánto roce con una Crest Line cuenta) es una decisión de lectura, no del texto.",
   "que_se_comprueba_en_su_lugar": "R3:24.512-a-WEAK: con el raster de niveles, un sighter de nivel inferior no ve un hex más alto si la cuerda pisa, en un hex intermedio, terreno de nivel >= el del objetivo en un tramo >= 1/4 de hex (seguro); entre 1 muestra y 1/4 de hex se acepta cualquier resultado del motor. 0 discrepancias en los mapas con colinas (estático).",
-  "fuente": "rulebook 24.512; data/crest/*.json"
+  "fuente": "rulebook 24.512; data/crest/*.json",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.512-a-WEAK: con el raster de niveles, un sighter de nivel inferior no ve un hex más alto si la cuerda pisa, en un hex intermedio, terreno de nivel >= el del objetivo en un tramo >= 1/4 de hex (seguro); entre 1 muestra y 1/4 de hex se acepta cualquier resultado del motor. 0 discrepancias en los mapas con colinas (estático).",
+  "check_L": []
  },
  {
   "id": "24.512-b",
@@ -141,7 +232,12 @@
   "regla": "LOS a un hex de nivel inferior sólo si no pasa por una Crest Line de igual o mayor altura en un hex intermedio",
   "motivo": "Igual que 24.512-a (raster derivado del arte + tolerancia).",
   "que_se_comprueba_en_su_lugar": "R3:24.512-b-WEAK: mismo muestreo desde el lado del observador alto; resultados del motor fuera de [cota segura, cota posible] se reportan como violación.",
-  "fuente": "rulebook 24.512 (ejemplos con colinas 2 y 3: no hay mapas con niveles 2-4 en data/terrain: sólo -1, 0 y 1)"
+  "fuente": "rulebook 24.512 (ejemplos con colinas 2 y 3: no hay mapas con niveles 2-4 en data/terrain: sólo -1, 0 y 1)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.512-b-WEAK: mismo muestreo desde el lado del observador alto; resultados del motor fuera de [cota segura, cota posible] se reportan como violación.",
+  "check_L": []
  },
  {
   "id": "24.52-c",
@@ -149,7 +245,12 @@
   "regla": "La LOS sólo se bloquea si 'toca claramente' parte de la representación física del obstáculo",
   "motivo": "No se dispone del arte de cada obstáculo (sólo el tipo de hex), así que 'tocar claramente' no se puede evaluar exactamente: es la misma limitación que 23.1-i (R2).",
   "que_se_comprueba_en_su_lugar": "R3:24.52-c-WEAK: geometría propia (lib/los_oracle.js: int/clip/edge/vtx): sólo lo que la cuerda toca por el interior del hex con un tramo >= 1/4 de circunradio y sin carretera se exige exactamente; el resto admite ambos resultados. Estático sobre pares con elevación en los 6 mapas con niveles.",
-  "fuente": "rulebook 24.52, 23.1; R2:23.1-i"
+  "fuente": "rulebook 24.52, 23.1; R2:23.1-i",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.52-c-WEAK: geometría propia (lib/los_oracle.js: int/clip/edge/vtx): sólo lo que la cuerda toca por el interior del hex con un tramo >= 1/4 de circunradio y sin carretera se exige exactamente; el resto admite ambos resultados. Estático sobre pares con elevación en los 6 mapas con niveles.",
+  "check_L": []
  },
  {
   "id": "24.8-e",
@@ -157,7 +258,12 @@
   "regla": "LOS por carretera: clara si va 'directamente por el dibujo de la carretera'; si no, vale el terreno del hex",
   "motivo": "El trazado de la carretera dentro de cada hex sólo existe en el arte; data/terrain da roadSides (lados que cruza) pero no la geometría interior.",
   "que_se_comprueba_en_su_lugar": "R3:24.8-e-WEAK: un hex intermedio con carretera y obstáculo se trata como 'ambiguo' (el motor puede verlo o no); un hex de obstáculo sin carretera tocado por el interior bloquea siempre (estático sobre elevación, 6 mapas; dinámico en cada disparo).",
-  "fuente": "rulebook 24.8; data/terrain (roadSides)"
+  "fuente": "rulebook 24.8; data/terrain (roadSides)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.8-e-WEAK: un hex intermedio con carretera y obstáculo se trata como 'ambiguo' (el motor puede verlo o no); un hex de obstáculo sin carretera tocado por el interior bloquea siempre (estático sobre elevación, 6 mapas; dinámico en cada disparo).",
+  "check_L": []
  },
  {
   "id": "24.9-f-s8",
@@ -165,7 +271,12 @@
   "regla": "Escenario 8.C: los diez hexes del Fuerte son edificios 'con el cover de un Bunker' (8; 11 vs barrage)",
   "motivo": "Qué diez hexes son del Fuerte sólo consta en la imagen del escenario (scenarios.txt 3042: 'Fort hexes C' = figura). Se verifica en el bloque S3.",
   "que_se_comprueba_en_su_lugar": "R3:24.9-f-s8-WEAK: en el escenario 8 cualquier edificio con cover 8 (directo) u 11 (barrage) se acepta como Fort, y el número de hexes distintos donde ocurre es <= 10.",
-  "fuente": "scenarios.txt 3051-3056 (8.C); engine/scen.js (lista de hexes: no consultada para esto)"
+  "fuente": "scenarios.txt 3051-3056 (8.C); engine/scen.js (lista de hexes: no consultada para esto)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.9-f-s8-WEAK: en el escenario 8 cualquier edificio con cover 8 (directo) u 11 (barrage) se acepta como Fort, y el número de hexes distintos donde ocurre es <= 10.",
+  "check_L": []
  },
  {
   "id": "26.2-f",
@@ -173,7 +284,12 @@
   "regla": "Accuracy Grid: tirada modificada < 1 (escenario 8.B Observer Difficulty resta el hindrance de la tirada de precisión de la artillería alemana)",
   "motivo": "El Accuracy Grid sólo define los resultados 1-20 y 19+. El texto no dice qué ocurre con un resultado modificado menor que 1 (ni en 26.2 ni en el escenario 8). El motor lo trata como 1.",
   "que_se_comprueba_en_su_lugar": "R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla). [R1b: ampliado con dirigido (precisión −15 aterriza en la celda 1; en el escenario 8 no se produce con las precisiones impresas) — ver b.26.2-f.]",
-  "fuente": "rulebook 26.2; scenarios.txt 8.B; Barrage Table (FF-29_Barrage.jpg)"
+  "fuente": "rulebook 26.2; scenarios.txt 8.B; Barrage Table (FF-29_Barrage.jpg)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla). [R1b: ampliado con dirigido (precisión −15 aterriza en la celda 1; en el escenario 8 no se produce con las precisiones impresas) — ver b.26.2-f.]",
+  "check_L": []
  },
  {
   "id": "26.T-c",
@@ -181,7 +297,12 @@
   "regla": "Barrage Table: Light Mortars contra '11 Morale': la imagen del módulo (copyright 2019, borrador 'GMTxxxx') dice 25; el Playbook 2024 (42.91, ejemplo del air burst: 'target number of 24 (24; +2 woods cover; -2 air burst)' y 30 con Pillbox) da 24",
   "motivo": "Dos fuentes en conflicto; no hay tabla final impresa del Barrage Table en el reglamento. Se aplica 'lo más reciente prevalece' (Playbook 2024 sobre la imagen de 2019) y la lectura de las FAQ/ejemplo explícito sobre una celda de una imagen borrador.",
   "que_se_comprueba_en_su_lugar": "R4:26.T-c-WEAK: la base de Light Mortars vs Morale 11 observada en partidas (TN - cover + air burst) es única y vale 24 o 25; la comprobación principal (26.3-d) exige 24 (Playbook). Cambiar a 25 si el equipo prefiere la imagen: una celda en engine/tables.js y en R4.js.",
-  "fuente": "playbook 42.91; FF-29_Barrage.jpg; engine/DATA_VERIFY.md"
+  "fuente": "playbook 42.91; FF-29_Barrage.jpg; engine/DATA_VERIFY.md",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:26.T-c-WEAK: la base de Light Mortars vs Morale 11 observada en partidas (TN - cover + air burst) es única y vale 24 o 25; la comprobación principal (26.3-d) exige 24 (Playbook). Cambiar a 25 si el equipo prefiere la imagen: una celda en engine/tables.js y en R4.js.",
+  "check_L": []
  },
  {
   "id": "26.T-d",
@@ -189,7 +310,12 @@
   "regla": "Barrage Table: columnas '9..13 Morale' y de blindados por nombre; piezas sin columna impresa: GE Conscripts (moral 8 < 9) y SdKfz 124 Wespe (no figura en la tabla; es chasis Pz II como el Marder)",
   "motivo": "La tabla sólo lista moral 9-13 y los blindados Nashorn/Marder, Pz III/IV, StuG/JgdPz/Hetzer, Panther, Jagdpanther, Tiger/Jagdtiger, M8, M10, M4, M5, British tank. Una unidad con moral 8 (la más baja, GE Conscripts) o un Wespe necesitan una lectura. El Jagdpanther existe como columna pero ninguna ficha de units.json lo usa.",
   "que_se_comprueba_en_su_lugar": "R4:26.T-d-WEAK: Conscripts (moral 8) usa la columna 9 (la más baja: lectura más simple/conservadora) y el Wespe la de Nashorn/Marder (misma plataforma); se verifica que el motor aplica exactamente esas columnas y el check principal (26.3-b) las acepta (col 9 para moral<9).",
-  "fuente": "Barrage Table; units.json"
+  "fuente": "Barrage Table; units.json",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:26.T-d-WEAK: Conscripts (moral 8) usa la columna 9 (la más baja: lectura más simple/conservadora) y el Wespe la de Nashorn/Marder (misma plataforma); se verifica que el motor aplica exactamente esas columnas y el check principal (26.3-b) las acepta (col 9 para moral<9).",
+  "check_L": []
  },
  {
   "id": "26.1-b-AirSupport",
@@ -197,7 +323,12 @@
   "regla": "26.1 spotter: 'unless the asset or special action specifies otherwise' (Air Support/Piper Cub 41.22: sin spotter en el mapa; aviación propia; Light Mortars: unidad fresca)",
   "motivo": "Los spotters alternativos y el alcance 2..24 de Light Mortars son reglas del Playbook/cartas (bloques P1/P3), no del reglamento de serie.",
   "que_se_comprueba_en_su_lugar": "R4:26.1-b: Command amigo en el mapa o, sólo para Light Mortars, una unidad amiga en el mapa; spotter null (Air Support) se registra con skip. LOS del SR se comprueba cuando hay spotter. El resto: P1 (41.22) y P3 (45.x).",
-  "fuente": "rulebook 26.1; playbook 41.22, 45"
+  "fuente": "rulebook 26.1; playbook 41.22, 45",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:26.1-b: Command amigo en el mapa o, sólo para Light Mortars, una unidad amiga en el mapa; spotter null (Air Support) se registra con skip. LOS del SR se comprueba cuando hay spotter. El resto: P1 (41.22) y P3 (45.x).",
+  "check_L": []
  },
  {
   "id": "26.1-c-impasable",
@@ -205,7 +336,12 @@
   "regla": "26.1: 'The SR can be placed into a hex normally impassable to units'",
   "motivo": "Ningún hex de los 14 mapas es impasable para la infantería; sólo para vehículos (comm trench, hexsides de woods). La regla no puede ejercitarse sobre un hex impasable a todo tipo de unidad.",
   "que_se_comprueba_en_su_lugar": "R4:26.1-c (dirigido D5): SR en un hex de comm trench (impasable a vehículos) es aceptado y resuelto; en general el motor no exige transitabilidad del hex del SR (srValid sólo mira LOS).",
-  "fuente": "rulebook 26.1; data/terrain"
+  "fuente": "rulebook 26.1; data/terrain",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:26.1-c (dirigido D5): SR en un hex de comm trench (impasable a vehículos) es aceptado y resuelto; en general el motor no exige transitabilidad del hex del SR (srValid sólo mira LOS).",
+  "check_L": []
  },
  {
   "id": "30-d-SniperGE",
@@ -213,7 +349,14 @@
   "regla": "Order Matrix (imagen del Track Display): la casilla 'Sniper' alemana dice 'then perform an Advance, Assault, Move, Fire or Asset order' (sin Rally); el reglamento 37 dice 'any one order that is below their side's Sniper order on the Matrix' (Rally está por debajo del Sniper alemán, fila 4 < 7)",
   "motivo": "Conflicto entre la imagen resumida de 2019 y el texto de 37 (2024) con su ejemplo. Prevalece el reglamento (más reciente y completo): el motor ofrece Rally tras un Sniper alemán.",
   "que_se_comprueba_en_su_lugar": "R4:30-d acepta cualquier orden situada por debajo del Sniper en la Matrix de cada bando (US: Asset..Battalion Support sin Division; GE: Asset, Fire, Move, Rally, Assault, Advance) y exige que todo lo ofrecido esté dentro de ese conjunto.",
-  "fuente": "rulebook 37; FF-29_Track.jpg"
+  "fuente": "rulebook 37; FF-29_Track.jpg",
+  "estado": "convertida",
+  "tipo_cierre": "fuente-imagen",
+  "cierre_L": "Tras el Sniper alemán: el reglamento 2024 (37, Summary of Orders) prevalece sobre la imagen 2019 (que omite Rally): se ofrece Rally; check exacto.",
+  "check_L": [
+   "L.30-d-SniperGE"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "34.1-f",
@@ -221,7 +364,12 @@
   "regla": "34.1: 'one shot at any hex within both its range and LOS'",
   "motivo": "El texto permite elegir cualquier hex en rango y LOS; el motor sólo ofrece hexes con al menos un defensor enemigo válido para la munición elegida. Un disparo a un hex vacío no puede tener ningún efecto (salvo la acción especial Smoke, 44.5, que sí admite hexes vacíos). Lectura más simple y fiel a la intención.",
   "que_se_comprueba_en_su_lugar": "R5:34.1-f-WEAK: toda acción fire ofrecida (salvo SMOKE) apunta a un hex con unidad enemiga válida (AP: con armadura; HE: con moral o Sighting enemigo). La completitud (todo hex con enemigo, LOS segura y dado >= 2d6 se ofrece) se comprueba por muestreo en R5:34.11-b/c.",
-  "fuente": "rulebook 34.1; playbook 44.5"
+  "fuente": "rulebook 34.1; playbook 44.5",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.1-f-WEAK: toda acción fire ofrecida (salvo SMOKE) apunta a un hex con unidad enemiga válida (AP: con armadura; HE: con moral o Sighting enemigo). La completitud (todo hex con enemigo, LOS segura y dado >= 2d6 se ofrece) se comprueba por muestreo en R5:34.11-b/c.",
+  "check_L": []
  },
  {
   "id": "34.121-e",
@@ -229,7 +377,17 @@
   "regla": "34.121: cuántos hexsides puede girar el pivote de targeting",
   "motivo": "El texto no limita el giro del pivote ni dice quién elige el facing final; el único requisito es que el hex objetivo pase al arco frontal (34.121-d). El motor aplica el menor giro que lo consigue (no ofrece elegir entre varios facings válidos).",
   "que_se_comprueba_en_su_lugar": "R5:34.121-e-WEAK: el facing resultante deja el objetivo en el arco frontal (34.121-d, exacto) y el giro es el mínimo posible (lectura más simple). Si el reglamento quisiera elección entre facings, el motor ofrecería menos opciones de las permitidas: queda anotado, sin efecto en los dados (el pivote cuesta lo mismo con cualquier giro).",
-  "fuente": "rulebook 34.121"
+  "fuente": "rulebook 34.121",
+  "estado": "convertida",
+  "tipo_cierre": "mecanica-nueva",
+  "cierre_L": "Elección del facing al disparar (pivote a elegir): fireOptions ofrece una variante `pf` por cada facing que deja el blanco en el arco frontal; el check exige que lo ofrecido sea exactamente ese conjunto.",
+  "check_L": [
+   "L.34.121-e-a",
+   "L.34.121-e-b",
+   "L.34.121-e-n",
+   "directed:L D5"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "34.13-n",
@@ -237,7 +395,12 @@
   "regla": "34.13: 'each game's Playbook may include additional modifiers'",
   "motivo": "Los modificadores de dados/FP del Playbook (Bazooka/RPzB +1D, APCR/HEAT FP, LMG alcance +1, cañones ocultos sin hindrance ni Spent, FlaKvierling dos tiradas) son reglas de Playbook 44/45 y de escenario, cubiertas en los bloques P2/P3/S; aquí sólo se modelan a partir del Player Aid.",
   "que_se_comprueba_en_su_lugar": "R5:34.13-n-WEAK: los disparos con acción especial o Bazooka coinciden con el dado esperado modelando esos modificadores desde el Player Aid (APCR +9-rango, HEAT +8, LMG +1 alcance, rocket +1D); los disparos de activos (assetShot) y cañones ocultos se omiten con ctx.skip.",
-  "fuente": "playaid (Special Actions); playbook 44, 45"
+  "fuente": "playaid (Special Actions); playbook 44, 45",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.13-n-WEAK: los disparos con acción especial o Bazooka coinciden con el dado esperado modelando esos modificadores desde el Player Aid (APCR +9-rango, HEAT +8, LMG +1 alcance, rocket +1D); los disparos de activos (assetShot) y cañones ocultos se omiten con ctx.skip.",
+  "check_L": []
  },
  {
   "id": "34.16-f",
@@ -245,7 +408,14 @@
   "regla": "34.16: 'draw a hit marker at random from the draw cup'",
   "motivo": "Una extracción aleatoria no es verificable individualmente; el recuento por tipo del cup (78 marcadores) no está impreso en el reglamento sino en el módulo VASSAL (ver limits R1).",
   "que_se_comprueba_en_su_lugar": "R5:34.16-f-WEAK: el marcador extraído existía en el cup (conteo >= 1 antes) y la conservación global cup + marcadores sobre unidades = 78 se comprueba en cada ataque (R5:34.16-b, exacto).",
-  "fuente": "rulebook 34.16, 5.1"
+  "fuente": "rulebook 34.16, 5.1",
+  "estado": "convertida",
+  "tipo_cierre": "estadistico",
+  "cierre_L": "Hit marker al azar: frecuencia de cada tipo = su proporción en la copa (χ²).",
+  "check_L": [
+   "directed:L D7"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "34.T-jagdpanther",
@@ -253,7 +423,12 @@
   "regla": "Melee Tables (US Table): columna Jagdpanther",
   "motivo": "La imagen FF-29_Melee.jpg imprime valores de la columna Jagdpanther sólo para las filas de vehículos (M8/M5 13, M4/Churchill 10, M10 10, Crocodile 9, Mines 15); para Crew, MG, Green, Rifle/Veteran, Engineer y 'any US gun' la columna queda vacía (el Jagdpanther no aparece en ninguna unidad de units.json). El motor usa la columna 'StuG / JgdPz IV' (misma familia de cazacarros con casamata).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-jagdpanther-WEAK (dirigido D1c con una unidad sintética): mi oráculo reconoce el hueco (no inventa valor) y las celdas impresas de vehículos (13/10/10/9/15) se verifican (init, celda a celda). Latente y sin efecto hoy: engine/fire.js meleeRow/meleeCol no tienen regex para Jagdpanther, Pz III ni Tiger II (no existen en units.json); si se añadieran, caerían en 'Rifle'. No hay forma de ejercerlo con las 14 partidas de escenario. [R1b: las filas/columnas PzIII, TigerII y Jagdpanther se asignan ahora explícitamente en engine/fire.js (antes caían en Rifle); ver b.34.T-jagdpanther.]",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.T-jagdpanther-WEAK (dirigido D1c con una unidad sintética): mi oráculo reconoce el hueco (no inventa valor) y las celdas impresas de vehículos (13/10/10/9/15) se verifican (init, celda a celda). Latente y sin efecto hoy: engine/fire.js meleeRow/meleeCol no tienen regex para Jagdpanther, Pz III ni Tiger II (no existen en units.json); si se añadieran, caerían en 'Rifle'. No hay forma de ejercerlo con las 14 partidas de escenario. [R1b: las filas/columnas PzIII, TigerII y Jagdpanther se asignan ahora explícitamente en engine/fire.js (antes caían en Rifle); ver b.34.T-jagdpanther.]",
+  "check_L": []
  },
  {
   "id": "34.T-Mack",
@@ -261,7 +436,12 @@
   "regla": "Melee Tables: US Mack Truck sin fila/columna propia",
   "motivo": "El Mack Truck no tiene FP (no ataca: 34-b) pero puede ser objetivo de una melé; la tabla alemana no tiene columna 'Truck'. El motor lo trata como 'Crew' (unidad sin armamento). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-Mack-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.T-Mack-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "check_L": []
  },
  {
   "id": "34.T-AAJeep",
@@ -269,7 +449,12 @@
   "regla": "Melee Tables: US AA Jeep sin fila/columna propia",
   "motivo": "No figura en ninguna fila/columna de las Melee Tables. El motor lo trata como 'M8 AC / M5 tank' (vehículo ligero sin cañón antitanque) al atacar y como 'M5 tank' al ser atacado. Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-AAJeep-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.T-AAJeep-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "check_L": []
  },
  {
   "id": "34.T-Recon",
@@ -277,7 +462,12 @@
   "regla": "Melee Tables: US Recon sin fila/columna propia",
   "motivo": "No figura en las Melee Tables (sólo Crew, MG, Green, Rifle/Veteran, Engineer). El motor lo trata como 'Rifle / Veteran' (infantería regular de moral 11). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-Recon-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.T-Recon-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "check_L": []
  },
  {
   "id": "34.T-GEVeteran",
@@ -285,7 +475,12 @@
   "regla": "Melee Tables: GE Veteran sin fila/columna propia",
   "motivo": "La tabla alemana (filas: Crew, MG, Conscripts, Rifle/Volks, Para, guns y blindados) no tiene 'Veteran'; la columna 'Veteran' de la imagen es de unidad US. El motor lo trata como 'Rifle / Volks'. Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-GEVeteran-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.T-GEVeteran-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "check_L": []
  },
  {
   "id": "34.T-Wespe",
@@ -293,7 +488,12 @@
   "regla": "Melee Tables: GE SdKfz 124 Wespe sin fila/columna propia",
   "motivo": "No figura en las Melee Tables. El motor lo trata como 'Marder II' (mismo chasis Pz II, cañón autopropulsado ligero; coherente con la decisión de la Barrage Table 26.T-d). Lectura por la filosofía del diseño (la fila de la unidad más parecida).",
   "que_se_comprueba_en_su_lugar": "R5:34.T-Wespe-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R5:34.T-Wespe-WEAK: el TN del motor coincide con la lectura aceptada (celda de la fila/columna de la unidad asimilada) en todas las melés de esa unidad (partidas y dirigido D1, todos los pares).",
+  "check_L": []
  },
  {
   "id": "35.3-d",
@@ -301,7 +501,12 @@
   "regla": "Combined Arms (35.3): \"up to one friendly infantry squad ... may claim an alternate cover of 0\" — cuál de las escuadras (o pelotón) elegibles lo reclama cuando hay más candidatas que el cupo",
   "motivo": "El texto da al jugador la facultad de reclamar (\"may claim\") y no dice quién decide ni cuándo; el motor no ofrece la elección: asigna el cupo automáticamente por orden de unidad en la acción de movimiento. Es una decisión de diseño sin fuente: el efecto de la regla (+1 de cover a una escuadra) es idéntico para cualquier escuadra, sólo cambia cuál queda protegida. Interfaz de elección pendiente (preferencia: lo que el reglamento deja al jugador lo elige el jugador).",
   "que_se_comprueba_en_su_lugar": "R6:35.3-d-WEAK: si hay blindado en el grupo y todas las unidades de infantería elegibles reciben una tirada de defensa, al menos una reclama cover 0; R6:35.3-a/35.3-b (cota superior exacta del cupo: 1 escuadra por escuadra blindada; 1 pelotón o 3 escuadras por pelotón blindado; nunca guns ni otros vehículos); dirigido D2 con 7 composiciones de grupo. [R1b: CERRADO como elección del jugador: el motor ofrece ahora una variante `ca` por cada reparto maximal y aplica la elegida; exacto en R1b:b.35.3-d/b.35.3-d-ui.]",
-  "fuente": "rulebook 35.3; Terrain Chart (Open Ground cover -1); engine/rules.js (caSet)"
+  "fuente": "rulebook 35.3; Terrain Chart (Open Ground cover -1); engine/rules.js (caSet)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R6:35.3-d-WEAK: si hay blindado en el grupo y todas las unidades de infantería elegibles reciben una tirada de defensa, al menos una reclama cover 0; R6:35.3-a/35.3-b (cota superior exacta del cupo: 1 escuadra por escuadra blindada; 1 pelotón o 3 escuadras por pelotón blindado; nunca guns ni otros vehículos); dirigido D2 con 7 composiciones de grupo. [R1b: CERRADO como elección del jugador: el motor ofrece ahora una variante `ca` por cada reparto maximal y aplica la elegida; exacto en R1b:b.35.3-d/b.35.3-d-ui.]",
+  "check_L": []
  },
  {
   "id": "36-j",
@@ -309,7 +514,12 @@
   "regla": "Número de rally (círculo de la esquina) y color (negro/rojo) de cada una de las 15 caras de hit marker",
   "motivo": "El texto del reglamento sólo imprime cuatro ejemplos (Pinned 8, Panicked 10, Stunned 12 negro, Immobilized 18 rojo); el resto de números y colores están sólo en las imágenes de los marcadores (Hit_Inf_*.png / Hit_Veh_*.png del módulo VASSAL), que no están entre las fuentes del oráculo (ver R1 5.2-f).",
   "que_se_comprueba_en_su_lugar": "R6:36-i (los cuatro marcadores del texto: número y color exactos, en infantería y vehículo según su cara); R6:36-j-WEAK (el número y el color de cada marcador son estables en todas las tiradas de la partida); directed D6 recorre las 15 caras x 2 tipos de unidad comprobando éxito justo en el objetivo, fallo por 1 y la consecuencia según el color que el propio marcador declara (negro: sin efecto; rojo: eliminación).",
-  "fuente": "rulebook 36 (ejemplos), 5.3; módulo VASSAL (imágenes de hit markers)"
+  "fuente": "rulebook 36 (ejemplos), 5.3; módulo VASSAL (imágenes de hit markers)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R6:36-i (los cuatro marcadores del texto: número y color exactos, en infantería y vehículo según su cara); R6:36-j-WEAK (el número y el color de cada marcador son estables en todas las tiradas de la partida); directed D6 recorre las 15 caras x 2 tipos de unidad comprobando éxito justo en el objetivo, fallo por 1 y la consecuencia según el color que el propio marcador declara (negro: sin efecto; rojo: eliminación).",
+  "check_L": []
  },
  {
   "id": "37-b3",
@@ -317,7 +527,15 @@
   "regla": "Posición de la orden Sniper en la Order Matrix de cada bando (y, por tanto, cuáles son \"las órdenes por debajo\")",
   "motivo": "La Matrix sólo existe en la imagen del Track Display (FF-29_Track.jpg); el texto da únicamente el ejemplo genérico (Sniper en fila 5, por debajo Rally, Fire, Move, Asset). Ver también R1 1.12-b.",
   "que_se_comprueba_en_su_lugar": "R6:37-b (estructura: en cada ocasión en que se ofrece Sniper, las órdenes `then` son exactamente las ofrecidas en filas inferiores a la fila de Sniper, todas ellas, e idénticas para cualquier fila de cubo usada); R6:37-b2 (independencia de la fila del cubo); R6:37-b3-WEAK (posiciones observadas: sin repetidos, Sniper entre Asset y Division).",
-  "fuente": "rulebook 37, 1.12; playbook 41.31 (notas de diseño)"
+  "fuente": "rulebook 37, 1.12; playbook 41.31 (notas de diseño)",
+  "estado": "convertida",
+  "tipo_cierre": "fuente-imagen",
+  "cierre_L": "Sniper: «cualquier orden por debajo del Sniper» exacta con la Matrix de la imagen (US y GE).",
+  "check_L": [
+   "L.37-b3",
+   "directed:L D1"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "38-e",
@@ -325,7 +543,15 @@
   "regla": "Posición de Battalion/Regiment/Division (órdenes de Support) en la Order Matrix de cada bando",
   "motivo": "Sólo en la imagen del Track Display. El Playbook 41.31 da las cantidades (4/3, 3/2, 2/1) pero no la fila.",
   "que_se_comprueba_en_su_lugar": "R6:38-a (cantidades exactas y cartas de la cabeza del mazo), R6:38-e-WEAK (Division > Regiment > Battalion en la Matrix observada de ambos bandos); la fila exacta queda cubierta por la limitación R1 1.12-b.",
-  "fuente": "playbook 41.31; rulebook 38"
+  "fuente": "playbook 41.31; rulebook 38",
+  "estado": "convertida",
+  "tipo_cierre": "fuente-imagen",
+  "cierre_L": "Filas de la Matrix para Rally/Advance/Sniper exactas (Track.jpg).",
+  "check_L": [
+   "L.38-e",
+   "directed:L D1"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "41.31-c",
@@ -333,7 +559,12 @@
   "regla": "Design Notes 41.31: para el jugador de EE.UU. es más fácil y más rentable adquirir cartas de asset",
   "motivo": "Es una afirmación de diseño (comparativa), no una regla con un número a comprobar; lo único cuantificable es el robo por orden Support (4/3/2 vs 3/2/1), que es 41.31-a.",
   "que_se_comprueba_en_su_lugar": "P1:41.31-c-WEAK: EE.UU. roba estrictamente más que Alemania con Division, Regiment y Battalion (tabla propia 41.31); P1:41.31-a: robo real por orden (hasta agotar mazo).",
-  "fuente": "playbook 41.31 (Design Notes)"
+  "fuente": "playbook 41.31 (Design Notes)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P1:41.31-c-WEAK: EE.UU. roba estrictamente más que Alemania con Division, Regiment y Battalion (tabla propia 41.31); P1:41.31-a: robo real por orden (hasta agotar mazo).",
+  "check_L": []
  },
  {
   "id": "41.31-d",
@@ -341,7 +572,15 @@
   "regla": "Design Notes 41.31: posición de las órdenes en la Order Matrix de EE.UU. distinta de la alemana (Assault US más caro que Move/Advance; Move US algo más caro que el alemán; Rally US más fácil)",
   "motivo": "Las posiciones exactas están sólo en la imagen del Track Display (FF-29_Track.jpg), fuera de las fuentes de texto (ver 1.12-b).",
   "que_se_comprueba_en_su_lugar": "P1:41.31-d-WEAK: con las filas observadas (ofertas de giveOrder), Assault US > Move y Advance US; Move US > Move GE; Rally US < Rally GE. La posición exacta queda en el bloque D si se aporta el JPG.",
-  "fuente": "playbook 41.31; rulebook 1.12"
+  "fuente": "playbook 41.31; rulebook 1.12",
+  "estado": "convertida",
+  "tipo_cierre": "fuente-imagen",
+  "cierre_L": "Costes relativos de Assault/Move/Advance (Playbook 41.31) verificados exactos con las posiciones de la Matrix.",
+  "check_L": [
+   "L.41.31-d",
+   "L.38-e-t"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "41.31-e",
@@ -349,7 +588,12 @@
   "regla": "Design Notes 41.31: infantería de EE.UU. con moral algo menor en su cara activada y/o mayor sin activar, y mayor potencia de fuego que la alemana comparable",
   "motivo": "Es una afirmación sobre el equilibrio de los contadores (datos de unidades, bloque D), no una regla de juego; 'comparable' no está definido.",
   "que_se_comprueba_en_su_lugar": "P1:41.31-e-WEAK: Rifle US vs Rifle GE: moral activada US <= GE, moral sin activar US >= GE y FP US > GE. La tabla completa de contadores se audita en el bloque D.",
-  "fuente": "playbook 41.31 (Design Notes); engine/units.json"
+  "fuente": "playbook 41.31 (Design Notes); engine/units.json",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P1:41.31-e-WEAK: Rifle US vs Rifle GE: moral activada US <= GE, moral sin activar US >= GE y FP US > GE. La tabla completa de contadores se audita en el bloque D.",
+  "check_L": []
  },
  {
   "id": "42.11-g",
@@ -357,7 +601,12 @@
   "regla": "Bog Check de bocage cuando la oruga cruza el hexside A LO LARGO de una carretera (42.1 sólo exceptúa el coste de las ruedas 'except along a road')",
   "motivo": "El texto no dice si el cruce por la carretera es un cruce del hexside de bocage. Lectura decidida (24.8-c: el coste de carretera sustituye al del hexside; el hueco del seto): sin recargo ni Bog Check. Lectura alternativa: hay Bog Check aunque se pague coste de carretera. Hay 4+7+3 hexsides con carretera en los mapas 3, 5 y 13.",
   "que_se_comprueba_en_su_lugar": "P1:42.11-g-WEAK: por carretera el vehículo oruga hace como mucho un Bog Check (lectura alternativa tolerada); el coste es siempre el de carretera (P1:42.1-c, estático y dinámico).",
-  "fuente": "playbook 42.1, 42.11; rulebook 24.8"
+  "fuente": "playbook 42.1, 42.11; rulebook 24.8",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P1:42.11-g-WEAK: por carretera el vehículo oruga hace como mucho un Bog Check (lectura alternativa tolerada); el coste es siempre el de carretera (P1:42.1-c, estático y dinámico).",
+  "check_L": []
  },
  {
   "id": "42.42-g",
@@ -365,7 +614,12 @@
   "regla": "Una unidad Inside Crater sólo es inmune a fuego DIRECTO ('unaffected by all direct fire attacks'): barrage, melé y WP/Mines la afectan",
   "motivo": "Lectura decidida: 'direct fire attack' es el término de 34.1; el barrage (26) y la melé (34.2) no lo son. El texto no lo afirma explícitamente para el barrage.",
   "que_se_comprueba_en_su_lugar": "P1:42.42-g-WEAK: los barrageRoll sobre unidades Inside Crater existen y tienen TN entero; el fuego directo sí las excluye (P1:42.42-e).",
-  "fuente": "playbook 42.42; rulebook 26, 34"
+  "fuente": "playbook 42.42; rulebook 26, 34",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P1:42.42-g-WEAK: los barrageRoll sobre unidades Inside Crater existen y tienen TN entero; el fuego directo sí las excluye (P1:42.42-e).",
+  "check_L": []
  },
  {
   "id": "43.3-l",
@@ -373,7 +627,14 @@
   "regla": "Mines: si el pelotón que entra en un hex minado es eliminado por las Mines de su hex de origen, sus dos escuadras ocupan el hex de entrada: ¿las ataca también ese hex?",
   "motivo": "El texto (43.3, 'attack ... units that move or advance into or out of the hex') no dice si las escuadras sustitutas, creadas por la eliminación, cuentan como 'unidades que entran' en un hex que ya tiene Mines. No hay ejemplo del Playbook ni FAQ que lo resuelva.",
   "que_se_comprueba_en_su_lugar": "P2:43.3-l-WEAK: cuando un pelotón desaparece por Mines al salir, las escuadras existen en el hex de entrada, con tamaño correcto y sin hit marker propio inesperado; el ataque a las sustitutas no se exige ni se prohíbe.",
-  "fuente": "rulebook/playbook 43.3; decisión de diseño documentada en reports/P2.md"
+  "fuente": "rulebook/playbook 43.3; decisión de diseño documentada en reports/P2.md",
+  "estado": "convertida",
+  "tipo_cierre": "lectura-decidida-exacta",
+  "cierre_L": "Escuadras sustitutas de un pelotón eliminado al salir de Mines no son atacadas de nuevo por las Mines del hex de entrada (un solo ataque).",
+  "check_L": [
+   "directed:L D8"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "43.6-e",
@@ -381,7 +642,12 @@
   "regla": "Roadblock (infantería/cañón) y Wire (oruga) duplican el coste de movimiento: ¿se duplica sólo el coste del hex o también los extras de hexside/nivel?",
   "motivo": "El texto dice que el coste del hex de entrada se duplica; no dice si hexside o cambio de nivel (que se suman aparte, 42/P1) también se duplican. Sin ejemplo numérico en el Playbook.",
   "que_se_comprueba_en_su_lugar": "P2:43.6-e-WEAK: el coste observado está entre el coste base y 2x ese coste (Wire/Roadblock aplicable), y es exactamente el doble cuando no hay hexside ni nivel; la matriz dirigida D5 fija el caso sin extras.",
-  "fuente": "playbook 43.5/43.6; decisión: sólo se duplica la parte de hex, extras sumados (reports/P2.md)"
+  "fuente": "playbook 43.5/43.6; decisión: sólo se duplica la parte de hex, extras sumados (reports/P2.md)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P2:43.6-e-WEAK: el coste observado está entre el coste base y 2x ese coste (Wire/Roadblock aplicable), y es exactamente el doble cuando no hay hexside ni nivel; la matriz dirigida D5 fija el caso sin extras.",
+  "check_L": []
  },
  {
   "id": "45-e",
@@ -389,7 +655,12 @@
   "regla": "Correspondencia id de carta (1-54) <-> título del activo (Let's Go, Bazooka, Command & Control, Counterbattery...)",
   "motivo": "El Playbook sólo da títulos y cantidades (45.1-45.16); cuál de las 54 imágenes de carta es cada título sale de la imagen de la carta (identificada por OCR por el equipo del motor), que no está entre las fuentes del oráculo. El catálogo id->tipo/bando se toma del motor (como en R4) como ENTRADA.",
   "que_se_comprueba_en_su_lugar": "P3:45-c y 45.x-a (init): los recuentos por tipo y bando del catálogo coinciden con el texto (34 US + 20 GE = 54; 16 tipos); P3:45-e-WEAK: anclas del texto de escenarios (cartas 4 y 24 al EE.UU., 49 al alemán; cartas 38-45 = las ocho Battery alemanas) y ids 1..54 únicos.",
-  "fuente": "playbook 45.1-45.16 (recuentos), scenarios 60.38/escenario 0 (cartas 4, 24, 49) y escenario 2 (cartas 38-45); engine/assets.js"
+  "fuente": "playbook 45.1-45.16 (recuentos), scenarios 60.38/escenario 0 (cartas 4, 24, 49) y escenario 2 (cartas 38-45); engine/assets.js",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45-c y 45.x-a (init): los recuentos por tipo y bando del catálogo coinciden con el texto (34 US + 20 GE = 54; 16 tipos); P3:45-e-WEAK: anclas del texto de escenarios (cartas 4 y 24 al EE.UU., 49 al alemán; cartas 38-45 = las ocho Battery alemanas) y ids 1..54 únicos.",
+  "check_L": []
  },
  {
   "id": "45-f",
@@ -397,7 +668,12 @@
   "regla": "Reacciones sin condición de momento propia (Bazooka, Panzerfaust, RPzB): \"at any time so long as the condition or prerequisite listed on the card is met\" (10.b)",
   "motivo": "El texto permite jugarlas en cualquier momento (también durante las acciones del rival). El motor es atómico por acción: ofrece el disparo AP en las propias órdenes (preparación y acción) y en las ventanas de Op Fire y Return Fire, que son los momentos con efecto útil (el blindado enemigo acaba de moverse/disparar). Duda ya registrada en engine/AUDIT3.md (AU3-3). Ofrecerlas \"en cualquier momento\" exigiría una ventana de acción fuera de turno en cada paso del rival (como fateReroll) con riesgo de explosión de ramas para la IA.",
   "que_se_comprueba_en_su_lugar": "P3:45-f-WEAK: cuando la carta está en la mano del jugador y hay una orden propia abierta o una ventana de Op/Return Fire, las jugadas legales cumplen los requisitos de la carta (45.2-c/d, 45.13-c/d, 45.14-c/d, completas); nunca se ofrecen en otras ventanas (smokePlace, counterbattery, airSecond, ...).",
-  "fuente": "rulebook 10.b; playbook 45.2, 45.13, 45.14; engine/AUDIT3.md AU3-3"
+  "fuente": "rulebook 10.b; playbook 45.2, 45.13, 45.14; engine/AUDIT3.md AU3-3",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45-f-WEAK: cuando la carta está en la mano del jugador y hay una orden propia abierta o una ventana de Op/Return Fire, las jugadas legales cumplen los requisitos de la carta (45.2-c/d, 45.13-c/d, 45.14-c/d, completas); nunca se ofrecen en otras ventanas (smokePlace, counterbattery, airSecond, ...).",
+  "check_L": []
  },
  {
   "id": "45.1-f",
@@ -405,7 +681,12 @@
   "regla": "\"the US player selects any one infantry unit with a hit marker on it\": ¿también infantería enemiga?",
   "motivo": "Lectura literal: cualquier infantería con hit marker, de cualquier bando. La Design Note (esprit de corps de la división) y el sentido de la carta indican infantería propia; quitar el hit marker a un enemigo no tendría sentido. Decisión (filosofía de diseño): sólo infantería de EE.UU.",
   "que_se_comprueba_en_su_lugar": "P3:45.1-f-WEAK/45.1-c: lo ofrecido es exactamente la infantería US en el mapa con hit marker (subconjunto de la lectura literal; nunca vehículos, cañones ni unidades frescas) y pasar siempre se ofrece.",
-  "fuente": "playbook 45.1 (texto y Design Note)"
+  "fuente": "playbook 45.1 (texto y Design Note)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45.1-f-WEAK/45.1-c: lo ofrecido es exactamente la infantería US en el mapa con hit marker (subconjunto de la lectura literal; nunca vehículos, cañones ni unidades frescas) y pasar siempre se ofrece.",
+  "check_L": []
  },
  {
   "id": "45.2-h",
@@ -413,7 +694,12 @@
   "regla": "Bazooka/Panzerfaust/RPzB opción AP: \"Make an AP direct fire attack ... at a range of 1 or 2 hexes\" — ¿cualquier hex en alcance o sólo con blindados enemigos?",
   "motivo": "El texto no limita el blanco; un ataque AP contra un hex sin unidades con blindaje no puede tener efecto (34.15: AP sólo defiende quien tiene armor) y consumiría la carta sin razón. El motor sólo ofrece blancos con blindados enemigos y LOS (RULES_DOUBTS).",
   "que_se_comprueba_en_su_lugar": "P3:45.2-h-WEAK: toda jugada AP ofrecida apunta a un hex con blindados enemigos, a alcance permitido y con LOS (la completitud para esos hexes se comprueba en 45.2-d/45.13-d/45.14-d).",
-  "fuente": "playbook 45.2, 45.13, 45.14; rulebook 34.15"
+  "fuente": "playbook 45.2, 45.13, 45.14; rulebook 34.15",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45.2-h-WEAK: toda jugada AP ofrecida apunta a un hex con blindados enemigos, a alcance permitido y con LOS (la completitud para esos hexes se comprueba en 45.2-d/45.13-d/45.14-d).",
+  "check_L": []
  },
  {
   "id": "45.8-e",
@@ -421,7 +707,12 @@
   "regla": "Heavy Battery: \"Smoke—Some Heavy Battery assets give that player the option of performing a smoke barrage\": ¿cuáles de las cuatro cartas?",
   "motivo": "El texto sólo dice \"Some\"; la opción está impresa en cada carta (imagen), no en el texto. El catálogo del motor (OCR) fija cuáles; el oráculo no puede verificarlo salvo en agregado.",
   "que_se_comprueba_en_su_lugar": "P3:45.8-e-WEAK (init): al menos una y no todas las Heavy Battery (entre ambos bandos) tienen la opción, y ninguna carta sin párrafo Smoke (Light Battery, Super Heavy, Light Mortars, Fighter, Fighter Bomber...) la tiene; P3:45.8-c/d y 45.9-c: el humo sólo se ofrece/juega en Heavy/Medium/Mortar Battery.",
-  "fuente": "playbook 45.8; engine/assets.js"
+  "fuente": "playbook 45.8; engine/assets.js",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45.8-e-WEAK (init): al menos una y no todas las Heavy Battery (entre ambos bandos) tienen la opción, y ninguna carta sin párrafo Smoke (Light Battery, Super Heavy, Light Mortars, Fighter, Fighter Bomber...) la tiene; P3:45.8-c/d y 45.9-c: el humo sólo se ofrece/juega en Heavy/Medium/Mortar Battery.",
+  "check_L": []
  },
  {
   "id": "45.11-e",
@@ -429,7 +720,12 @@
   "regla": "Medium Battery: \"Smoke—Some Medium Battery assets give the player the option of performing a smoke barrage\": ¿cuáles de las seis cartas?",
   "motivo": "Igual que 45.8-e: la opción está impresa en cada carta.",
   "que_se_comprueba_en_su_lugar": "P3:45.11-e-WEAK (init): al menos una y no todas las Medium Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
-  "fuente": "playbook 45.11; engine/assets.js"
+  "fuente": "playbook 45.11; engine/assets.js",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45.11-e-WEAK (init): al menos una y no todas las Medium Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
+  "check_L": []
  },
  {
   "id": "45.12-e",
@@ -437,7 +733,12 @@
   "regla": "Mortar Battery: \"Smoke—Some Mortar Battery assets give the player the option of performing a smoke barrage\": ¿cuáles de las seis cartas?",
   "motivo": "Igual que 45.8-e: la opción está impresa en cada carta.",
   "que_se_comprueba_en_su_lugar": "P3:45.12-e-WEAK (init): al menos una y no todas las Mortar Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
-  "fuente": "playbook 45.12; engine/assets.js"
+  "fuente": "playbook 45.12; engine/assets.js",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P3:45.12-e-WEAK (init): al menos una y no todas las Mortar Battery tienen la opción de humo; el humo sólo en tipos con párrafo Smoke.",
+  "check_L": []
  },
  {
   "id": "50.2-c",
@@ -445,7 +746,14 @@
   "regla": "El chit se roba \"blindly\" y \"at random\" de la copa",
   "motivo": "El azar del robo lo decide el generador del motor; una prueba de uniformidad por chi² sufre pseudo-replicación (mismo RNG por semilla) y cada chit sale como mucho una vez por ciclo de 14 turnos.",
   "que_se_comprueba_en_su_lugar": "P4:50.2-c-WEAK: el chit robado estaba en la copa justo antes (prev.events.cup), no se repite hasta un Steady On y la copa+retirados son siempre los 14 chits.",
-  "fuente": "playbook 50.2"
+  "fuente": "playbook 50.2",
+  "estado": "convertida",
+  "tipo_cierre": "estadistico",
+  "cierre_L": "Chit del evento al azar: 1.ª posición de la copa uniforme sobre los 14 chits (χ²).",
+  "check_L": [
+   "directed:L D7"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "50.BR-d",
@@ -453,7 +761,12 @@
   "regla": "Humo que sale del mapa con Breeze",
   "motivo": "El texto no dice qué pasa con un humo desplazado fuera del mapa; lectura por filosofía de diseño: desaparece (no hay hex).",
   "que_se_comprueba_en_su_lugar": "P4:50.BR-d-WEAK: cada humo se desplaza al vecino exacto salvo que ese vecino no exista, y sólo entonces desaparece.",
-  "fuente": "playbook 50 Breeze"
+  "fuente": "playbook 50 Breeze",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:50.BR-d-WEAK: cada humo se desplaza al vecino exacto salvo que ese vecino no exista, y sólo entonces desaparece.",
+  "check_L": []
  },
  {
   "id": "50.WM-e",
@@ -461,7 +774,12 @@
   "regla": "Weapon Malfunction sobre una unidad que no es pelotón y es eliminada",
   "motivo": "El texto sólo prevé la transferencia a las dos escuadras de un pelotón; el resto (cañón, blindado, escuadra) pierde el chit (lectura simple: se retira del juego con la unidad).",
   "que_se_comprueba_en_su_lugar": "P4:50.WM-e-WEAK: el chit no reaparece en otra unidad.",
-  "fuente": "playbook 50 Weapon Malfunction"
+  "fuente": "playbook 50 Weapon Malfunction",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:50.WM-e-WEAK: el chit no reaparece en otra unidad.",
+  "check_L": []
  },
  {
   "id": "50.AM-a",
@@ -469,7 +787,12 @@
   "regla": "Dash/Snap Shot sobre una unidad con Hero",
   "motivo": "Contradicción aparente: el evento fija el coste en 1 \"regardless of Command status\" y Hero dice \"0 Initiative regardless of friendly Command\". Decisión: el coste fijo del evento (1; +2 Malfunction) prevalece, porque Hero modifica sólo el coste ordinario de activación.",
   "que_se_comprueba_en_su_lugar": "P4:50.AM-a-WEAK: el coste en línea es 1+2·Malfunction (se acepta también 0+2·Malfunction si la unidad es Hero).",
-  "fuente": "playbook 50 Dash, Hero, Snap Shot"
+  "fuente": "playbook 50 Dash, Hero, Snap Shot",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:50.AM-a-WEAK: el coste en línea es 1+2·Malfunction (se acepta también 0+2·Malfunction si la unidad es Hero).",
+  "check_L": []
  },
  {
   "id": "50.AM-b",
@@ -477,7 +800,12 @@
   "regla": "Orden en línea de Dash/Snap Shot: desplegar/reunir/abandonar",
   "motivo": "\"Activate one unit\" y las reglas 30.2 (las unidades activadas pueden desplegar/reunir) chocan: desplegar daría tres escuadras. Decisión: sin fase de preparación, una sola unidad.",
   "que_se_comprueba_en_su_lugar": "P4:50.AM-b-WEAK: la orden en línea tiene exactamente una unidad activada y no hay evento de despliegue.",
-  "fuente": "playbook 50 Dash/Snap Shot; rulebook 30.2"
+  "fuente": "playbook 50 Dash/Snap Shot; rulebook 30.2",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:50.AM-b-WEAK: la orden en línea tiene exactamente una unidad activada y no hay evento de despliegue.",
+  "check_L": []
  },
  {
   "id": "50.AM-c",
@@ -485,7 +813,12 @@
   "regla": "Hero/Weapon Malfunction y el coste de Return Fire/Op Fire",
   "motivo": "Los dos textos hablan de ACTIVAR; Return/Op Fire no activan unidades (el glosario: sólo el jugador activo activa). Decisión: no los afectan.",
   "que_se_comprueba_en_su_lugar": "P4:50.AM-c-WEAK: el coste de Return/Op Fire de unidades con chit sigue en 0..2 (la fórmula exacta por estado de mando: R1 4.32-b).",
-  "fuente": "playbook 50 Hero/Weapon Malfunction; rulebook 4.32-b"
+  "fuente": "playbook 50 Hero/Weapon Malfunction; rulebook 4.32-b",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:50.AM-c-WEAK: el coste de Return/Op Fire de unidades con chit sigue en 0..2 (la fórmula exacta por estado de mando: R1 4.32-b).",
+  "check_L": []
  },
  {
   "id": "50.AM-d",
@@ -493,7 +826,12 @@
   "regla": "Weapon Malfunction sobre una unidad enemiga oculta",
   "motivo": "(Ampliado en S1) Hero (50.HE-a) tiene la misma lectura: una unidad propia oculta bajo un marcador Hidden está en juego pero el motor no la ofrece (revelaría el secreto, 60.52-b); el check P4 acepta con o sin ellas. \"Any opposing unit in play\" no distingue unidades ocultas (Sighting). El motor ofrece también las ocultas (lectura literal); queda sin verificar si el diseño pretende lo contrario.",
   "que_se_comprueba_en_su_lugar": "P4:50.AM-d-WEAK: las unidades enemigas visibles se ofrecen siempre y nunca se ofrece una unidad que no esté en el mapa.",
-  "fuente": "playbook 50 Weapon Malfunction; rulebook 6"
+  "fuente": "playbook 50 Weapon Malfunction; rulebook 6",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:50.AM-d-WEAK: las unidades enemigas visibles se ofrecen siempre y nunca se ofrece una unidad que no esté en el mapa.",
+  "check_L": []
  },
  {
   "id": "IX-b",
@@ -501,7 +839,12 @@
   "regla": "Referencias \"13\" y \"60.52\" del índice del Playbook",
   "motivo": "\"13\" no tiene cabecera de regla con ese número (probable número de página); \"60.52\" es una regla de despliegue de escenarios (Scenarios 60.5) cuya cabecera no aparece en el texto extraído (las vecinas 60.51 y 60.53 sí).",
   "que_se_comprueba_en_su_lugar": "P4:IX-b-WEAK: como mucho esas dos referencias del índice sin cabecera.",
-  "fuente": "playbook INDEX; scenarios 60.5"
+  "fuente": "playbook INDEX; scenarios 60.5",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "P4:IX-b-WEAK: como mucho esas dos referencias del índice sin cabecera.",
+  "check_L": []
  },
  {
   "id": "60.23-a",
@@ -509,7 +852,12 @@
   "regla": "\"place all 80 hit markers into an opaque container\" (60.23)",
   "motivo": "El texto de montaje cuenta 80 marcadores de impacto; el módulo VASSAL con el que se digitalizó el juego trae 78 (engine/hits.js: 15 tipos, total 78; la identidad exacta de los dos marcadores que faltan no puede deducirse de las fuentes: R1 5.2-f ya declara las cuentas por tipo como sólo-imagen). No es corregible sin inventar dos marcadores.",
   "que_se_comprueba_en_su_lugar": "S1:60.23-a-WEAK: el cup inicial contiene entre 78 y 80 marcadores y sólo los 15 tipos conocidos (se observa 78); el desajuste de 2 marcadores queda anotado para el bloque D (si se aporta el recuento impreso de la hoja de contadores).",
-  "fuente": "scenarios.txt 60.23; engine/hits.js; R1 5.2-f"
+  "fuente": "scenarios.txt 60.23; engine/hits.js; R1 5.2-f",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "S1:60.23-a-WEAK: el cup inicial contiene entre 78 y 80 marcadores y sólo los 15 tipos conocidos (se observa 78); el desajuste de 2 marcadores queda anotado para el bloque D (si se aporta el recuento impreso de la hoja de contadores).",
+  "check_L": []
  },
  {
   "id": "60.35-c",
@@ -517,7 +865,14 @@
   "regla": "\"roll 1d10 and place it in the box matching the result\" (cubos R, 60.35)",
   "motivo": "La uniformidad exacta de una tirada 1d10 no es verificable partida a partida; una prueba estadística sufre pseudo-réplica (el RNG de createState se siembra por semilla y los cubos R de distintos escenarios de la misma semilla son la misma secuencia) y necesita muchas semillas.",
   "que_se_comprueba_en_su_lugar": "S1:60.35-c-WEAK (finish): con ≥60 cubos R de semillas distintas (se toma la secuencia más larga por semilla, sin repetir) ji-cuadrado de uniformidad sobre las 10 cajas, umbral holgado (p≈0.0001). Cada R siempre cae en una caja 1..10 (60.35-b).",
-  "fuente": "scenarios.txt 60.35"
+  "fuente": "scenarios.txt 60.35",
+  "estado": "convertida",
+  "tipo_cierre": "estadistico",
+  "cierre_L": "Cubos R: uniformidad del sorteo con semillas independientes (χ², p=0.0001).",
+  "check_L": [
+   "directed:L D7"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "60.38-d",
@@ -525,7 +880,14 @@
   "regla": "\"shuffle together all remaining assets ... draw pile\" (60.38): barajado",
   "motivo": "El orden aleatorio del mazo lo decide el generador del motor; no hay forma de comprobar el azar de una sola barajada.",
   "que_se_comprueba_en_su_lugar": "S1:60.38-d-WEAK: el mazo inicial de cada bando no queda en el orden de numeración (la barajada se aplicó), y composición exacta en 60.38-b.",
-  "fuente": "scenarios.txt 60.38"
+  "fuente": "scenarios.txt 60.38",
+  "estado": "convertida",
+  "tipo_cierre": "estadistico",
+  "cierre_L": "Mazo inicial barajado: 1.ª carta uniforme y posición media ≈ (n-1)/2 (χ²).",
+  "check_L": [
+   "directed:L D7"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "sc0-sr-j2",
@@ -533,7 +895,12 @@
   "regla": "\"Make sure the vehicles set up with defined front arcs\" (escenario 0)",
   "motivo": "El texto exige que los vehículos tengan arco frontal definido pero no dice hacia dónde apuntan; el PDF no fija el facing y la caja Forces sólo da hexes (data/FACING_NOTES.md). Lectura por filosofía de diseño: cada vehículo mira hacia el rival más cercano.",
   "que_se_comprueba_en_su_lugar": "S1:sc0-sr-j (facing entero 0..5 en todo vehículo) y S1:sc0-sr-j2-WEAK: ningún vehículo de inicio queda de espaldas al rival más cercano (separación angular ≤ 1 hexside).",
-  "fuente": "scenarios.txt sc0 Situation Report; data/FACING_NOTES.md"
+  "fuente": "scenarios.txt sc0 Situation Report; data/FACING_NOTES.md",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S1:sc0-sr-j (facing entero 0..5 en todo vehículo) y S1:sc0-sr-j2-WEAK: ningún vehículo de inicio queda de espaldas al rival más cercano (separación angular ≤ 1 hexside).",
+  "check_L": []
  },
  {
   "id": "60.5-e2",
@@ -541,7 +908,19 @@
   "regla": "\"Infantry and gun units may set up inside allotted Bunkers, Pillboxes and Entrenchments, within stacking limits\" (60.5): carácter optativo",
   "motivo": "\"May\" es una elección del jugador; el motor mete automáticamente (autoFort, al acabar la colocación del último bando) a cada infantería/cañón en el fuerte propio de su hex si cabe, sin ofrecer la opción de quedarse fuera. Ofrecerla exigiría un subestado nuevo de colocación (decisión por unidad y fuerte); se deja registrado: estar dentro nunca empeora la posición (cobertura del fuerte, 43) y la unidad puede salir gratis en su primera orden (43.11/43.21, P2).",
   "que_se_comprueba_en_su_lugar": "S1:60.5-e2-WEAK: tras la colocación ningún fuerte supera su capacidad (3 escuadras) y toda unidad dentro de un fuerte está en su hex (S1:60.5-e); la salida gratuita la verifica P2 43.11-c/43.21-c.",
-  "fuente": "scenarios.txt 60.5; playbook 43.11, 43.21"
+  "fuente": "scenarios.txt 60.5; playbook 43.11, 43.21",
+  "estado": "convertida",
+  "tipo_cierre": "mecanica-nueva",
+  "cierre_L": "Etapa de fuertes (60.5) tras la colocación: el jugador elige qué unidades entran en cada Bunker/Pillbox/Entrenchments (acción enterFort/fortDone, popup OK al humano); el motor ya no entra solo.",
+  "check_L": [
+   "L.60.5-e2-a",
+   "L.60.5-e2-b",
+   "L.60.5-e2-c",
+   "L.60.5-e2-d",
+   "L.60.5-e2-e",
+   "directed:L D2"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "sc1-B-a2",
@@ -549,7 +928,12 @@
   "regla": "\"At any time during a US Assault or Move order, the German player may place the 8.8cm PaK 43 ...\" (escenario 1.B): momentos de colocación",
   "motivo": "\"At any time\" es literal; el motor lo ofrece sólo en las ventanas de Op Fire del GE durante la orden Move/Assault del US (justo tras un gasto de PM: es cuando el GE tiene opción de actuar y existe \"el último enemigo en gastar un PM\" al que disparar). Fuera de esas ventanas el GE no tiene turno de acción, y en una ventana de Return Fire (Fire/Assault) no hay un PM recién gastado. Lectura por filosofía de diseño: una emboscada. Colocarlo sin posibilidad de disparar no aporta nada y rompería el diseño de la ventana.",
   "que_se_comprueba_en_su_lugar": "S1:sc1-B-a (toda colocación real: orden Move/Assault del US, hex de edificio/bosque, unidad del bando GE aparte) y S1:sc1-B-a2-WEAK: en cada ventana de Op Fire del GE con el cañón aparte y orden Move/Assault del US se ofrecen placeConcealed en hexes de edificio/bosque sin unidades US.",
-  "fuente": "scenarios.txt escenario 1 Special Rules B; rulebook 35.6"
+  "fuente": "scenarios.txt escenario 1 Special Rules B; rulebook 35.6",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S1:sc1-B-a (toda colocación real: orden Move/Assault del US, hex de edificio/bosque, unidad del bando GE aparte) y S1:sc1-B-a2-WEAK: en cada ventana de Op Fire del GE con el cañón aparte y orden Move/Assault del US se ofrecen placeConcealed en hexes de edificio/bosque sin unidades US.",
+  "check_L": []
  },
  {
   "id": "sc2-B-d2",
@@ -557,7 +941,12 @@
   "regla": "\"The German player must begin the game by conducting three Asset orders in a row\" (escenario 2.B): \"in a row\"",
   "motivo": "El texto no dice qué pasa si la Initiative cambia de lado entre las tres órdenes (el GE parte con 12 de ventaja y el coste de una orden Asset no la agota, pero con costes altos puede cruzar el 0) ni si no hay orden Asset disponible (sin cubo en las filas que dan Asset o sin cartas). Lectura simple: las tres primeras órdenes del propio GE son Asset mientras exista alguna Asset ofrecida; si no existe ninguna, se salta la obligación.",
   "que_se_comprueba_en_su_lugar": "S1:sc2-B-d (la orden elegida es Asset) y S1:sc2-B-d2-WEAK (no se ofrece una orden no-Asset al GE mientras queden Asset forzadas y se ofrezca alguna Asset); cuando no hay ninguna Asset ofrecida se anota skip en sc2-B-d.",
-  "fuente": "scenarios.txt escenario 2 Special Rules B"
+  "fuente": "scenarios.txt escenario 2 Special Rules B",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S1:sc2-B-d (la orden elegida es Asset) y S1:sc2-B-d2-WEAK (no se ofrece una orden no-Asset al GE mientras queden Asset forzadas y se ofrezca alguna Asset); cuando no hay ninguna Asset ofrecida se anota skip en sc2-B-d.",
+  "check_L": []
  },
  {
   "id": "sc4-dep-b2",
@@ -565,7 +954,12 @@
   "regla": "Escenario 4 Deployment: \"any green map edge hexes labeled US Entry A\" (franja verde del mapa 4)",
   "motivo": "La franja verde se lee de la imagen del mapa 4 (data/FF-29_Map-04.jpg); el hex P1 sólo toca el borde por un lado y no es evidente si está dentro de la franja. El motor lo incluye en Entry A (P1,Q1,R1..R4).",
   "que_se_comprueba_en_su_lugar": "S2:sc4-dep-b (todo hex ofrecido es de la franja; P1 se acepta como 'maybe') y S2:sc4-dep-b2-WEAK (se observó una colocación en un hex 'maybe').",
-  "fuente": "scenarios.txt 1331-1700 + mapa 4"
+  "fuente": "scenarios.txt 1331-1700 + mapa 4",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc4-dep-b (todo hex ofrecido es de la franja; P1 se acepta como 'maybe') y S2:sc4-dep-b2-WEAK (se observó una colocación en un hex 'maybe').",
+  "check_L": []
  },
  {
   "id": "sc4-B-d2",
@@ -573,7 +967,12 @@
   "regla": "Escenario 4.B: \"relocate the unit up to 2 hexes away from its current position, but no closer to any on-map US unit\"",
   "motivo": "El texto no dice nada sobre el terreno de destino (impasable, edificio, apilamiento, facing) ni si 'up to 2 hexes' se mide por camino o en línea recta. Lectura: distancia hexagonal ≤2, hex sin unidad enemiga, el motor puede excluir hexes no válidos para un cañón (impasables, apilamiento).",
   "que_se_comprueba_en_su_lugar": "S2:sc4-B-d/e (ningún destino ofrecido incumple ≤2 ni 'más cerca') y S2:sc4-B-d2-WEAK (todo hex libre dentro de ≤2 y no más cerca se ofrece; si el motor excluyera alguno por terreno saldría como violación débil a revisar).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc4-B-d/e (ningún destino ofrecido incumple ≤2 ni 'más cerca') y S2:sc4-B-d2-WEAK (todo hex libre dentro de ≤2 y no más cerca se ofrece; si el motor excluyera alguno por terreno saldría como violación débil a revisar).",
+  "check_L": []
  },
  {
   "id": "sc5-A-a2",
@@ -581,7 +980,12 @@
   "regla": "Escenario 5.A: \"the US player can only perform Move orders\"",
   "motivo": "Si ningún cubo disponible da una orden Move (todas las filas de la matriz son Asset/Fire/Rally) el texto no se puede cumplir ni permite pasar; el motor (rules.js: fallback 'if (f.length) res = f') ofrece entonces las órdenes restantes a coste 0. Lectura aceptada: no dejar al jugador sin jugada.",
   "que_se_comprueba_en_su_lugar": "S2:sc5-A-a (cuando se ofrece alguna Move, TODAS las ofertas son Move) y S2:sc5-A-a2-WEAK (sin Move las ofertas son sólo Asset/Fire/Rally).",
-  "fuente": "scenarios.txt 1830-1845; R2 ya lo anotó"
+  "fuente": "scenarios.txt 1830-1845; R2 ya lo anotó",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc5-A-a (cuando se ofrece alguna Move, TODAS las ofertas son Move) y S2:sc5-A-a2-WEAK (sin Move las ofertas son sólo Asset/Fire/Rally).",
+  "check_L": []
  },
  {
   "id": "sc5-A-d",
@@ -589,7 +993,12 @@
   "regla": "Escenario 5.A: \"As long as no German unit is on the map\"",
   "motivo": "'On the map' se lee como unidad GE con loc 'map' (las JagdPz apartadas, las unidades pendientes y las futuras no cuentan; las ocultas ya colocadas sí). Si un GE sale del mapa la restricción no vuelve (no ocurre en el escenario 5).",
   "que_se_comprueba_en_su_lugar": "S2:sc5-A-a/b/c (mientras no haya GE en el mapa) y S2:sc5-A-d-WEAK (se observó el paso de 'ninguno' a 'alguno').",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc5-A-a/b/c (mientras no haya GE en el mapa) y S2:sc5-A-d-WEAK (se observó el paso de 'ninguno' a 'alguno').",
+  "check_L": []
  },
  {
   "id": "sc5-B-a2",
@@ -597,7 +1006,12 @@
   "regla": "Escenario 5.B: \"At any time after the first MP of the game has been spent, the German player may place ...\"",
   "motivo": "'At any time' no concreta la ventana: el motor la ofrece en las ventanas de reacción (Op Fire / Return Fire) del GE, sea cual sea la orden, y uno cada vez. Sólo si la colocación ocurre durante una orden Move/Assault del US se abren los 3 disparos inmediatos.",
   "que_se_comprueba_en_su_lugar": "S2:sc5-B-a (nunca antes del primer PM) y S2:sc5-B-a2-WEAK (se observó una colocación fuera de una orden Move/Assault del US).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc5-B-a (nunca antes del primer PM) y S2:sc5-B-a2-WEAK (se observó una colocación fuera de una orden Move/Assault del US).",
+  "check_L": []
  },
  {
   "id": "sc5-B-g",
@@ -605,7 +1019,12 @@
   "regla": "Escenario 5.B: \"any hex within LOS of a US unit if that LOS crosses a Bocage hexside of the placement hex\"",
   "motivo": "La geometría exacta de 'la LOS cruza un hexside Bocage del hex de colocación' es ambigua cuando la cuerda roza un vértice, discurre a lo largo del hexside o hay elevación/depresión (la decisión de LOS la toma el bloque de LOS). El oráculo calcula 3 resultados (def/maybe/no) y sólo exige 'no' como violación.",
   "que_se_comprueba_en_su_lugar": "S2:sc5-B-b (hex 'no' = violación; 'def' = ok) y S2:sc5-B-g-WEAK (se observaron casos ambiguos y se aceptaron).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc5-B-b (hex 'no' = violación; 'def' = ok) y S2:sc5-B-g-WEAK (se observaron casos ambiguos y se aceptaron).",
+  "check_L": []
  },
  {
   "id": "sc5-C-a2",
@@ -613,7 +1032,12 @@
   "regla": "Escenario 5.C: \"cannot play an asset for an artillery or smoke barrage during turn 9\"",
   "motivo": "No se dice si los ataques aéreos (Fighter / Fighter Bomber, 'aircraft barrage') ni Smoke Grenades cuentan como 'artillery or smoke barrage'. Lectura: sólo los assets de artillería/mortero (Light/Medium/Heavy/SuperHeavy/Mortar Battery, Light Mortars) en sus modos barrage/humo/WP; el avión y Smoke Grenades siguen permitidos (el título 'No LOS From Observation Post' habla de observación de artillería).",
   "que_se_comprueba_en_su_lugar": "S2:sc5-C-a (los barrages de artillería/humo no se ofrecen ni se juegan en el turno 9) y S2:sc5-C-a2-WEAK (se observó que Fighter/FB/Smoke Grenades se ofrecieron o jugaron en el turno 9).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc5-C-a (los barrages de artillería/humo no se ofrecen ni se juegan en el turno 9) y S2:sc5-C-a2-WEAK (se observó que Fighter/FB/Smoke Grenades se ofrecieron o jugaron en el turno 9).",
+  "check_L": []
  },
  {
   "id": "sc7-dep-c2",
@@ -621,7 +1045,12 @@
   "regla": "Escenario 7 Deployment: \"7th Company—Any building or communication trench hexes east of the F7-H3 antitank ditch\"",
   "motivo": "'East of the ditch' sobre una línea quebrada F7-H3 es ambiguo para los hexes que la tocan o están a caballo (p.ej. G8, C5). El oráculo clasifica los hexes en seguros ('def') y dudosos ('maybe') y sólo exige que no se ofrezcan hexes claramente al oeste o no edificio/Comm Trench; el motor excluye G8 y las filas anteriores a G.",
   "que_se_comprueba_en_su_lugar": "S2:sc7-dep-c ('no' = violación; 'def' = ok) y S2:sc7-dep-c2-WEAK (se observó una colocación en un hex dudoso).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc7-dep-c ('no' = violación; 'def' = ok) y S2:sc7-dep-c2-WEAK (se observó una colocación en un hex dudoso).",
+  "check_L": []
  },
  {
   "id": "sc7-B-t",
@@ -629,7 +1058,12 @@
   "regla": "Escenario 7.B: \"Once per game, at any time, the US player may discard a Command and Control asset ...\"",
   "motivo": "'At any time' no se concreta: el motor lo ofrece en cualquier momento de decisión del US sin ventana pendiente (y no en el turno alemán ni dentro de una ventana de reacción). No se puede probar que fuera de esos momentos sea exigible.",
   "que_se_comprueba_en_su_lugar": "S2:sc7-B-a/b/c/d/e (condiciones, una vez, descarte C&C, Wire adyacente a Rifle, se elimina uno) y S2:sc7-B-t-WEAK (se observó el uso real de cutWire).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc7-B-a/b/c/d/e (condiciones, una vez, descarte C&C, Wire adyacente a Rifle, se elimina uno) y S2:sc7-B-t-WEAK (se observó el uso real de cutWire).",
+  "check_L": []
  },
  {
   "id": "sc7-C-t",
@@ -637,7 +1071,12 @@
   "regla": "Escenario 7.C: \"Once per game, at any time, the US player may discard a Command and Control asset to place the Comm Trench marker ...\"",
   "motivo": "Igual que sc7-B-t: 'at any time' sin concretar ventanas.",
   "que_se_comprueba_en_su_lugar": "S2:sc7-C-a..g y S2:sc7-C-t-WEAK (se observó el uso real de commTrench).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc7-C-a..g y S2:sc7-C-t-WEAK (se observó el uso real de commTrench).",
+  "check_L": []
  },
  {
   "id": "sc7-D-a2",
@@ -645,7 +1084,12 @@
   "regla": "Escenario 7.D: \"If a US Rifle unit (only) enters an objective hex\"",
   "motivo": "¿'Rifle unit' es sólo la unidad llamada Rifle o cualquier escuadra de fusileros (Veteran, Green, Engineer...)? La regla 7.B repite 'Rifle unit' y las cartas distinguen Rifle/Veteran/Green. Lectura: sólo las unidades llamadas Rifle (escuadra o pelotón). Si fuera la otra lectura, el control no pasaría a US fijo con Veteran/Green, y el check sc7-D-c sólo se exige cuando hay enemigos presentes (donde 22.3 ya impide el cambio).",
   "que_se_comprueba_en_su_lugar": "S2:sc7-D-a (Rifle => control US fijado), sc7-D-b (no vuelve) y S2:sc7-D-a2-WEAK (se observó la entrada de una unidad que no es Rifle en un objetivo).",
-  "fuente": "scenarios.txt (Special Rules)"
+  "fuente": "scenarios.txt (Special Rules)",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc7-D-a (Rifle => control US fijado), sc7-D-b (no vuelve) y S2:sc7-D-a2-WEAK (se observó la entrada de una unidad que no es Rifle en un objetivo).",
+  "check_L": []
  },
  {
   "id": "sc8-B-a2",
@@ -653,7 +1097,12 @@
   "regla": "Escenario 8.B Observer Difficulty: \"German artillery and smoke barrages must subtract the hindrance (between the Command marker and the Sighting marker) from the Accuracy roll\"",
   "motivo": "El texto dice \"Sighting marker\" pero el barrage no usa marcadores Sighting: el marcador que tiene el spotter y la línea de visión hacia el que se mide es el SR (Spotting Round, 26.1). Se lee \"Sighting marker\" = SR; la otra lectura (un Sighting real) no tiene sentido porque el barrage no apunta a un Sighting. La hindrance exacta puede ser un intervalo [min,max] cuando el trazado de LOS roza obstáculos (24.54).",
   "que_se_comprueba_en_su_lugar": "S3:sc8-B-a2-WEAK (el bono de precisión del barrage alemán de artillería/humo es base - hindrance con la hindrance en el intervalo [mínimo seguro, máximo posible] de la LOS spotter->SR; los barrages US y los aéreos no restan nada: sc8-B-b)",
-  "fuente": "scenarios.txt 2795-2800; rulebook 26.1, 26.2, 24.54"
+  "fuente": "scenarios.txt 2795-2800; rulebook 26.1, 26.2, 24.54",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc8-B-a2-WEAK (el bono de precisión del barrage alemán de artillería/humo es base - hindrance con la hindrance en el intervalo [mínimo seguro, máximo posible] de la LOS spotter->SR; los barrages US y los aéreos no restan nada: sc8-B-b)",
+  "check_L": []
  },
  {
   "id": "sc8-C-c2",
@@ -661,7 +1110,12 @@
   "regla": "Escenario 8.C: \"Fort hexes are buildings in every respect except that they have the cover of a Bunker [43.12]\"",
   "motivo": "En melé (33) no hay cover pero sí el -1D por unidad fortificada (marcador de fuerte). Un hex del Fuerte \"es un edificio en todo salvo el cover de Bunker\": no tiene marcador Bunker, así que no se aplica el -1D de fortificación en melé. La lectura contraria (-1D por el Bunker \"virtual\") no se sostiene en el texto, que sólo habla del cover.",
   "que_se_comprueba_en_su_lugar": "S3:sc8-C-c2-WEAK (el cover 8/11 de las unidades en el Fuerte se verifica por sc8-C-c; la melé en el Fuerte la verifica R5 con las reglas generales, sin marcador no hay -1D)",
-  "fuente": "scenarios.txt 2830-2836; rulebook 43.12, 33"
+  "fuente": "scenarios.txt 2830-2836; rulebook 43.12, 33",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc8-C-c2-WEAK (el cover 8/11 de las unidades en el Fuerte se verifica por sc8-C-c; la melé en el Fuerte la verifica R5 con las reglas generales, sin marcador no hay -1D)",
+  "check_L": []
  },
  {
   "id": "sc8-E-c",
@@ -669,7 +1123,19 @@
   "regla": "Escenario 8.E: \"the German player rolls the dice twice, selecting one result to use and ignoring the other\"",
   "motivo": "El jugador alemán elige cuál de las dos tiradas usa. El motor elige automáticamente la mejor (el resultado favorable al alemán). Ofrecer la elección exigiría partir la resolución síncrona del fuego en dos pasos (tirar, preguntar, resolver) y no hay otro criterio razonable que el de maximizar el resultado: nunca conviene un resultado peor para el atacante en esta regla (se tira dos veces precisamente para ignorar la peor). Queda como decisión del jugador no ofrecida; no cambia el resultado posible.",
   "que_se_comprueba_en_su_lugar": "S3:sc8-E-c-WEAK (el resultado usado es una de las dos tiradas y no es estrictamente peor que la descartada: acierta si alguna acierta y, con ambas aciertos, el mayor total)",
-  "fuente": "scenarios.txt 2845-2850"
+  "fuente": "scenarios.txt 2845-2850",
+  "estado": "convertida",
+  "tipo_cierre": "mecanica-nueva",
+  "cierre_L": "FlaKvierling (8.E): ventana flakPick: el jugador ve las dos tiradas y elige la que se aplica (compatible con Fate).",
+  "check_L": [
+   "L.sc8-E-c-a",
+   "L.sc8-E-c-b",
+   "L.sc8-E-c-c",
+   "L.sc8-E-c-d",
+   "L.sc8-E-c-e",
+   "directed:L D4"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "sc9-dep-a2",
@@ -677,7 +1143,12 @@
   "regla": "Escenario 9 Deployment: \"183rd and attached units—Any hexes except hex row 12\"",
   "motivo": "\"Hex row 12\" no se define: el mapa 9 tiene letras A..R en vertical y números 1..12 en horizontal. Se lee \"hex row 12\" = los hexes cuyo número es 12 (A12..R12), que es el borde Sur de la imagen (brújula a la derecha), donde empieza el US (\"along the south edge\"): así los alemanes no empiezan pegados a los americanos. La lectura por letra (la fila 12 no existe: sólo hay A..R) no es posible.",
   "que_se_comprueba_en_su_lugar": "S3:sc9-dep-a2-WEAK (el alemán no se coloca en hexes numerados 12) y sc9-dep-a/b (zonas exactas)",
-  "fuente": "scenarios.txt 3175-3180; mapa 9"
+  "fuente": "scenarios.txt 3175-3180; mapa 9",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc9-dep-a2-WEAK (el alemán no se coloca en hexes numerados 12) y sc9-dep-a/b (zonas exactas)",
+  "check_L": []
  },
  {
   "id": "sc11-dep-lone2",
@@ -685,7 +1156,12 @@
   "regla": "Escenario 11 Forces: \"Lone Tank — Pz IV H: R21\"",
   "motivo": "El facing del Lone Tank no está impreso. Se acepta cualquiera (el escenario sólo fija el hex).",
   "que_se_comprueba_en_su_lugar": "S3:sc11-dep-lone2-WEAK (hex R21 exacto y sólo un Pz IV H alemán en el mapa al empezar)",
-  "fuente": "scenarios.txt 3720; pág. 25"
+  "fuente": "scenarios.txt 3720; pág. 25",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-dep-lone2-WEAK (hex R21 exacto y sólo un Pz IV H alemán en el mapa al empezar)",
+  "check_L": []
  },
  {
   "id": "sc11-dep-a2",
@@ -693,7 +1169,12 @@
   "regla": "Escenario 11 Deployment, Note: \"Each unit in the US forces list maps to a marked entry area along the west map edge\"",
   "motivo": "La nota sugiere que cada caja Forces entra por su franja, pero las líneas Deployment dan la unión (S: las cuatro franjas; 2: 115th; 3: 175th y 115th...). Las cajas no indican qué franja es de cada unidad. Se acepta cualquier colocación dentro de la unión indicada por la línea Deployment de la unidad (no se exige una franja concreta por caja).",
   "que_se_comprueba_en_su_lugar": "S3:sc11-dep-a2-WEAK y sc11-dep-b..f (la zona ofrecida es la unión exacta de los rótulos de cada línea Deployment)",
-  "fuente": "scenarios.txt 3668-3680; mapa 11"
+  "fuente": "scenarios.txt 3668-3680; mapa 11",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-dep-a2-WEAK y sc11-dep-b..f (la zona ofrecida es la unión exacta de los rótulos de cada línea Deployment)",
+  "check_L": []
  },
  {
   "id": "sc11-reinf-a2",
@@ -701,7 +1182,12 @@
   "regla": "Escenario 11 Deployment: \"2 / 3 / 5 / 7 US Forces\" (números en círculo)",
   "motivo": "Los círculos 2, 3, 5 y 7 podrían ser turnos absolutos (entrarían a la vez que empieza la partida o ya pasados, pues el escenario empieza en el turno 5) o turnos tras el inicio. Sólo la lectura \"turnos tras el inicio\" (turnos 7, 8, 10 y 12) da refuerzos coherentes con la Victory/Sudden Death del 13.",
   "que_se_comprueba_en_su_lugar": "S3:sc11-reinf-a2-WEAK (los refuerzos llegan exactamente en los turnos 7, 8, 10 y 12) y sc11-reinf",
-  "fuente": "scenarios.txt 3665-3680; rulebook 60.53"
+  "fuente": "scenarios.txt 3665-3680; rulebook 60.53",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-reinf-a2-WEAK (los refuerzos llegan exactamente en los turnos 7, 8, 10 y 12) y sc11-reinf",
+  "check_L": []
  },
  {
   "id": "sc11-B-a2",
@@ -709,7 +1195,12 @@
   "regla": "Escenario 11.B: \"Only one such Op Fire per activity involving US MP expenditure is allowed\"",
   "motivo": "\"Activity involving US MP expenditure\" no se define con precisión: se lee como cada gasto de PM que abre una ventana de Op Fire (cada movimiento o pivote en el sitio), con un Fields of Fire como máximo por ventana.",
   "que_se_comprueba_en_su_lugar": "S3:sc11-B-a2-WEAK (al menos un Fields of Fire se ha resuelto en una ventana de Op Fire por gasto de PM) y sc11-B-d (nunca dos en la misma ventana)",
-  "fuente": "scenarios.txt 3700-3710"
+  "fuente": "scenarios.txt 3700-3710",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-B-a2-WEAK (al menos un Fields of Fire se ha resuelto en una ventana de Op Fire por gasto de PM) y sc11-B-d (nunca dos en la misma ventana)",
+  "check_L": []
  },
  {
   "id": "sc11-B-t",
@@ -717,7 +1208,12 @@
   "regla": "Escenario 11.B: \"initiative is spent as normal\"",
   "motivo": "No hay unidad tiradora (el Op Fire sale del Haystacks, hex I1). El coste \"normal\" de Op Fire depende del estado de Command de la unidad que dispara (34.32a: 0 Mission, 1 Tactical, 2 fuera). Se lee que el estado de Command es el del hex I1 (como si hubiera una unidad alemana en él).",
   "que_se_comprueba_en_su_lugar": "S3:sc11-B-t-WEAK (la Iniciativa pagada = coste según el estado de Command del hex I1: Mission 0, Tactical 1, ninguno 2) y sc11-B-e",
-  "fuente": "scenarios.txt 3705-3710; rulebook 34.32a"
+  "fuente": "scenarios.txt 3705-3710; rulebook 34.32a",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-B-t-WEAK (la Iniciativa pagada = coste según el estado de Command del hex I1: Mission 0, Tactical 1, ninguno 2) y sc11-B-e",
+  "check_L": []
  },
  {
   "id": "sc11-C-a2",
@@ -725,7 +1221,12 @@
   "regla": "Escenario 11.C: \"If a US artillery or smoke barrage uses a spotter occupying either the Castle (I14) or the Church (K14), add 12 to the accuracy roll\"",
   "motivo": "\"Artillery or smoke barrage\" no menciona los barrages aéreos (Fighter / Fighter Bomber) que no usan spotter ni tirada de precisión con bono (base 0). Se lee que sólo las Batteries y el Light Mortars de artillería reciben el +12 y los aéreos no.",
   "que_se_comprueba_en_su_lugar": "S3:sc11-C-a2-WEAK (los barrages aéreos conservan bono 0) y sc11-C-a / sc11-C-b (+12 sólo con spotter en I14/K14, sólo US)",
-  "fuente": "scenarios.txt 3712-3716"
+  "fuente": "scenarios.txt 3712-3716",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-C-a2-WEAK (los barrages aéreos conservan bono 0) y sc11-C-a / sc11-C-b (+12 sólo con spotter en I14/K14, sólo US)",
+  "check_L": []
  },
  {
   "id": "sc12-vc-c",
@@ -733,7 +1234,12 @@
   "regla": "Escenario 12 Victory: \"the German player wins if there are no fresh US units in any building hex containing an improved road\"",
   "motivo": "\"Fresh\" no se define en la regla: se lee como unidad sin hit marker (misma lectura que en 8.vc y 21.3). \"Building hex containing an improved road\" no distingue si la carretera cruza el hex o sólo roza un hexside: la imagen se mide hex a hex (hexsides cruzados por el trazo gris, muestreados en el punto medio); los hexes con trazo dudoso se aceptan en ambos sentidos. Las unidades US ocultas bajo un marcador Hidden cuentan (no se anulan por estar ocultas).",
   "que_se_comprueba_en_su_lugar": "S4:sc12-vc-c-WEAK (en el recuento final el ganador es GE sólo si seguro no hay unidad US fresca en hex de edificio con carretera (sin dudosos) y US sólo si seguro la hay; con hexes dudosos se acepta cualquiera de los dos)",
-  "fuente": "scenarios.txt 4009-4012; imagen del mapa 12; 21.3"
+  "fuente": "scenarios.txt 4009-4012; imagen del mapa 12; 21.3",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-vc-c-WEAK (en el recuento final el ganador es GE sólo si seguro no hay unidad US fresca en hex de edificio con carretera (sin dudosos) y US sólo si seguro la hay; con hexes dudosos se acepta cualquiera de los dos)",
+  "check_L": []
  },
  {
   "id": "sc12-dep-a2",
@@ -741,7 +1247,12 @@
   "regla": "Escenario 12 Deployment: \"on or north / on or south of the Aldenhoven–Jülich road\"",
   "motivo": "La carretera sólo está dibujada en la imagen del mapa 12: el reparto Norte/Sur de cada hex se calcula con el trazado detectado (B1…N22, O23, O24, P24). Los hexes por los que la carretera pasa justo en el límite (137 \"maybe\") se aceptan en ambas zonas porque \"on\" las incluye en ambas.",
   "que_se_comprueba_en_su_lugar": "S4:sc12-dep-a2-WEAK (toda colocación de infantería de I Bn / III Bn cae en su zona norte/sur con los hexes dudosos aceptados en ambas; los 159 norte y 145 sur seguros se comprueban exactos (sc12-dep-a/b))",
-  "fuente": "scenarios.txt 4060-4066; lib/detect_s4.py"
+  "fuente": "scenarios.txt 4060-4066; lib/detect_s4.py",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-dep-a2-WEAK (toda colocación de infantería de I Bn / III Bn cae en su zona norte/sur con los hexes dudosos aceptados en ambas; los 159 norte y 145 sur seguros se comprueban exactos (sc12-dep-a/b))",
+  "check_L": []
  },
  {
   "id": "sc12-dep-h",
@@ -749,7 +1260,12 @@
   "regla": "Escenario 12 Deployment: \"Remaining US Forces—Any hexes not along a map edge\" (marcadores Sighting/Entrenchment)",
   "motivo": "La caja sitúa los marcadores (8 Wire, 8 Hidden, 6 False, 10 Entrenchments) en la caja de la 821st TD Bn.; el despliegue sólo menciona las fuerzas. Se lee que los marcadores se colocan en la zona del grupo que los contiene (cualquier hex que no sea de borde).",
   "que_se_comprueba_en_su_lugar": "S4:sc12-dep-h-WEAK (los marcadores del 821st TD Bn. sólo se ofrecen/colocan en hexes que no son de borde del mapa 12)",
-  "fuente": "scenarios.txt 4066-4067"
+  "fuente": "scenarios.txt 4066-4067",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-dep-h-WEAK (los marcadores del 821st TD Bn. sólo se ofrecen/colocan en hexes que no son de borde del mapa 12)",
+  "check_L": []
  },
  {
   "id": "sc12-B-a2",
@@ -757,7 +1273,12 @@
   "regla": "Escenario 12.B: \"At any time during a German Assault or Move order, the US player may place a set-aside 57mm AT Gun\"",
   "motivo": "\"At any time\" se materializa en la ventana de Op Fire que se abre tras cada gasto de PM de una orden alemana; fuera de ella no hay ninguna ventana en la que el US actúe durante la orden alemana. Se comprueba que la colocación se ofrece en cada ventana de Op Fire de una orden Assault/Move GE mientras queden cañones aparte y exista algún edificio/bosque libre.",
   "que_se_comprueba_en_su_lugar": "S4:sc12-B-a2-WEAK (ofertas de placeConcealed en todas las ventanas de Op Fire de órdenes GE Assault/Move)",
-  "fuente": "scenarios.txt 4076-4082"
+  "fuente": "scenarios.txt 4076-4082",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-B-a2-WEAK (ofertas de placeConcealed en todas las ventanas de Op Fire de órdenes GE Assault/Move)",
+  "check_L": []
  },
  {
   "id": "sc12-C-b2",
@@ -765,7 +1286,12 @@
   "regla": "Escenario 12.C: \"A Tiger may never enter a hex occupied by another vehicle In Column, and vice versa\"",
   "motivo": "\"Vice versa\" puede leerse como (a) otro vehículo no entra en un hex con un Tiger En Columna, o (b) la regla simétrica de la frase. Se aplica (a). Un Tiger fuera de columna no impide la entrada, igual que para el resto de vehículos.",
   "que_se_comprueba_en_su_lugar": "S4:sc12-C-b2-WEAK (ningún vehículo no-Tiger entra en un hex con un Tiger En Columna y a la inversa (sc12-C-b))",
-  "fuente": "scenarios.txt 4083-4084"
+  "fuente": "scenarios.txt 4083-4084",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-C-b2-WEAK (ningún vehículo no-Tiger entra en un hex con un Tiger En Columna y a la inversa (sc12-C-b))",
+  "check_L": []
  },
  {
   "id": "sc12-C-c2",
@@ -773,7 +1299,12 @@
   "regla": "Escenario 12.C: \"it must conduct a Bog Check as if it were a bocage hexside [42.11]\"",
   "motivo": "Se lee que el Tiger realiza el Bog Check del bocage (42.11) pero no paga el recargo de PM de cruzar bocage (que depende de un hexside bocage real); por tanto el coste de PM de la entrada es el del terreno.",
   "que_se_comprueba_en_su_lugar": "S4:sc12-C-c2-WEAK (el coste en PM del cruce de un Tiger es el del terreno destino (sin recargo de bocage))",
-  "fuente": "scenarios.txt 4084-4088; 42.11"
+  "fuente": "scenarios.txt 4084-4088; 42.11",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-C-c2-WEAK (el coste en PM del cruce de un Tiger es el del terreno destino (sin recargo de bocage))",
+  "check_L": []
  },
  {
   "id": "sc12-place",
@@ -781,7 +1312,12 @@
   "regla": "Escenario 12 Deployment: zonas de colocación de la infantería",
   "motivo": "La colocación es una elección libre del jugador: no se exige que cada hex de la zona tenga oferta (una unidad no puede ir a un hex si otro de su zona y apilamiento lo impide). Sólo se comprueba que si hay alguna oferta de colocación de infantería, la zona está cubierta salvo hexes ocupados.",
   "que_se_comprueba_en_su_lugar": "S4:sc12-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)",
-  "fuente": "scenarios.txt 4057-4072"
+  "fuente": "scenarios.txt 4057-4072",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc12-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)",
+  "check_L": []
  },
  {
   "id": "sc13-place",
@@ -789,7 +1325,12 @@
   "regla": "Escenario 13 Deployment: zonas de colocación de la infantería",
   "motivo": "Igual que sc12-place para el escenario 13.",
   "que_se_comprueba_en_su_lugar": "S4:sc13-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)",
-  "fuente": "scenarios.txt 4450-4462"
+  "fuente": "scenarios.txt 4450-4462",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc13-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados)",
+  "check_L": []
  },
  {
   "id": "sc13-dep-c2",
@@ -797,7 +1338,12 @@
   "regla": "Escenario 13 Deployment: \"in any hexes not within two hexes of a map edge\"",
   "motivo": "\"Within two hexes\" se lee inclusivo: a distancia 0, 1 ó 2 del borde queda prohibido (se permite desde distancia 3), como \"within 6 hexes\" de 13.B. La lectura alternativa (permitir distancia 2) existe; el oráculo comprueba la inclusiva en las zonas de colocación (exacto) y el WEAK acepta >= 2.",
   "que_se_comprueba_en_su_lugar": "S4:sc13-dep-c2-WEAK (ninguna unidad ni marcador GE se coloca a distancia < 2 del borde en el escenario 13 (en el check exacto, < 3))",
-  "fuente": "scenarios.txt 4455-4458"
+  "fuente": "scenarios.txt 4455-4458",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc13-dep-c2-WEAK (ninguna unidad ni marcador GE se coloca a distancia < 2 del borde en el escenario 13 (en el check exacto, < 3))",
+  "check_L": []
  },
  {
   "id": "sc13-dep-secret",
@@ -805,7 +1351,12 @@
   "regla": "Escenario 13 Deployment: \"then secretly selects the units entering at start ...\"",
   "motivo": "\"Secretly\" no afecta al motor (no existe información oculta entre el reparto US y el GE). Se comprueba el orden (el US reparte antes y el GE después; nada del GE consta antes).",
   "que_se_comprueba_en_su_lugar": "S4:sc13-dep-secret-WEAK (el reparto del GE no consta en el estado antes de que lo elija)",
-  "fuente": "scenarios.txt 4450-4454"
+  "fuente": "scenarios.txt 4450-4454",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc13-dep-secret-WEAK (el reparto del GE no consta en el estado antes de que lo elija)",
+  "check_L": []
  },
  {
   "id": "sc13-D-a2",
@@ -813,7 +1364,12 @@
   "regla": "Escenario 13.D US Deployment: \"Separate the entire force into two groups\"",
   "motivo": "El texto permite repartir libremente cada unidad; el motor ofrece el reparto por caja Forces (compañía, Heavy Weapons, Cannon Co., Tank Bn.). Cada subconjunto de cajas con >=1 compañía completa se ofrece, pero no los repartos a nivel de unidad dentro de una caja.",
   "que_se_comprueba_en_su_lugar": "S4:sc13-D-a2-WEAK (se ofrecen exactamente todos los subconjuntos de cajas con al menos una compañía completa)",
-  "fuente": "scenarios.txt 4507-4512"
+  "fuente": "scenarios.txt 4507-4512",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc13-D-a2-WEAK (se ofrecen exactamente todos los subconjuntos de cajas con al menos una compañía completa)",
+  "check_L": []
  },
  {
   "id": "sc13-E-a2",
@@ -821,7 +1377,12 @@
   "regla": "Escenario 13.E German Deployment: \"Separate the entire force into two groups\"",
   "motivo": "Igual que sc13-D-a2 para el bando alemán (compañías reducidas 1st-4th; los recursos de despliegue no se reparten, empiezan en el mapa).",
   "que_se_comprueba_en_su_lugar": "S4:sc13-E-a2-WEAK (se ofrecen exactamente todos los subconjuntos de compañías con al menos una compañía completa)",
-  "fuente": "scenarios.txt 4667-4672"
+  "fuente": "scenarios.txt 4667-4672",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc13-E-a2-WEAK (se ofrecen exactamente todos los subconjuntos de compañías con al menos una compañía completa)",
+  "check_L": []
  },
  {
   "id": "sc13-F-a2",
@@ -829,7 +1390,14 @@
   "regla": "Escenario 13.F: \"a random 2d10 die roll\"",
   "motivo": "Una tirada 2d10 aleatoria no puede comprobarse individualmente: sólo se comprueba el rango de cada dado (1..10) y, con muestra suficiente, que la media de las tiradas de refuerzo está en 11 ± 5 desviaciones (estadístico débil).",
   "que_se_comprueba_en_su_lugar": "S4:sc13-F-a2-WEAK (media de todas las tiradas de refuerzo del escenario 13 ≈ 11)",
-  "fuente": "scenarios.txt 4499-4504"
+  "fuente": "scenarios.txt 4499-4504",
+  "estado": "convertida",
+  "tipo_cierre": "estadistico",
+  "cierre_L": "2d10 de refuerzos del escenario 13: dados uniformes 1..10 y media 11 (χ²).",
+  "check_L": [
+   "directed:L D7"
+  ],
+  "metodo_alterno": null
  },
  {
   "id": "sc13-F-f",
@@ -837,7 +1405,12 @@
   "regla": "Escenario 13.F: \"If the result is less than the game turn\"",
   "motivo": "La tirada se hace \"during Game Turn Advancement (21.12e)\": se lee como el número del turno NUEVO (el marcador ya avanzado). La lectura alternativa (turno saliente) no se admite. Se comprueba que el turno del evento de tirada coincide con el turno nuevo y que la tirada se supera si total < turno nuevo.",
   "que_se_comprueba_en_su_lugar": "S4:sc13-F-f-WEAK (la tirada se compara con el número de turno al que se pasa)",
-  "fuente": "scenarios.txt 4499-4505; 21.12e"
+  "fuente": "scenarios.txt 4499-4505; 21.12e",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S4:sc13-F-f-WEAK (la tirada se compara con el número de turno al que se pasa)",
+  "check_L": []
  },
  {
   "id": "D.U-eng-WEAK",
@@ -845,7 +1418,12 @@
   "regla": "Engineer: moral del dorso",
   "motivo": "El contador del vmod (escuadra y pelotón) muestra 10; el Playbook p.9 (44.5) imprime 11 para el pelotón. El motor usa 11 (Playbook). Sin forma de decidir cuál es la errata sin el contador físico.",
   "que_se_comprueba_en_su_lugar": "D.U-eng (=11 exacto, Playbook) y D.U-eng-WEAK (10 u 11, igual en ambas); D.U-defense acepta 11 para Engineer",
-  "fuente": "vmod US_Engineer_*_back.png; Playbook p.9"
+  "fuente": "vmod US_Engineer_*_back.png; Playbook p.9",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.U-eng (=11 exacto, Playbook) y D.U-eng-WEAK (10 u 11, igual en ambas); D.U-defense acepta 11 para Engineer",
+  "check_L": []
  },
  {
   "id": "D.U-m5a1-WEAK",
@@ -853,7 +1431,12 @@
   "regla": "US_M5A1_PL dorso: imagen del vmod errónea",
   "motivo": "La imagen del vmod del pelotón es copia de la de la escuadra (11/11); ningún otro contador tiene dorso<frente y los otros 39 pelotones suman +3 en ambas caras. Se corrige a 14/14 (D.U-m5a1 exacto); no hay otra fuente impresa.",
   "que_se_comprueba_en_su_lugar": "D.U-m5a1-WEAK: dorso entre frente del pelotón y escuadra+3, y D.U-inv (ningún dorso con menos FP)",
-  "fuente": "vmod US_M5A1_PL_back.png; engine/build_units.py"
+  "fuente": "vmod US_M5A1_PL_back.png; engine/build_units.py",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.U-m5a1-WEAK: dorso entre frente del pelotón y escuadra+3, y D.U-inv (ningún dorso con menos FP)",
+  "check_L": []
  },
  {
   "id": "D.U-arc-none-WEAK",
@@ -861,7 +1444,12 @@
   "regla": "Arco de fuego de AA Jeep y Mack Truck",
   "motivo": "Los contadores no tienen símbolo de arco; el motor aplica loose (Jeep) / strict (Mack). Decisión de diseño no verificable en el arte.",
   "que_se_comprueba_en_su_lugar": "D.U-arc-none-WEAK: valores válidos y Mack Truck sin FP",
-  "fuente": "vmod US_AA_Jeep_*, US_Mack_Truck_*"
+  "fuente": "vmod US_AA_Jeep_*, US_Mack_Truck_*",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.U-arc-none-WEAK: valores válidos y Mack Truck sin FP",
+  "check_L": []
  },
  {
   "id": "D.U-m5-3in-WEAK",
@@ -869,7 +1457,12 @@
   "regla": "M5 3-inch Gun_PL: incremento HE +2 frente / +3 dorso",
   "motivo": "El pelotón se imprime así (no es +3 en ambas); se deja tal como impreso.",
   "que_se_comprueba_en_su_lugar": "D.U-m5-3in-WEAK: incrementos exactos 2/3; D.U-pl-delta excluye sólo esta celda",
-  "fuente": "vmod US_M5_3-inch_Gun_PL_front/back.png"
+  "fuente": "vmod US_M5_3-inch_Gun_PL_front/back.png",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.U-m5-3in-WEAK: incrementos exactos 2/3; D.U-pl-delta excluye sólo esta celda",
+  "check_L": []
  },
  {
   "id": "D.H-78-WEAK",
@@ -877,7 +1470,12 @@
   "regla": "Copa de hit markers: 78 (vmod buildFile.xml) vs 80 (escenarios 60.23)",
   "motivo": "Los dos marcadores que faltan no son identificables. Enlaza con el límite S1 60.23-a.",
   "que_se_comprueba_en_su_lugar": "D.H-78 (78 exactos = vmod) y D.H-78-WEAK (78..80)",
-  "fuente": "buildFile.xml CardSlots; scenarios 60.23"
+  "fuente": "buildFile.xml CardSlots; scenarios 60.23",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.H-78 (78 exactos = vmod) y D.H-78-WEAK (78..80)",
+  "check_L": []
  },
  {
   "id": "D.X-entry4-WEAK",
@@ -885,7 +1483,12 @@
   "regla": "extra.json entry 4: hex P1",
   "motivo": "P1 es 'maybe' en el análisis de imagen de la franja A del mapa 4 y extra.json lo incluye.",
   "que_se_comprueba_en_su_lugar": "D.X-entry4-WEAK: P1 es el único dudoso y está incluido",
-  "fuente": "S3/S4 imágenes (s4_img.json)"
+  "fuente": "S3/S4 imágenes (s4_img.json)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.X-entry4-WEAK: P1 es el único dudoso y está incluido",
+  "check_L": []
  },
  {
   "id": "D.X-s12-paved-WEAK",
@@ -893,7 +1496,12 @@
   "regla": "extra.json: lados pavimentados del escenario 12",
   "motivo": "La imagen no detecta unos pocos lados que extra.json marca (banda 'maybe').",
   "que_se_comprueba_en_su_lugar": "D.X-s12-paved-n/WEAK: <=4 lados extra",
-  "fuente": "S4 libs (s4_img.json)"
+  "fuente": "S4 libs (s4_img.json)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.X-s12-paved-n/WEAK: <=4 lados extra",
+  "check_L": []
  },
  {
   "id": "D.X-s12-aj-WEAK",
@@ -901,7 +1509,12 @@
   "regla": "extra.json ajPath (35 hexes) vs imagen (31)",
   "motivo": "Las diferencias caen en la banda 'maybe' de la imagen.",
   "que_se_comprueba_en_su_lugar": "D.X-s12-aj-WEAK: lo que extra añade es 'maybe', y la imagen añade <=8",
-  "fuente": "S4 libs (s4_img.json)"
+  "fuente": "S4 libs (s4_img.json)",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.X-s12-aj-WEAK: lo que extra añade es 'maybe', y la imagen añade <=8",
+  "check_L": []
  },
  {
   "id": "D.T-doubt-WEAK",
@@ -909,7 +1522,12 @@
   "regla": "Terreno: Q1 mapa 11 (vagones), C5 mapa 8 (torre de agua), arbustos mapa 8 (N16/K13/I14), niveles G6 mapa 5 y L2 mapa 6 tapados por arte, intrusiones marginales 'cualquier parte del hex'",
   "motivo": "El arte no permite decidir sin el mapa físico; el clasificador ML (CV 5 pliegues, acuerdo 98,7% tipo / 99,85% nivel) más revisión visual deja estos casos. Riesgo residual: intrusiones del arte que el ML no ve.",
   "que_se_comprueba_en_su_lugar": "D.T-doubt-WEAK: Q1 y C5 'open', tipos válidos; D.T-review: las 52 discrepancias de tipo están todas revisadas",
-  "fuente": "data/FF-29_Map-NN.jpg; Rulebook terrain"
+  "fuente": "data/FF-29_Map-NN.jpg; Rulebook terrain",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "D.T-doubt-WEAK: Q1 y C5 'open', tipos válidos; D.T-review: las 52 discrepancias de tipo están todas revisadas",
+  "check_L": []
  },
  {
   "id": "b.9.1-g",
@@ -917,7 +1535,12 @@
   "regla": "9.1: se puede cancelar 'the last single die or dice roll that was made' (sólo la última), antes de implementar sus resultados",
   "motivo": "El motor resuelve cada acción de una vez (modelo atómico, engine/fate.js): ofrece además de la última tirada las anteriores de la MISMA acción (fateReroll{group:i}), p. ej. el ataque tras ver la defensa. Hacerlo exacto exige partir cada acción en ventanas por tirada (cambio estructural de todo el motor y la UI). Es más permisivo que el texto sólo dentro de una misma acción; entre acciones distintas la opción caduca como manda el texto. Decisión del proyecto desde R1 (reabierta y mantenida en R1b).",
   "que_se_comprueba_en_su_lugar": "R1:9.1-a/9.1-b/9.1-c/9.1-d/9.1-e/9.1-f exactos (última tirada, sólo el titular, un dado del reseed, Fate pasa al rival, ilimitado) y R1b:b.9.1-g-WEAK: toda repetición por grupo conserva las tiradas anteriores a la elegida (comparación de los dados de los eventos antes/después), es UNA repetición (un evento fateReroll) y Fate pasa al rival (dirigido D9 con un disparo real de ataque+defensa y negativo sintético).",
-  "fuente": "rulebook 9.1; engine/fate.js; limits.json 9.1-g"
+  "fuente": "rulebook 9.1; engine/fate.js; limits.json 9.1-g",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1:9.1-a/9.1-b/9.1-c/9.1-d/9.1-e/9.1-f exactos (última tirada, sólo el titular, un dado del reseed, Fate pasa al rival, ilimitado) y R1b:b.9.1-g-WEAK: toda repetición por grupo conserva las tiradas anteriores a la elegida (comparación de los dados de los eventos antes/después), es UNA repetición (un evento fateReroll) y Fate pasa al rival (dirigido D9 con un disparo real de ataque+defensa y negativo sintético).",
+  "check_L": []
  },
  {
   "id": "b.26.2-f",
@@ -925,7 +1548,12 @@
   "regla": "26.2 Accuracy Grid: tirada de precisión modificada < 1 (escenario 8.B resta el hindrance a la artillería alemana)",
   "motivo": "La rejilla sólo define 1-20 y 19+; el texto no dice qué ocurre por debajo de 1. Lectura por la filosofía (lo más simple): el menor resultado de la rejilla (1). En el escenario 8 no se produce: la precisión impresa de las cartas alemanas es +6 y el hindrance máximo 5 (mín. 1 + 6 − 5 = 2).",
   "que_se_comprueba_en_su_lugar": "R1b:b.26.2-f-WEAK (dirigido D4): con precisión −15 el SR aterriza donde el 1 de la rejilla (cálculo propio de R4); para cada carta alemana de artillería y hindrance 1/2/5 la tirada modificada mínima es >= 1 y el bonus es exactamente precisión − hindrance (b.8B-a/b.8B-b, también en barrage de humo; el barrage US no resta).",
-  "fuente": "rulebook 26.2; scenarios.txt 8.B; cartas 38-45 (d_cards_img)"
+  "fuente": "rulebook 26.2; scenarios.txt 8.B; cartas 38-45 (d_cards_img)",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1b:b.26.2-f-WEAK (dirigido D4): con precisión −15 el SR aterriza donde el 1 de la rejilla (cálculo propio de R4); para cada carta alemana de artillería y hindrance 1/2/5 la tirada modificada mínima es >= 1 y el bonus es exactamente precisión − hindrance (b.8B-a/b.8B-b, también en barrage de humo; el barrage US no resta).",
+  "check_L": []
  },
  {
   "id": "b.34.T-jagdpanther",
@@ -933,7 +1561,12 @@
   "regla": "Melee Tables: columna Jagdpanther frente a infantería/cañón US, y filas/columnas Pz III, Tiger II y Jagdpanther sin contador en units.json",
   "motivo": "La imagen no imprime valor de la columna Jagdpanther para filas de infantería/cañón US; el motor usa la de StuG/JgdPz IV. Ninguna de las tres unidades existe en units.json, así que no se ejerce en partidas; en R1b se añadió al motor la asignación explícita de fila/columna (antes habrían caído en 'Rifle').",
   "que_se_comprueba_en_su_lugar": "R1b:b.34.T-jagdpanther-WEAK (dirigido D5 con unidades sintéticas): se reconocen los huecos (no se inventa valor) y las celdas impresas de las tres filas/columnas nuevas se comparan una a una con la transcripción de FF-29_Melee.jpg (b.34.T-names, b.34.T-cells).",
-  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg; limits.json 34.T-jagdpanther"
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg; limits.json 34.T-jagdpanther",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1b:b.34.T-jagdpanther-WEAK (dirigido D5 con unidades sintéticas): se reconocen los huecos (no se inventa valor) y las celdas impresas de las tres filas/columnas nuevas se comparan una a una con la transcripción de FF-29_Melee.jpg (b.34.T-names, b.34.T-cells).",
+  "check_L": []
  },
  {
   "id": "b.35-f2",
@@ -941,7 +1574,12 @@
   "regla": "35 Move: 'the movement of one unit must be completed before another activated unit can begin moving' / 'activated units that begin their movement in the same hex may choose to move together ... all members of that group must end their movement before any other unit or group begins moving'",
   "motivo": "El texto no dice si una unidad que empieza en el mismo hex puede unirse al grupo DESPUÉS de que otras ya se hayan movido. Lectura del motor (AU-4, RULES_DOUBTS, test orders.test.js): sí puede unirse mientras siga en el hex de salida; una unidad de otro hex no. Se probó la lectura estricta (sólo los que salieron juntos en la misma acción) y se descartó: obliga a declarar el grupo por adelantado y contradice el modelo documentado y su test; el efecto en el juego es nulo (la unidad que se une paga sus propios MP y el Op Fire se resuelve por unidad).",
   "que_se_comprueba_en_su_lugar": "R1b:b.35-f (directed D2: con una unidad a medio mover no se ofrece otra de OTRO hex; doneUnit libera a todas), b.35-g (se ofrece el movimiento conjunto; tras moverse juntos nadie de fuera) y b.35-f2-WEAK: sólo se acepta la unión de una unidad aún en el hex de salida del grupo.",
-  "fuente": "rulebook 35; engine/RULES_DOUBTS.md AU-4"
+  "fuente": "rulebook 35; engine/RULES_DOUBTS.md AU-4",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R1b:b.35-f (directed D2: con una unidad a medio mover no se ofrece otra de OTRO hex; doneUnit libera a todas), b.35-g (se ofrece el movimiento conjunto; tras moverse juntos nadie de fuera) y b.35-f2-WEAK: sólo se acepta la unión de una unidad aún en el hex de salida del grupo.",
+  "check_L": []
  },
  {
   "id": "b.UI",
@@ -949,6 +1587,27 @@
   "regla": "Interfaz web (web/src/app.js, names.js): ventanas y herramientas de las reglas 23.1-d, 35.3-d, 41.21",
   "motivo": "El oráculo corre en Node sin navegador: no se puede ejecutar el render (canvas, toques, diálogos) ni comprobar la ergonomía en iPhone/iPad.",
   "que_se_comprueba_en_su_lugar": "R1b:b.UI-WEAK (dirigidos D1/D7/D8): la lógica pura del asistente de acciones de app.js (diffFields/distinct/hexOfValue) se extrae y se ejecuta sobre las acciones legales reales: cada paso tiene título y etiquetas distintas sin 'undefined'; la ventana WP de 41.21 y la elección de 35.3-d se resuelven hasta el final; la consulta de LOS (R.losCheck) es pura y coincide con el oráculo; análisis estático de que el botón y el manejador existen.",
-  "fuente": "web/src/app.js; web/src/names.js"
+  "fuente": "web/src/app.js; web/src/names.js",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-navegador",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R1b:b.UI-WEAK (dirigidos D1/D7/D8): la lógica pura del asistente de acciones de app.js (diffFields/distinct/hexOfValue) se extrae y se ejecuta sobre las acciones legales reales: cada paso tiene título y etiquetas distintas sin 'undefined'; la ventana WP de 41.21 y la elección de 35.3-d se resuelven hasta el final; la consulta de LOS (R.losCheck) es pura y coincide con el oráculo; análisis estático de que el botón y el manejador existen.",
+  "check_L": []
+ },
+ {
+  "id": "43.21-c",
+  "bloque": "P2",
+  "regla": "Reserves y Entrenchments: ¿la unidad de Reservas aparece dentro de las Entrenchments de su hex?",
+  "motivo": "Ambigüedad P2: el texto de 43.21-c dice que llega al hex, no que entre en el fuerte.",
+  "que_se_comprueba_en_su_lugar": "P2:43.21-c",
+  "fuente": "playbook 43.21-c; PENDIENTES.md",
+  "estado": "convertida",
+  "tipo_cierre": "mecanica-nueva",
+  "cierre_L": "Reserves (43.21-c, lectura literal): la unidad llega al hex pero no entra automáticamente en las Entrenchments; sólo entra activada con enterFort.",
+  "check_L": [
+   "L.43.21-c",
+   "directed:L D3"
+  ],
+  "metodo_alterno": null
  }
 ]

@@ -350,11 +350,11 @@
   "seeds": "1,2"
  },
  {
-  "name": "E: se queda con la peor tirada",
+  "name": "E: el resultado usado no es ninguna de las dos tiradas",
   "file": "engine/scen.js",
-  "find": "const best = score(second) > score(first) ? second : first;",
-  "replace": "const best = score(second) < score(first) ? second : first;",
-  "expectCheck": "sc8-E-c",
+  "find": "{ twice: [first.dice, second.dice], pick: use }",
+  "replace": "{ twice: [first.dice, second.dice], pick: use, dice: [1, 1] }",
+  "expectCheck": "sc8-E-c-WEAK",
   "alsoDirected": true,
   "sc": "8",
   "seeds": "1,2"
