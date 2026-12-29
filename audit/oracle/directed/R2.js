@@ -93,7 +93,9 @@ const toSniper = (e) => { let S = giveRow(e.S, 1).state; if (S.order) S = play(S
   const cnc0 = J(S.cmdRadius); let r = play(S, { type: 'sniperTarget', marker: e.ge[0].id }, rngSeq([die(2)])); S = r.state;
   expect('21.12-g: tirada 2 <= 2 -> el rival (GE) debe elegir', S.pending && S.pending.type === 'sniperResponse' && S.pending.side === 'GE');
   expect('21.12-g: se ofrecen eliminar el Command o bajar su C&C', JSON.stringify(legal(S).filter((a) => a.type !== 'revealSighting').map((a) => a.choice).sort()) === JSON.stringify(['eliminate', 'lowerCnC']), JSON.stringify(legal(S)));
-  S = play(S, { type: 'sniperResponse', choice: 'eliminate' }).state; S = settle(S);
+  S = play(S, { type: 'sniperResponse', choice: 'eliminate' }).state; const S0F = J(S); S = settle(S);
+  // 21.12-n determinista (sin depender de semilla): d10 con valores extremos 10 y 1 -> las 10 tiradas caen íntegras en esa fila (el motor no puede usar d9 ni excluir la fila 10)
+  { const hi = settle(J(S0F), null, rngSeq([], 0.995)), lo = settle(J(S0F), null, rngSeq([], 0.005)); expect('21.12-n: reseed con 10 en todos los dados -> 10 cubos en la fila 10', hi.matrix[10] === 10 && hi.used === 0, JSON.stringify(hi.matrix)); expect('21.12-n: reseed con 1 en todos los dados -> 10 cubos en la fila 1', lo.matrix[1] === 10 && lo.used === 0, JSON.stringify(lo.matrix)); }
   expect('21.12-g: eliminado el Command elegido y C&C intacto', !S.markers[e.ge[0].id] && S.cmdRadius.GE === cnc0.GE && S.cmdRadius.US === cnc0.US);
   expect('21.12-i: Pending -> Available (Mission)', S.markers[e.us[0].id].loc === 'available' && S.markers[e.us[0].id].face === 'mission' && S.markers[e.ge[2].id].loc === 'available');
   expect('21.12-j: Tactical activo -> Pending', S.markers[e.us[1].id].loc === 'pending' && S.markers[e.us[1].id].hex === null && S.markers[e.ge[1].id].loc === 'pending');
