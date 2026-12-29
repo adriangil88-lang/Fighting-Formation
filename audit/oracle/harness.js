@@ -22,7 +22,10 @@ const ctx = {
   skip(id, why) { const o = (checked['~' + id] = checked['~' + id] || {}); o[why] = (o[why] || 0) + 1; }, // regla aplicable pero no evaluable
   clone: (x) => JSON.parse(JSON.stringify(x)),
 };
+// --prefer opFire,melee,...: cuando se ofrece una acción de esos tipos se elige una al azar (90 %) para ejercitar reglas poco frecuentes (R1b: Op Fire)
+const PREFER = arg('prefer', '') ? new Set(arg('prefer').split(',')) : null;
 function pick(S, side, lv, rng) {
+  if (PREFER) { const la0 = R.legalActions(S, side); const cand = la0.filter((a) => PREFER.has(a.type)); if (cand.length && rng() < 0.9) return cand[Math.floor(rng() * cand.length)]; }
   if (lv === 'random') { const la = R.legalActions(S, side); return la[Math.floor(rng() * la.length)]; }
   return AI.choose(S, side, lv, rng, {});
 }

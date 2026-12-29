@@ -101,10 +101,11 @@
       case 'card': return cardType(v) + ' (#' + v + ')';
       case 'unit': return S && S.units[v] ? unitName(S.units[v], true) + (S.units[v].hex ? ' en ' + S.units[v].hex : '') : String(v);
       case 'units': return Array.isArray(v) ? v.map((id) => (S && S.units[id] ? unitName(S.units[id], true) : id)).join(' + ') : String(v);
+      case 'ca': return Array.isArray(v) && v.length ? 'Reclama cobertura 0: ' + v.map((id) => (S && S.units[id] ? unitName(S.units[id], true) : id)).join(' + ') : 'Ninguna';
       case 'carry': return Array.isArray(v) && v.length ? 'Llevando marcador de mando' : 'Sin llevar nada';
       case 'breach': return v ? 'Abriendo brecha en el seto' : 'Movimiento normal';
       case 'smoke': return v ? 'Con humo' : 'Sin humo';
-      case 'wp': return v ? 'Fósforo blanco (WP)' : 'Humo / HE normal';
+      case 'wp': return v ? 'Fósforo blanco (WP): humo «2» + ataque' : 'Humo «5» / proyectil normal';
       case 'preplot': return v ? 'Preplanificado' : 'En el momento';
       case 'mode': return ({ barrage: 'Bombardeo', airStrike: 'Ataque aéreo', preRegistered: 'Fuego preregistrado', airFlip: 'Cambiar apoyo aéreo', flipCommand: 'Dar la vuelta a un marcador de mando', demolish: 'Demoler' })[v] || String(v);
       case 'choice': return v === 'eliminate' ? 'Eliminar la unidad' : v === 'lowerCnC' ? 'Reducir Mando y Control' : String(v);
@@ -144,7 +145,7 @@
   }
   function fieldTitle(field) {
     return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocketX: 'Cohetes adicionales (cada uno +1D)', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
-      carry: 'Marcador de mando', breach: 'Tipo de movimiento', smoke: 'Humo', wp: 'Proyectil', preplot: 'Momento', mode: 'Modo', choice: 'Elección', special: 'Disparo especial',
+      carry: 'Marcador de mando', ca: 'Infantería que reclama cobertura 0 (35.3)', breach: 'Tipo de movimiento', smoke: 'Humo', wp: 'Proyectil', preplot: 'Momento', mode: 'Modo', choice: 'Elección', special: 'Disparo especial',
       marker: 'Marcador', spotter: 'Observador', edge: 'Arista', enter: 'Cráter', fateReturn: 'Destino', reinforce: 'Refuerzos', target: 'Objetivo', to: 'Destino', hex: 'Hex', sr: 'Hex de referencia',
       double: 'Movimiento doble', fort: 'Fortificación', corner: 'Esquina', take: 'Refuerzos', reserve: 'Unidad de reserva', key: 'Unidad', plusD: 'Bonificación', cmd: 'Mando', from: 'Origen', a: 'Primer hex', b: 'Segundo hex', cancel: 'Cancelar', skip: 'Decisión', buy: 'Pago' })[field] || field;
   }

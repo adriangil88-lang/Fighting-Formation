@@ -462,7 +462,7 @@ function minefield(ctx, e) {
       const okAt = Array.isArray(ev.dice) && ev.dice.length === 2 && ev.dice.every((d) => d >= 1 && d <= 10) && ev.at === ev.dice[0] + ev.dice[1] + 20;
       const okDf = Array.isArray(ev.ddice) && ev.ddice.length === 2 && ev.ddice.every((d) => d >= 1 && d <= 10) && ev.defense === flank && ev.dt === ev.ddice[0] + ev.ddice[1] + flank;
       rep(ctx, ['sc8-F-b'], okAt && okDf && ev.hit === (ev.dt < ev.at), `minas ${u.key}@${x.to}: ${J(ev)} (blindaje de flanco ${flank})`); } }
-  for (const q of av) rep(ctx, ['sc8-F-a'], MF.has(q.hex) && !!entered.find((z) => z.x.unit === q.unit && z.x.to === q.hex), `ataque de minas en ${q.hex} sin entrada de vehículo al campo minado`);
+  for (const q of av) rep(ctx, ['sc8-F-a'], MF.has(q.hex) && (!!entered.find((z) => z.x.unit === q.unit && z.x.to === q.hex) || (e.action && /^(move|advance)$/.test(e.action.type) && (e.action.units || [e.action.unit]).includes(q.unit) && e.action.to === q.hex)), `ataque de minas en ${q.hex} sin entrada de vehículo al campo minado`);
   // F-c2: el doble coste se ofrece como decisión (si hay oferta con double, existe la misma sin double)
   if (prev.phase === 'play') { const of = offers(prev, R.toAct(prev)).filter((a) => a.type === 'move' && a.to && MF.has(a.to) && a.units && a.units.some((id) => isVeh(prev.units[id])));
     const dbl = of.filter((a) => a.double); let good = true; for (const a of dbl) if (!of.some((b) => !b.double && b.to === a.to && J(b.units) === J(a.units))) good = false;

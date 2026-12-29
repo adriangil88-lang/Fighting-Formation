@@ -1,0 +1,338 @@
+[
+ {
+  "name": "35.3-d: el motor no ofrece la elección (caChoices vacío)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "return maximal.length > 1 ? maximal.map((x) => x.ids) : [];",
+    "replace": "return [];"
+   }
+  ],
+  "expectCheck": "b.35.3-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35.3-d: se ignora la elección `ca` y se asigna por orden",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (Array.isArray(a.ca)) { for (const id of a.ca) caSet.add(id); }\n  else {",
+    "replace": "{"
+   }
+  ],
+  "expectCheck": "b.35.3-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35.3: pelotón blindado cubre 4 escuadras",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "return Math.max(0, q - al.sq) <= (al.pl - p) * 3;",
+    "replace": "return Math.max(0, q - al.sq) <= (al.pl - p) * 4;"
+   }
+  ],
+  "expectCheck": "b.35.3-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35.3: las escuadras blindadas cubren a 2 escuadras",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "if (C.isPlatoon(v)) pl++; else sq++; }\n  return { sq, pl };",
+    "replace": "if (C.isPlatoon(v)) pl++; else sq += 2; }\n  return { sq, pl };"
+   }
+  ],
+  "expectCheck": "b.35.3-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35.3: un camión (no blindado) da cobertura (asignación automática)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "else { let sq = 0, pl = 0; for (const v of units) if (C.isVeh(v) && C.def(v).front.armor) { if (C.isPlatoon(v)) pl += 3; else sq++; }",
+    "replace": "else { let sq = 0, pl = 0; for (const v of units) if (C.isVeh(v)) { if (C.isPlatoon(v)) pl += 3; else sq++; }"
+   }
+  ],
+  "expectCheck": "b.35.3-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "34.2: Pz III cae en Rifle (fila)",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "  if (/Pz_III/.test(k)) return 'PzIII';   // la Melee",
+    "replace": "  // la Melee"
+   }
+  ],
+  "expectCheck": "b.34.T-names",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "34.2: Tiger II como Tiger I (columna)",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "  if (/Tiger_?II|King_?Tiger/.test(k)) return 'TigerII';\n  if (/Tiger/.test(k)) return 'TigerI';\n  if (/Stug|JagdPz/.test(k)) return 'StuG';",
+    "replace": "  if (/Tiger/.test(k)) return 'TigerI';\n  if (/Stug|JagdPz/.test(k)) return 'StuG';"
+   }
+  ],
+  "expectCheck": "b.34.T-names",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "34.2: Jagdpanther como Panther (fila)",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "  if (/Jagdpanther/i.test(k)) return 'Jagdpanther';\n  if (/Panther/.test(k)) return 'Panther';\n  if (/Tiger_?II|King_?Tiger/.test(k)) return 'TigerII';\n  if (/Tiger/.test(k)) return 'TigerI';\n  if (/Stug/.test(k)) return 'StuG';",
+    "replace": "  if (/Panther/i.test(k)) return 'Panther';\n  if (/Tiger_?II|King_?Tiger/.test(k)) return 'TigerII';\n  if (/Tiger/.test(k)) return 'TigerI';\n  if (/Stug/.test(k)) return 'StuG';"
+   }
+  ],
+  "expectCheck": "b.34.T-names",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "23.1-d: la consulta de LOS ignora el Smoke",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "L.hasLOS(m, from, to, { smoke: C.smokeMap(S), terrainOnly: true })",
+    "replace": "L.hasLOS(m, from, to, { smoke: {}, terrainOnly: true })"
+   }
+  ],
+  "expectCheck": "b.23.1-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "23.1-d: la consulta de LOS gasta Initiative",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "const m = C.getMap(S); if (!m.has(from) || !m.has(to)) return null;",
+    "replace": "const m = C.getMap(S); if (!m.has(from) || !m.has(to)) return null; S.init += 1;"
+   }
+  ],
+  "expectCheck": "b.23.1-d",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "42.11-f: el Bog Check inmoviliza el doble",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "const imm = C.HIT.BY_ID[k].veh === 'Immobilized';",
+    "replace": "const imm = C.HIT.BY_ID[k].veh === 'Immobilized' || rng() < 0.25;"
+   }
+  ],
+  "expectCheck": "b.42.11-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "8.2-a: la melé ignora el Smoke",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "const hind = Math.max(1, C.smokeMap(S)[u.hex] || 0);               // 34.231",
+    "replace": "const hind = 1;               // 34.231"
+   }
+  ],
+  "expectCheck": "b.8.2-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "8.2-a: la melé suma el hindrance de terreno",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "const hind = Math.max(1, C.smokeMap(S)[u.hex] || 0);               // 34.231",
+    "replace": "const hind = Math.max(1, C.smokeMap(S)[u.hex] || 0, C.terrainAt(S, u.hex).type === 'woods' ? 2 : 0);               // 34.231"
+   }
+  ],
+  "expectCheck": "b.8.2-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "8.B: el Observer Difficulty no resta",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "    return -hindranceBetween(S, play.spotterHex, play.sr);",
+    "replace": "    return 0;"
+   }
+  ],
+  "expectCheck": "b.8B-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "8.B: el Observer Difficulty también al US",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (S.scenario !== 8 || play.side !== 'GE' || !play.spotterHex || !play.sr) return 0;",
+    "replace": "if (S.scenario !== 8 || !play.spotterHex || !play.sr) return 0;"
+   }
+  ],
+  "expectCheck": "b.8B-a",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "8.B: no resta en el barrage de humo",
+  "edits": [
+   {
+    "file": "engine/scen.js",
+    "find": "if (c.air && !play.smoke) return 0; // sólo barrages de artillería y de humo",
+    "replace": "if (c.air && !play.smoke) return 0; if (play.smoke) return 0;"
+   }
+  ],
+  "expectCheck": "b.8B-b",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "41.21: la UI no distingue Humo 5 de WP en el asistente",
+  "edits": [
+   {
+    "file": "web/src/names.js",
+    "find": "case 'wp': return v ? 'Fósforo blanco (WP): humo «2» + ataque' : 'Humo «5» / proyectil normal';",
+    "replace": "case 'wp': return 'Proyectil';"
+   }
+  ],
+  "expectCheck": "b.41.21-ui",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "41.21: el aviso vuelve a «termina cuando quieras» para la ventana fija",
+  "edits": [
+   {
+    "file": "web/src/app.js",
+    "find": "smokePlace: p.fixed ? 'Barrage de humo (41.21)",
+    "replace": "smokePlace: false ? 'Barrage de humo (41.21)"
+   }
+  ],
+  "expectCheck": "b.41.21-ui-msg",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35.3-d UI: sin título para el campo ca",
+  "edits": [
+   {
+    "file": "web/src/names.js",
+    "find": "ca: 'Infantería que reclama cobertura 0 (35.3)', ",
+    "replace": ""
+   }
+  ],
+  "expectCheck": "b.35.3-d-ui",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "9.1-g: la repetición por grupo repite también las tiradas anteriores",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "rep = L0.draws.slice(); for (let i = g.start; i < g.end; i++) rep[i] = null;",
+    "replace": "rep = L0.draws.slice(); for (let i = 0; i < g.end; i++) rep[i] = null;"
+   }
+  ],
+  "expectCheck": "b.9.1-g-WEAK",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35-f: se ofrece mover a otro hex con un movimiento a medias",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "return act.filter((u) => mid.includes(u.id) || (u.hex === g.start && !g.moved.includes(u.id)));",
+    "replace": "return act;"
+   }
+  ],
+  "expectCheck": "b.35-f",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35-g: sin movimiento conjunto",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "const all = byHex[hex]; if (all.length < 2) continue;",
+    "replace": "const all = byHex[hex]; if (all.length < 99) continue;"
+   }
+  ],
+  "expectCheck": "b.35-g",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "35-f2: sin unión tardía (lectura estricta)",
+  "edits": [
+   {
+    "file": "engine/rules.js",
+    "find": "return act.filter((u) => mid.includes(u.id) || (u.hex === g.start && !g.moved.includes(u.id)));",
+    "replace": "return act.filter((u) => mid.includes(u.id));"
+   }
+  ],
+  "expectCheck": "b.35-f2-WEAK",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ },
+ {
+  "name": "26.2-f: precisión < 1 se trata como 20",
+  "edits": [
+   {
+    "file": "engine/fire.js",
+    "find": "final = Math.min(20, roll + (req.accBonus || 0));",
+    "replace": "final = Math.min(20, roll + (req.accBonus || 0)); if (final < 1) final = 20;"
+   }
+  ],
+  "expectCheck": "b.26.2-f-WEAK",
+  "alsoDirected": true,
+  "sc": "3,7",
+  "seeds": "1"
+ }
+]

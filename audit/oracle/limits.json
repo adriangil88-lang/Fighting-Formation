@@ -44,7 +44,7 @@
   "bloque": "R1",
   "regla": "9.1: se puede cancelar \"the last single die or dice roll that was made\" (sólo la última), antes de implementar sus resultados",
   "motivo": "El motor resuelve cada acción de una vez (modelo atómico) y ofrece, además de repetir la última tirada, repetir cualquiera de las tiradas anteriores de la MISMA acción (fateReroll{group:i}; p. ej. la precisión de un barrage tras ver las tiradas de defensa, o cualquiera de los 10 dados del reseed). Eso permite decidir con información de tiradas posteriores, que el texto no permite. Corregirlo exige resolver las acciones tirada a tirada con ventana de Fate entre una y otra. Ya documentado en engine/AUDIT6_*/AUDIT7_* y PENDIENTES.",
-  "que_se_comprueba_en_su_lugar": "R1:9.1-a comprueba que la repetición de la última tirada se ofrece sólo al poseedor; R1:9.1-g-WEAK que las repeticiones por grupo apuntan sólo a tiradas de la misma acción y anteriores a la última (nunca de acciones anteriores); R1:9.1-c que en el reseed se repite un solo dado (no los diez). Se informa del nº de ofertas excedentes con skip.",
+  "que_se_comprueba_en_su_lugar": "R1:9.1-a comprueba que la repetición de la última tirada se ofrece sólo al poseedor; R1:9.1-g-WEAK que las repeticiones por grupo apuntan sólo a tiradas de la misma acción y anteriores a la última (nunca de acciones anteriores); R1:9.1-c que en el reseed se repite un solo dado (no los diez). Se informa del nº de ofertas excedentes con skip. [R1b: reabierto y mantenido: ver b.9.1-g (b.9.1-g-WEAK compara los dados de las tiradas anteriores).]",
   "fuente": "rulebook 9.1; engine/RULES_DOUBTS.md #28; PENDIENTES.md \"9.1 Fate\""
  },
  {
@@ -68,7 +68,7 @@
   "bloque": "R2",
   "regla": "Condiciones de victoria exactas de los escenarios 8 (infantería US fresca en uno de los diez hexes Fort sin unidad alemana) y 12 (unidad US fresca en un hex de edificio con carretera mejorada)",
   "motivo": "La posición de los diez hexes Fort (s8) y qué carreteras son 'improved road' (s12, carretera gris del mapa) sólo están en las imágenes de mapa/Playbook; scenarios.txt no las enumera y data/terrain no distingue el tipo de carretera (data/TERRAIN_QA.md, mapa 12). El motor usa una lista fija (FORT) y una aproximación (carretera cualquiera) para s12.",
-  "que_se_comprueba_en_su_lugar": "R2:21.3-j-WEAK: si al acabar por Sudden Death gana el US en s8, existe una unidad de infantería US fresca en un hex de edificio sin unidades GE; en s12, una unidad US fresca en un hex de edificio con carretera. (Sólo la implicación necesaria; la exactitud se audita en los bloques S3/S4 con las imágenes.)",
+  "que_se_comprueba_en_su_lugar": "R2:21.3-j-WEAK: si al acabar por Sudden Death gana el US en s8, existe una unidad de infantería US fresca en un hex de edificio sin unidades GE; en s12, una unidad US fresca en un hex de edificio con carretera. (Sólo la implicación necesaria; la exactitud se audita en los bloques S3/S4 con las imágenes.) [R1b: CERRADO por los bloques de escenario: sc8-vc-b/sc8-vc-c (S3), sc9-vc-c (S3) y sc12-vc-a (S4) con las posiciones leídas de las imágenes.]",
   "fuente": "rulebook 21.3; scenarios.txt 2784 (s8) y 4005 (s12); data/TERRAIN_QA.md"
  },
  {
@@ -84,7 +84,7 @@
   "bloque": "R2",
   "regla": "Una comprobación de LOS puede hacerla en cualquier momento cualquiera de los dos jugadores",
   "motivo": "El motor expone hasLOS/visibleHexes como funciones puras sin coste, pero la interfaz web (web/src/app.js, board.js) no tiene una herramienta para comprobar la LOS entre dos hexes cualesquiera: sólo resalta los objetivos legales de cada acción y muestra el terreno al pasar el cursor. Añadirla es trabajo de UI/PWA (jugar/ y descargas/ son artefactos construidos), fuera del alcance de la auditoría de reglas de este bloque.",
-  "que_se_comprueba_en_su_lugar": "R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo).",
+  "que_se_comprueba_en_su_lugar": "R2:23.1-d-WEAK (dirigido D7): hasLOS es una consulta pura (no modifica el estado ni consume orden/Initiative). PENDIENTE de UI: herramienta 'comprobar LOS' (elegir dos hexes -> LOS sí/no, hindrance y motivo). [R1b: CERRADO: la UI tiene la herramienta «Comprobar línea de visión (LOS)» (R.losCheck, consulta pura); R1b:b.23.1-d/b.23.1-d-ui. Lo que queda (render del navegador) está en b.UI.]",
   "fuente": "rulebook 23.1; web/src/app.js"
  },
  {
@@ -172,7 +172,7 @@
   "bloque": "R4",
   "regla": "Accuracy Grid: tirada modificada < 1 (escenario 8.B Observer Difficulty resta el hindrance de la tirada de precisión de la artillería alemana)",
   "motivo": "El Accuracy Grid sólo define los resultados 1-20 y 19+. El texto no dice qué ocurre con un resultado modificado menor que 1 (ni en 26.2 ni en el escenario 8). El motor lo trata como 1.",
-  "que_se_comprueba_en_su_lugar": "R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla).",
+  "que_se_comprueba_en_su_lugar": "R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla). [R1b: ampliado con dirigido (precisión −15 aterriza en la celda 1; en el escenario 8 no se produce con las precisiones impresas) — ver b.26.2-f.]",
   "fuente": "rulebook 26.2; scenarios.txt 8.B; Barrage Table (FF-29_Barrage.jpg)"
  },
  {
@@ -252,7 +252,7 @@
   "bloque": "R5",
   "regla": "Melee Tables (US Table): columna Jagdpanther",
   "motivo": "La imagen FF-29_Melee.jpg imprime valores de la columna Jagdpanther sólo para las filas de vehículos (M8/M5 13, M4/Churchill 10, M10 10, Crocodile 9, Mines 15); para Crew, MG, Green, Rifle/Veteran, Engineer y 'any US gun' la columna queda vacía (el Jagdpanther no aparece en ninguna unidad de units.json). El motor usa la columna 'StuG / JgdPz IV' (misma familia de cazacarros con casamata).",
-  "que_se_comprueba_en_su_lugar": "R5:34.T-jagdpanther-WEAK (dirigido D1c con una unidad sintética): mi oráculo reconoce el hueco (no inventa valor) y las celdas impresas de vehículos (13/10/10/9/15) se verifican (init, celda a celda). Latente y sin efecto hoy: engine/fire.js meleeRow/meleeCol no tienen regex para Jagdpanther, Pz III ni Tiger II (no existen en units.json); si se añadieran, caerían en 'Rifle'. No hay forma de ejercerlo con las 14 partidas de escenario.",
+  "que_se_comprueba_en_su_lugar": "R5:34.T-jagdpanther-WEAK (dirigido D1c con una unidad sintética): mi oráculo reconoce el hueco (no inventa valor) y las celdas impresas de vehículos (13/10/10/9/15) se verifican (init, celda a celda). Latente y sin efecto hoy: engine/fire.js meleeRow/meleeCol no tienen regex para Jagdpanther, Pz III ni Tiger II (no existen en units.json); si se añadieran, caerían en 'Rifle'. No hay forma de ejercerlo con las 14 partidas de escenario. [R1b: las filas/columnas PzIII, TigerII y Jagdpanther se asignan ahora explícitamente en engine/fire.js (antes caían en Rifle); ver b.34.T-jagdpanther.]",
   "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg"
  },
  {
@@ -300,7 +300,7 @@
   "bloque": "R6",
   "regla": "Combined Arms (35.3): \"up to one friendly infantry squad ... may claim an alternate cover of 0\" — cuál de las escuadras (o pelotón) elegibles lo reclama cuando hay más candidatas que el cupo",
   "motivo": "El texto da al jugador la facultad de reclamar (\"may claim\") y no dice quién decide ni cuándo; el motor no ofrece la elección: asigna el cupo automáticamente por orden de unidad en la acción de movimiento. Es una decisión de diseño sin fuente: el efecto de la regla (+1 de cover a una escuadra) es idéntico para cualquier escuadra, sólo cambia cuál queda protegida. Interfaz de elección pendiente (preferencia: lo que el reglamento deja al jugador lo elige el jugador).",
-  "que_se_comprueba_en_su_lugar": "R6:35.3-d-WEAK: si hay blindado en el grupo y todas las unidades de infantería elegibles reciben una tirada de defensa, al menos una reclama cover 0; R6:35.3-a/35.3-b (cota superior exacta del cupo: 1 escuadra por escuadra blindada; 1 pelotón o 3 escuadras por pelotón blindado; nunca guns ni otros vehículos); dirigido D2 con 7 composiciones de grupo.",
+  "que_se_comprueba_en_su_lugar": "R6:35.3-d-WEAK: si hay blindado en el grupo y todas las unidades de infantería elegibles reciben una tirada de defensa, al menos una reclama cover 0; R6:35.3-a/35.3-b (cota superior exacta del cupo: 1 escuadra por escuadra blindada; 1 pelotón o 3 escuadras por pelotón blindado; nunca guns ni otros vehículos); dirigido D2 con 7 composiciones de grupo. [R1b: CERRADO como elección del jugador: el motor ofrece ahora una variante `ca` por cada reparto maximal y aplica la elegida; exacto en R1b:b.35.3-d/b.35.3-d-ui.]",
   "fuente": "rulebook 35.3; Terrain Chart (Open Ground cover -1); engine/rules.js (caSet)"
  },
  {
@@ -910,5 +910,45 @@
   "motivo": "El arte no permite decidir sin el mapa físico; el clasificador ML (CV 5 pliegues, acuerdo 98,7% tipo / 99,85% nivel) más revisión visual deja estos casos. Riesgo residual: intrusiones del arte que el ML no ve.",
   "que_se_comprueba_en_su_lugar": "D.T-doubt-WEAK: Q1 y C5 'open', tipos válidos; D.T-review: las 52 discrepancias de tipo están todas revisadas",
   "fuente": "data/FF-29_Map-NN.jpg; Rulebook terrain"
+ },
+ {
+  "id": "b.9.1-g",
+  "bloque": "R1b",
+  "regla": "9.1: se puede cancelar 'the last single die or dice roll that was made' (sólo la última), antes de implementar sus resultados",
+  "motivo": "El motor resuelve cada acción de una vez (modelo atómico, engine/fate.js): ofrece además de la última tirada las anteriores de la MISMA acción (fateReroll{group:i}), p. ej. el ataque tras ver la defensa. Hacerlo exacto exige partir cada acción en ventanas por tirada (cambio estructural de todo el motor y la UI). Es más permisivo que el texto sólo dentro de una misma acción; entre acciones distintas la opción caduca como manda el texto. Decisión del proyecto desde R1 (reabierta y mantenida en R1b).",
+  "que_se_comprueba_en_su_lugar": "R1:9.1-a/9.1-b/9.1-c/9.1-d/9.1-e/9.1-f exactos (última tirada, sólo el titular, un dado del reseed, Fate pasa al rival, ilimitado) y R1b:b.9.1-g-WEAK: toda repetición por grupo conserva las tiradas anteriores a la elegida (comparación de los dados de los eventos antes/después), es UNA repetición (un evento fateReroll) y Fate pasa al rival (dirigido D9 con un disparo real de ataque+defensa y negativo sintético).",
+  "fuente": "rulebook 9.1; engine/fate.js; limits.json 9.1-g"
+ },
+ {
+  "id": "b.26.2-f",
+  "bloque": "R1b",
+  "regla": "26.2 Accuracy Grid: tirada de precisión modificada < 1 (escenario 8.B resta el hindrance a la artillería alemana)",
+  "motivo": "La rejilla sólo define 1-20 y 19+; el texto no dice qué ocurre por debajo de 1. Lectura por la filosofía (lo más simple): el menor resultado de la rejilla (1). En el escenario 8 no se produce: la precisión impresa de las cartas alemanas es +6 y el hindrance máximo 5 (mín. 1 + 6 − 5 = 2).",
+  "que_se_comprueba_en_su_lugar": "R1b:b.26.2-f-WEAK (dirigido D4): con precisión −15 el SR aterriza donde el 1 de la rejilla (cálculo propio de R4); para cada carta alemana de artillería y hindrance 1/2/5 la tirada modificada mínima es >= 1 y el bonus es exactamente precisión − hindrance (b.8B-a/b.8B-b, también en barrage de humo; el barrage US no resta).",
+  "fuente": "rulebook 26.2; scenarios.txt 8.B; cartas 38-45 (d_cards_img)"
+ },
+ {
+  "id": "b.34.T-jagdpanther",
+  "bloque": "R1b",
+  "regla": "Melee Tables: columna Jagdpanther frente a infantería/cañón US, y filas/columnas Pz III, Tiger II y Jagdpanther sin contador en units.json",
+  "motivo": "La imagen no imprime valor de la columna Jagdpanther para filas de infantería/cañón US; el motor usa la de StuG/JgdPz IV. Ninguna de las tres unidades existe en units.json, así que no se ejerce en partidas; en R1b se añadió al motor la asignación explícita de fila/columna (antes habrían caído en 'Rifle').",
+  "que_se_comprueba_en_su_lugar": "R1b:b.34.T-jagdpanther-WEAK (dirigido D5 con unidades sintéticas): se reconocen los huecos (no se inventa valor) y las celdas impresas de las tres filas/columnas nuevas se comparan una a una con la transcripción de FF-29_Melee.jpg (b.34.T-names, b.34.T-cells).",
+  "fuente": "rulebook (Melee Tables); FF-29_Melee.jpg; limits.json 34.T-jagdpanther"
+ },
+ {
+  "id": "b.35-f2",
+  "bloque": "R1b",
+  "regla": "35 Move: 'the movement of one unit must be completed before another activated unit can begin moving' / 'activated units that begin their movement in the same hex may choose to move together ... all members of that group must end their movement before any other unit or group begins moving'",
+  "motivo": "El texto no dice si una unidad que empieza en el mismo hex puede unirse al grupo DESPUÉS de que otras ya se hayan movido. Lectura del motor (AU-4, RULES_DOUBTS, test orders.test.js): sí puede unirse mientras siga en el hex de salida; una unidad de otro hex no. Se probó la lectura estricta (sólo los que salieron juntos en la misma acción) y se descartó: obliga a declarar el grupo por adelantado y contradice el modelo documentado y su test; el efecto en el juego es nulo (la unidad que se une paga sus propios MP y el Op Fire se resuelve por unidad).",
+  "que_se_comprueba_en_su_lugar": "R1b:b.35-f (directed D2: con una unidad a medio mover no se ofrece otra de OTRO hex; doneUnit libera a todas), b.35-g (se ofrece el movimiento conjunto; tras moverse juntos nadie de fuera) y b.35-f2-WEAK: sólo se acepta la unión de una unidad aún en el hex de salida del grupo.",
+  "fuente": "rulebook 35; engine/RULES_DOUBTS.md AU-4"
+ },
+ {
+  "id": "b.UI",
+  "bloque": "R1b",
+  "regla": "Interfaz web (web/src/app.js, names.js): ventanas y herramientas de las reglas 23.1-d, 35.3-d, 41.21",
+  "motivo": "El oráculo corre en Node sin navegador: no se puede ejecutar el render (canvas, toques, diálogos) ni comprobar la ergonomía en iPhone/iPad.",
+  "que_se_comprueba_en_su_lugar": "R1b:b.UI-WEAK (dirigidos D1/D7/D8): la lógica pura del asistente de acciones de app.js (diffFields/distinct/hexOfValue) se extrae y se ejecuta sobre las acciones legales reales: cada paso tiene título y etiquetas distintas sin 'undefined'; la ventana WP de 41.21 y la elección de 35.3-d se resuelven hasta el final; la consulta de LOS (R.losCheck) es pura y coincide con el oráculo; análisis estático de que el botón y el manejador existen.",
+  "fuente": "web/src/app.js; web/src/names.js"
  }
 ]

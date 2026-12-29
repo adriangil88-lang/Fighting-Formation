@@ -268,7 +268,7 @@ function placementDone(ctx, e) {
   for (const u of Object.values(next.units)) { if (!onMap(u)) continue; if (UN[u.key].kind === 'veh' && TO.needsColumn(mp.get(u.hex).terrain) && !u.column) { good = false; msg += ` ${u.key}@${u.hex}`; } }
   rep(ctx, [`sc${sc}-col`], good, 'vehículo sin Columna tras la colocación:' + msg);
   for (const s of SIDES) { const hid = Object.values(next.units).filter((u) => u.side === s && u.hidden), mks = Object.values(next.markers).filter((m) => m.side === s && m.type === 'sighting' && m.content === 'hidden');
-    if (hid.length || mks.length) rep(ctx, [`sc${sc}-hide`], hid.length <= mks.length && hid.every((u) => next.markers[u.hidden] && next.markers[u.hidden].content === 'hidden'), `${s}: ${hid.length} ocultas bajo ${mks.length} Hidden`); }
+    if (hid.length || mks.length) rep(ctx, [`sc${sc}-hide`], hid.every((u) => next.markers[u.hidden] && next.markers[u.hidden].content === 'hidden'), `${s}: ${hid.length} ocultas bajo ${mks.length} Hidden (6.51: un Hidden puede ocultar una o más unidades)`); }
 }
 
 // ---------------------------------------------------------------- llegada de refuerzos del escenario 12 (círculos 7 y 9)

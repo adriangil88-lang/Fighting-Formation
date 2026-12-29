@@ -38,7 +38,10 @@ function meleeRow(u) {
   if (/Conscripts/.test(k)) return 'Conscripts';
   if (/Para/.test(k)) return 'Para';
   if (/(?<!Jagd)Pz_IV/.test(k)) return 'PzIV';
+  if (/Pz_III/.test(k)) return 'PzIII';   // la Melee Table tiene fila PzIII, TigerII y Jagdpanther aunque no haya contador (units.json): no deben caer en 'Rifle'
+  if (/Jagdpanther/i.test(k)) return 'Jagdpanther';
   if (/Panther/.test(k)) return 'Panther';
+  if (/Tiger_?II|King_?Tiger/.test(k)) return 'TigerII';
   if (/Tiger/.test(k)) return 'TigerI';
   if (/Stug/.test(k)) return 'StuG';
   if (/Marder|Wespe/.test(k)) return 'MarderII';
@@ -67,7 +70,10 @@ function meleeCol(u) {
   if (/Conscripts/.test(k)) return 'Conscripts';
   if (/Para/.test(k)) return 'Para';
   if (/(?<!Jagd)Pz_IV/.test(k)) return 'PzIV';
+  if (/Pz_III/.test(k)) return 'PzIII';
+  if (/Jagdpanther/i.test(k)) return 'Jagdpanther';
   if (/Panther/.test(k)) return 'Panther';
+  if (/Tiger_?II|King_?Tiger/.test(k)) return 'TigerII';
   if (/Tiger/.test(k)) return 'TigerI';
   if (/Stug|JagdPz/.test(k)) return 'StuG'; // "StuG / JgdPz IV"
   if (/Marder|Wespe/.test(k)) return 'MarderII';

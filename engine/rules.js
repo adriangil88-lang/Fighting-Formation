@@ -554,6 +554,28 @@ function rocketVariants(S, side, u, o) {
 /** campos de acción de una variante de cohetes: `rocket` = primera carta, `rocketX` = cartas adicionales (cada una +1D) */
 const rocketFields = (combo) => (combo.length > 1 ? { rocket: combo[0], rocketX: combo.slice(1) } : { rocket: combo[0] });
 const rocketCards = (a) => (a.rocket != null ? [a.rocket].concat(a.rocketX || []) : []);
+/** 35.3: reparto de la cobertura 0 en un grupo que mueve. Cada escuadra blindada cubre a UNA escuadra de infantería; cada pelotón blindado, a UN pelotón de infantería o a hasta TRES escuadras.
+ *  Devuelve {sq, pl} = nº de escuadras / pelotones blindados del grupo. */
+function caAllowance(units) {
+  let sq = 0, pl = 0;
+  for (const v of units) if (C.isVeh(v) && C.def(v).front.armor) { if (C.isPlatoon(v)) pl++; else sq++; }
+  return { sq, pl };
+}
+/** ¿puede reclamar cobertura 0 este conjunto de unidades de infantería del grupo? (p pelotones de infantería usan p pelotones blindados; las escuadras, primero las escuadras blindadas y luego 3 por pelotón blindado libre) */
+function caFeasible(al, infUnits) {
+  const p = infUnits.filter((u) => C.isPlatoon(u)).length, q = infUnits.length - p;
+  if (p > al.pl) return false;
+  return Math.max(0, q - al.sq) <= (al.pl - p) * 3;
+}
+/** 35.3-d: los conjuntos MAXIMALES de infantería que pueden reclamar (el jugador elige cuál; reclamar menos no le favorece). Sólo hay variantes si existe más de uno. */
+function caChoices(units) {
+  const al = caAllowance(units); if (!al.sq && !al.pl) return [];
+  const inf = units.filter((u) => C.isInf(u)); if (inf.length < 2) return [];
+  const ok = [];
+  for (let mask = 1; mask < (1 << inf.length); mask++) { const g = inf.filter((_, k) => mask & (1 << k)); if (caFeasible(al, g)) ok.push({ mask, ids: g.map((x) => x.id).sort() }); }
+  const maximal = ok.filter((x) => !ok.some((y) => y !== x && (y.mask & x.mask) === x.mask && y.mask !== x.mask));
+  return maximal.length > 1 ? maximal.map((x) => x.ids) : [];
+}
 function genMove(S, side, out, name) {
   const act = moverFilter(S, activeUnits(S)); // 35.1: un movimiento se completa antes de empezar otro (salvo grupo del mismo hex)
   for (const u of act) {
@@ -601,7 +623,11 @@ function genMove(S, side, out, name) {
       for (const g of subsets) {
         if (!g.every((x) => okU.has(x.id))) continue;
         const pivots = g.some((x) => C.isLong(x)) ? [0, 1, -1] : [0];
-        for (const p of pivots) for (const carry of carryOpts) out.push({ type: 'move', units: g.map((x) => x.id), to: n.label, pivot: p, carry, breach: false, discard: null });
+        const cas = caChoices(g);   // 35.3-d: el jugador elige qué escuadra(s)/pelotón reclaman la cobertura 0 cuando hay más elegibles que cupo
+        for (const p of pivots) for (const carry of carryOpts) {
+          if (!cas.length) out.push({ type: 'move', units: g.map((x) => x.id), to: n.label, pivot: p, carry, breach: false, discard: null });
+          else for (const ca of cas) out.push({ type: 'move', units: g.map((x) => x.id), to: n.label, pivot: p, carry, breach: false, discard: null, ca });
+        }
       }
     }
   }
@@ -1012,7 +1038,7 @@ const moveFinished = (u) => u.mp <= 1e-9 || C.cannotMove(u);
 function moverFilter(S, act) {
   const g = S.order && S.order.grp; if (!g) return act;
   const mid = g.moved.filter((id) => S.units[id] && !S.units[id].done && !moveFinished(S.units[id])); if (!mid.length) return act;
-  return act.filter((u) => mid.includes(u.id) || (u.hex === g.start && !g.moved.includes(u.id)));
+  return act.filter((u) => mid.includes(u.id) || (u.hex === g.start && !g.moved.includes(u.id)));   // 35-f/35-g (AU-4): el grupo en curso, o una unidad aún en el hex de salida del grupo (se une al grupo; lectura documentada en limits.json b.35-f)
 }
 H$('move', (S, a, rng, log, side) => {
   const O = S.order; const name = O.name; const units = a.units.map((id) => S.units[id]);
@@ -1020,9 +1046,10 @@ H$('move', (S, a, rng, log, side) => {
   for (const x of C.unitList(S)) if (x.combinedArms && !a.units.includes(x.id)) delete x.combinedArms;   // 35.3: sólo el grupo que mueve ahora
   if (a.breach) { const d = pickDiscard(S, side, a.discard); discardCard(S, side, d, log, 'bocage breach'); }
   const hasVeh = units.some((u) => C.isVeh(u) && C.def(u).front.armor), hasInf = units.some((u) => C.isInf(u));
-  // 35.3: cada vehículo blindado escuadra cubre a UNA escuadra de infantería; cada pelotón blindado, a un pelotón o hasta tres escuadras
+  // 35.3: cada vehículo blindado escuadra cubre a UNA escuadra de infantería; cada pelotón blindado, a un pelotón o hasta tres escuadras. a.ca = elección del jugador (35.3-d); sin `ca`, no había más elegibles que cupo
   const caSet = new Set(); void hasVeh; void hasInf;
-  { let sq = 0, pl = 0; for (const v of units) if (C.isVeh(v) && C.def(v).front.armor) { if (C.isPlatoon(v)) pl += 3; else sq++; }
+  if (Array.isArray(a.ca)) { for (const id of a.ca) caSet.add(id); }
+  else { let sq = 0, pl = 0; for (const v of units) if (C.isVeh(v) && C.def(v).front.armor) { if (C.isPlatoon(v)) pl += 3; else sq++; }
     for (const u of units) { if (!C.isInf(u)) continue;
       if (C.isPlatoon(u)) { if (pl >= 3) { pl -= 3; caSet.add(u.id); } }
       else if (sq > 0) { sq--; caSet.add(u.id); }
@@ -1390,6 +1417,12 @@ function publicView(S, side) {
 const isOver = (S) => S.phase === 'over';
 const API = { C, V, Z, MV, SH, TB, CB, L, ST, T, A, X, EXT, fail, other, H$, drawCards, discardCard, removeCard, removeCardAny: null, asset, pickDiscard, completeOrder, runTurnEnd, openWindow, closeWindow,
   afterActivity, fire, forceZone, deployZone, autoFort, genPending, canon, RuleError, FORT8, freeMove, smokeTargets, smokeCandidates, canActivate, HANDLERS, reactionActions, reactionPlays };
-module.exports = { legalActions, apply, toAct, publicView, isOver, setFire, deployZone, ordersAvailable, reactionOptions, canon, drawCards, RuleError, createState: ST.createState, makeRng: C.makeRng, forceZone, API, EXT };
+/** 23.1: "a LOS check may be made at any time by either player" — consulta PURA (no cambia el estado ni gasta Initiative/orden) de la LOS entre dos hexes cualesquiera, sólo con el terreno del mapa y el Smoke en juego (sin unidades: 23.1, las unidades no estorban). */
+function losCheck(S, from, to) {
+  const m = C.getMap(S); if (!m.has(from) || !m.has(to)) return null;
+  const r = L.hasLOS(m, from, to, { smoke: C.smokeMap(S), terrainOnly: true });
+  return { from, to, los: r.los, hindrance: r.hindrance, distance: r.distance, reason: r.reason, rule: r.rule, blockedAt: r.blockedAt, elevation: r.elevation };
+}
+module.exports = { losCheck, legalActions, apply, toAct, publicView, isOver, setFire, deployZone, ordersAvailable, reactionOptions, canon, drawCards, RuleError, createState: ST.createState, makeRng: C.makeRng, forceZone, API, EXT };
 require('./events').install(API);
 require('./scen').install(API);

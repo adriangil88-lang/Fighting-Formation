@@ -503,12 +503,12 @@
     if (field === 'edge') return typeof v === 'string' && hexExists(v.split('|')[0]) ? v.split('|')[0] : null;
     return null;
   }
-  const PRIO = ['unit', 'units', 'hex', 'to', 'target', 'sr', 'spotter', 'marker', 'fort', 'card', 'mode', 'order', 'row', 'then', 'choice', 'edge', 'facing', 'pivot', 'ammo', 'special', 'wp', 'smoke', 'preplot', 'carry', 'breach', 'double', 'enter', 'fateReturn'];
+  const PRIO = ['unit', 'units', 'hex', 'to', 'target', 'sr', 'spotter', 'marker', 'fort', 'card', 'mode', 'order', 'row', 'then', 'choice', 'edge', 'facing', 'pivot', 'ammo', 'special', 'wp', 'smoke', 'preplot', 'ca', 'carry', 'breach', 'double', 'enter', 'fateReturn'];
   // orden de preguntas del asistente cuando el defecto no es natural
   const FIELD_ORDER = {
     playAsset: ['card', 'mode', 'marker', 'unit', 'spotter', 'sr', 'smoke', 'wp', 'preplot', 'fateReturn'], airBarrage: ['spotter', 'sr'],
     eventChoice: ['reserve', 'unit', 'order', 'hex', 'facing'], cunningMove: ['from', 'to'], cutWire: ['marker', 'card'], commTrench: ['a', 'b', 'card'],
-    move: ['units', 'to', 'double', 'pivot', 'breach', 'carry'], deploy: ['unit', 'hex', 'facing'], placeBreach: ['marker', 'edge'], hideFort: ['fort', 'marker'], hide: ['unit', 'marker'],
+    move: ['units', 'to', 'ca', 'double', 'pivot', 'breach', 'carry'], deploy: ['unit', 'hex', 'facing'], placeBreach: ['marker', 'edge'], hideFort: ['fort', 'marker'], hide: ['unit', 'marker'],
   };
   function diffFields(cands) {
     if (cands.length < 2) return [];
@@ -707,8 +707,22 @@
     return { hl, rings };
   }
 
+  // ---- 23.1: herramienta de LOS — "a LOS check may be made at any time by either player": consulta pura entre dos hexes cualesquiera (no gasta orden ni Initiative)
+  function losToolClick(p) {
+    if (!p || !p.hex) { toast('Toca un hex del mapa (o vuelve a pulsar «Comprobar LOS» para cancelar).'); return; }
+    if (!ui.los.from) { ui.los.from = p.hex; toast('Primer hex: ' + p.hex + '. Toca el segundo hex.'); return; }
+    const from = ui.los.from, to = p.hex; ui.los = null;
+    const r = R.losCheck(S(), from, to); if (!r) { toast('Hex no válido.'); return; }
+    const E_ = r.elevation || {};
+    modal({ title: 'Línea de visión ' + from + ' → ' + to, body: h('div', h('p', { style: { fontWeight: '600' } }, r.los ? '✔ Hay línea de visión (LOS).' : '✘ La LOS está bloqueada.'),
+      h('dl.kv', h('dt', 'Distancia'), h('dd', r.distance + ' hex' + (r.distance === 1 ? '' : 'es')), h('dt', 'Hindrance'), h('dd', r.los ? String(r.hindrance) : '—'), h('dt', 'Motivo'), h('dd', r.reason || '—'),
+        h('dt', 'Niveles'), h('dd', 'origen ' + (E_.from || 0) + ' · destino ' + (E_.to || 0)), r.blockedAt ? h('dt', 'Bloquea en') : null, r.blockedAt ? h('dd', String(r.blockedAt)) : null),
+      h('p.muted', 'Consulta informativa (23.1): sólo cuenta el terreno y el Smoke; las unidades no estorban. No gasta orden ni Initiative.')), buttons: [{ label: 'Cerrar', cls: 'ghost' }] });
+  }
+  function toggleLosTool() { if (ui.los) { ui.los = null; toast('Comprobación de LOS cancelada.'); } else { ui.los = { from: null }; toast('Comprobar LOS: toca el primer hex y después el segundo.'); } }
   function onBoardClick(p) {
     if (!G.cfg) return;
+    if (ui.los) { losToolClick(p); return; }
     const st = S(), side = toAct();
     const w = ui.wiz;
     if (w && w.step) { // paso de selección en el mapa
@@ -969,7 +983,7 @@
         reinfElect: 'Refuerzos: has superado la tirada de 2d10 (' + (p.total != null ? 'menor que ' + p.total : 'menor que el turno') + '); puedes recibir ahora todos tus refuerzos o esperar.',
         cunningPlan: 'Plan astuto: puedes mover un cubo de la matriz de una fila a otra, o dejarlo como está.',
         elusiveTD: 'Unidad escurridiza (4.B): puedes descartar una carta de batería para cancelar el disparo y mover el cañón.', elusiveMove: 'Unidad escurridiza: elige el hex al que se desplaza (o quédate).',
-        smokePlace: 'Granadas de humo: coloca los marcadores en hexes resaltados (' + (p.left != null ? p.left + ' por colocar' : '') + ') y termina cuando quieras.', placeMines: 'Minas: elige el hex donde colocar el marcador de minas (puede ser el mismo u otro adyacente).',
+        smokePlace: p.fixed ? 'Barrage de humo (41.21): toca cada hex resaltado (' + (p.left != null ? p.left + ' por resolver' : '') + ') y elige humo «5» o fósforo blanco «2» + ataque; hay que resolverlos todos.' : 'Granadas de humo: coloca los marcadores en hexes resaltados (' + (p.left != null ? p.left + ' por colocar' : '') + ') y termina cuando quieras.', placeMines: 'Minas: elige el hex donde colocar el marcador de minas (puede ser el mismo u otro adyacente).',
         event: 'Evento «' + FFN.evName(p.ev) + '»: ' + ((FFN.EVENT[p.ev] || [])[1] || '') })[p.type] || ('Reacción: ' + p.type);
     } else if (o) {
       msg = o.stage === 'prep'
@@ -1324,9 +1338,9 @@
   function openMore() {
     const objDlg = () => { const st = S(), sc = C.loadScenario(st.scenario), objs = C.objectives(st); const ctl = { US: 0, GE: 0, none: 0 }; objs.forEach((l) => { ctl[(st.control && st.control[l]) || 'none']++; });
       modal({ title: sc.title, body: h('div', h('div.muted', sc.location + ' · ' + sc.date), h('dl.kv', { style: { marginTop: '8px' } }, h('dt', 'Turno'), h('dd', String(st.turn)), h('dt', 'Muerte súbita'), h('dd', 'a partir del turno ' + st.suddenDeath), h('dt', 'Objetivos'), h('dd', `EE. UU. ${ctl.US} · sin dueño ${ctl.none} · Alemania ${ctl.GE}`)), h('p', (sc.victory && sc.victory.text) || '')), buttons: [{ label: 'Cerrar', cls: 'pri' }] }); };
-    const rows = [['b-obj', '🎯', 'Objetivos del escenario'], ['b-faq', '❓', 'FAQ de la acción en curso'], ['b-rules', '📖', 'Consultar las reglas'], ['b-tut', '🎓', 'Tutoriales'], ['b-save', '💾', 'Guardar / cargar partida'], ['b-set', '⚙', 'Ajustes'], ['b-menu', '☰', 'Menú principal']];
+    const rows = [['b-obj', '🎯', 'Objetivos del escenario'], ['b-los', '👁', 'Comprobar línea de visión (LOS)'], ['b-faq', '❓', 'FAQ de la acción en curso'], ['b-rules', '📖', 'Consultar las reglas'], ['b-tut', '🎓', 'Tutoriales'], ['b-save', '💾', 'Guardar / cargar partida'], ['b-set', '⚙', 'Ajustes'], ['b-menu', '☰', 'Menú principal']];
     let m; const close = () => { const sc = $$('.scrim', $('#modal-root')).pop(); sc && sc.click(); };
-    const body = h('div.choices', rows.map(([id, ic, t]) => h('button', { onclick: () => { close(); setTimeout(() => (id === 'b-obj' ? objDlg() : $('#' + id).click()), 60); } }, h('span', { style: { width: '26px', textAlign: 'center' } }, ic), t)));
+    const body = h('div.choices', rows.map(([id, ic, t]) => h('button', { onclick: () => { close(); setTimeout(() => (id === 'b-obj' ? objDlg() : id === 'b-los' ? toggleLosTool() : $('#' + id).click()), 60); } }, h('span', { style: { width: '26px', textAlign: 'center' } }, ic), t)));
     modal({ title: 'Más opciones', body, buttons: [{ label: 'Cerrar', cls: 'ghost' }] });
   }
   function init() {
