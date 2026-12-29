@@ -55,7 +55,14 @@ function hexCover(t) { return t.type === 'open' && t.craters ? 0 : (T.TYPES[t.ty
 /**
  * Traza la cuerda y devuelve los pasos intermedios, los cruces de hexside y los hexes tocados.
  */
+// Memoización (sólo rendimiento): trace es pura sobre (mapa, A, B, minChord) y sus llamantes sólo leen el resultado. El mapa (edges, toLabel) no cambia tras construirse.
+const TRACE_CACHE = new WeakMap();
 function trace(map, A, B, minChord) {
+  let c = TRACE_CACHE.get(map); if (!c) { c = new Map(); TRACE_CACHE.set(map, c); }
+  const k = A + '|' + B + '|' + minChord, hit = c.get(k); if (hit) return hit;
+  const r = traceRaw(map, A, B, minChord); c.set(k, r); return r;
+}
+function traceRaw(map, A, B, minChord) {
   const ca = map.toCube(A), cb = map.toCube(B);
   const P0 = H.hexCenter(ca), P1 = H.hexCenter(cb);
   const L = Math.hypot(P1.x - P0.x, P1.y - P0.y);

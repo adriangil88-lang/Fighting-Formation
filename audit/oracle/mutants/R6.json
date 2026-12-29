@@ -68,13 +68,8 @@
   "edits": [
    {
     "file": "engine/fire.js",
-    "find": "(t.combinedArms && C.isInf(t)",
-    "replace": "((t.combinedArms || shot.combinedArms) && C.isInf(t)"
-   },
-   {
-    "file": "engine/rules.js",
-    "find": "pivot: !!a.pivot, noHindrance",
-    "replace": "pivot: !!a.pivot, combinedArms: !!(actor && actor.combinedArms), noHindrance"
+    "find": "const ca = !!(t.combinedArms && C.isInf(t)",
+    "replace": "const ca = !!(Object.values(S.units).some((x) => x.hex === t.hex && x.combinedArms) && C.isInf(t)"
    }
   ]
  },
@@ -86,7 +81,8 @@
   "expectCheck": "35.3-a",
   "alsoDirected": true,
   "sc": "3,7",
-  "seeds": "1"
+  "seeds": "1",
+  "alsoR1b": true
  },
  {
   "name": "Move de infantería/vehículo a/desde melé permitido",

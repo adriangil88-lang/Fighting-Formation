@@ -15,7 +15,7 @@ muts.forEach((m, i) => {
   if (edits.some((e, k) => !origs[k].includes(e.find))) { res.push({ i, name: m.name, status: 'NO-APLICA (find no encontrado)' }); return; }
   { const cur = {}; edits.forEach((e, k) => { cur[e.file] = (cur[e.file] != null ? cur[e.file] : origs[k]).replace(e.find, () => e.replace); fs.writeFileSync(path.join(tmp, e.file), cur[e.file]); }); }
   const t0 = Date.now(); const viol = new Set();
-  const d = spawnSync('node', [path.join(tmp, 'audit/oracle/directed/S3.js')], { encoding: 'utf8', timeout: 300000, maxBuffer: 1 << 26 });
+  const d = viol.has(m.expectCheck) ? { stdout: 'dirigidos (omitidos: el arnés ya detectó el mutante): 0 expectativas, 0 falladas, 0 violaciones', status: 0 } : spawnSync('node', [path.join(tmp, 'audit/oracle/directed/S3.js')], { encoding: 'utf8', timeout: 300000, maxBuffer: 1 << 26 });
   if (process.env.MDBG) console.error(d.stdout.slice(-600), d.stderr.slice(-400));
   const dv = /(\d+) falladas, (\d+) violaciones/.exec(d.stdout || ''); const dirFail = !dv || +dv[1] > 0 || +dv[2] > 0;
   for (const l of (d.stdout || '').split('\n')) { const x = /\] (\S+):/.exec(l); if (x && /^\s*\[/.test(l)) viol.add(x[1]); const y = /^✗ [^:]*: (\S+):/.exec(l); if (y) viol.add(y[1].replace(/:$/, '')); }

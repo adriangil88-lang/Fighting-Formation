@@ -18,7 +18,8 @@ muts.forEach((m, i) => {
   const h = spawnSync('node', [path.join(tmp, 'audit/oracle/harness.js'), '--checks', 'R6', '--sc', m.sc || '3,7', '--seeds', m.seeds || '1', '--lv', 'mix'], { encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 26 });
   for (const l of (h.stdout || '').split('\n')) { const x = /^✗ (\S+):/.exec(l); if (x) viol.add(x[1]); }
   const d = spawnSync('node', [path.join(tmp, 'audit/oracle/directed/R6.js')], { encoding: 'utf8', timeout: 300000, maxBuffer: 1 << 26 });
-  const dv = /(\d+) falladas, (\d+) violaciones/.exec(d.stdout || ''); const dirFail = !dv || +dv[1] > 0 || +dv[2] > 0;
+  const dv = /(\d+) falladas, (\d+) violaciones/.exec(d.stdout || ''); let dirFail = !dv || +dv[1] > 0 || +dv[2] > 0;
+  if (m.alsoR1b && !dirFail) { const d2 = spawnSync('node', [path.join(tmp, 'audit/oracle/directed/R1b.js')], { encoding: 'utf8', timeout: 300000, maxBuffer: 1 << 26 }); const dv2 = /(\d+) falladas, (\d+) violaciones/.exec(d2.stdout || ''); dirFail = !dv2 || +dv2[1] > 0 || +dv2[2] > 0; }
   for (const l of (d.stdout || '').split('\n')) { const x = /\] (\S+):/.exec(l); if (x && /^\s*\[/.test(l)) viol.add(x[1]); const y = /^✗ [^:]*: (\S+):/.exec(l); if (y) viol.add(y[1].replace(/:$/, '')); }
   if (d.status !== 0 && !dv) viol.add('DIRIGIDO-EXCEPCION');
   const detected = viol.has(m.expectCheck) || (!!m.alsoDirected && dirFail);
