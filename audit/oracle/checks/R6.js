@@ -238,6 +238,7 @@ function opFireStep(ctx, eff) {
   const { prev, next, events, action, side } = eff;
   // ---- seguimiento de ventanas (una ventana = un gasto de MP; 35.62-c)
   if (!eff.rerolled) {
+    if (!G.win && prev.pending && prev.pending.type === 'opFire' && next.pending && next.pending.type === 'opFire') G.win = { shot: new Set(Object.keys(prev.pending.shot || {})) };   // transición atómica de una ventana flakPick con pasos intermedios (revealSighting...): el estado previo sintético no encadena con el último visto; se retoma quién ya disparó de `pending.shot`
     if (action.type === 'opFire' && prev.pending && prev.pending.type === 'opFire' && G.win) { G.win.shot.add(action.unit); (G.ever[ordKey(eff)] = G.ever[ordKey(eff)] || new Set()).add(action.unit); }
     if (next.pending && next.pending.type === 'opFire') { if (!(prev.pending && prev.pending.type === 'opFire') || !G.win) G.win = { shot: new Set() }; } else G.win = null;
   } else if (next.pending && next.pending.type === 'opFire') G.win = { shot: new Set(Object.keys(next.pending.shot || {})) }; // tras un Fate reroll la ventana se restaura: sólo ahí se toma de `pending.shot` quién ya disparó (límite de observación)
@@ -434,9 +435,9 @@ function step(ctx, e0) {
     // los MP sólo bajan en una orden (salvo activar/desplegar/unhook)
     if (!['activate', 'deployPlatoon', 'muster', 'unhook', 'giveOrder'].includes(action.type) && eff.prev.order && eff.next.order && eff.prev.stats.orders === eff.next.stats.orders) for (const u of Object.values(eff.prev.units)) { const nu = eff.next.units[u.id]; if (nu && onMapU(nu) && nu.mp > u.mp + 1e-9) rep(ctx, ['35-e'], false, `${u.id}: MP suben ${u.mp} -> ${nu.mp} con ${action.type}`); }
     breachObstacle(ctx, eff);
-    for (const x of evs(eff.events, 'eliminated')) if ((x.replacedBy || []).length) for (const g of Object.values(G.grp)) { const k = g.moved.indexOf(x.unit); if (k >= 0) g.moved.splice(k, 1, ...x.replacedBy); }
     for (const x of evs(eff.events, 'eliminated')) for (const id of x.replacedBy || []) (G.repl = G.repl || {})[id] = 1;   // 3.31: sustitutas de un pelotón del grupo: la elegibilidad de 35.3 se fijó con el pelotón al mover   // un pelotón eliminado se sustituye por sus escuadras (o desaparece) dentro del grupo en movimiento: 35.1 sigue aplicando a las escuadras
     trackGroup(ctx, eff); opFireStep(ctx, eff); rallyStep(ctx, eff); sniperSupportStep(ctx, eff); fortStep(ctx, eff);
+    for (const x of evs(eff.events, 'eliminated')) if ((x.replacedBy || []).length) for (const g of Object.values(G.grp)) { const k = g.moved.indexOf(x.unit); if (k >= 0) g.moved.splice(k, 1, ...x.replacedBy); }   // tras trackGroup: la sustitución del pelotón eliminado en ESTE paso no puede adelantarse a la comprobación 35-f (falso positivo s4 seed43)
     offerScan(ctx, eff); orderOffers(ctx, eff);
   } catch (er) { ctx.viol('HARNESS', 'R6 ' + (er.stack || er).toString().split('\n').slice(0, 3).join(' | ')); }
 }

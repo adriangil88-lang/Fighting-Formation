@@ -180,9 +180,10 @@ function moveStep(ctx, eff) {
     if (veh && mv) { const D0 = TO.load(prev.map); const dn = m.neighbors(from, { onMapOnly: true }).find((x) => x.label === to); const art = dn && ((D0.fas[from] || []).includes(TO.DIRN[dn.dir]) || (D0.fas[to] || []).includes(TO.DIRN[TO.opp(dn.dir)]));
       rep(ctx, '42.92-a', !art || !!ex.along, `${tag}: un vehículo cruza un hexside cubierto por arte de bosque/edificio sin carretera`);
       const bt = D0.hexes[to].type; if (nu && bt === 'woods') rep(ctx, '42.92-b', !!nu.column, `${tag}: vehículo en woods sin En Columna`); }
+    const trl8 = prev.scenario === 8 && !veh && !!u.fort && ['entrenchments', 'pillbox'].includes((prev.markers[u.fort] || {}).type) && mv && mv.cost <= 1;   // 8.D Trenchlines: de un Entrenchment/Pillbox a otro adyacente, máx. 1 MP sin importar el terreno (lo verifica S3)
     // ---- legalidad y recargo de hexside
     if (!ex.ok) { rep(ctx, f ? { bocage: ['42.1-c', '42.1-a'], stream: ['42.7-b'], tankObstacle: ['42.8-b'], trench: ['42.3-b'] }[f] || ['42.1-c'] : ['42.9-b'], false, `${tag}: movimiento a un hex/arista impasable (${ex.why})`); continue; }
-    if (action.type === 'move' && mv && !action.breach && !(wr && !ex.trench) && !(special && veh) && !bridge9) {
+    if (action.type === 'move' && mv && !action.breach && !(wr && !ex.trench) && !(special && veh) && !bridge9 && !trl8) {
       const exp = ex.cost * (mv.reverse ? 3 : 1); const idl = f && SUR[f] && !ex.along ? { bocage: ['42.1-a', '42.1-b'], stream: ['42.7-a', '42.7-b'], tankObstacle: ['42.8-a'], trench: [] }[f] : [];
       const ids = [];
       if (f === 'bocage' && !ex.along) ids.push(mode === 'leg' ? '42.1-a' : '42.1-b'); else if (f === 'stream' && !ex.along) ids.push(mode === 'leg' ? '42.7-a' : '42.7-b'); else if (f === 'tankObstacle' && !ex.along) ids.push('42.8-a');

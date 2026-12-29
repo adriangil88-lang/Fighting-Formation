@@ -303,7 +303,7 @@ function orderStep(ctx, eff) {
     if (O.name === 'Assault') ctx.ok('32.1-a');
     rep(ctx, ['30.1-a', '30.1-h'], !!u && u.side === side && onMapU(u) && !u.activated && ['Fire', 'Move', 'Assault', 'Advance', 'Rally'].includes(O.name), `activate ${action.unit}: ${u && u.side}/${u && u.loc}/${O.name}`);
     const exp = COST[st] + (u.malfunction ? 2 : 0); const cost = ev ? ev.cost : null;
-    const hero = !!u.hero; const free5 = (prev.scenario === 5 && O.name === 'Move' && cost === 0);
+    const hero = !!u.hero; const free5 = (prev.scenario === 5 && cost === 0 && !Object.values(prev.units).some((x) => x.side === 'GE' && onMapU(x)));   // 5.A: sin unidad GE en el mapa no se gasta Initiative por activar; también en el fallback sin Move (decidido en S2: sc5-A-a2)
     if (hero || free5) ctx.skip('30.1-b', 'Hero (50) / escenario 5.A: coste 0 por regla ajena'); else rep(ctx, ['30.1-b', '30.1-c', '30.1-d'], cost === exp, `activate ${u.id} (${st}): coste ${cost}, esperado ${exp}`);
     { const ini = prev.init + (side === 'US' ? -(cost || 0) : (cost || 0)); rep(ctx, '30.1-e', ini >= -20 && ini <= 20 && next.init === ini, `activate ${u.id}: init ${prev.init} -> ${next.init} (coste ${cost}); límite 20 rival`); }
     const nu = next.units[action.unit]; rep(ctx, '30.1-f', !!nu && nu.activated && next.order.activated.includes(nu.id), 'unidad activada fuera de la lista de la orden');

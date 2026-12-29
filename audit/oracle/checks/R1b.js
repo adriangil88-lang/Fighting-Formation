@@ -83,7 +83,7 @@ function stepMelee(ctx, { prev, events }) {
 
 // ================================================================== 9.1-g-WEAK: la repetición de una tirada anterior de la misma acción conserva las tiradas previas
 const rollCount = (e) => (Array.isArray(e.dice) ? e.dice.length : Array.isArray(e.roll) ? e.roll.length : Array.isArray(e.rolls) ? [].concat(...e.rolls).length : (typeof e.roll === 'number' ? 1 : 0));
-const rollEvents = (events) => events.filter((e) => e.e !== 'fateReroll' && ('dice' in e || 'roll' in e || 'rolls' in e) && rollCount(e) > 0);
+const rollEvents = (events) => events.filter((e) => e.e !== 'fateReroll' && e.e !== 'flakRolls' && e.e !== 'flakPick' &&   /* flakRolls: las dos tiradas del FlaKvierling; la usada ya consta en el evento fire */ ('dice' in e || 'roll' in e || 'rolls' in e) && rollCount(e) > 0);
 const rollKey = (e) => J(e.dice != null ? e.dice : e.roll != null ? e.roll : e.rolls);
 function stepFate(ctx, { prev, action, next, events }) {
   if (action.type === 'fateReroll') {

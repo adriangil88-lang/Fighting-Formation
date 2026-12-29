@@ -56,7 +56,7 @@ function conserve(ctx, S) {
 
 // ---- ventanas: opciones esperadas ----------------------------------------------------------------------------------------------
 const SKIP = { type: 'eventChoice', skip: true };
-function frUnits(S, side) { return Object.values(S.units).filter((u) => u.side === side && onMap(u)); }
+function frUnits(S, side) { return Object.values(S.units).filter((u) => u.side === side && onMap(u) && !u.hidden); }   // un Hidden (6.52) no es una unidad en el mapa: no se activa hasta revelarse
 function expectedWindow(S, P, cur) {
   // devuelve { side, acts:[acciones distintas de skip] , lower?, upper? }
   const ev = P.ev, h = cur.holder; const init = S.init;
@@ -295,7 +295,7 @@ function step(ctx, e0) {
     if (x.e === 'initiative') ini = x.pos;
     if (x.e === 'fate') fate = x.to;
     if (x.e === 'order' && x.row > 0) removed++;
-    if ((x.e === 'event' || x.e === 'turn') && action.type === 'fateReroll') { ctx.skip('50.2-a', 'fateReroll repite el fin de turno con el mismo chit (re-tirada de dados)'); return; }
+    if ((x.e === 'event' || x.e === 'turn') && action.type === 'fateReroll') { ctx.skip('50.2-a', 'fateReroll repite el fin de turno con el mismo chit (re-tirada de dados)'); if (events.some((y) => y.e === 'turn')) G.drawn = 0; /* el fin de turno repetido completó el avance del marcador */ return; }
     if (x.e === 'event') {
       const cubes = nCubes(prev) - removed;
       rep(ctx, ['50.2-a'], G.drawn === 0 && cubes === 0 && !events.slice(0, i).some((y) => y.e === 'turn' || y.e === 'reseedRoll'), `robo de chit con ${cubes} cubos en la matriz o tras avanzar el turno (robos previos ${G.drawn})`);

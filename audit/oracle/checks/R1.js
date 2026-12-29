@@ -502,7 +502,7 @@ function fortSmoke(ctx, eff) {
 
 // ---- Fate (9)
 function fate(ctx, real, eff) {
-  const { prev, next, events } = eff;
+  const { prev, next } = eff; const events = real.flakEvents || eff.events;   // ventana flakPick: la repetición y el cambio de Fate pueden estar en la fase de apertura
   // 9.1-e: Fate sólo cambia con evento fate
   { const fe = evs(events, 'fate'); const exp = fe.length ? fe[fe.length - 1].to : prev.fate; rep(ctx, '9.1-e', next.fate === exp, `fate ${prev.fate}->${next.fate}, eventos ${fe.map((x) => x.to)}`); }
   // 9.1-b: sólo existe opción de repetir justo tras una tirada
@@ -528,7 +528,7 @@ function fate(ctx, real, eff) {
   // 9.2-a (FIN): empate -> gana quien tiene Fate (se lee S.result: tras un fateReroll el evento gameOver ya emitido queda desfasado)
   if (next.phase === 'over' && next.result && (evs(events, 'gameOver').length || real.action.type === 'fateReroll')) { const r = next.result; const tie = /tie/i.test(r.reason || ''); let good = true;
     if (tie) good = r.winner === next.fate;
-    if (next.vpOn && next.vp === 0 && /sudden death|turn limit/i.test(r.reason || '') && !/objective/i.test(r.reason || '')) good = good && r.winner === next.fate;
+    if (next.vpOn && next.vp === 0 && /sudden death|turn limit/i.test(r.reason || '') && !/objective/i.test(r.reason || '') && !/VP net \S+ [+-]?\d*[1-9]/.test(r.reason || '')) good = good   /* escenarios con VP netos propios (9.x): 'VP net US +3' decide sin Fate; lo verifica S3 */ && r.winner === next.fate;
     rep(ctx, '9.2-a', good, `fin ${r.reason}: ganador ${r.winner}, Fate ${next.fate}, vp ${next.vp}`); }
 }
 

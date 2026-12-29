@@ -215,7 +215,7 @@ function step(ctx, e) {
   const { prev, action, next, events, sc } = e; const T = TAB[sc]; if (!T) return;
   const side = e.side;
   if (M.needCap && next.phase === 'play') { M.needCap = false;   // el facing de los cañones se fija al empezar a jugar: es el "original" de 8.C/8.E
-    for (const u of Object.values(next.units)) { if (onMap(u) && FORTS.has(u.hex) && kindOf(u.key) === 'gun') M.fortGuns[u.id] = { hex: u.hex, facing: u.facing }; if (onMap(u) && isFlak(u)) M.flak[u.id] = { hex: u.hex, facing: u.facing }; } }
+    for (const u of Object.values(next.units)) { if (onMap(u) && FORTS.has(u.hex) && kindOf(u.key) === 'gun') M.fortGuns[u.id] = { hex: u.hex, facing: u.facing }; if (onMap(u) && isFlak(u)) M.flak[u.id] = { hex: u.hex, facing: u.facing, hid: !!u.hidden }; } }
   if (prev.phase === 'placement') placementStep(ctx, e);
   if (action.type === 'giveOrder' && !M.first) { M.first = true; rep(ctx, [`sc${sc}-first`], side === holderOf(prev), `primera orden de ${side}; titular ${holderOf(prev)} (init ${prev.init}, Fate ${prev.fate})`); }
   arrivals(ctx, e);
@@ -398,7 +398,7 @@ function fortRules(ctx, e) {
   if (prev.phase === 'play') for (const s of SIDES) for (const a of offers(prev, s)) { if (!['fire', 'opFire', 'returnFire'].includes(a.type)) continue; const u = prev.units[a.unit]; if (!u || kindOf(u.key) !== 'gun' || !FORTS.has(u.hex)) continue; const th = prev.units[a.target] ? prev.units[a.target].hex : a.target; if (typeof th !== 'string') continue; const c = cross(u.hex, th);
     if (c) rep(ctx, ['sc8-C-f'], c.length === 0, `se ofrece a ${u.key}@${u.hex} disparar a ${th} cruzando/hacia el Fuerte ${c}`); }
   // C-g: los cañones colocados en el Fuerte no se mueven ni pivotan
-  for (const id of Object.keys(M.fortGuns)) { const n = next.units[id]; if (!n || n.loc !== 'map') continue; const o = M.fortGuns[id]; if (action.type === 'faceRevealed' && action.id === id) o.facing = n.facing; if (o.facing == null && n.facing != null && prev.units[id] && prev.units[id].hidden) o.facing = n.facing; rep(ctx, ['sc8-C-g'], n.hex === o.hex && n.facing === o.facing, `cañón del Fuerte ${id}: ${o.hex}/${o.facing} -> ${n.hex}/${n.facing}`);
+  for (const id of Object.keys(M.fortGuns)) { const n = next.units[id]; if (!n || n.loc !== 'map') continue; const o = M.fortGuns[id]; if (action.type === 'faceRevealed' && action.id === id) o.facing = n.facing; if (o.facing == null && n.facing != null && ((prev.units[id] && prev.units[id].hidden) || (prev.units[id] && prev.units[id].facing == null))) o.facing = n.facing;   // también si el faceRevealed ocurrió dentro de una ventana flakPick (pasos intermedios no vistos por los checks) rep(ctx, ['sc8-C-g'], n.hex === o.hex && n.facing === o.facing, `cañón del Fuerte ${id}: ${o.hex}/${o.facing} -> ${n.hex}/${n.facing}`);
     rep(ctx, ['sc8-C-g'], !moved(events, prev, id), `cañón del Fuerte ${id} se mueve/pivota`); }
   if (prev.phase === 'play') for (const s of SIDES) for (const a of offers(prev, s)) { const ids = a.units || (a.unit ? [a.unit] : []); const fg = ids.filter((id) => M.fortGuns[id] && prev.units[id] && prev.units[id].loc === 'map');
     if (fg.length && changes(prev, a, fg[0])) rep(ctx, ['sc8-C-g'], false, `se ofrece ${a.type}${a.pivot ? ' (con pivot)' : ''} al cañón del Fuerte ${fg}`); }
@@ -423,7 +423,7 @@ function trenchlines(ctx, e) {
 function flak(ctx, e) {
   const { prev, next, events, action } = e;
   for (const id of Object.keys(M.flak)) { const n = next.units[id]; if (!n || n.loc !== 'map') continue; const o = M.flak[id]; if (action.type === 'faceRevealed' && action.id === id) o.facing = n.facing;   // 8.E/8.C: el "facing original" de un cañón oculto es el que fija el jugador al revelarlo (faceRevealed)
-    if (o.facing == null && n.facing != null && prev.units[id] && prev.units[id].hidden) o.facing = n.facing;   // oculta bajo Hidden: el facing se fija al revelarse (no es un pivote)
+        if (o.facing == null && n.facing != null && ((prev.units[id] && prev.units[id].hidden) || o.hid)) { o.facing = n.facing; o.hid = false; }   // oculta bajo Hidden: el facing se fija al revelarse (no es un pivote)   // idem si el faceRevealed ocurrió dentro de una ventana flakPick (pasos intermedios no vistos)
    
     rep(ctx, ['sc8-E-a'], n.hex === o.hex && n.facing === o.facing && !moved(events, prev, id), `FlaKvierling ${id}: ${o.hex}/${o.facing} -> ${n.hex}/${n.facing}`); }
   if (prev.phase === 'play') for (const s of SIDES) for (const a of offers(prev, s)) { const ids = a.units || (a.unit ? [a.unit] : []); const fl = ids.filter((id) => prev.units[id] && isFlak(prev.units[id]) && prev.units[id].loc === 'map');
