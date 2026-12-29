@@ -19,3 +19,4 @@
 | L | límites | cerrar `limits.json`: todo NO-COMPROBABLE/DOUBT/decisión de PENDIENTES.md y RULES_DOUBTS.md dentro del oráculo (lectura alternativa + check WEAK) |
 | M | consolidación global | `mutants/run_all.js` (resumen de mutantes por bloque), `lib/m_audit.js` + `pendientes_map.json` (limits.json ↔ checks ↔ cláusulas ↔ PENDIENTES/RULES_DOUBTS), `coverage_global.js` (ok por cláusula en las campañas), `test/oracle_M.test.js` |
 | F | campaña final | todas las semillas/escenarios/niveles (random, easy, medium, hard), directos, informe final |
+| F | campaña final | CERRADO: suite 54/54, mutantes 602/602, campaña 300 partidas 0 violaciones, reports/FINAL.md |
