@@ -23,7 +23,10 @@ function order(S, side, name, units) {
   S.order = { side, row: 5, name, via: null, stage: 'act', activated: units.map((u) => u.id), autoEnd: false };
   for (const u of units) { u.activated = true; u.done = false; u.mp = name === 'Move' ? C.speedOf(u) : name === 'Assault' ? C.speedOf(u) / 2 : 0; }
 }
-function act(S, a, seed = 1) { const r = R.apply(S, a, C.makeRng(seed)); assert(r.ok, JSON.stringify(a) + ' -> ' + r.error); return r; }
+function act(S, a, seed = 1) { let r = R.apply(S, a, C.makeRng(seed)); assert(r.ok, JSON.stringify(a) + ' -> ' + r.error);
+  if (r.state.pending && r.state.pending.type === 'flakPick') { // 8.E: ventana de elección entre las dos tiradas; estos tests eligen la mejor (la peor/ambas se prueban en oracle_L)
+    const rl = r.state.pending.rolls; const sc = (x) => (x.miss ? -1 : x.total); const use = sc(rl[1]) > sc(rl[0]) ? 1 : 0; const ev0 = r.events; r = R.apply(r.state, { type: 'flakPick', use }, C.makeRng(seed)); assert(r.ok, r.error); r.events = ev0.filter((e) => e.e === 'flakRolls').concat(r.events); }
+  return r; }
 const legal = (S, side) => R.legalActions(S, side || R.toAct(S));
 const find = (S, side, pred) => legal(S, side).find(pred);
 const ev = (r, e) => r.events.filter((x) => x.e === e);
@@ -157,12 +160,15 @@ let n = 0; const ok = (name) => { n++; };
   const rd = act(D, dep); assert.strictEqual(rd.state.units[flak.id].static, true, 'FlaKvierling estático al colocarse');
   // dos tiradas: bestOfTwo (unitario)
   const miss = { miss: true, dice: [1, 5], total: 0 }, hit = { miss: false, dice: [8, 9], total: 37 }, hit2 = { miss: false, dice: [3, 4], total: 27 };
-  assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, miss, () => hit).dice, [8, 9]);
-  assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, hit, () => miss).dice, [8, 9]);
-  assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, hit2, () => hit).twice, [[3, 4], [8, 9]]);
+  // 8.E: si las dos tiradas difieren el motor abre la ventana flakPick (FlakWindow) y el alemán elige (S.flakUse = 0 | 1)
+  assert.throws(() => SC.bestOfTwo(S, f, { mode: 'fire' }, miss, () => hit), (e) => e instanceof SC.FlakWindow && e.info.rolls.length === 2, 'tiradas distintas: ventana de elección');
+  S.flakUse = 1; assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, miss, () => hit).dice, [8, 9]);
+  S.flakUse = 0; assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, miss, () => hit).dice, [1, 5], 'el jugador puede elegir la peor');
+  S.flakUse = 0; assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, hit, () => miss).dice, [8, 9]);
+  S.flakUse = 1; assert.deepStrictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, hit2, () => hit).twice, [[3, 4], [8, 9]]); delete S.flakUse;
   assert.strictEqual(SC.bestOfTwo(S, f, { mode: 'fire' }, { auto: true, miss: true, dice: [], total: 0 }, () => { throw new Error('no debe tirar'); }).auto, true);
-  const sp = SC.bestOfTwo(S, f, { mode: 'opfire' }, { miss: false, dice: [2, 9], total: 30 }, () => ({ miss: false, dice: [6, 9], total: 30 })); // mismo total: evita Spent (ROF 3)
-  assert.deepStrictEqual(sp.dice, [6, 9]);
+  S.flakUse = 1; const sp = SC.bestOfTwo(S, f, { mode: 'opfire' }, { miss: false, dice: [2, 9], total: 30 }, () => ({ miss: false, dice: [6, 9], total: 30 })); // mismo total: evita Spent (ROF 3)
+  delete S.flakUse; assert.deepStrictEqual(sp.dice, [6, 9]);
   const other = blank(3); const og = put(other, 'GE_Rifle_PL', 'GE', 'F5'); assert.strictEqual(SC.bestOfTwo(other, og, { mode: 'fire' }, miss, () => { throw new Error('no'); }), miss, 'sólo s8/FlaKvierling');
   // integración: el evento 'fire' del FlaKvierling lleva las dos tiradas; un cañón normal no
   const F = blank(8); const fk = put(F, 'GE_2cm_FlaKvierling', 'GE', 'H12', { facing: 0 }); put(F, 'US_Veteran_PL', 'US', m.neighbor('H12', 0)); order(F, 'GE', 'Fire', [fk]);

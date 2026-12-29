@@ -160,6 +160,25 @@ cur = 'D9 Smoke 8.x';
     if (UN(tg).size === 'platoon') { let T3 = JSON.parse(JSON.stringify(T)); const kind = Object.keys(T3.cup).find((k) => T3.cup[k] > 0 && k.endsWith('/Panicked')) || Object.keys(T3.cup).find((k) => T3.cup[k] > 0); T3.cup[kind]--; T3.units[tg.id].hit = kind; T3.units[tg.id].spent = true; const rr = play(T3, f, rngConst(0.99)); const el = rr.events.find((e) => e.e === 'eliminated');
       if (el && el.replacedBy.length === 2) { const kids = el.replacedBy.map((id) => rr.state.units[id]); expect('3.31-d: Spent en ambas escuadras', kids.every((k) => k.spent === true)); expect('3.31-b: hit marker en una escuadra', kids.filter((k) => k.hit === kind).length === 1); } else expect('3.31-d: pelotón con hit eliminado por el disparo', false, JSON.stringify(rr.events.map((e) => e.e))); } } }
 
+
+// ---- D-breach: 4.33-a con brecha de bocage (42.12): se ofrecen la variante sin y con Command (determinista, sin depender de la semilla)
+cur = 'D-breach 4.33-a';
+{ const TO = require('../lib/terrain_oracle'); const mapN = (n) => HX.loadMap(n); let pr = null;
+  const plain = (h) => h && !h.road && h.type === 'open' && !h.craters && !h.level && !h.centerOnArtwork;
+  for (let n = 0; n <= 13 && !pr; n++) { const D = TO.load(n); for (const k of Object.keys(D.edges)) { if (D.edges[k] !== 'bocage') continue; const [a, b] = k.split('|'); for (const [f, t] of [[a, b], [b, a]]) if (!pr && plain(D.hexes[f]) && plain(D.hexes[t]) && !(D.fas[f] || []).length && !(D.fas[t] || []).length) pr = { n, from: f, to: t }; } }
+  expect('hay un par de hexes con bocage entre ambos', !!pr);
+  if (pr) { let S = fresh(3); 
+    S.map = pr.n; S.units = {}; for (const k of Object.keys(S.markers)) if (S.markers[k].type !== 'command') delete S.markers[k]; S.pending = null; S.order = null; S.special = {}; S.breaches = {}; if (!S.hands.GE.length) S.hands.GE.push(S.decks.GE.shift()); S.cmdRadius = { US: 9, GE: 9 };
+    for (const mk of Object.values(S.markers)) if (mk.type === 'command') { mk.loc = 'available'; mk.hex = null; mk.face = 'mission'; }
+    const dir = mapN(pr.n).neighbors(pr.from, { onMapOnly: true }).find((x) => x.label === pr.to).dir; const u = C.spawnUnit(S, 'GE_Pz_IV_H', 'GE', pr.from, { loc: 'map', force: 0, facing: dir });
+    const mk = Object.values(S.markers).find((k) => k.type === 'command' && k.side === 'GE'); mk.loc = 'map'; mk.hex = pr.from; mk.face = 'mission';
+    S = holder(S, 'GE'); S = withCubes(S, [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]); S = give(S, 'Move', 'GE'); const act = find(S, (a) => a.type === 'activate' && a.unit === u.id); expect('se puede activar el tanque', !!act);
+    if (act) { S = play(S, act).state; S = play(S, { type: 'begin' }).state;
+      const br = legal(S).filter((a) => a.type === 'move' && a.breach && a.units.length === 1 && a.units[0] === u.id && a.to === pr.to);
+      expect('brecha de bocage ofrecida', br.length > 0, JSON.stringify(legal(S).filter((a) => a.type === 'move').slice(0, 2)));
+      expect('brecha: variante sin Command', br.some((a) => !(a.carry && a.carry.length)));
+      expect('brecha: variante con Command (4.33: el Command puede acompañar también en la brecha)', br.some((a) => a.carry && a.carry.length));
+      const a0 = br.find((a) => a.carry && a.carry.length && a.pivot === 0) || br[0]; if (a0) play(S, a0); } } }
 // ---- resumen
 console.log('IDs evaluados con ok:', Object.keys(okc).filter((k) => !k.startsWith('directed:')).length);
 if (viols.length) { console.log('violaciones del check durante los dirigidos:'); for (const v of viols.slice(0, 40)) console.log('  ' + v); }

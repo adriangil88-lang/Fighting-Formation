@@ -24,4 +24,5 @@ assert(/0 reglas con violaciones/.test(h.stdout), h.stdout.slice(-500));
 const a7 = spawnSync('node', [path.join(__dirname, 'audit7_I.test.js')], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert(/0 FAIL/.test(a7.stdout), a7.stdout.slice(-500));
 const hs = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', 'P4', '--sc', '8', '--seeds', '31', '--lv', 'random'], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert(/0 reglas con violaciones/.test(hs.stdout), hs.stdout.slice(-500));
 const hc = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', 'P4', '--sc', '4', '--seeds', '21', '--lv', 'mix'], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert(/0 reglas con violaciones/.test(hc.stdout), hc.stdout.slice(-500)); // Cunning Plan tras re-roll de Fate con init 0
+const sct = spawnSync('node', [path.join(__dirname, 'scen.test.js')], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert.strictEqual(sct.status, 0, sct.stdout + sct.stderr); // bestOfTwo abre la ventana flakPick: los tests de escenario la gestionan
 console.log('oracle_L.test: OK');
