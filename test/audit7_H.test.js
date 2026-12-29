@@ -70,7 +70,7 @@ const SPEC_UNITS = [
   ['US_M4A3_105', 'loose', f('9/8', '16/6', 5, '23/15', null, 'H'), b('10/8', '17/6', 14, 'track', '22/14', null, 'HS'), null, null],
   ['US_M4A3_E8', 'loose', f('21/9', '14/6', 4, '23/15', null, 'A'), b('21/9', '14/6', 14, 'track', '22/14', null, 'AS'), f('24/9', '17/6', 3, '23/15', null, 'A'), b('24/9', '17/6', 14, 'track', '22/14', null, 'AS')],
   ['US_M4A3', 'loose', f('16/8', '14/6', 3, '20/14', null), b('16/8', '14/6', 14, 'track', '19/13', null, 'S'), f('19/8', '17/6', 2, '20/14', null), b('19/8', '17/6', 14, 'track', '19/13', null, 'S')],
-  ['US_M5A1', 'loose', f('10/7', '10/4', 4, '17/13', null), b('11/7', '11/4', 16, 'track', '19/15', null), f('13/7', '13/4', 3, '17/13', null), b('11/7', '11/4', 16, 'track', '19/15', null)], // dorso PL impreso 11/7 11/4 (= escuadra; ver doubt)
+  ['US_M5A1', 'loose', f('10/7', '10/4', 4, '17/13', null), b('11/7', '11/4', 16, 'track', '19/15', null), f('13/7', '13/4', 3, '17/13', null), b('14/7', '14/4', 16, 'track', '19/15', null)], // dorso PL: la imagen vmod repite el de la escuadra (11/7 11/4); corregido a 14/14 (oráculo D, D.U-m5a1)
   ['US_M5_3-inch_Gun', 'strict', f('19/9', '10/7', 4, null, 12, 'A'), b('21/9', '12/7', 1, 'leg', null, 9, 'AS'), f('22/9', '12/7', 3, null, 12, 'A'), b('24/9', '15/7', 1, 'leg', null, 9, 'AS')],
   ['US_M8_Armored_Car', 'loose', f('10/7', '12/4', 3, '11/10', 15), b('11/7', '13/4', 19, 'wheel', '13/12', 13), f('13/7', '15/4', 2, '11/10', 15), b('14/7', '16/4', 19, 'wheel', '13/12', 13)],
   ['US_Mack_Truck', 'strict', f(null, null, null, null, 9), b(null, null, 10, 'wheel', null, 9, 'U'), f(null, null, null, null, 9), b(null, null, 10, 'wheel', null, 9, 'U')],
@@ -119,8 +119,8 @@ ok('units', 'Mack Truck: Unhook (U) -> M1 155mm Howitzer (rótulo impreso "[M1 H
   eq(UNITS.US_Mack_Truck.unhook, 'US_M1_155mm_Howitzer'); eq(UNITS.US_Mack_Truck_PL.unhook, 'US_M1_155mm_Howitzer'); cells += 2;
   for (const k of Object.keys(UNITS)) if (!/Mack/.test(k)) assert.ok(!UNITS[k].unhook, k + ' no debería tener unhook');
 });
-ok('units', 'regla de diseño: dorso FP >= frente FP de la misma unidad (sólo guns/vehículos/ingeniero suben; PL M5A1 queda como impreso)', () => {
-  for (const k of Object.keys(UNITS)) for (const t of ['ap', 'he']) { const a = UNITS[k].front[t], c = UNITS[k].back[t]; if (a && c) { cells++; if (k === 'US_M5A1_PL') continue; assert.ok(c[0] >= a[0], k + ' ' + t); } }
+ok('units', 'regla de diseño: dorso FP >= frente FP de la misma unidad (sólo guns/vehículos/ingeniero suben; PL M5A1 corregido a 14/14 por el oráculo D)', () => {
+  for (const k of Object.keys(UNITS)) for (const t of ['ap', 'he']) { const a = UNITS[k].front[t], c = UNITS[k].back[t]; if (a && c) { cells++; assert.ok(c[0] >= a[0], k + ' ' + t); } }
 });
 if (printedMismatch.length) doubt('units', 'Engineer dorso moral 11 (engine) vs 10 (imagen vmod)', 'Ya decidido en DATA_VERIFY: contador Playbook p.9 (2024) imprime 11 para el pelotón; el motor aplica 11 también a la escuadra (no impresa). Celdas: ' + printedMismatch.join(' | '));
 ok('units', 'coherencia pelotón/escuadra: misma moral, blindaje, símbolos, velocidad, modo y ALCANCES en cada una de las 40 parejas (frente y dorso)', () => {
@@ -133,7 +133,7 @@ bug('units', 'US_M5A1_PL dorso (activado): FP AP/HE 11/11 < frente 13/13; el arc
   for (const t of ['ap', 'he']) { const dSq = sq.back[t][0] - sq.front[t][0], dPl = pl.back[t][0] - pl.front[t][0]; assert.ok(dPl >= 0, 'dorso < frente en ' + t); assert.strictEqual(dPl, dSq, 'incremento frente->dorso del PL debe igualar el de la escuadra (+1) en ' + t); }
 }, 'engine/build_units.py (u(\'US_M5A1_PL\'...) dorso: [11,7]/[11,4] -> [14,7]/[14,4] y regenerar units.json. Los otros 39 pelotones cumplen dorso >= frente y 38 igualan el incremento de su escuadra (excepción: M5 3-inch HE, doubt); este es el único con FP dorso < frente. Confianza media: valor no impreso en ningún sitio, deducido del patrón (frente 13/13 + 1).');
 doubt('units', 'US_M5_3-inch_Gun_PL dorso HE 15 (incremento +3, escuadra +2)', 'Impreso 15/7 en el contador; por patrón sería 14. Es el contador real impreso (imagen coherente: marcador de 3 barras), por lo que se deja tal cual.');
-doubt('units', 'US_M5A1_PL dorso = FP 11/7 y 11/4 (imagen vmod)', 'El dorso impreso del pelotón M5A1 repite exactamente el de la escuadra (11/7, 11/4) mientras el frente sube 10->13 y 10->13. Los demás pelotones suben respecto a la escuadra (M8: 11/13 -> 14/16). Ver el bug de arriba: la imagen del dorso es la de la escuadra (una sola barra en la cabecera), no un contador de pelotón válido.');
+doubt('units', 'US_M5A1_PL dorso = FP 14/7 y 14/4 (la imagen vmod trae 11/7 y 11/4; CORREGIDO por el oráculo D)', 'El dorso impreso del pelotón M5A1 repite exactamente el de la escuadra (11/7, 11/4) mientras el frente sube 10->13 y 10->13. Los demás pelotones suben respecto a la escuadra (M8: 11/13 -> 14/16). Ver el bug de arriba: la imagen del dorso es la de la escuadra (una sola barra en la cabecera), no un contador de pelotón válido.');
 doubt('units', 'Contadores sin uso: GE_Leg_Squad_Crew (HE 5/1, ROF 6, moral 11/10) y GE_Veh_Squad_Transport 75 Ig18', 'Están en el vmod pero no en units.json: la Crew alemana real del Playbook es GE_Crew_SQ (HE 4/1). El Transport alemán con Unhook no tiene regla en el Playbook de FF:29 (44.6 sólo el Mack Truck). Sin efecto en las 14 escenarios.');
 
 // =================================================================== (2) 54 CARTAS (US29_card01..54.jpg) vs engine/assets.js

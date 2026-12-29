@@ -1396,14 +1396,14 @@
    "notes": ""
   },
   "K3": {
-   "type": "building",
+   "type": "open",
    "level": 0,
    "road": false,
    "roadSides": [],
    "craters": false,
    "centerOnArtwork": false,
    "objective": false,
-   "notes": ""
+   "notes": "oráculo D: sin arte de edificio en el hex (antes building)"
   },
   "K4": {
    "type": "open",

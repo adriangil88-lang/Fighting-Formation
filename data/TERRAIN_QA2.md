@@ -22,3 +22,8 @@ Detector de contorno de objetivo coincide con los datos en todos los mapas (el m
 
 ## Tests
 test/terrain_data.test.js (nuevo, 40414 comprobaciones). Pasan terrain, los, hex, scen, state, data, audit1-5, regress, rules2. engine/ sin tocar.
+
+## Oráculo D (auditoría independiente de terreno)
+Reclasificado con un clasificador de color independiente (ExtraTrees, 5 pliegues, 4123 hexes: acuerdo 98,7 % tipo / 99,85 % nivel) más revisión visual de las 52 discrepancias de tipo. Correcciones (regla: tipo = el más alto cuyo arte ocupa CUALQUIER parte del hex):
+- Mapa 9 K3: building → open. Mapa 2 M4, C3, C13, C14: rough → open (sin arte de rough; C3/C13/C14 son depresión -1 con carretera). Mapa 6 P5: open → woods (el bosque de P6 invade ~7 % del hex).
+- Dudas sin resolver (límite D.T-doubt-WEAK): Q1 mapa 11 (vagones), C5 mapa 8 (torre de agua), arbustos del mapa 8, niveles G6 mapa 5 y L2 mapa 6.

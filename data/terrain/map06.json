@@ -2026,7 +2026,7 @@
    "notes": ""
   },
   "P5": {
-   "type": "open",
+   "type": "woods",
    "level": -1,
    "road": true,
    "roadSides": [
@@ -2037,7 +2037,7 @@
    "craters": false,
    "centerOnArtwork": false,
    "objective": false,
-   "notes": ""
+   "notes": "oráculo D: el bosque de P6 invade P5 (~7% del hex): tipo woods por la regla \"cualquier parte del hex\" (antes open)"
   },
   "P6": {
    "type": "woods",

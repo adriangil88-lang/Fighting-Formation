@@ -1312,14 +1312,14 @@
    "notes": ""
   },
   "M4": {
-   "type": "rough",
+   "type": "open",
    "level": 0,
    "road": false,
    "roadSides": [],
    "craters": false,
    "centerOnArtwork": false,
    "objective": false,
-   "notes": ""
+   "notes": "oráculo D: sin arte de rough (depresión lisa con carretera); antes rough"
   },
   "M5": {
    "type": "open",
@@ -3973,7 +3973,7 @@
    "notes": ""
   },
   "C3": {
-   "type": "rough",
+   "type": "open",
    "level": -1,
    "road": true,
    "roadSides": [
@@ -3984,7 +3984,7 @@
    "craters": false,
    "centerOnArtwork": false,
    "objective": false,
-   "notes": ""
+   "notes": "oráculo D: sin arte de rough (depresión lisa con carretera); antes rough"
   },
   "C4": {
    "type": "open",
@@ -4089,7 +4089,7 @@
    "notes": ""
   },
   "C13": {
-   "type": "rough",
+   "type": "open",
    "level": -1,
    "road": true,
    "roadSides": [
@@ -4099,10 +4099,10 @@
    "craters": false,
    "centerOnArtwork": false,
    "objective": false,
-   "notes": ""
+   "notes": "oráculo D: sin arte de rough (depresión lisa con carretera); antes rough"
   },
   "C14": {
-   "type": "rough",
+   "type": "open",
    "level": -1,
    "road": true,
    "roadSides": [
@@ -4113,7 +4113,7 @@
    "craters": false,
    "centerOnArtwork": false,
    "objective": false,
-   "notes": ""
+   "notes": "oráculo D: sin arte de rough (depresión lisa con carretera); antes rough"
   },
   "C15": {
    "type": "open",

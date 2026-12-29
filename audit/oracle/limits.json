@@ -838,5 +838,77 @@
   "motivo": "La tirada se hace \"during Game Turn Advancement (21.12e)\": se lee como el número del turno NUEVO (el marcador ya avanzado). La lectura alternativa (turno saliente) no se admite. Se comprueba que el turno del evento de tirada coincide con el turno nuevo y que la tirada se supera si total < turno nuevo.",
   "que_se_comprueba_en_su_lugar": "S4:sc13-F-f-WEAK (la tirada se compara con el número de turno al que se pasa)",
   "fuente": "scenarios.txt 4499-4505; 21.12e"
+ },
+ {
+  "id": "D.U-eng-WEAK",
+  "bloque": "D",
+  "regla": "Engineer: moral del dorso",
+  "motivo": "El contador del vmod (escuadra y pelotón) muestra 10; el Playbook p.9 (44.5) imprime 11 para el pelotón. El motor usa 11 (Playbook). Sin forma de decidir cuál es la errata sin el contador físico.",
+  "que_se_comprueba_en_su_lugar": "D.U-eng (=11 exacto, Playbook) y D.U-eng-WEAK (10 u 11, igual en ambas); D.U-defense acepta 11 para Engineer",
+  "fuente": "vmod US_Engineer_*_back.png; Playbook p.9"
+ },
+ {
+  "id": "D.U-m5a1-WEAK",
+  "bloque": "D",
+  "regla": "US_M5A1_PL dorso: imagen del vmod errónea",
+  "motivo": "La imagen del vmod del pelotón es copia de la de la escuadra (11/11); ningún otro contador tiene dorso<frente y los otros 39 pelotones suman +3 en ambas caras. Se corrige a 14/14 (D.U-m5a1 exacto); no hay otra fuente impresa.",
+  "que_se_comprueba_en_su_lugar": "D.U-m5a1-WEAK: dorso entre frente del pelotón y escuadra+3, y D.U-inv (ningún dorso con menos FP)",
+  "fuente": "vmod US_M5A1_PL_back.png; engine/build_units.py"
+ },
+ {
+  "id": "D.U-arc-none-WEAK",
+  "bloque": "D",
+  "regla": "Arco de fuego de AA Jeep y Mack Truck",
+  "motivo": "Los contadores no tienen símbolo de arco; el motor aplica loose (Jeep) / strict (Mack). Decisión de diseño no verificable en el arte.",
+  "que_se_comprueba_en_su_lugar": "D.U-arc-none-WEAK: valores válidos y Mack Truck sin FP",
+  "fuente": "vmod US_AA_Jeep_*, US_Mack_Truck_*"
+ },
+ {
+  "id": "D.U-m5-3in-WEAK",
+  "bloque": "D",
+  "regla": "M5 3-inch Gun_PL: incremento HE +2 frente / +3 dorso",
+  "motivo": "El pelotón se imprime así (no es +3 en ambas); se deja tal como impreso.",
+  "que_se_comprueba_en_su_lugar": "D.U-m5-3in-WEAK: incrementos exactos 2/3; D.U-pl-delta excluye sólo esta celda",
+  "fuente": "vmod US_M5_3-inch_Gun_PL_front/back.png"
+ },
+ {
+  "id": "D.H-78-WEAK",
+  "bloque": "D",
+  "regla": "Copa de hit markers: 78 (vmod buildFile.xml) vs 80 (escenarios 60.23)",
+  "motivo": "Los dos marcadores que faltan no son identificables. Enlaza con el límite S1 60.23-a.",
+  "que_se_comprueba_en_su_lugar": "D.H-78 (78 exactos = vmod) y D.H-78-WEAK (78..80)",
+  "fuente": "buildFile.xml CardSlots; scenarios 60.23"
+ },
+ {
+  "id": "D.X-entry4-WEAK",
+  "bloque": "D",
+  "regla": "extra.json entry 4: hex P1",
+  "motivo": "P1 es 'maybe' en el análisis de imagen de la franja A del mapa 4 y extra.json lo incluye.",
+  "que_se_comprueba_en_su_lugar": "D.X-entry4-WEAK: P1 es el único dudoso y está incluido",
+  "fuente": "S3/S4 imágenes (s4_img.json)"
+ },
+ {
+  "id": "D.X-s12-paved-WEAK",
+  "bloque": "D",
+  "regla": "extra.json: lados pavimentados del escenario 12",
+  "motivo": "La imagen no detecta unos pocos lados que extra.json marca (banda 'maybe').",
+  "que_se_comprueba_en_su_lugar": "D.X-s12-paved-n/WEAK: <=4 lados extra",
+  "fuente": "S4 libs (s4_img.json)"
+ },
+ {
+  "id": "D.X-s12-aj-WEAK",
+  "bloque": "D",
+  "regla": "extra.json ajPath (35 hexes) vs imagen (31)",
+  "motivo": "Las diferencias caen en la banda 'maybe' de la imagen.",
+  "que_se_comprueba_en_su_lugar": "D.X-s12-aj-WEAK: lo que extra añade es 'maybe', y la imagen añade <=8",
+  "fuente": "S4 libs (s4_img.json)"
+ },
+ {
+  "id": "D.T-doubt-WEAK",
+  "bloque": "D",
+  "regla": "Terreno: Q1 mapa 11 (vagones), C5 mapa 8 (torre de agua), arbustos mapa 8 (N16/K13/I14), niveles G6 mapa 5 y L2 mapa 6 tapados por arte, intrusiones marginales 'cualquier parte del hex'",
+  "motivo": "El arte no permite decidir sin el mapa físico; el clasificador ML (CV 5 pliegues, acuerdo 98,7% tipo / 99,85% nivel) más revisión visual deja estos casos. Riesgo residual: intrusiones del arte que el ML no ve.",
+  "que_se_comprueba_en_su_lugar": "D.T-doubt-WEAK: Q1 y C5 'open', tipos válidos; D.T-review: las 52 discrepancias de tipo están todas revisadas",
+  "fuente": "data/FF-29_Map-NN.jpg; Rulebook terrain"
  }
 ]

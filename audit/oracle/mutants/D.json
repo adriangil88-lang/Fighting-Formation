@@ -1,0 +1,431 @@
+[
+ {
+  "name": "FP AP del Panther",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_Mark_V_Panther",
+   "front",
+   "ap"
+  ],
+  "set": [
+   28,
+   10
+  ],
+  "expectCheck": "D.U-fp"
+ },
+ {
+  "name": "rango HE MG42 dorso",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_MG42",
+   "back",
+   "he"
+  ],
+  "set": [
+   11,
+   7
+  ],
+  "expectCheck": "D.U-fp"
+ },
+ {
+  "name": "ROF del Rifle",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_Rifle",
+   "front",
+   "rof"
+  ],
+  "set": 4,
+  "expectCheck": "D.U-rof"
+ },
+ {
+  "name": "velocidad M4A3",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_M4A3",
+   "back",
+   "speed"
+  ],
+  "set": 13,
+  "expectCheck": "D.U-spd"
+ },
+ {
+  "name": "modo M4A3 dorso",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_M4A3",
+   "back",
+   "mode"
+  ],
+  "set": "wheel",
+  "expectCheck": "D.U-spd"
+ },
+ {
+  "name": "blindaje Tiger frente",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_Mark_VI_Tiger",
+   "front",
+   "armor"
+  ],
+  "set": [
+   40,
+   28
+  ],
+  "expectCheck": "D.U-def"
+ },
+ {
+  "name": "moral Rifle dorso",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_Rifle",
+   "back",
+   "morale"
+  ],
+  "set": 8,
+  "expectCheck": "D.U-def"
+ },
+ {
+  "name": "especial Panther frente",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_Mark_V_Panther",
+   "front",
+   "sp"
+  ],
+  "set": "H",
+  "expectCheck": "D.U-sp"
+ },
+ {
+  "name": "M5A1_PL dorso vuelve a 11/11",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_M5A1_PL",
+   "back",
+   "ap"
+  ],
+  "set": [
+   11,
+   7
+  ],
+  "expectCheck": "D.U-m5a1"
+ },
+ {
+  "name": "M5A1_PL dorso he 11",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_M5A1_PL",
+   "back",
+   "he"
+  ],
+  "set": [
+   11,
+   4
+  ],
+  "expectCheck": "D.U-m5a1"
+ },
+ {
+  "name": "Engineer moral dorso 9",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_Engineer",
+   "back",
+   "morale"
+  ],
+  "set": 9,
+  "expectCheck": "D.U-eng-WEAK"
+ },
+ {
+  "name": "arco del Tiger",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_Mark_VI_Tiger",
+   "arc"
+  ],
+  "set": "strict",
+  "expectCheck": "D.U-arc"
+ },
+ {
+  "name": "bando del Jeep",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_MG42",
+   "side"
+  ],
+  "set": "US",
+  "expectCheck": "D.U-side"
+ },
+ {
+  "name": "tipo del MG42 inf->veh",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_MG42",
+   "kind"
+  ],
+  "set": "veh",
+  "expectCheck": "D.U-kind"
+ },
+ {
+  "name": "tamaño del Rifle_PL",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_Rifle_PL",
+   "size"
+  ],
+  "set": "squad",
+  "expectCheck": "D.U-size"
+ },
+ {
+  "name": "unidad extra en units.json",
+  "file": "engine/units.json",
+  "add": true,
+  "jsonPath": [
+   "ZZ_Fantasma"
+  ],
+  "set": {
+   "side": "US",
+   "kind": "inf",
+   "arc": null,
+   "front": {
+    "ap": [
+     1,
+     1
+    ],
+    "he": [
+     1,
+     1
+    ],
+    "rof": 1,
+    "armor": null,
+    "morale": 5,
+    "sp": ""
+   },
+   "back": {
+    "ap": [
+     1,
+     1
+    ],
+    "he": [
+     1,
+     1
+    ],
+    "speed": 5,
+    "mode": "leg",
+    "armor": null,
+    "morale": 5,
+    "sp": ""
+   },
+   "size": "squad"
+  },
+  "expectCheck": "D.U-set"
+ },
+ {
+  "name": "unidad quitada",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "GE_Rifle"
+  ],
+  "set": "__delete__",
+  "expectCheck": "D.U-set"
+ },
+ {
+  "name": "dorso con menos FP que frente",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_Rifle_PL",
+   "back",
+   "he"
+  ],
+  "set": [
+   1,
+   1
+  ],
+  "expectCheck": "D.U-inv"
+ },
+ {
+  "name": "incremento PL distinto",
+  "file": "engine/units.json",
+  "jsonPath": [
+   "US_Rifle_PL",
+   "back",
+   "he"
+  ],
+  "set": [
+   99,
+   5
+  ],
+  "expectCheck": "D.U-pl-delta"
+ },
+ {
+  "name": "Panzerfaust FP 41->40",
+  "file": "engine/assets.js",
+  "find": "fp:41",
+  "replace": "fp:40",
+  "expectCheck": "D.C-fp"
+ },
+ {
+  "name": "Bazooka FP 17->18",
+  "file": "engine/assets.js",
+  "find": "fp:17",
+  "replace": "fp:18",
+  "expectCheck": "D.C-fp"
+ },
+ {
+  "name": "RPzB FP 33->32",
+  "file": "engine/assets.js",
+  "find": "fp:33",
+  "replace": "fp:32",
+  "expectCheck": "D.C-fp"
+ },
+ {
+  "name": "Super Heavy accuracy 6->12",
+  "file": "engine/assets.js",
+  "find": "barrage:'SuperHeavyBattery', accuracy:6",
+  "replace": "barrage:'SuperHeavyBattery', accuracy:12",
+  "expectCheck": "D.C-acc"
+ },
+ {
+  "name": "carta 49 del bando US",
+  "file": "engine/assets.js",
+  "find": "add([49], 'GE'",
+  "replace": "add([49], 'US'",
+  "expectCheck": "D.C-side"
+ },
+ {
+  "name": "carta 49 ORDER",
+  "file": "engine/assets.js",
+  "find": "add([49], 'GE', { type:'Panzerfaust', kind:'reaction'",
+  "replace": "add([49], 'GE', { type:'Panzerfaust', kind:'order'",
+  "expectCheck": "D.C-kind"
+ },
+ {
+  "name": "rango máx Bazooka 3",
+  "file": "engine/assets.js",
+  "find": "fp:17, minRange:1, maxRange:2",
+  "replace": "fp:17, minRange:1, maxRange:3",
+  "expectCheck": "D.C-fp"
+ },
+ {
+  "name": "rally Pinned 8->9",
+  "file": "engine/hits.js",
+  "find": "rally: 8,",
+  "replace": "rally: 9,",
+  "expectCheck": "D.H-face"
+ },
+ {
+  "name": "extra.json: F13 al norte",
+  "file": "data/extra.json",
+  "find": "\"north\":[\"C1\",",
+  "replace": "\"north\":[\"F13\",\"C1\",",
+  "expectCheck": "D.X-s12-ns"
+ },
+ {
+  "name": "extra.json: ajPath sin elemento",
+  "file": "data/extra.json",
+  "find": "\"ajPath\":[\"B1\",",
+  "replace": "\"ajPath\":[\"Z99\",\"B1\",",
+  "expectCheck": "D.X-s12-aj-WEAK"
+ },
+ {
+  "name": "K3 del mapa 9 vuelve a building",
+  "file": "data/terrain/map09.json",
+  "jsonPath": [
+   "hexes",
+   "K3",
+   "type"
+  ],
+  "set": "building",
+  "expectCheck": "D.T-fixed",
+  "ml": false
+ },
+ {
+  "name": "C13 del mapa 2 vuelve a rough",
+  "file": "data/terrain/map02.json",
+  "jsonPath": [
+   "hexes",
+   "C13",
+   "type"
+  ],
+  "set": "rough",
+  "expectCheck": "D.T-fixed",
+  "ml": false
+ },
+ {
+  "name": "P5 del mapa 6 vuelve a open",
+  "file": "data/terrain/map06.json",
+  "jsonPath": [
+   "hexes",
+   "P5",
+   "type"
+  ],
+  "set": "open",
+  "expectCheck": "D.T-fixed",
+  "ml": false
+ },
+ {
+  "name": "objetivo falso A1 mapa 0",
+  "file": "data/terrain/map00.json",
+  "jsonPath": [
+   "hexes",
+   "A1",
+   "objective"
+  ],
+  "set": true,
+  "expectCheck": "D.T-obj",
+  "ml": false
+ },
+ {
+  "name": "tipo inválido",
+  "file": "data/terrain/map03.json",
+  "jsonPath": [
+   "hexes",
+   "A1",
+   "type"
+  ],
+  "set": "lava",
+  "expectCheck": "D.T-set",
+  "ml": false
+ },
+ {
+  "name": "nivel inválido",
+  "file": "data/terrain/map03.json",
+  "jsonPath": [
+   "hexes",
+   "A1",
+   "level"
+  ],
+  "set": 5,
+  "expectCheck": "D.T-set",
+  "ml": false
+ },
+ {
+  "name": "mapa 3 hex I12 woods->open (ML)",
+  "file": "data/terrain/map03.json",
+  "jsonPath": [
+   "hexes",
+   "I12",
+   "type"
+  ],
+  "set": "open",
+  "expectCheck": "D.T-type",
+  "ml": true
+ },
+ {
+  "name": "escenario 0: clave de unidad inexistente",
+  "file": "data/scenarios/s0.json",
+  "find": "\"US_Rifle_PL\"",
+  "replace": "\"US_Rifleman\"",
+  "expectCheck": "D.S-keys"
+ },
+ {
+  "name": "APCR +9-rango -> +8-rango (dinámico)",
+  "file": "engine/shots.js",
+  "find": "fp += 9 - range;",
+  "replace": "fp += 8 - range;",
+  "expectCheck": "D.U-fire",
+  "dyn": {
+   "sc": "2,3,5,6,7",
+   "seeds": "1,2,3"
+  }
+ }
+]

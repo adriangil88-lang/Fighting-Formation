@@ -76,10 +76,12 @@ PL={
 'US_M1_155mm_Howitzer':([20,8],[18,7],4,[22,8],[20,7]),'US_M1_57mm_AT_Gun':([19,7],[10,6],1,[21,7],[12,6]),
 'US_M3_105mm_Howitzer':([11,7],[16,7],3,[13,7],[18,7]),'US_M4A1':([19,8],[17,6],2,[19,8],[17,6]),
 'US_M4A3_E8':([24,9],[17,6],3,[24,9],[17,6]),'US_M4A3':([19,8],[17,6],2,[19,8],[17,6]),
-'US_M5A1':([13,7],[13,4],3,[11,7],[11,4]),'US_M5_3-inch_Gun':([22,9],[12,7],3,[24,9],[15,7]),
+'US_M5A1':([13,7],[13,4],3,[14,7],[14,4]),'US_M5_3-inch_Gun':([22,9],[12,7],3,[24,9],[15,7]),
 'US_M8_Armored_Car':([13,7],[15,4],2,[14,7],[16,4]),'US_Mack_Truck':(None,None,None,None,None),
 'US_Recon':(None,[12,2],4,None,[12,2]),'US_Rifle':(None,[16,3],4,None,[16,3]),'US_Veteran':(None,[16,3],4,None,[16,3]),
 }
+# D-oráculo: US_M5A1_PL dorso = 14/14 (antes 11/11). La imagen US_M5A1_PL_back.png del vmod es una copia de la de ESCUADRA (1 barra, 11^7 11^4);
+# ningún otro pelotón tiene menos FP activado que sin activar y el incremento pelotón-escuadra (+3) es el mismo en ambas caras en los otros 39 pelotones.
 import copy
 for k,(ap,he,rof,bap,bhe) in PL.items():
     d=copy.deepcopy(U[k]); d['size']='platoon'; d['front'].update(ap=ap,he=he,rof=rof); d['back'].update(ap=bap,he=bhe)

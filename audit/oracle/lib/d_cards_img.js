@@ -1,0 +1,36 @@
+'use strict';
+// Transcripción INDEPENDIENTE de las 54 cartas de activos (imágenes US29_card01..54.jpg del vmod, vistas a 1.5-2x; el título está impreso en vertical).
+// Por carta: side (icono: estrella = US, cruz = GE), title (rótulo), kind ('ORDER' | 'REACTION' según el texto), smoke (el texto dice "barrage OR smoke barrage"), body (resumen literal de lo impreso).
+const T = {};
+const add = (ids, side, title, kind, o) => ids.forEach((n) => { T[n] = Object.assign({ n, side, title, kind, smoke: false }, o); });
+const BAT = (extra) => Object.assign({ acc: 6, accFate: 12 }, extra);
+add([1, 2, 3], 'US', 'Counterbattery Fire', 'REACTION', { cancels: 'German Battery' });
+add([4, 5], 'US', 'Light Mortars', 'ORDER', { srMin: 2, srMax: 24, acc: 12, spotter: 'fresh US infantry not in melee' });
+add([6], 'US', 'Mortar Battery', 'ORDER', BAT());
+add([7, 8, 9], 'US', 'Mortar Battery', 'ORDER', BAT({ smoke: true }));
+add([10], 'US', 'Medium Battery', 'ORDER', BAT());
+add([11, 12], 'US', 'Medium Battery', 'ORDER', BAT({ smoke: true }));
+add([13, 14], 'US', 'Heavy Battery', 'ORDER', BAT({ smoke: true }));
+add([15], 'US', 'Super Heavy Battery', 'ORDER', BAT());
+add([16, 17, 18], 'US', 'Smoke Grenades', 'REACTION', { when: 'start of Advance, Assault or Move order', roll: '1d10 smoke markers' });
+add([19], 'US', 'Demolitions', 'ORDER', { fateBack: true });
+add([20, 21], 'US', 'Command and Control', 'ORDER', {});
+add([22, 23, 24, 25, 26, 27], 'US', 'Bazooka', 'REACTION', { fp: 17, rMin: 1, rMax: 2, heBonus: '+1D HE at fortification or building hex at range 1 or 2' });
+add([28], 'US', 'Fighter', 'ORDER', { air: true });
+add([29, 30, 31, 32, 33], 'US', 'Fighter Bomber', 'ORDER', { air: true });
+add([34], 'US', "Let's Go!!", 'REACTION', { when: 'Time marker advances', effect: 'remove a hit marker from an infantry unit' });
+add([35, 36, 37], 'GE', 'Counterbattery Fire', 'REACTION', { cancels: 'US Battery' });
+add([38], 'GE', 'Light Battery', 'ORDER', BAT());
+add([39, 40], 'GE', 'Medium Battery', 'ORDER', BAT({ smoke: true }));
+add([41], 'GE', 'Medium Battery', 'ORDER', BAT());
+add([42], 'GE', 'Heavy Battery', 'ORDER', BAT());
+add([43], 'GE', 'Heavy Battery', 'ORDER', BAT({ smoke: true }));
+add([44], 'GE', 'Mortar Battery', 'ORDER', BAT());
+add([45], 'GE', 'Mortar Battery', 'ORDER', BAT({ smoke: true }));
+add([46], 'GE', 'Fighter', 'ORDER', { air: true });
+add([47], 'GE', 'Fighter Bomber', 'ORDER', { air: true });
+add([48], 'GE', 'Smoke Grenades', 'REACTION', { when: 'start of Advance, Assault or Move order', roll: '1d10 smoke markers' });
+add([49], 'GE', 'Panzerfaust', 'REACTION', { fp: 41, rMin: 1, rMax: 1, heBonus: '+1D HE at an adjacent fortification or building hex' });
+add([50, 51, 52], 'GE', 'Raketenpanzerbüchse', 'REACTION', { fp: 33, rMin: 1, rMax: 2, heBonus: '+1D HE at fortification or building hex at range 1 or 2' });
+add([53, 54], 'GE', 'Command and Control', 'ORDER', {});
+module.exports = T;

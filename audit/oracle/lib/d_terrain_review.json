@@ -1,0 +1,96 @@
+{
+ "_nota": "Veredictos visuales (hex recortado a 2.6x con el contorno del hex) de las discrepancias del clasificador de color (lib/d_terrain_ml.py). ok = el tipo/nivel del json es el correcto (intrusión marginal de arte de otro tipo, objetivo de contorno rojo, zanja, etc.); doubt = ambiguo, en limits.json (-WEAK); fixed = errores de datos que el oráculo corrigió (tipo esperado por la imagen).",
+ "type_ok": {
+  "0|A2": "woods",
+  "0|D3": "woods",
+  "1|I4": "woods",
+  "1|K8": "building",
+  "1|O12": "open",
+  "2|M13": "field",
+  "3|D4": "building",
+  "3|H5": "building",
+  "3|L4": "field",
+  "3|Q8": "open",
+  "4|A6": "building",
+  "4|G5": "building",
+  "4|I10": "building",
+  "4|M10": "building",
+  "4|P5": "building",
+  "4|Q6": "building",
+  "5|N3": "building",
+  "6|B3": "field",
+  "6|B4": "field",
+  "6|E3": "field",
+  "6|E5": "field",
+  "6|G3": "open",
+  "6|L3": "field",
+  "6|P5": "woods",
+  "7|F6": "open",
+  "7|G4": "open",
+  "7|I7": "commTrench",
+  "7|O2": "building",
+  "7|Q6": "building",
+  "8|R7": "woods",
+  "9|D5": "woods",
+  "9|N4": "building",
+  "10|A2": "open",
+  "10|G2": "open",
+  "10|H2": "woods",
+  "10|I2": "woods",
+  "10|L3": "building",
+  "10|P2": "open",
+  "10|Q10": "open",
+  "10|Q11": "building",
+  "10|R6": "open",
+  "11|H0": "building",
+  "11|N11": "commTrench",
+  "11|R21": "building",
+  "12|F13": "field",
+  "12|H9": "open",
+  "12|K25": "open",
+  "13|A5": "building",
+  "13|D3": "building",
+  "13|I17": "rough"
+ },
+ "type_doubt": {
+  "11|Q1": {
+   "type": "open",
+   "nota": "material rodante gris (vagón) junto a la vía: tratado como open (QA previa); podría ser edificio"
+  },
+  "8|C5": {
+   "type": "open",
+   "nota": "Water Tower (círculo gris) tratado como open decorativo; no hay regla"
+  },
+  "8|N16": {
+   "type": "open",
+   "nota": "arbustos redondos grises (decoración del mapa 8): open; no son bosque"
+  }
+ },
+ "level_ok": {
+  "2|H20": 1,
+  "2|M4": 0,
+  "5|H5": 0,
+  "6|D2": 0
+ },
+ "level_doubt": {
+  "5|G6": {
+   "level": -1,
+   "nota": "el centro está bajo el bosque; la línea blanca de la depresión pasa a su izquierda (¿nivel 0?)"
+  },
+  "6|L2": {
+   "level": -1,
+   "nota": "campo de cultivo cubre el hex; el nivel -1 de la QA previa no se ve en el arte"
+  }
+ },
+ "fixed": {
+  "9|K3": "open",
+  "2|M4": "open",
+  "2|C3": "open",
+  "2|C13": "open",
+  "2|C14": "open",
+  "6|P5": "woods"
+ },
+ "woods_doubt": [
+  "8|N16"
+ ]
+}

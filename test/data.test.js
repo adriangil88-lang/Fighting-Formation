@@ -143,7 +143,7 @@ US_M3_105mm_Howitzer_PL|US|gun|strict|F 11/7 16/7 r3 a- m12 sH|B 13/7 18/7 v2leg
 US_M4A1_PL|US|veh|loose|F 19/8 17/6 r2 a22/14 m- s-|B 19/8 17/6 v12track a21/13 m- sS|platoon
 US_M4A3_E8_PL|US|veh|loose|F 24/9 17/6 r3 a23/15 m- sA|B 24/9 17/6 v14track a22/14 m- sAS|platoon
 US_M4A3_PL|US|veh|loose|F 19/8 17/6 r2 a20/14 m- s-|B 19/8 17/6 v14track a19/13 m- sS|platoon
-US_M5A1_PL|US|veh|loose|F 13/7 13/4 r3 a17/13 m- s-|B 11/7 11/4 v16track a19/15 m- s-|platoon
+US_M5A1_PL|US|veh|loose|F 13/7 13/4 r3 a17/13 m- s-|B 14/7 14/4 v16track a19/15 m- s-|platoon
 US_M5_3-inch_Gun_PL|US|gun|strict|F 22/9 12/7 r3 a- m12 sA|B 24/9 15/7 v1leg a- m9 sAS|platoon
 US_M8_Armored_Car_PL|US|veh|loose|F 13/7 15/4 r2 a11/10 m15 s-|B 14/7 16/4 v19wheel a13/12 m13 s-|platoon
 US_Mack_Truck_PL|US|veh|strict|F - - r- a- m9 s-|B - - v10wheel a- m9 sU|platoon

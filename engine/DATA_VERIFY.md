@@ -22,3 +22,6 @@ Regresión: `test/data.test.js` (13 grupos). Método: imágenes del vmod ampliad
 4. AA Jeep y Mack Truck sin símbolo de arco en el contador (loose/strict asignados por diseño). M10 GMC y M8 AC: la caja blanca es la moral (15 / 13), la negra el blindaje.
 5. Elim VP / exit VP de cada escenario (victory.elimVP/exitVP) NO se han vuelto a contrastar (sólo recuentos y cabeceras).
 6. web/dist no se ha regenerado tras el cambio de Engineer (ejecutar `node web/build.js` cuando se autorice).
+
+## Oráculo D
+US_M5A1_PL dorso corregido a 14^7 / 14^4: la imagen del vmod (US_M5A1_PL_back.png) es copia de la de la escuadra (11/11), ningún otro contador tiene dorso < frente y los otros 39 pelotones suman +3 en ambas caras.
