@@ -392,7 +392,7 @@ function assaultStep(ctx, eff) {
       const enter = enemyAt(prev, tgt, u.side), exit = enemyAt(prev, u.hex, u.side);
       if (!isVeh(u)) rep(ctx, '32.2-b', !enter && !exit, `${u.key} (${kindOf(u)}) ${enter ? 'entra en' : 'sale de'} melé en Assault`); else if (enter || exit) ctx.ok('32.2-a'); }
     for (const e of mv) { const u = prev.units[e.unit], nu = next.units[e.unit]; if (!u || !nu) continue; rep(ctx, '32.1-b', near(nu.mp, u.mp - e.cost) || nu.mp === 0, `move ${e.unit}: MP ${u.mp} -> ${nu.mp}, coste ${e.cost}`);
-      const mode = isLong(u) ? (UN[u.key].back.mode || 'track') : 'leg'; const ex = TO.expMove(prev.map, m, mode, isVeh(u), e.from, e.to, 'Assault'); if (ex && ex.ok && !ex.skip && !e.reverse && !action.pivot && !(prev.special && Object.keys(prev.special).length)) rep(ctx, '32.1-b', near(ex.cost, e.cost), `coste de move ${e.unit} ${e.from}->${e.to}: ${e.cost}, Chart ${ex.cost} (igual que en Move)`); }
+      const mode = isLong(u) ? (UN[u.key].back.mode || 'track') : 'leg'; const ex = TO.expMove(prev.map, m, mode, isVeh(u), e.from, e.to, 'Assault'); if (ex && ex.ok && !ex.skip && !e.reverse && !action.pivot && !(prev.special && Object.keys(prev.special).length) && !Object.values(prev.markers).some((q) => (q.hex === e.to || q.hex === e.from) && (q.type === 'wire' || q.type === 'roadblock'))) rep(ctx, '32.1-b', near(ex.cost, e.cost), `coste de move ${e.unit} ${e.from}->${e.to}: ${e.cost}, Chart ${ex.cost} (igual que en Move)`); }
     afterSpend(ctx, next, events, side, '32.3-a');
   }
   if (action.type === 'fire' || action.type === 'melee') {

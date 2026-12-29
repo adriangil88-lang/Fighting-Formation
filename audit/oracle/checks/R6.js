@@ -217,6 +217,9 @@ function trackGroup(ctx, eff) {
 
 // ================================================================== 35.6 Op Fire
 /** tiradores "seguros" de Op Fire contra `hex` (casos sin ambigüedad), excluyendo los que ya dispararon en esta ventana */
+const FORT8_ = ['J15', 'J16', 'K15', 'K16', 'K17', 'L14', 'L15', 'L16', 'M15', 'M16'];
+// 8.C: un cañón que se despliega en el Fuerte no puede disparar a (ni a través de) otro hex del Fuerte: no es una opción «segura» de reacción
+function fort8Blocked(m, S, r, tgtHex) { if (S.scenario !== 8 || !isLong(r) || !FORT8_.includes(r.hex)) return false; const d = cdist(m, r.hex, tgtHex); return FORT8_.some((h) => h !== r.hex && cdist(m, r.hex, h) + cdist(m, h, tgtHex) === d); }
 function sureOp(S, side, actorHex, grp, shot) {
   const m = mapOf(S.map); const out = []; const fa = grp.map(faceOf); const ammos = []; if (fa.some((f) => f.armor != null)) ammos.push('AP'); if (fa.some((f) => f.morale != null)) ammos.push('HE'); if (!ammos.length) return out;
   const sm = smokeOf(S);
@@ -224,7 +227,7 @@ function sureOp(S, side, actorHex, grp, shot) {
     if (!onMapU(r) || r.side !== side || r.spent || r.activated || hitF(r) || r.concealed || shot.has(r.id)) continue;
     const cost = COST[cmdStatus(S, r)]; if (!canPay(S, side, cost)) continue; if (!UN[r.key].front.ap && !UN[r.key].front.he) continue;
     if (r.hex === actorHex) { out.push({ unit: r.id, melee: true }); continue; }
-    if (enemiesAt(S, r.hex, r.side).length) continue; if (r.fort || r.insideCrater) continue; if (isLong(r) && zoneOf(m, r.facing, r.hex, actorHex) !== 'front') continue;
+    if (fort8Blocked(m, S, r, actorHex)) continue; if (enemiesAt(S, r.hex, r.side).length) continue; if (r.fort || r.insideCrater) continue; if (isLong(r) && zoneOf(m, r.facing, r.hex, actorHex) !== 'front') continue;
     const dist = cdist(m, r.hex, actorHex); const f = faceOf(r); let ok = false;
     for (const am of ammos) { const st = f[am === 'AP' ? 'ap' : 'he']; if (!st) continue; if (dist > 3 * st[1]) continue; if (S.scenario === 7 && r.side === 'GE' && S.special && S.special.s7A) continue;
       let net = am === 'AP' ? -1 : 0; if (dist > 2 * st[1]) net -= 2; else if (dist > st[1]) net -= 1; if (dist === 1) net += 1; if (sizeOf(net) === 0) continue; ok = true; }

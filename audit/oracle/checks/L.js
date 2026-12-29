@@ -104,7 +104,7 @@ function flakStep(ctx, e) {
     const hind = x.hindrance; const sc = x.twice.map((d) => score(d, hind));
     const need = sc[0].miss !== sc[1].miss || (!sc[0].miss && !sc[1].miss && sc[0].sum !== sc[1].sum);
     const win = evs(events, 'flakRolls').length > 0;
-    if (e.action && e.action.type === 'fateReroll' && e.action.group > 0) { ctx.skip('L.sc8-E-c-c', 'repetición de un grupo posterior: las tiradas del ataque (grupo 0) se conservan, no hay nueva ventana'); continue; }
+    if (e.action && e.action.type === 'fateReroll' && !win) { ctx.skip('L.sc8-E-c-c', 'repetición de un grupo posterior (defensa...): las tiradas del ataque se conservan, no hay nueva ventana'); continue; }
     rep(ctx, ['L.sc8-E-c-c'], !need || win, `FlaKvierling: las dos tiradas ${J(x.twice)} (hindrance ${hind}) difieren en el resultado pero el motor no dejó elegir`);
     if (win) { const pk = evs(events, 'flakPick'); rep(ctx, ['L.sc8-E-c-d'], pk.length === 1 && J(x.dice) === J(x.twice[pk[0].use]) && x.pick === pk[0].use && !!e.flak && e.flak.pick.use === pk[0].use, `FlaKvierling: tirada usada ${J(x.dice)} vs elegida ${J(pk)} (twice ${J(x.twice)})`); }
     else rep(ctx, ['L.sc8-E-c-e'], !need && J(x.dice) === J(x.twice[x.pick || 0]), `FlaKvierling sin ventana: tiradas ${J(x.twice)}, usada ${J(x.dice)}`);

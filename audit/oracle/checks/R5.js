@@ -437,6 +437,9 @@ function minesEvent(ctx, eff, x) {
 
 // ================================================================== 34.3 Return Fire
 /** opciones "seguras" de Return Fire de unidades del bando `side` contra `actor` (sólo casos sin ambigüedad: infantería o arco frontal, LOS despejada, dado >= 2d6) */
+const FORT8_ = ['J15', 'J16', 'K15', 'K16', 'K17', 'L14', 'L15', 'L16', 'M15', 'M16'];
+// 8.C: un cañón que se despliega en el Fuerte no puede disparar a (ni a través de) otro hex del Fuerte: no es una opción «segura» de reacción
+function fort8Blocked(m, S, r, tgtHex) { if (S.scenario !== 8 || !isLong(r) || !FORT8_.includes(r.hex)) return false; const d = cdist(m, r.hex, tgtHex); return FORT8_.some((h) => h !== r.hex && cdist(m, r.hex, h) + cdist(m, h, tgtHex) === d); }
 function sureReturners(S, side, actor) {
   const m = mapOf(S.map); const out = []; if (!actor || !actor.hex) return out;
   const fa = faceOf(actor); const ammos = []; if (fa.armor != null) ammos.push('AP'); if (fa.morale != null) ammos.push('HE'); if (!ammos.length) return out;
@@ -446,6 +449,7 @@ function sureReturners(S, side, actor) {
     const cost = COST[cmdStatus(S, r)]; if (!(side === 'US' ? S.init - cost >= -20 : S.init + cost <= 20)) continue;
     if (!UN[r.key].front.ap && !UN[r.key].front.he) continue; // sin armamento no hay ataque de fuego
     if (r.hex === actor.hex) { out.push({ unit: r.id, melee: true }); continue; }
+    if (fort8Blocked(m, S, r, actor.hex)) continue;
     if (enemiesAt(S, r.hex, r.side).length) continue; // 34.32-d
     if (r.fort || r.insideCrater) continue; if (isLong(r) && (zoneOf(m, r.facing, r.hex, actor.hex) !== 'front')) continue;
     const dist = cdist(m, r.hex, actor.hex); const f = faceOf(r); let ok = false;
