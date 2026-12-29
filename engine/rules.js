@@ -1101,7 +1101,8 @@ H$('move', (S, a, rng, log, side) => {
   }
   for (const u of units) { const nu = S.units[u.id]; if (nu && nu.mp <= 0) nu.done = true; }
   C.cleanup(S, log);
-  const lastAlive = moved.find((id) => S.units[id]);
+  // 35.6: la ventana se abre contra el hex donde está el grupo que SE MOVIÓ: si un vehículo del grupo se empantana (42.11, no entra) y el resto entra en el hex destino, el actor es uno de los que llegaron (no el empantanado, que se queda en el hex de salida)
+  const lastAlive = moved.find((id) => S.units[id] && S.units[id].hex === a.to) || moved.find((id) => S.units[id]);
   // 35.6: el contrario puede disparar con Op Fire contra el hex del actor
   if (lastAlive && S.phase !== 'over') { for (const id of moved) { if (S.units[id] && S.units[id].activated === false && name === 'Move') {/* unactivated */} } openWindow(S, 'opFire', lastAlive, { moved }); }
   void lead;

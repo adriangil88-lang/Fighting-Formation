@@ -427,7 +427,7 @@ function breachObstacle(ctx, eff) {
 
 // ================================================================== step / fin
 function step(ctx, e0) {
-  if (e0.prev !== G.lastNext) { G.win = null; G.ret = {}; G.ever = {}; if (e0.action.type !== 'fateReroll') { G.grp = {}; G.ralled = {}; G.repl = {}; } } G.lastNext = e0.next;
+  if (e0.prev !== G.lastNext) { G.win = null; G.ret = {}; G.ever = {}; const gk = e0.sc + ':' + e0.seed; if (e0.action.type !== 'fateReroll' && G.game !== gk) { G.grp = {}; G.ralled = {}; G.repl = {}; } G.game = gk; }   // una transición atómica de ventana flakPick (prev sintético) no reinicia el seguimiento del grupo en movimiento (falso positivo 35-f s8 seed51) G.lastNext = e0.next;
   let eff = e0;
   if (e0.action.type === 'fateReroll' && e0.prev.lastRoll) { const L = e0.prev.lastRoll; eff = { prev: JSON.parse(L.pre), action: L.action, next: e0.next, events: e0.events, side: L.side, n: e0.n, sc: e0.sc, seed: e0.seed, rerolled: true }; }
   const { action } = eff; if (e0.action.type === 'fateReroll') G.rr = ordKey(eff);
