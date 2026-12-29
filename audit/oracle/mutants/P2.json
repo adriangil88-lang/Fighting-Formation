@@ -280,8 +280,8 @@
  {
   "name": "Smoke sin WP para US",
   "file": "engine/shots.js",
-  "find": "if (s === 'SMOKE' && u.side === 'US') out.push",
-  "replace": "if (false) out.push",
+  "find": "if (s === 'SMOKE' && u.side === 'US') pushPf(",
+  "replace": "if (false) pushPf(",
   "expectCheck": "44.5-f",
   "alsoDirected": true,
   "sc": "7,10",
