@@ -58,7 +58,7 @@ function fortStep(ctx, e) {
     if (action.type === 'enterFort') { G.nFortEnter++; const u = next.units[action.unit]; rep(ctx, ['L.60.5-e2-e'], !!u && u.fort === action.fort && prev.units[action.unit].hex === u.hex, `enterFort ${action.unit}->${action.fort}: fort=${u && u.fort}`); }
     if (action.type === 'fortDone') G.fortDone[side] = true;
     if (next.phase === 'play') { // la colocación se cierra: todo bando con entradas posibles dijo fortDone
-      for (const s of ['US', 'GE']) { const rest = expectedFort(next, s); rep(ctx, ['L.60.5-e2-d'], !rest.length || G.fortDone[s], `la colocación se cierra con ${rest.length} entradas posibles de ${s} sin que ${s} haya dicho fortDone`); }
+      for (const s of (P.fortSides || [])) { const rest = expectedFort(next, s); rep(ctx, ['L.60.5-e2-d'], !rest.length || G.fortDone[s], `la colocación se cierra con ${rest.length} entradas posibles de ${s} sin que ${s} haya dicho fortDone`); }
       G.fortDone = {};
     }
     return;
@@ -97,7 +97,7 @@ function flakWindow(ctx, e) {
   void prev; void action; void events;
 }
 function flakStep(ctx, e) {
-  const { prev, events } = e;
+  const { prev } = e; const events = e.flakEvents || e.events;
   for (const x of evs(events, 'fire')) {
     if (!x.twice) continue;
     const hind = x.hindrance; const sc = x.twice.map((d) => score(d, hind));

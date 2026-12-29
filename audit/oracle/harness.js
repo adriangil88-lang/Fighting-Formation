@@ -45,13 +45,16 @@ for (const sc of scs) for (const seed of seeds) {
       // (estado previo a la acción -> acción original -> estado final, con los eventos de las dos fases); el paso de apertura sólo lo ven los módulos con `window`.
       const opens = r.state.pending && r.state.pending.type === 'flakPick';
       if (opens) {
-        if (!(prev.pending && prev.pending.type === 'flakPick')) hold = { prev, action: a, side, events: r.events.slice() }; else hold.events = hold.events.concat(r.events);
+        if (!(prev.pending && prev.pending.type === 'flakPick')) hold = { prev, action: a, side, events: r.events.slice() };
+        else if (a.type !== 'fateReroll' && hold) { // acción fuera de turno con la ventana abierta (p. ej. colocar un Concealed, revelar): es un paso normal; la transición atómica de la ventana parte del estado resultante
+          hold = { prev: Object.assign({}, r.state, { pending: r.state.pending.prev || null }), action: hold.action, side: hold.side, events: hold.events }; /* el paso intermedio no se evalúa por separado (la ventana está abierta: el estado es el previo a la acción) */ S = r.state; n++; steps++; continue;
+        } else hold.events = hold.events.concat(r.events);
         for (const x of mods) if (x.m.window) x.m.window(ctx, { prev, action: a, next: r.state, events: r.events, side, n, sc, seed, evOn, hold });
         S = r.state; n++; steps++; continue;
       }
       if (hold && a.type === 'flakPick') {
-        const h = hold; hold = null; const ev = h.events.concat(r.events); const fw = { prev: S, pick: a };
-        for (const x of mods) if (x.m.step) x.m.step(ctx, { prev: h.prev, action: h.action, next: r.state, events: ev, side: h.side, n, sc, seed, evOn, flak: fw });
+        const h = hold; hold = null; const ev = r.events, fev = h.events.concat(r.events); const fw = { prev: S, pick: a };
+        for (const x of mods) if (x.m.step) x.m.step(ctx, { prev: h.prev, action: h.action, next: r.state, events: ev, flakEvents: fev, side: h.side, n, sc, seed, evOn, flak: fw });
         S = r.state; n++; steps++; continue;
       }
       hold = null;

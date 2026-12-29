@@ -27,7 +27,7 @@ function play(S, a, rng) {
   if (opens) { const h0 = holds.get(S); const h = h0 ? { prev: h0.prev, action: h0.action, side: h0.side, events: h0.events.concat(r.events) } : { prev: S, action: a, side, events: r.events.slice() }; holds.set(r.state, h);
     chk.window(ctx, { prev: S, action: a, next: r.state, events: r.events, side, n: nstep++, sc: S.scenario, seed: 0 }); return r; }
   const h = holds.get(S);
-  if (h && a.type === 'flakPick') { chk.step(ctx, { prev: h.prev, action: h.action, next: r.state, events: h.events.concat(r.events), side: h.side, n: nstep++, sc: S.scenario, seed: 0, flak: { prev: S, pick: a } }); return r; }
+  if (h && a.type === 'flakPick') { chk.step(ctx, { prev: h.prev, action: h.action, next: r.state, events: r.events, flakEvents: h.events.concat(r.events), side: h.side, n: nstep++, sc: S.scenario, seed: 0, flak: { prev: S, pick: a } }); return r; }
   chk.step(ctx, { prev: S, action: a, next: r.state, events: r.events, side, n: nstep++, sc: S.scenario, seed: 0 }); return r;
 }
 const legal = (S, side) => R.legalActions(S, side || R.toAct(S));

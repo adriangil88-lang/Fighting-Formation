@@ -1424,8 +1424,9 @@ function apply(S0, action, rng, opts = {}) {
       try { runAction(S, act, L0.side, rec.r, log); } catch (e) { if (!(e instanceof SCN.FlakWindow)) throw e; fw = e.info; }
       if (fw) { const o = openFlakWindow(JSON.parse(L0.pre), act, L0.side, fw, rec, other(holder), log); S = o.W; log.push({ e: 'fate', to: S.fate, why: 're-roll' }); lr = o.lr; S.stats.actions = S0.stats.actions; S.lastRoll = lr; S.stats.actions++; if (own) S.rngState = base.getState(); return { state: S, events: log, ok: true }; }
       S.fate = other(holder); log.push({ e: 'fate', to: S.fate, why: 're-roll' });
+      if (S.pending && S.pending.type === 'cunningPlan') S.pending.side = C.initiativeHolder(S); // 50 Cunning Plan: la decide el poseedor de la Iniciativa DESPUÉS de pasar la carta Fate (init 0)
       if (S.phase === 'over' && S.result && /tie: Fate/.test(S.result.reason || '')) { S.result.winner = S.fate; for (const ev of log) if (ev.e === 'gameOver') ev.winner = S.fate; } // 9.1+21.3: la carta pasa ANTES de la repetición: quien desempata es quien la tiene al acabar la partida
-      lr = rec.groups.length ? { pre: L0.pre, action: act, side: L0.side, draws: rec.draws.slice(), cut: rec.groups[rec.groups.length - 1].start, kind: L0.kind, groups: rec.groups.filter((g) => g.end > g.start).map((g) => ({ start: g.start, end: g.end, e: g.e })), flak: act.flakUse != null ? L0.flak : undefined } : null;
+      lr = rec.groups.length ? { pre: L0.pre, action: act, side: L0.side, draws: rec.draws.slice(), cut: rec.groups[rec.groups.length - 1].start, kind: L0.kind, groups: rec.groups.filter((g) => g.end > g.start).map((g) => ({ start: g.start, end: g.end, e: g.e })), flak: (act.flakUse != null && L0.flak) || null } : null;
       S.stats.actions = S0.stats.actions;
     } else if (action.type === 'flakPick') { // 8.E: el alemán elige una de las dos tiradas: se repite la acción reproduciendo las dos y usando la elegida
       const Pd = S0.pending;

@@ -20,4 +20,8 @@ assert.strictEqual(d.status, 0, d.stdout + d.stderr);
 assert(/0 falladas, 0 violaciones/.test(d.stdout), d.stdout.slice(-400));
 const h = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', 'L', '--sc', '3,8', '--seeds', '1', '--lv', 'random'], { encoding: 'utf8', maxBuffer: 1 << 26 });
 assert(/0 reglas con violaciones/.test(h.stdout), h.stdout.slice(-500));
+// 4) regresiones: S.lastRoll.flak nunca undefined tras fateReroll (audit7_I seeds 101-103) y 50.SO-a (Hero eliminado en el mismo paso que Steady On: se mira el estado resultante)
+const a7 = spawnSync('node', [path.join(__dirname, 'audit7_I.test.js')], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert(/0 FAIL/.test(a7.stdout), a7.stdout.slice(-500));
+const hs = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', 'P4', '--sc', '8', '--seeds', '31', '--lv', 'random'], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert(/0 reglas con violaciones/.test(hs.stdout), hs.stdout.slice(-500));
+const hc = spawnSync('node', [path.join(__dirname, '../audit/oracle/harness.js'), '--checks', 'P4', '--sc', '4', '--seeds', '21', '--lv', 'mix'], { encoding: 'utf8', maxBuffer: 1 << 26 }); assert(/0 reglas con violaciones/.test(hc.stdout), hc.stdout.slice(-500)); // Cunning Plan tras re-roll de Fate con init 0
 console.log('oracle_L.test: OK');

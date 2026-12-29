@@ -141,8 +141,7 @@ function onDraw(ctx, e0, i, x, cur) {
       rep(ctx, ['50.IN-b', '50.IN-c'], !!pk && pk.side === w && !evs(events, 'peek').some((y) => y.side !== w), `Interrogation ${r.roll} (US,GE): mira ${pk && pk.side}, esperado ${w} (holder ${h})`);
       rep(ctx, ['50.IN-b'], !!next.peek && !!next.peek[w] && sameSet(next.peek[w].map((c) => ({ c })), next.hands[oth(w)].map((c) => ({ c }))) && !(next.peek[oth(w)] && next.peek[oth(w)].length && false), `Interrogation: lo visto por ${w} no es la mano rival`);
       break; }
-    case 'Steady On': {
-      const so = evs(events, 'steadyOn')[0]; const inPlay = []; if (Object.values(prev.units).some((u) => u.hero)) inPlay.push('Hero'); if (Object.values(prev.units).some((u) => u.malfunction)) inPlay.push('Weapon Malfunction');
+    case 'Steady On': { const so = evs(events, 'steadyOn')[0]; const inPlay = []; /* 50.SO: el chit se resuelve al final del paso; un Hero/Malfunction eliminado en ese mismo paso (heroRemoved) ya no está en juego: se mira el estado resultante (Steady On no toca unidades) */ if (Object.values(next.units).some((u) => u.hero)) inPlay.push('Hero'); if (Object.values(next.units).some((u) => u.malfunction)) inPlay.push('Weapon Malfunction');
       const expRet = prev.events.removed.filter((n) => !inPlay.includes(n)).sort();
       rep(ctx, ['50.SO-a', '50.SO-b'], !!so && JSON.stringify(so.returned.slice().sort()) === JSON.stringify(expRet), `Steady On: devueltos ${so && so.returned}, esperado ${expRet}`);
       const E = next.events; const cupExp = prev.events.cup.filter((n) => n !== 'Steady On').concat(expRet).sort();
