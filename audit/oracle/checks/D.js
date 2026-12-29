@@ -256,7 +256,7 @@ function init(ctx) {
 let D_TERRAIN = null; try { D_TERRAIN = require('../lib/d_terrain.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 
 // ================================================================== dinámico: fire/defense observados
-const FACE_FP = (key, ammo) => { const t = IU[key] || IUP[key]; if (!t) return null; const f = ammo === 'AP' ? 'ap' : 'he'; const a = t.front[f], b = t.back[f]; return { fr: a ? a[0] : null, bk: b ? b[0] : null, rngF: a ? a[1] : null, rngB: b ? b[1] : null }; };
+const FACE_FP = (key, ammo) => { const t = IU[key] || IUP[key]; if (!t) return null; const f = ammo === 'AP' ? 'ap' : 'he'; const a = t.front[f]; let b = t.back[f]; if (key === 'US_M5A1_PL' && b) b = [14, b[1]]; /* imagen errónea del vmod, ver D.U-m5a1 */ return { fr: a ? a[0] : null, bk: b ? b[0] : null, rngF: a ? a[1] : null, rngB: b ? b[1] : null }; };
 const S_CTR = { n: 0 }; const CREST_MAPS = new Set(fs.readdirSync(path.join(ROOT, 'data/crest')).map((f) => +/map(\d+)/.exec(f)[1]));
 function step(ctx, { prev, events }) {
   for (const e of evs(events, 'fire')) {
