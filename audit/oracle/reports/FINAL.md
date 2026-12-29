@@ -55,3 +55,9 @@ Entre otras: 5.A sin ninguna Move → el motor ofrece Asset/Fire/Rally a coste 0
 
 ## 6. Pendiente fuera del oráculo
 Regenerar `jugar/engine.js` y `web/dist`; probar a mano las UI nuevas (R1b/P1) en iPhone/iPad; `hard` completo con más semillas es muy lento (sc 2 ≈ 9 min/partida).
+
+## 7. Revalidación del coordinador (semilla 50) — 1 bug real de motor más
+- `node audit/oracle/harness.js --sc 0..6 --seeds 50 --lv mix` dio 35.6-a (s2 seed50 paso 1817). **Bug real de motor** (`engine/rules.js`, manejador `move`): en un movimiento de grupo en que un vehículo se empantana (42.11, no entra) y el resto entra en el hex destino, la ventana de Op Fire se abría contra el hex de salida del vehículo (primer id de `moved`) y no contra el hex donde llegaron las demás unidades; ahora el actor es una unidad que llegó al destino. Regresión: `test/oracle_F.test.js` (reproducción determinista; falla sin el fix).
+- Falsos positivos nuevos de checks: R6 35-f (el seguimiento del grupo en movimiento se perdía tras una ventana flakPick; s8 seed51) y P1 41.21-b (el fin de turno depura el Smoke en el mismo paso de la última colocación; s12 seed50).
+- Tras ello: suite completa 55/55 (con `oracle_F`), mutantes de las reglas tocadas (R5/R6/P1/R1b/L 28 + todos los de R6, 40) DETECTADOS; `mix` y `random` semillas 50-52 por mitades (84 partidas): 0 violaciones. Totales de §1: suite 55 ficheros; campaña = 384 partidas.
+- Bugs reales de motor en F: **1** (el de arriba) + la memoización de `trace` (sólo rendimiento).
