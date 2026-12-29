@@ -34,7 +34,7 @@ const nbs = (m, h) => m.neighbors(h, { onMapOnly: true });
 function shoot(S, row, sr, opts) { opts = opts || {}; const prev = J(S); const air = ['Fighter', 'FighterBomber'].includes(row); const log = [{ e: 'asset', side: opts.side || 'US', card: 0, type: opts.type || row, sr }];
   const req = Object.assign({ side: opts.side || 'US', sr, row, air, autoAccurate: !opts.roll, asset: { barrage: row, air } }, opts.req || {});
   const res = FR.barrage(S, req, opts.rng || C.makeRng(opts.seed || 5), log); C.cleanup(S, log);
-  const action = opts.action || { type: 'playAsset', mode: 'barrage', card: 0, spotter: null, sr, smoke: !!req.smoke, wp: false, preplot: false };
+  const action = opts.action || { type: 'playAsset', mode: 'barrage', card: 0, spotter: null, sr, smoke: !!req.smoke, wp: false, preplot: false, synthetic: true };
   chk.step(ctx, { prev, action, next: S, events: log, side: opts.side || 'US', n: nstep++, sc: S.scenario, seed: 0 }); return { res, log, prev }; }
 const hitAll = () => { const f = () => 0.9999; f.getState = () => 1; f.setState = () => {}; return f; };
 
@@ -111,7 +111,7 @@ cur = 'D5 precisión/humo';
   if (trench && sp) { put(S3, 'GE_Rifle', 'GE', nbs(m, trench)[0].label); cmd(S3, 'US', sp); S3.hands.US = [10]; // MediumBattery
     const T = giveOrder(S3, 'Asset'); const mk = Object.values(T.markers).find((k) => k.type === 'command' && k.loc === 'map'); const a = { type: 'playAsset', card: 10, mode: 'barrage', spotter: mk.id, sr: trench, smoke: false, wp: false, preplot: false };
     let acc = false; try { const r3 = play(T, a, C.makeRng(3)); acc = r3.events.some((e) => e.e === 'accuracy' && e.sr === trench); } catch (e) { acc = false; }
-    expect('26.1-c: SR en un hex impasable a vehículos (comm trench) aceptado', acc); ok('26.1-c'); } else ctx.skip('26.1-c', 'sin comm trench con LOS en el mapa de prueba'); }
+    expect('26.1-c: SR en un hex impasable a vehículos (comm trench) aceptado', acc); ok('26.1-c'); if (acc) ok('26.1-c-impasable-WEAK', '26.1-sr-enum-WEAK'); } else ctx.skip('26.1-c', 'sin comm trench con LOS en el mapa de prueba'); }
 
 // ---------------------------------------------------------------- D6: aviación: hex ocupado más cercano y elección del jugador en empate (26.6-d/e/f)
 cur = 'D6 aviación';

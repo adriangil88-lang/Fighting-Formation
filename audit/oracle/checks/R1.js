@@ -173,9 +173,9 @@ function orderAndTrack(ctx, real, eff) {
   const ini = evs(events, 'initiative');
   // 1.21-b: todo cambio de S.init = suma de eventos initiative (el que paga mueve el peón hacia el rival)
   { let run = prev.init, good = true, msg = '';
-    for (const x of ini) { if (x.why === 'Command Confusion') { run = 0; if (x.pos !== 0) { good = false; msg += ` Command Confusion pos ${x.pos}`; } continue; } /* Evento Command Confusion (50): marcador a 0; lo verifica P4 */ run += x.side === 'US' ? -x.cost : x.cost; if (run > 20 || run < -20) { ctx.viol('1.21-b-WEAK', `peón se sale de la pista (${run})`); run = Math.max(-20, Math.min(20, run)); } if (x.pos !== run) { good = false; msg += ` evento pos ${x.pos} vs ${run}`; } }
+    for (const x of ini) { if (x.why === 'Command Confusion') { run = 0; if (x.pos !== 0) { good = false; msg += ` Command Confusion pos ${x.pos}`; } continue; } /* Evento Command Confusion (50): marcador a 0; lo verifica P4 */ run += x.side === 'US' ? -x.cost : x.cost; if (run > 20 || run < -20) { ctx.viol('1.21-b-RANGE', `peón se sale de la pista (${run})`); run = Math.max(-20, Math.min(20, run)); } if (x.pos !== run) { good = false; msg += ` evento pos ${x.pos} vs ${run}`; } }
     if (next.init !== run) { good = false; msg += ` S.init ${next.init} vs ${run}`; }
-    rep(ctx, '1.21-b', good, msg); if (next.init >= -20 && next.init <= 20) ctx.ok('1.21-b-WEAK'); }
+    rep(ctx, '1.21-b', good, msg); if (next.init >= -20 && next.init <= 20) ctx.ok('1.21-b-RANGE'); }
   // 1.12-a y compañía: dar una orden
   if (action.type === 'giveOrder') {
     const hold = holderOf(prev); let good = side === hold && !prev.order && !prev.pending && prev.matrix[action.row] > 0; let msg = `orden de ${side}, titular ${hold}, caja ${action.row} (${prev.matrix[action.row]} cubos)`;
@@ -354,7 +354,8 @@ function hits(ctx, eff) {
     const p = prev.units[x.unit]; if (!p || !x.byAttack) continue; const isPl = UN[p.key].size === 'platoon' && UN[p.key.replace(/_PL$/, '')];
     if (!isPl) continue; const sq = x.replacedBy || [];
     // 3.31-a
-    { const kids = sq.map((id) => next.units[id]).filter(Boolean); let good = kids.length === 2 && kids.every((q) => q.key === p.key.replace(/_PL$/, '') && q.hex === (x.hex || p.hex) && (!isLongU(p) || q.facing === p.facing || (evs(events, 'avMinefield').some((m) => m.unit === p.id) && q.facing >= 0 && q.facing <= 5)));   // eliminado por el campo AV (8.F) al entrar: el facing ya se había girado con el movimiento rep(ctx, '3.31-a', good, `pelotón ${p.key} -> ${kids.map((q) => q.key + '@' + q.hex + '/' + q.facing)}`);
+    { const kids = sq.map((id) => next.units[id]).filter(Boolean); let good = kids.length === 2 && kids.every((q) => q.key === p.key.replace(/_PL$/, '') && q.hex === (x.hex || p.hex) && (!isLongU(p) || q.facing === p.facing || (evs(events, 'avMinefield').some((m) => m.unit === p.id) && q.facing >= 0 && q.facing <= 5))); rep(ctx, '3.31-a', good, `pelotón ${p.key} -> ${kids.map((q) => q.key + '@' + q.hex + '/' + q.facing)}`);
+    // eliminado por el campo AV (8.F) al entrar: el facing ya se había girado con el movimiento
       if (kids.length === 2) {
         // 3.31-b: el hit marker que tenía el pelotón va a una de las escuadras
         const had = p.hit || (events.find((y) => y.e === 'hit' && y.unit === p.id) ? 'x' : null); const withHit = kids.filter((q) => q.hit).length;

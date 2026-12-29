@@ -256,6 +256,13 @@ cur = 'D9 op fire AP';
   if (!f) expect('34.13-i: Op Fire AP ofrecido', false, 'sin acción opFire AP'); else { const r = play(S, f, rngNoSpent()); const e = r.events.find((x) => x.e === 'fire');
     const prt = UNITS['GE_7.5cm_PaK40'].front.ap[1]; const net = -1 + (2 > 2 * prt ? -2 : 2 > prt ? -1 : 0);
     expect('34.13-i: Op Fire AP: -1D (net ' + net + ')', !!e && e.size === sz(net), e && String(e.size)); ok('34.13-i'); } }
+// ---------------------------------------------------------------- D10: 34.11-b: una unidad con AMBAS FP ante un hex con blindado e infantería: se ofrecen las dos municiones (el dueño elige una)
+cur = 'D10 FP doble';
+{ const east = (k) => { let h = CEN; for (let i = 0; i < k; i++) h = nbs(M, h).find((x) => x.dir === 0).label; return h; };
+  let S = blank(SC, 'GE'); S.cmdRadius = { US: 9, GE: 9 }; const g = put(S, 'GE_Pz_IV_H', 'GE', CEN, { facing: 0 }); const tgt = east(2); put(S, 'US_M4A3', 'US', tgt, { facing: 3 }); put(S, 'US_Rifle', 'US', tgt); cmd(S, 'GE', CEN, 'mission'); cmd(S, 'US', tgt);
+  S = startOrder(S, 'Fire', [g.id], true);
+  const aps = legal(S, 'GE').filter((x) => x.type === 'fire' && x.unit === g.id && x.target === tgt && !x.special && !x.pivot);
+  expect('34.11-b: con AP y HE válidos se ofrecen las dos municiones', aps.some((x) => x.ammo === 'AP') && aps.some((x) => x.ammo === 'HE'), JSON.stringify(aps.map((x) => x.ammo))); ok('34.11-b'); }
 
 function mkRngSeq(list) { let i = 0; const r = () => (i < list.length ? list[i++] : list[list.length - 1]); r.getState = () => 1; r.setState = () => {}; return r; }
 // ---- resumen

@@ -38,6 +38,7 @@ const movingNow = (S, u) => !!(u.activated && S.order && (S.order.name === 'Move
 
 // ------------------------------------------------------------------ init + estáticos
 function init(ctx, S, info) {
+  { const T0 = new Set(Object.values(TO.load(S.map).hexes).map((h) => h.type)); rep(ctx, '24.10-b-WEAK', ![...T0].some((t) => /marsh|swamp/i.test(String(t))), `el mapa ${S.map} tiene terreno de pantano (24.10-b ya aplicable): hace falta un check exacto`); } // 24.10-b: sin pantano en los datos la regla no se ejercita
   if (!G.staticDone) { G.staticDone = true; staticData(ctx); staticMoves(ctx); staticLOS(ctx); }
   columnInvariants(ctx, S, 'init');
 }
@@ -150,7 +151,6 @@ function columnInvariants(ctx, S, tag) {
   for (const u of Object.values(S.units)) { if (!onMap(u) || !isVehU(u) || u.hidden) continue; const h = D.hexes[u.hex]; if (!h) continue; // oculta bajo marcador Hidden: se coloca al revelarse (Sighting/Hidden: 6.x)
     const need = TO.needsColumn(h);
     rep(ctx, ['24.10-a', '24.91-b', '24.101-b'], !!u.column === need, `${tag}: ${u.id} ${u.key} en ${u.hex} (${h.type}) column=${u.column} esperado ${need}`);
-    if (h.type === 'commTrench') ctx.ok('24.10-b');
     if (u.column) load[u.hex] = (load[u.hex] || 0) + (UN[u.key].size === 'platoon' ? 3 : 1); }
   for (const hx of Object.keys(load)) rep(ctx, ['24.102-a', '24.102-b'], load[hx] <= 3, `${tag}: carga En Columna ${load[hx]} > 3 en ${hx}`);
   // 24.102-c: la infantería y los cañones del hex no cuentan: ningún no-vehículo En Columna

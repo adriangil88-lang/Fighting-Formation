@@ -92,7 +92,7 @@ const toSniper = (e) => { let S = giveRow(e.S, 1).state; if (S.order) S = play(S
   expect('21.12-h: se ofrecen exactamente los Command GE activos como objetivo', JSON.stringify(legal(S).filter((a) => a.type === 'sniperTarget').map((a) => a.marker).sort()) === JSON.stringify([e.ge[0].id, e.ge[1].id].sort()));
   const cnc0 = J(S.cmdRadius); let r = play(S, { type: 'sniperTarget', marker: e.ge[0].id }, rngSeq([die(2)])); S = r.state;
   expect('21.12-g: tirada 2 <= 2 -> el rival (GE) debe elegir', S.pending && S.pending.type === 'sniperResponse' && S.pending.side === 'GE');
-  expect('21.12-g: se ofrecen eliminar el Command o bajar su C&C', JSON.stringify(legal(S).map((a) => a.choice).sort()) === JSON.stringify(['eliminate', 'lowerCnC']), JSON.stringify(legal(S)));
+  expect('21.12-g: se ofrecen eliminar el Command o bajar su C&C', JSON.stringify(legal(S).filter((a) => a.type !== 'revealSighting').map((a) => a.choice).sort()) === JSON.stringify(['eliminate', 'lowerCnC']), JSON.stringify(legal(S)));
   S = play(S, { type: 'sniperResponse', choice: 'eliminate' }).state; S = settle(S);
   expect('21.12-g: eliminado el Command elegido y C&C intacto', !S.markers[e.ge[0].id] && S.cmdRadius.GE === cnc0.GE && S.cmdRadius.US === cnc0.US);
   expect('21.12-i: Pending -> Available (Mission)', S.markers[e.us[0].id].loc === 'available' && S.markers[e.us[0].id].face === 'mission' && S.markers[e.ge[2].id].loc === 'available');

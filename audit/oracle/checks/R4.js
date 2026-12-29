@@ -110,7 +110,7 @@ function init(ctx, S, info) {
 
 // ================================================================== BARRAGE (26)
 function playOf(prev, action, events) {
-  if (action.type === 'playAsset' && ['barrage', 'airStrike', 'preRegistered'].includes(action.mode)) return { card: action.card, spotter: action.spotter || null, sr: action.sr, smoke: !!action.smoke, wp: !!action.wp, preplot: !!action.preplot, mode: action.mode, side: undefined };
+  if (action.type === 'playAsset' && ['barrage', 'airStrike', 'preRegistered'].includes(action.mode)) return { synthetic: !!action.synthetic, card: action.card, spotter: action.spotter || null, sr: action.sr, smoke: !!action.smoke, wp: !!action.wp, preplot: !!action.preplot, mode: action.mode, side: undefined };
   if (action.type === 'airBarrage' && prev.pending && prev.pending.type === 'airSecond') return { card: prev.pending.card, spotter: action.spotter || null, sr: action.sr, smoke: false, wp: false, preplot: false, mode: 'airStrike', second: true };
   if (action.type === 'airImpact' && prev.pending && prev.pending.type === 'airImpact') return Object.assign({ resumed: true }, prev.pending.play, { sr: prev.pending.play.sr });
   if (prev.pending && prev.pending.type === 'counterbattery' && prev.pending.play && evs(events, 'accuracy').length) return Object.assign({ delayed: true }, prev.pending.play);
@@ -172,7 +172,13 @@ function barrageStep(ctx, eff) {
   });
 }
 function spotting(ctx, prev, play, actor, m, sr, type) {
-  if (!play.spotter) { ctx.skip('26.1-b', 'sin spotter (Air Support 41.22 / Piper Cub / aviación propia): Playbook P1/P3'); return; }
+  if (!play.spotter) {
+    ctx.skip('26.1-b', 'sin spotter (Air Support 41.22 / Piper Cub / aviación propia): Playbook P1/P3');
+    // 26.1-b-AirSupport-WEAK (limits.json): "unless the asset or special action specifies otherwise": sin spotter sólo la aviación propia (Fighter/FB, modos air*) o una Battery del US con superioridad aérea (Air Support/Piper Cub, Playbook 41.22)
+    if (play.synthetic || play.delayed || play.resumed) return; // acción sintética de los dirigidos, o resolución diferida (Counterbattery/ventana aérea: la superioridad aérea pudo cambiar entre la jugada y el impacto; la jugada original ya se comprobó)
+    rep(ctx, '26.1-b-AirSupport-WEAK', AIRROW.has(type) || /^air/i.test(String(play.mode || '')) || (actor === 'US' && prev.air === 'US' && /Battery$/.test(String(type || ''))), `sin spotter con el asset ${type} (modo ${play.mode}, actor ${actor}, air ${prev.air}, card ${play.card}): el reglamento sólo lo excusa para aviación propia/Air Support`);
+    return;
+  }
   const mk = prev.markers[play.spotter], un = prev.units[play.spotter]; const ent = mk || un; if (!ent) { rep(ctx, '26.1-b', false, `spotter ${play.spotter} inexistente`); return; }
   let hex = ent.hex;
   if (mk) rep(ctx, '26.1-b', mk.type === 'command' && mk.side === actor && mk.loc === 'map' && !!mk.hex, `spotter ${mk.id}: ${mk.type}/${mk.side}/${mk.loc}`);

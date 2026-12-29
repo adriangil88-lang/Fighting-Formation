@@ -370,7 +370,7 @@ function end(ctx, S, info) {
   if (G.rsN >= 300) { const e = G.rsN / 10; let chi = 0; for (let i = 1; i <= 10; i++) chi += (G.rs[i] - e) * (G.rs[i] - e) / e; rep(ctx, '21.12-n', chi < 33.7, `reseed no uniforme: chi²=${chi.toFixed(1)} (9 g.l., ${G.rsN} dados) ${JSON.stringify(G.rs)}`); }
   // 20-h: la partida acaba sólo por Sudden Death o condición del escenario
   if (info.over) { const r = S.result && S.result.reason || ''; rep(ctx, ['20-h', '21.3-d'], /^sudden death|^fresh US infantry|^GE reached/.test(r), `partida terminada por "${r}"`); if (S.turn > 21) ctx.viol('21.22-b', `turno ${S.turn} > 21: la SD debía haber terminado la partida`); }
-  // 21.12-n-WEAK / 20.1-b-WEAK
+  // 21.12-n (χ²) y 20.1-b (consecMax)
   rep(ctx, '20.1-b', G.consecMax >= 1, '');
   void info;
 }

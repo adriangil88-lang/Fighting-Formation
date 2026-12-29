@@ -126,7 +126,7 @@ function pivotStep(ctx, e) {
   if (!piv) return; // pivote imposible (hit M) o ataque sin ejecutar: lo cubre R5
   if (action.pf != null) rep(ctx, ['L.34.121-e-b'], piv.to === action.pf && cover.includes(action.pf), `${u.id}: pf ${action.pf} elegido, pivote real ${piv.from}->${piv.to}, facings válidos ${J(cover)}`);
   // oferta completa: para la MISMA acción (todo igual salvo pf) los facings ofrecidos (pf + el mínimo por defecto) = TODOS los que ponen el objetivo en el arco frontal
-  const side = e.side; const key = (a) => J(Object.assign({}, a, { pf: undefined }));
+  const side = e.side; const key = (a) => J(Object.assign({}, a, { pf: undefined, discard: undefined })); // discard: carta elegida por el jugador para APCR/HEAT/LMG (la oferta sale con discard null): no distingue la acción
   const k0 = key(action); const same = R.legalActions(prev, side).filter((a) => a.type === action.type && key(a) === k0);
   const pfs = same.filter((a) => a.pf != null).map((a) => a.pf);
   const base = same.filter((a) => a.pf == null);

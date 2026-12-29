@@ -1,6 +1,6 @@
 # Bloque L — cierre de límites
 
-Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
+Generado por `clauses/L.src.js` desde `limits.json` (141 entradas).
 
 ## convertida / estadistico (5)
 
@@ -62,7 +62,7 @@ Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
   - cierre: Reserves (43.21-c, lectura literal): la unidad llega al hex pero no entra automáticamente en las Entrenchments; sólo entra activada con enterFort.
   - checks: L.43.21-c, directed:L D3
 
-## irreductible / cobertura-observada (36)
+## irreductible / cobertura-observada (46)
 
 - **sc0-sr-j2** (S1): "Make sure the vehicles set up with defined front arcs" (escenario 0)
   - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
@@ -172,8 +172,38 @@ Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
 - **sc13-F-f** (S4): Escenario 13.F: "If the result is less than the game turn"
   - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
   - método alterno: S4:sc13-F-f-WEAK (la tirada se compara con el número de turno al que se pasa)
+- **60.5-a** (S1): Escenarios 0-3, 60.5: "Players now set up their initial forces within the parameters given in this box" (zonas de colocación de la infantería)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S1:60.5-a-WEAK (superconjunto: si hay alguna oferta de colocación de infantería, toda la zona libre se ofrece salvo hexes ocupados) + S1:60.5-a (subconjunto exacto: toda oferta cae dentro de la zona del cuadro Deployment)
+- **sc4-place** (S2): Escenario 4 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc4-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc4-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc5-place** (S2): Escenario 5 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc5-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc5-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc6-place** (S2): Escenario 6 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc6-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc6-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc7-place** (S2): Escenario 7 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S2:sc7-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc7-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc8-place** (S3): Escenario 8 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc8-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc8-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc9-place** (S3): Escenario 9 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc9-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc9-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc10-place** (S3): Escenario 10 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc10-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc10-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc11-place** (S3): Escenario 11 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc11-place-d/-e (subconjunto exacto: nada fuera de la zona)
+- **sc11-dep-note** (S3): Escenario 11 Deployment, Note: "Each unit in the US forces list maps to a marked entry area along the west map edge" (cláusula sc11-dep-note)
+  - cierre: El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.
+  - método alterno: S3:sc11-dep-note-WEAK (cada colocación US cae en la unión de franjas de su línea Deployment) + sc11-dep-a2-WEAK
 
-## irreductible / irreductible-arte (18)
+## irreductible / irreductible-arte (20)
 
 - **3.3-c** (R1): "Squads and platoons act identically for all game purposes except as noted in the following two rules" (3.31, 3.32)
   - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
@@ -229,8 +259,14 @@ Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
 - **D.T-doubt-WEAK** (D): Terreno: Q1 mapa 11 (vagones), C5 mapa 8 (torre de agua), arbustos mapa 8 (N16/K13/I14), niveles G6 mapa 5 y L2 mapa 6 tapados por arte, intrusiones marginales 'cualquier parte del hex'
   - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
   - método alterno: D.T-doubt-WEAK: Q1 y C5 'open', tipos válidos; D.T-review: las 52 discrepancias de tipo están todas revisadas
+- **50.IMG-events** (P4): Eventos (Playbook 50): las imágenes de los chits de evento (iconos de 84 px) no contienen texto; el efecto de cada evento sólo se puede contrastar con el texto del Playbook
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: P4:50.* (cada evento comprobado contra el texto del Playbook, p.ej. 50.RE-a, 50.2-c-WEAK) + VP de eliminación/salida de los 14 escenarios contrastados con scenarios.txt en S1-S4
+- **2-compass** (R1): Orientación de la brújula de cada mapa (2-b): mapas con N a la derecha de la imagen
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: S3:sc8-dep-d / sc9-vc-d (zonas definidas por puntos cardinales con la brújula de cada mapa) + D:mapas
 
-## irreductible / irreductible-fuente (6)
+## irreductible / irreductible-fuente (8)
 
 - **60.23-a** (S1): "place all 80 hit markers into an opaque container" (60.23)
   - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
@@ -250,6 +286,12 @@ Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
 - **D.H-78-WEAK** (D): Copa de hit markers: 78 (vmod buildFile.xml) vs 80 (escenarios 60.23)
   - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
   - método alterno: D.H-78 (78 exactos = vmod) y D.H-78-WEAK (78..80)
+- **60.23-cup-empty** (S1): Copa de hit markers agotada (60.23 / 34.16-f): el reglamento no dice qué ocurre si no quedan marcadores en la copa
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R1:5.3-b (los hit markers vuelven a la copa: conservación del total) + D.H-78-WEAK (78/80 marcadores)
+- **3.31-countermix** (R1): Límite físico de fichas (countermix) en 3.31/30.21: «up to three squads»; el módulo no da recuento de fichas
+  - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
+  - método alterno: R1:G.9 (toda unidad/marcador eliminado vuelve al countermix) y R1:3.31-f
 
 ## irreductible / irreductible-navegador (1)
 
@@ -257,7 +299,7 @@ Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
   - cierre: No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.
   - método alterno: R1b:b.UI-WEAK (dirigidos D1/D7/D8): la lógica pura del asistente de acciones de app.js (diffFields/distinct/hexOfValue) se extrae y se ejecuta sobre las acciones legales reales: cada paso tiene título y etiquetas distintas sin 'undefined'; la ventana WP de 41.21 y la elección de 35.3-d se resuelven hasta el final; la consulta de LOS (R.losCheck) es pura y coincide con el oráculo; análisis estático de que el botón y el manejador existen.
 
-## irreductible / lectura-decidida (43)
+## irreductible / lectura-decidida (50)
 
 - **5.2-f** (R1): Identidad, símbolos F/M, números de rally (negro/rojo) y recuentos de los 78 hit markers
   - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
@@ -388,4 +430,25 @@ Generado por `clauses/L.src.js` desde `limits.json` (120 entradas).
 - **b.35-f2** (R1b): 35 Move: 'the movement of one unit must be completed before another activated unit can begin moving' / 'activated units that begin their movement in the same hex may choose to move together ... all members of that group must end their movement before any other unit or group begins moving'
   - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
   - método alterno: R1b:b.35-f (directed D2: con una unidad a medio mover no se ofrece otra de OTRO hex; doneUnit libera a todas), b.35-g (se ofrece el movimiento conjunto; tras moverse juntos nadie de fuera) y b.35-f2-WEAK: sólo se acepta la unión de una unidad aún en el hex de salida del grupo.
+- **sc11-B-f** (S3): Escenario 11.B Fields of Fire: "This capability is in addition to any Op Fire declared by an on-map German unit"
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: S3:sc11-B-f (el Op Fire ordinario sigue ofreciéndose) + S3:sc11-B-f-WEAK (se contabiliza cada vez que Fields of Fire se ofrece sin unidad alemana que pueda hacer Op Fire; la lectura es aceptada, sólo se registra)
+- **sc9-vc-d** (S3): Escenario 9 Victoria: «north of the stream» en hexes con arroyo en sus bordes
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: S3:sc9-vc-d (lectura decidida ejecutada contra la victoria del escenario 9)
+- **sc11-B-distH0** (S3): Escenario 11.B: «within 10 hexes of the Röttgen Farm (H0)» — cómo se mide la distancia a H0 (hex H0 con varios hexes)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: S3:sc11-B-c (Fields of Fire sólo con Move/Assault y actor a distancia <= 10 de H0, lectura decidida)
+- **sc10-13-exit-nonfresh** (R2): Escenarios 10 y 13: salida del mapa de unidades US NO frescas (22.2 exige que las condiciones de victoria «permitan» la salida; el libro sólo puntúa a las frescas)
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R2:22.2-c (0 VP si no es fresca) y S3/S4: VP sólo por unidades frescas
+- **sc13-GE-exit** (S4): Escenario 13.C: «German exit area» sin VP asociados
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: S4:sc13-C-b (área de salida GE = esquina de entrada US + 6 hexes del borde)
+- **26.1-sr-enum** (R4): Spotting Round: `legalActions` enumera sólo un subconjunto heurístico de SR (hexes enemigos en LOS) mientras `apply` acepta cualquier hex con LOS
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:26.1-c (dirigido D5: SR en hex no enumerado aceptado y resuelto) + 26.1-a (LOS del SR)
+- **30.22-crater** (R4): 30.22: el pelotón mustereado queda «dentro del cráter» sólo si las tres escuadras lo estaban
+  - cierre: El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.
+  - método alterno: R4:30.22-c (el pelotón sustituye a las escuadras en el mismo hex, activado y sin hit marker) + P1:42.42-*
 

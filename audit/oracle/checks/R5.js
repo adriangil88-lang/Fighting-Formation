@@ -548,7 +548,7 @@ function offerStep(ctx, eff) {
   for (const am of ['AP', 'HE']) { const st = f[am === 'AP' ? 'ap' : 'he']; const has = am === 'AP' ? tgtU.some((x) => faceOf(x).armor != null) : (tgtU.some((x) => faceOf(x).morale != null) || sg.length > 0); if (!st || !has || dist > 3 * st[1]) continue;
     if (isLong(u) && zoneOf(m, u.facing, u.hex, T) !== 'front') continue; if (prev.scenario === 7 && u.side === 'GE') continue;
     let net = -1; if (dist > 2 * st[1]) net -= 2; else if (dist > st[1]) net -= 1; if (dist === 1) net += 1; if (sizeOf(net) === 0) continue; const o = LO.evalLOS(m, u.hex, T, smokeOf(prev)); if (o.blockedMaybe || o.elev) continue;
-    if (la.some((a) => a.target === T && a.ammo === am)) ctx.ok('34.11-c'); else rep(ctx, ['34.11-b', '34.11-c', '34.1-a'], false, `${u.id} (${u.key}) puede disparar ${am} a ${T} (rango ${dist}) pero no se ofrece (acciones ${la.filter((a) => a.target === T).map((a) => a.ammo)})`); }
+    if (la.some((a) => a.target === T && a.ammo === am)) { ctx.ok('34.11-c'); if (am === 'HE' && la.some((a) => a.unit === u.id && a.target === T && a.ammo === 'AP')) ctx.ok('34.11-b'); } else rep(ctx, ['34.11-b', '34.11-c', '34.1-a'], false, `${u.id} (${u.key}) puede disparar ${am} a ${T} (rango ${dist}) pero no se ofrece (acciones ${la.filter((a) => a.target === T).map((a) => a.ammo)})`); }
 }
 
 // ================================================================== step / fin

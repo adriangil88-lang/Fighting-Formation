@@ -366,7 +366,8 @@
   "expectCheck": "sc13-vc-b",
   "alsoDirected": true,
   "sc": "13",
-  "seeds": "1,2"
+  "seeds": "1,2",
+  "equivalente": "La rama es inalcanzable: una unidad con hit marker nunca recibe la oferta exit (lo comprueba D12)."
  },
  {
   "name": "13: objetivos valen 6 VP",
@@ -423,6 +424,7 @@
   "expectCheck": "sc13-D-c",
   "alsoDirected": true,
   "sc": "13",
-  "seeds": "1,2"
+  "seeds": "1,2",
+  "equivalente": "applySplit ya recorta (cmds.length - cmd negativo deja todos los Command en future = total): mismo estado."
  }
 ]

@@ -1,0 +1,246 @@
+[
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "1. 44.2 Lanzallamas",
+  "resuelto": "Resuelto con tests dirigidos; comprobado por el oráculo en P2/P3/R6 (44.2 Lanzallamas, 45.15 Smoke Grenades: clausulas 44.* y 45.15-*)"
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "2. 3.31 + 43.3 minas",
+  "limits": [
+   "43.3-l"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "3. 34.3 pivote sin dados",
+  "limits": [
+   "34.121-e"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "4. s5 B (JagdPz IV)",
+  "limits": [
+   "sc5-B-a2",
+   "sc5-B-g"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "5. Fate: I7-4",
+  "limits": [
+   "9.1-g",
+   "b.9.1-g"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "6. s13 German exit area",
+  "limits": [
+   "sc13-GE-exit"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "7. Imágenes de eventos",
+  "limits": [
+   "50.IMG-events"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- 60.23: 78 hit markers",
+  "limits": [
+   "60.23-a",
+   "D.H-78-WEAK",
+   "60.23-cup-empty",
+   "3.31-countermix"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- Tablas de melé (imagen borrador",
+  "limits": [
+   "34.T-Wespe",
+   "34.T-AAJeep",
+   "34.T-Mack",
+   "34.T-jagdpanther"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- s9 «north of the stream»",
+  "limits": [
+   "sc9-vc-d",
+   "sc11-B-distH0"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- Mapa 7: trincheras",
+  "limits": [
+   "sc7-dep-c2"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- Salida del mapa de unidades US no frescas",
+  "limits": [
+   "sc10-13-exit-nonfresh"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- Crestas/depresiones",
+  "limits": [
+   "24.511-a",
+   "24.511-b",
+   "24.512-a",
+   "24.512-b"
+  ]
+ },
+ {
+  "file": "PENDIENTES.md",
+  "anchor": "- Orientación (brújula)",
+  "limits": [
+   "2-compass"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "1. Zonas de despliegue solo con texto",
+  "limits": [
+   "sc4-dep-b2",
+   "sc12-dep-a2",
+   "sc7-dep-c2"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "11. Candidatos SR de Barrage",
+  "limits": [
+   "26.1-sr-enum"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "16. `fire_stub.js` eliminado",
+  "limits": [
+   "26.T-c"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "30. Entradas de s3/4/5/8/11/12",
+  "limits": [
+   "D.X-entry4-WEAK",
+   "sc11-dep-a2",
+   "sc7-dep-c2"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "SC-12. El campo de minas AV",
+  "limits": [
+   "D.X-entry4-WEAK",
+   "D.T-doubt-WEAK"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "ST-3. RESUELTO",
+  "limits": [
+   "60.5-e2",
+   "43.21-c"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- AU3-5: legalActions genera solo SR",
+  "limits": [
+   "26.1-sr-enum"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "A4-3. 30.22",
+  "limits": [
+   "30.22-crater"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "Abiertos (documentados, no cambiados)",
+  "limits": [
+   "9.1-g",
+   "45.2-h"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "No resolubles con el material disponible",
+  "limits": [
+   "60.23-a",
+   "34.T-Mack"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- 60.23 copa de impactos",
+  "limits": [
+   "60.23-a",
+   "D.H-78-WEAK"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- Copa agotada: el libro no lo cubre",
+  "limits": [
+   "60.23-cup-empty",
+   "34.T-Wespe"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- 3.31/30.21 límite de fichas",
+  "limits": [
+   "3.31-countermix"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- Abierto (J #3)",
+  "limits": [
+   "sc7-dep-c2"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- Duda (H)",
+  "limits": [
+   "D.U-m5a1-WEAK"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- Dudas abiertas: I7-4",
+  "limits": [
+   "9.1-g"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- DUDA: s10/s13",
+  "limits": [
+   "sc10-13-exit-nonfresh"
+  ]
+ },
+ {
+  "file": "RULES_DOUBTS.md",
+  "anchor": "- DUDA: s13 menciona",
+  "limits": [
+   "sc13-GE-exit"
+  ]
+ }
+]

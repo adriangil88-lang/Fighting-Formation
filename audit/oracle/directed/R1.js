@@ -183,5 +183,6 @@ cur = 'D-breach 4.33-a';
 console.log('IDs evaluados con ok:', Object.keys(okc).filter((k) => !k.startsWith('directed:')).length);
 if (viols.length) { console.log('violaciones del check durante los dirigidos:'); for (const v of viols.slice(0, 40)) console.log('  ' + v); }
 console.log(`dirigidos: ${Object.keys(okc).filter((k) => k.startsWith('directed:')).length} expectativas cumplidas, ${fails} falladas, ${viols.length} violaciones`);
+{ const ji = process.argv.indexOf('--json'); if (ji > 0 && require.main === module) require('fs').writeFileSync(process.argv[ji + 1], JSON.stringify({ checked: okc, skips: typeof skips !== 'undefined' ? skips : {}, viols: typeof viols !== 'undefined' ? viols : [] }, null, 1)); }
 module.exports = { okc };
 if (require.main === module) process.exit(fails || viols.length ? 1 : 0);

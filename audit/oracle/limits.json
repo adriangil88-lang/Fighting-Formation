@@ -289,7 +289,10 @@
   "tipo_cierre": "lectura-decidida",
   "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
   "metodo_alterno": "R4:26.2-f-WEAK: sólo se registra (ctx.ok) que ocurrió; la rejilla se comprueba para f>=1 (26.2-b) y el motor aplica max(1,f) (lectura más simple: el menor resultado de la rejilla). [R1b: ampliado con dirigido (precisión −15 aterriza en la celda 1; en el escenario 8 no se produce con las precisiones impresas) — ver b.26.2-f.]",
-  "check_L": []
+  "check_L": [],
+  "check_weak": [
+   "b.26.2-f-WEAK"
+  ]
  },
  {
   "id": "26.T-c",
@@ -1609,5 +1612,319 @@
    "directed:L D3"
   ],
   "metodo_alterno": null
+ },
+ {
+  "id": "60.5-a",
+  "bloque": "S1",
+  "regla": "Escenarios 0-3, 60.5: \"Players now set up their initial forces within the parameters given in this box\" (zonas de colocación de la infantería)",
+  "motivo": "La colocación inicial es una elección libre del jugador dentro de la zona: no se puede exigir que cada hex de la zona tenga oferta (el apilamiento o el reparto de unidades pendientes puede impedir algunos). Sólo se puede acotar por arriba.",
+  "que_se_comprueba_en_su_lugar": "S1:60.5-a-WEAK (superconjunto: si hay alguna oferta de colocación de infantería, toda la zona libre se ofrece salvo hexes ocupados) + S1:60.5-a (subconjunto exacto: toda oferta cae dentro de la zona del cuadro Deployment)",
+  "fuente": "scenarios.txt, cuadros Deployment de los escenarios 0-3; rulebook 60.5",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S1:60.5-a-WEAK (superconjunto: si hay alguna oferta de colocación de infantería, toda la zona libre se ofrece salvo hexes ocupados) + S1:60.5-a (subconjunto exacto: toda oferta cae dentro de la zona del cuadro Deployment)",
+  "check_L": []
+ },
+ {
+  "id": "sc4-place",
+  "bloque": "S2",
+  "regla": "Escenario 4 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S2:sc4-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc4-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 4",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc4-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc4-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc5-place",
+  "bloque": "S2",
+  "regla": "Escenario 5 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S2:sc5-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc5-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 5",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc5-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc5-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc6-place",
+  "bloque": "S2",
+  "regla": "Escenario 6 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S2:sc6-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc6-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 6",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc6-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc6-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc7-place",
+  "bloque": "S2",
+  "regla": "Escenario 7 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S2:sc7-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc7-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 7",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S2:sc7-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S2:sc7-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc8-place",
+  "bloque": "S3",
+  "regla": "Escenario 8 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S3:sc8-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc8-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 8",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc8-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc8-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc9-place",
+  "bloque": "S3",
+  "regla": "Escenario 9 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S3:sc9-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc9-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 9",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc9-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc9-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc10-place",
+  "bloque": "S3",
+  "regla": "Escenario 10 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S3:sc10-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc10-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 10",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc10-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc10-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc11-place",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "motivo": "Igual que sc12-place/sc13-place: la colocación es una elección libre del jugador; no se exige oferta en cada hex de la zona (el apilamiento o el reparto de las unidades pendientes puede impedirla). Sólo se acota que, si hay oferta de infantería, la zona libre se cubre.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc11-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "fuente": "scenarios.txt, Deployment del escenario 11",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-place-WEAK (la zona de infantería se ofrece completa salvo hexes ocupados) + S3:sc11-place-d/-e (subconjunto exacto: nada fuera de la zona)",
+  "check_L": []
+ },
+ {
+  "id": "sc11-dep-note",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment, Note: \"Each unit in the US forces list maps to a marked entry area along the west map edge\" (cláusula sc11-dep-note)",
+  "motivo": "Misma ambigüedad que sc11-dep-a2: la nota no dice qué franja corresponde a cada caja Forces; se acepta la unión de los rótulos de la línea Deployment de la unidad.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-dep-note-WEAK (cada colocación US cae en la unión de franjas de su línea Deployment) + sc11-dep-a2-WEAK",
+  "fuente": "scenarios.txt 3668-3680; mapa 11",
+  "estado": "irreductible",
+  "tipo_cierre": "cobertura-observada",
+  "cierre_L": "El límite es de cobertura dinámica (que el arnés alcance la situación) o de texto ambiguo; el check -WEAK exige la condición cada vez que se observa y los dirigidos del bloque fuerzan los casos construibles. Verificado de nuevo con el motor nuevo en la campaña del bloque L.",
+  "metodo_alterno": "S3:sc11-dep-note-WEAK (cada colocación US cae en la unión de franjas de su línea Deployment) + sc11-dep-a2-WEAK",
+  "check_L": []
+ },
+ {
+  "id": "sc11-B-f",
+  "bloque": "S3",
+  "regla": "Escenario 11.B Fields of Fire: \"This capability is in addition to any Op Fire declared by an on-map German unit\"",
+  "motivo": "El texto no dice si Fields of Fire se ofrece también cuando ninguna unidad alemana en el mapa puede declarar Op Fire. Lectura decidida (simple y fiel a la intención de \"in addition\"): se ofrece igualmente; no sustituye al Op Fire ordinario.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-B-f (el Op Fire ordinario sigue ofreciéndose) + S3:sc11-B-f-WEAK (se contabiliza cada vez que Fields of Fire se ofrece sin unidad alemana que pueda hacer Op Fire; la lectura es aceptada, sólo se registra)",
+  "fuente": "scenarios.txt escenario 11.B",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "S3:sc11-B-f (el Op Fire ordinario sigue ofreciéndose) + S3:sc11-B-f-WEAK (se contabiliza cada vez que Fields of Fire se ofrece sin unidad alemana que pueda hacer Op Fire; la lectura es aceptada, sólo se registra)",
+  "check_L": []
+ },
+ {
+  "id": "50.IMG-events",
+  "bloque": "P4",
+  "regla": "Eventos (Playbook 50): las imágenes de los chits de evento (iconos de 84 px) no contienen texto; el efecto de cada evento sólo se puede contrastar con el texto del Playbook",
+  "motivo": "No se puede verificar que la imagen/chit del módulo corresponda al evento del texto (PENDIENTES A7). El oráculo comprueba el comportamiento descrito en el texto del Playbook 50, no el arte.",
+  "que_se_comprueba_en_su_lugar": "P4:50.* (cada evento comprobado contra el texto del Playbook, p.ej. 50.RE-a, 50.2-c-WEAK) + VP de eliminación/salida de los 14 escenarios contrastados con scenarios.txt en S1-S4",
+  "fuente": "playbook 50; engine/PENDIENTES.md A7",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "P4:50.* (cada evento comprobado contra el texto del Playbook, p.ej. 50.RE-a, 50.2-c-WEAK) + VP de eliminación/salida de los 14 escenarios contrastados con scenarios.txt en S1-S4",
+  "check_weak": [
+   "50.RE-a"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "60.23-cup-empty",
+  "bloque": "S1",
+  "regla": "Copa de hit markers agotada (60.23 / 34.16-f): el reglamento no dice qué ocurre si no quedan marcadores en la copa",
+  "motivo": "El libro no cubre la copa agotada (RULES_DOUBTS «No resolubles»). Lectura decidida: los marcadores eliminados/retirados vuelven a la copa (3.31-f), con lo que en la práctica no se agota; no hay regla que contrastar.",
+  "que_se_comprueba_en_su_lugar": "R1:5.3-b (los hit markers vuelven a la copa: conservación del total) + D.H-78-WEAK (78/80 marcadores)",
+  "fuente": "rulebook 60.23, 34.16; engine/RULES_DOUBTS.md «No resolubles»",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R1:5.3-b (los hit markers vuelven a la copa: conservación del total) + D.H-78-WEAK (78/80 marcadores)",
+  "check_weak": [
+   "5.3-b"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "3.31-countermix",
+  "bloque": "R1",
+  "regla": "Límite físico de fichas (countermix) en 3.31/30.21: «up to three squads»; el módulo no da recuento de fichas",
+  "motivo": "No hay recuento de fichas físicas en los datos; el motor no limita (RULES_DOUBTS 9 y «No resolubles»). Sólo se puede comprobar que lo eliminado vuelve al countermix (G.9).",
+  "que_se_comprueba_en_su_lugar": "R1:G.9 (toda unidad/marcador eliminado vuelve al countermix) y R1:3.31-f",
+  "fuente": "rulebook Glosario Countermix, 3.31, 30.21",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R1:G.9 (toda unidad/marcador eliminado vuelve al countermix) y R1:3.31-f",
+  "check_weak": [
+   "G.9"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "sc9-vc-d",
+  "bloque": "S3",
+  "regla": "Escenario 9 Victoria: «north of the stream» en hexes con arroyo en sus bordes",
+  "motivo": "El texto no define el reparto de los hexes con arroyo en el borde (PENDIENTES B). Lectura decidida: región que contiene el borde Norte al quitar los hexsides de arroyo; el check ejecuta exactamente esa lectura.",
+  "que_se_comprueba_en_su_lugar": "S3:sc9-vc-d (lectura decidida ejecutada contra la victoria del escenario 9)",
+  "fuente": "scenarios.txt escenario 9; engine/PENDIENTES.md B",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "S3:sc9-vc-d (lectura decidida ejecutada contra la victoria del escenario 9)",
+  "check_weak": [
+   "sc9-vc-d"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "sc11-B-distH0",
+  "bloque": "S3",
+  "regla": "Escenario 11.B: «within 10 hexes of the Röttgen Farm (H0)» — cómo se mide la distancia a H0 (hex H0 con varios hexes)",
+  "motivo": "PENDIENTES B: la distancia al grupo de hexes de la granja no está definida; lectura decidida: distancia al hex H0 de la tabla de entrada.",
+  "que_se_comprueba_en_su_lugar": "S3:sc11-B-c (Fields of Fire sólo con Move/Assault y actor a distancia <= 10 de H0, lectura decidida)",
+  "fuente": "scenarios.txt escenario 11.B; engine/PENDIENTES.md B",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "S3:sc11-B-c (Fields of Fire sólo con Move/Assault y actor a distancia <= 10 de H0, lectura decidida)",
+  "check_weak": [
+   "sc11-B-c"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "sc10-13-exit-nonfresh",
+  "bloque": "R2",
+  "regla": "Escenarios 10 y 13: salida del mapa de unidades US NO frescas (22.2 exige que las condiciones de victoria «permitan» la salida; el libro sólo puntúa a las frescas)",
+  "motivo": "El texto no prohíbe ni permite expresamente la salida de unidades no frescas (RULES_DOUBTS 8-K DUDA). Lectura decidida: se permite con 0 VP.",
+  "que_se_comprueba_en_su_lugar": "R2:22.2-c (0 VP si no es fresca) y S3/S4: VP sólo por unidades frescas",
+  "fuente": "rulebook 22.2; scenarios.txt 10, 13; engine/RULES_DOUBTS.md 8-K",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R2:22.2-c (0 VP si no es fresca) y S3/S4: VP sólo por unidades frescas",
+  "check_weak": [
+   "22.2-c"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "sc13-GE-exit",
+  "bloque": "S4",
+  "regla": "Escenario 13.C: «German exit area» sin VP asociados",
+  "motivo": "El escenario menciona un área de salida alemana pero no da puntos (RULES_DOUBTS 8-K). Lectura decidida: el alemán puede salir por ella con 0 VP; ni él ni el rival puntúan.",
+  "que_se_comprueba_en_su_lugar": "S4:sc13-C-b (área de salida GE = esquina de entrada US + 6 hexes del borde)",
+  "fuente": "scenarios.txt escenario 13.C; engine/PENDIENTES.md A6",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "S4:sc13-C-b (área de salida GE = esquina de entrada US + 6 hexes del borde)",
+  "check_weak": [
+   "sc13-C-b"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "2-compass",
+  "bloque": "R1",
+  "regla": "Orientación de la brújula de cada mapa (2-b): mapas con N a la derecha de la imagen",
+  "motivo": "El norte lo define la brújula impresa en el arte de cada mapa; el texto sólo dice que «most maps have a compass» (PENDIENTES C). Se decidió por la brújula de la imagen (COMPASS_RIGHT).",
+  "que_se_comprueba_en_su_lugar": "S3:sc8-dep-d / sc9-vc-d (zonas definidas por puntos cardinales con la brújula de cada mapa) + D:mapas",
+  "fuente": "rulebook 2; imágenes de los mapas; engine/RULES_DOUBTS.md 2",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-arte",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "S3:sc8-dep-d / sc9-vc-d (zonas definidas por puntos cardinales con la brújula de cada mapa) + D:mapas",
+  "check_weak": [
+   "sc8-dep-d",
+   "sc9-vc-d"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "26.1-sr-enum",
+  "bloque": "R4",
+  "regla": "Spotting Round: `legalActions` enumera sólo un subconjunto heurístico de SR (hexes enemigos en LOS) mientras `apply` acepta cualquier hex con LOS",
+  "motivo": "Libertad de elección (26.1): el SR puede ir a cualquier hex con LOS; la enumeración para IA/UI es heurística (RULES_DOUBTS 11, AU3-5). Se comprueba que apply acepta un SR no enumerado.",
+  "que_se_comprueba_en_su_lugar": "R4:26.1-c (dirigido D5: SR en hex no enumerado aceptado y resuelto) + 26.1-a (LOS del SR)",
+  "fuente": "rulebook 26.1; engine/RULES_DOUBTS.md 11, AU3-5",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:26.1-c (dirigido D5: SR en hex no enumerado aceptado y resuelto) + 26.1-a (LOS del SR)",
+  "check_L": []
+ },
+ {
+  "id": "30.22-crater",
+  "bloque": "R4",
+  "regla": "30.22: el pelotón mustereado queda «dentro del cráter» sólo si las tres escuadras lo estaban",
+  "motivo": "El reglamento no lo dice (RULES_DOUBTS A4-3); lectura conservadora para no regalar cover.",
+  "que_se_comprueba_en_su_lugar": "R4:30.22-c (el pelotón sustituye a las escuadras en el mismo hex, activado y sin hit marker) + P1:42.42-*",
+  "fuente": "rulebook 30.22; playbook 42.42; engine/RULES_DOUBTS.md A4-3",
+  "estado": "irreductible",
+  "tipo_cierre": "lectura-decidida",
+  "cierre_L": "El texto y las FAQ no determinan el caso; se decidió por la filosofía del juego (motivo) y el check -WEAK ejecuta la lectura decidida (la alternativa queda documentada). No hay mecánica pendiente de implementar.",
+  "metodo_alterno": "R4:30.22-c (el pelotón sustituye a las escuadras en el mismo hex, activado y sin hit marker) + P1:42.42-*",
+  "check_weak": [
+   "30.22-c"
+  ],
+  "check_L": []
+ },
+ {
+  "id": "24.10-b",
+  "bloque": "R3",
+  "regla": "24.10: «Some games may have terrain always impassable to vehicles (marsh)»: el vehículo sólo entra/sale por carretera y En Columna",
+  "motivo": "Ningún mapa de los 14 escenarios tiene pantano (ni commTrench transitado por vehículos), así que la regla no puede ejercitarse en partidas.",
+  "que_se_comprueba_en_su_lugar": "R3:24.10-b-WEAK (en cada mapa jugado no existe terreno de pantano: si se añadiera, el check avisa) + R3:24.10-a (En Columna en edificio/bosque)",
+  "fuente": "rulebook 24.10; data/terrain",
+  "estado": "irreductible",
+  "tipo_cierre": "irreductible-fuente",
+  "cierre_L": "No se puede decidir con el texto: depende de arte/imagen/render. Se comprueba con el check -WEAK referenciado (rango admitido) y la transcripción o lectura de la imagen ya hecha en el bloque D/R3.",
+  "metodo_alterno": "R3:24.10-b-WEAK (en cada mapa jugado no existe terreno de pantano) + R3:24.10-a",
+  "check_L": []
  }
 ]

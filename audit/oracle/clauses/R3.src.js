@@ -92,7 +92,7 @@ const C = [
 ['24.91-c', '24.91', 'A vehicle is not entering the buildings but maneuvering around and between them within the hex', 'X', 'nota explicativa'],
 // ---------------- 24.10 Vehicles in Column
 ['24.10-a', '24.10', 'Some terrain (building or woods) requires a vehicle unit be placed "In Column" when entered', 'D', 'R3:24.10-a (todo vehículo en building/woods está En Columna; ninguno fuera de ellos)'],
-['24.10-b', '24.10', 'Some games may have terrain always impassable to vehicles (marsh): a vehicle may enter/leave only along a road and In Column', 'D', 'R3:24.10-b (hex impasable para el modo con carretera: vehículo En Columna; ningún escenario tiene pantano: en 24.10-b-datos)'],
+['24.10-b', '24.10', 'Some games may have terrain always impassable to vehicles (marsh): a vehicle may enter/leave only along a road and In Column', 'L', 'limits.json 24.10-b; R3:24.10-b-WEAK (ningún mapa tiene pantano: la regla es inaplicable; el resto de la columna: 24.10-a)'],
 ['24.101-a', '24.101', 'Being In Column is signified by a Column marker atop the vehicle or stack of vehicles', 'X', 'representación (campo column)'],
 ['24.101-b', '24.101', 'A Column marker is placed the instant a vehicle enters any hex requiring it (before any Op Fire or other reaction occurs in that hex)', 'D', 'R3:24.10-a (el estado tras el move, ya con la ventana de Op Fire abierta, tiene column=true)'],
 ['24.102-a', '24.102', 'Per-hex stacking limit of 1 vehicle platoon or 3 vehicle squads In Column, which can never be exceeded', 'D', 'R3:24.102-a (invariante en cada paso)'],
