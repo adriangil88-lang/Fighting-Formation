@@ -9,6 +9,7 @@ const holder = (S) => (S.init > 0 ? 'US' : S.init < 0 ? 'GE' : S.fate);
 const rowsOf = (side, order) => Object.keys(MATRIX[side]).map(Number).filter((r) => MATRIX[side][r] === order);
 let st = { needTurn: false, rolls: [] };
 module.exports = {
+  MATRIX, SUPPORT,
   id: 'GO',
   init() { st = { needTurn: false, rolls: [] }; },
   step(ctx, t) {

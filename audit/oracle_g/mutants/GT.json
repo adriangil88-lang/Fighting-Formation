@@ -1,0 +1,233 @@
+[
+ {
+  "name": "Order Matrix: Assault a fila 6",
+  "file": "engine/tables.js",
+  "find": "7: 'Assault', 6: 'Battalion'",
+  "replace": "6: 'Assault', 7: 'Battalion'",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Support US Division 3",
+  "file": "engine/tables.js",
+  "find": "US: { Division: 4,",
+  "replace": "US: { Division: 3,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Support GE Battalion 2",
+  "file": "engine/tables.js",
+  "find": "GE: { Division: 3, Regiment: 2, Battalion: 1 }",
+  "replace": "GE: { Division: 3, Regiment: 2, Battalion: 2 }",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Escalera de dados 2d12→2d14",
+  "file": "engine/tables.js",
+  "find": "[0, 6, 8, 10, 12, 20]",
+  "replace": "[0, 6, 8, 10, 14, 20]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Barrage Heavy vs Morale 9",
+  "file": "engine/tables.js",
+  "find": "HeavyBattery:[26,31,33,35,4,",
+  "replace": "HeavyBattery:[26,31,33,35,5,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Barrage Light Mortars Morale11 25 (imagen 2019)",
+  "file": "engine/tables.js",
+  "find": "LightMortars:[N,N,N,N,22,23,24,",
+  "replace": "LightMortars:[N,N,N,N,22,23,25,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Barrage Fighter Tiger",
+  "file": "engine/tables.js",
+  "find": "Fighter:[N,N,N,N,13,15,18,20,23,20,23,25,29,30,14,26,29,27,30,28]",
+  "replace": "Fighter:[N,N,N,N,13,15,18,20,23,20,23,25,29,30,14,26,29,27,30,29]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Melee GE Para vs Rifle",
+  "file": "engine/tables.js",
+  "find": "Para:[3,6,9,10,10,11,6,14,14,11,11,14]",
+  "replace": "Para:[3,6,9,11,10,11,6,14,14,11,11,14]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Melee US Rifle vs Para",
+  "file": "engine/tables.js",
+  "find": "Rifle:[3,6,9,9,11,6,14,14,14,14,14,8,13,13]",
+  "replace": "Rifle:[3,6,9,9,12,6,14,14,14,14,14,8,13,13]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Melee US M10 vs TigerII",
+  "file": "engine/tables.js",
+  "find": "M10:[10,11,9,10,11,11,10,10,8,9,7,11,12,10]",
+  "replace": "M10:[10,11,9,10,11,11,10,10,8,9,8,11,12,10]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Melee GE Tiger I vs M4",
+  "file": "engine/tables.js",
+  "find": "TigerI:[6,7,5,6,7,7,7,12,8,9,11,9]",
+  "replace": "TigerI:[6,7,5,6,7,7,7,12,9,9,11,9]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Melee US Crocodile vs Crew",
+  "file": "engine/tables.js",
+  "find": "Crocodile:[3,4,2,3,4,4,",
+  "replace": "Crocodile:[4,4,2,3,4,4,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hit Pinned rally 8→9",
+  "file": "engine/hits.js",
+  "find": "Pinned:     { rally: 8,",
+  "replace": "Pinned:     { rally: 9,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hit Broken F false",
+  "file": "engine/hits.js",
+  "find": "Broken:     { rally: 12, red: false, F: true,",
+  "replace": "Broken:     { rally: 12, red: false, F: false,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hit UncKill inf no rojo",
+  "file": "engine/hits.js",
+  "find": "UncKill:    { rally: 14, red: true,",
+  "replace": "UncKill:    { rally: 14, red: false,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hit Immobilized M false",
+  "file": "engine/hits.js",
+  "find": "Immobilized: { rally: 18, red: true,  F: false, M: true }",
+  "replace": "Immobilized: { rally: 18, red: true,  F: false, M: false }",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hit Stunned rally 12→11",
+  "file": "engine/hits.js",
+  "find": "Stunned:     { rally: 12,",
+  "replace": "Stunned:     { rally: 11,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hit recuento Broken/Panicked 6→5",
+  "file": "engine/hits.js",
+  "find": "['Broken', 'Panicked', 6]",
+  "replace": "['Broken', 'Panicked', 5]",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Terreno woods leg 2→3",
+  "file": "engine/terrain.js",
+  "find": "woods:      { leg:2, track:2, wheel:3, cover:2,",
+  "replace": "woods:      { leg:3, track:2, wheel:3, cover:2,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Terreno rough cover 1→2",
+  "file": "engine/terrain.js",
+  "find": "rough:      { leg:2, track:2, wheel:3, cover:1,",
+  "replace": "rough:      { leg:2, track:2, wheel:3, cover:2,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Terreno field leg 1.5→2",
+  "file": "engine/terrain.js",
+  "find": "field:      { leg:1.5,",
+  "replace": "field:      { leg:2,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Terreno building cover 4→3",
+  "file": "engine/terrain.js",
+  "find": "building:   { leg:2, track:2, wheel:3, cover:4,",
+  "replace": "building:   { leg:2, track:2, wheel:3, cover:3,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hexside bocage leg 2→1",
+  "file": "engine/terrain.js",
+  "find": "bocage:       { leg:2, track:6,",
+  "replace": "bocage:       { leg:1, track:6,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hexside stream wheel 9→6",
+  "file": "engine/terrain.js",
+  "find": "stream:       { leg:3, track:6, wheel:9,",
+  "replace": "stream:       { leg:3, track:6, wheel:6,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hexside wall track 2→3",
+  "file": "engine/terrain.js",
+  "find": "wall:         { leg:1, track:2,",
+  "replace": "wall:         { leg:1, track:3,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Hexside bocage hindrance 5→4",
+  "file": "engine/terrain.js",
+  "find": "los:{hinder:5, notAdjacentToEndpoints:true}",
+  "replace": "los:{hinder:4, notAdjacentToEndpoints:true}",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Carretera track 0.5→1",
+  "file": "engine/terrain.js",
+  "find": "road:    { leg:1, track:0.5,",
+  "replace": "road:    { leg:1, track:1,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Elevación subida leg 1→2",
+  "file": "engine/terrain.js",
+  "find": "upLeg:1,",
+  "replace": "upLeg:2,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "FP elevación +2→+1",
+  "file": "engine/terrain.js",
+  "find": "firepowerDownhill:+2",
+  "replace": "firepowerDownhill:+1",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Bunker cover 8→7",
+  "file": "engine/terrain.js",
+  "find": "bunker:       { cover:8,",
+  "replace": "bunker:       { cover:7,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Pillbox alternativo 8→9",
+  "file": "engine/terrain.js",
+  "find": "pillbox:      { cover:5, coverAlt:8,",
+  "replace": "pillbox:      { cover:5, coverAlt:9,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "Entrenchments cover 3→2",
+  "file": "engine/terrain.js",
+  "find": "entrenchments:{ cover:3,",
+  "replace": "entrenchments:{ cover:2,",
+  "directed": "directed/GT.js"
+ },
+ {
+  "name": "commTrench cover vs barrage 6→5",
+  "file": "engine/terrain.js",
+  "find": "barrageCover:6",
+  "replace": "barrageCover:5",
+  "directed": "directed/GT.js"
+ }
+]

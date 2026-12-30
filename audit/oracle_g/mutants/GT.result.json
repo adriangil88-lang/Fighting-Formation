@@ -1,0 +1,365 @@
+[
+ {
+  "i": 0,
+  "name": "Order Matrix: Assault a fila 6",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Support US Division 3",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Support GE Battalion 2",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Escalera de dados 2d12→2d14",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "Barrage Heavy vs Morale 9",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "Barrage Light Mortars Morale11 25 (imagen 2019)",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "Barrage Fighter Tiger",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "Melee GE Para vs Rifle",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "Melee US Rifle vs Para",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "Melee US M10 vs TigerII",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 10,
+  "name": "Melee GE Tiger I vs M4",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 11,
+  "name": "Melee US Crocodile vs Crew",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 12,
+  "name": "Hit Pinned rally 8→9",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 13,
+  "name": "Hit Broken F false",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 14,
+  "name": "Hit UncKill inf no rojo",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 15,
+  "name": "Hit Immobilized M false",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 16,
+  "name": "Hit Stunned rally 12→11",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 17,
+  "name": "Hit recuento Broken/Panicked 6→5",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 18,
+  "name": "Terreno woods leg 2→3",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 19,
+  "name": "Terreno rough cover 1→2",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 20,
+  "name": "Terreno field leg 1.5→2",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 21,
+  "name": "Terreno building cover 4→3",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 22,
+  "name": "Hexside bocage leg 2→1",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 23,
+  "name": "Hexside stream wheel 9→6",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 24,
+  "name": "Hexside wall track 2→3",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 25,
+  "name": "Hexside bocage hindrance 5→4",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 26,
+  "name": "Carretera track 0.5→1",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 27,
+  "name": "Elevación subida leg 1→2",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 28,
+  "name": "FP elevación +2→+1",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 29,
+  "name": "Bunker cover 8→7",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 30,
+  "name": "Pillbox alternativo 8→9",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 31,
+  "name": "Entrenchments cover 3→2",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 32,
+  "name": "commTrench cover vs barrage 6→5",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GT.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ }
+]
