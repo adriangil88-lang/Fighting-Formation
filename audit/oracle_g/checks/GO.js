@@ -18,7 +18,8 @@ module.exports = {
       const h = holder(prev);
       if (side !== h) ctx.viol('GO.30-a', `da la orden ${side} pero la iniciativa es de ${h} (init ${prev.init}, fate ${prev.fate})`); else ctx.ok('GO.30-a');
       const row = action.row; if (!(prev.matrix[row] >= 1)) ctx.viol('GO.30-b', `cubo inexistente en fila ${row}`); else ctx.ok('GO.30-b');
-      if (next.matrix[row] !== prev.matrix[row] - 1) ctx.viol('GO.30-c', `fila ${row}: ${prev.matrix[row]} -> ${next.matrix[row]}`); else ctx.ok('GO.30-c');
+      if (events.some((e) => e.e === 'reseedRoll')) ctx.ok('GO.30-c-reseed'); // la matriz se resiembra en el mismo paso (se comprueba en GO.21.12)
+      else if (next.matrix[row] !== prev.matrix[row] - 1) ctx.viol('GO.30-c', `fila ${row}: ${prev.matrix[row]} -> ${next.matrix[row]}`); else ctx.ok('GO.30-c');
       // orden permitida: la de su fila o cualquiera inferior (1.12)
       const ok = Object.keys(MATRIX[side]).map(Number).filter((r) => r <= row).some((r) => MATRIX[side][r] === action.order);
       // Sniper: da la bandera y una orden inferior (37)

@@ -7,12 +7,12 @@ const OBJ = { 3: { side: 'US', v: 8 }, 4: { side: 'US', v: 8 }, 5: { side: 'US',
 const INIT_VP = { 11: -12, 13: -14 }; // 'VP Marker: 12 (German)' / '14 (German)'
 const INIT_CTRL = { 0: { A2: 'US', R4: 'GE' }, 6: 'US', 2: 'US', 1: 'GE', 3: 'GE', 4: 'GE', 5: 'GE', 7: 'GE', 11: 'GE', 13: 'GE' };
 const kindOf = (k) => G.UNITS[k].kind === 'veh' ? 'veh' : G.UNITS[k].kind === 'gun' ? 'gun' : 'inf';
-let sh = null, shLast = null, pend7 = false;
+let sh = null, shLast = null, pend7 = false, lock7 = {};
 const action7 = (t) => t.action.type;
 module.exports = {
   id: 'GV',
   init(ctx, S, info) {
-    sh = { vp: S.vp, ctl: Object.assign({}, S.control) }; shLast = null; pend7 = false;
+    sh = { vp: S.vp, ctl: Object.assign({}, S.control) }; shLast = null; pend7 = false; lock7 = {};
     if (INIT_VP[info.sc] != null && S.vp !== INIT_VP[info.sc]) ctx.viol('GV.60.34-a', `VP inicial ${S.vp} vs ${INIT_VP[info.sc]}`); else if (INIT_VP[info.sc] != null || S.vp === 0) ctx.ok('GV.60.34-a');
     const ic = INIT_CTRL[info.sc]; if (ic) { const vals = Object.values(S.control); const want = typeof ic === 'string' ? Object.keys(S.control).map(() => ic) : Object.values(ic);
       if (vals.length !== want.length || vals.some((v, i) => v !== want[i])) ctx.viol('GV.60.22-a', `control inicial ${JSON.stringify(S.control)}`); else ctx.ok('GV.60.22-a'); }
@@ -22,7 +22,7 @@ module.exports = {
   },
   step(ctx, t) {
     const { prev, next, events, sc } = t; if (t.mid) return;
-    if (t.reroll) { ctx.skip('GV.fate-reroll', 'la repetición Fate sustituye el paso anterior; se resincroniza la sombra'); sh.vp = next.vp; sh.ctl = Object.assign({}, next.control); pend7 = false; return; }
+    if (t.reroll) { ctx.skip('GV.fate-reroll', 'la repetición Fate sustituye el paso anterior; se resincroniza la sombra'); sh.vp = next.vp; sh.ctl = Object.assign({}, next.control); pend7 = sc === 7 && events.some((e) => e.e === 'turn') && !events.some((e) => e.e === 'vp' && /objective turn/.test(e.why || '')); return; }
     shLast = JSON.parse(JSON.stringify(sh));
     let tracked = false;
     for (const e of events) {
@@ -47,10 +47,12 @@ module.exports = {
         else if (d === 0) pend7 = false;
       }
     }
+    if (sc === 7) for (const h of Object.keys(next.control)) if (T.onMap(next, h).some((u) => u.side === 'US' && /^US_Rifle/.test(u.key))) lock7[h] = true; // 7.D: un Rifle US que entra fija el control US para siempre
     // control (22.3): al terminar una orden el último que ocupa en solitario es el controlador
     if (events.some((e) => e.e === 'orderEnd') && Object.keys(next.control).length) for (const h of Object.keys(next.control)) {
       const us = T.onMap(next, h).filter((u) => !u.hidden); const sides = new Set(us.map((u) => u.side));
-      if (sides.size === 1) { const s = [...sides][0]; if (next.control[h] !== s) ctx.viol('GV.22.3-c', `${h}: ocupado en solitario por ${s} y control ${next.control[h]}`); else ctx.ok('GV.22.3-c'); }
+      if (sc === 7 && lock7[h]) { if (next.control[h] !== 'US') ctx.viol('GV.7.D-a', `${h}: control ${next.control[h]} tras Rifle US`); else ctx.ok('GV.7.D-a'); }
+      else if (sides.size === 1) { const s = [...sides][0]; if (next.control[h] !== s) ctx.viol('GV.22.3-c', `${h}: ocupado en solitario por ${s} y control ${next.control[h]}`); else ctx.ok('GV.22.3-c'); }
     }
     if (ELIM[sc] || OBJ[sc] || sc === 10 || sc === 7) { if (next.vp !== sh.vp && !(sc === 7 && pend7)) { ctx.viol('GV.22.1-a', `vp ${next.vp} vs sombra ${sh.vp}`); sh.vp = next.vp; } else if (tracked || true) ctx.ok('GV.22.1-a'); }
     // fin de partida

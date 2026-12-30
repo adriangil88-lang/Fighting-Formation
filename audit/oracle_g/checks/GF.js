@@ -35,7 +35,7 @@ module.exports = {
       if (def.kind !== 'inf') {
         const a0 = T.arcAngle(prev, e.from, e.target, u.facing);
         const fAfter = next.units[e.unit] ? next.units[e.unit].facing : u.facing;
-        if (a0 > 60.2) { // objetivo en flanco antes de disparar
+        if (a0 > 60.05) { // objetivo en flanco antes de disparar
           if (def.arc === 'loose') { // loose: -1D sin pivote (si pivota: -2D)
             if (fAfter !== u.facing) { pivoted = true; d -= 2; L.push('pivot'); } else { flankLoose = true; d -= 1; L.push('flankLoose'); }
           } else { // strict: debe pivotar

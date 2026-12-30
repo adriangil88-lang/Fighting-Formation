@@ -7,10 +7,10 @@ module.exports = {
   id: 'GB',
   step(ctx, t) {
     const { prev, next, events } = t; if (t.mid) return;
-    const asset = events.find((e) => e.e === 'asset' || e.e === 'airSupport'); let rowName = asset && ROW[asset.type]; if (t.action && t.action.mode === 'preRegistered') rowName = 'HeavyBattery'; // escenario 3.B: Fighter/FB se juegan como Heavy Battery
+    const asset = events.find((e) => e.e === 'asset' || e.e === 'airSupport'); let rowName = asset && ROW[asset.type]; const preReg = (t.action && t.action.mode === 'preRegistered') || (prev.pending && prev.pending.play && prev.pending.play.mode === 'preRegistered'); if (preReg) rowName = 'HeavyBattery'; // escenario 3.B: Fighter/FB se juegan como Heavy Battery
     const dirTo1 = (map) => { // dirección (0..5 imagen) hacia la fila de hexes "1": vecino con el mismo prefijo y número-1
       const g = G.geo(map); for (const k of Object.keys(g.m)) { const m = /^([A-Z]+)(\d+)$/.exec(k); if (!m || +m[2] < 2) continue; const n = m[1] + (m[2] - 1); const d = g.dirs[k].indexOf(n); if (d >= 0) return d; } return null; };
-    for (const e of events) if (e.e === 'accuracy' && e.roll == null) { if (t.action.mode !== 'preRegistered' || e.landed !== e.sr) ctx.viol('GB.3.B-a', `precisión sin tirada fuera de 3.B (${e.sr}->${e.landed})`); else ctx.ok('GB.3.B-a'); }
+    for (const e of events) if (e.e === 'accuracy' && e.roll == null) { if (!preReg || e.landed !== e.sr) ctx.viol('GB.3.B-a', `precisión sin tirada fuera de 3.B (${e.sr}->${e.landed})`); else ctx.ok('GB.3.B-a'); }
     for (const e of events) if (e.e === 'accuracy' && e.roll != null) {
       const fin = Math.min(e.roll + e.bonus, 20);
       if (e.final !== fin && e.final !== Math.max(1, fin)) ctx.viol('GB.26.2-a', `final ${e.final} vs roll ${e.roll}+${e.bonus}`); else ctx.ok('GB.26.2-a');
@@ -31,7 +31,7 @@ module.exports = {
       } else { const fm = prev.markers[e.marker]; if (!fm) continue; col = { wire: 0, mines: 0, entrenchments: 1, roadblock: 1, pillbox: 2, bunker: 3 }[fm.type]; if (col == null) continue; cover = 0; }
       if (col < 0) { ctx.ok('GB.26.T-nocol-WEAK'); continue; }
       const rows = rowName ? [rowName] : Object.keys(G.BARRAGE);
-      const woods = u && (T.tl(prev, u.hex) || {}).type === 'woods'; const art = (r) => !/^Fighter/.test(r);
+      const wh = u ? u.hex : (prev.markers[e.marker] || {}).hex; const woods = (T.tl(prev, wh) || {}).type === 'woods'; const art = (r) => !/^Fighter/.test(r);
       const rowsOK = rows.filter((r) => G.BARRAGE[r][col] != null && G.BARRAGE[r][col] + e.cover - (woods && art(r) ? 2 : 0) === e.tn);
       if (!rowsOK.length) { if (G.BARRAGE[rows[0]][col] == null) ctx.ok('GB.26.T-dash'); else ctx.viol('GB.26.3-a', `${u ? u.key : e.marker} col ${G.BCOLS[col]}: tn ${e.tn} cover ${e.cover} no coincide con ${rowName || 'ninguna fila'} (${rowName ? G.BARRAGE[rowName][col] : ''})`); } else ctx.ok('GB.26.3-a');
       if (u && cover != null && e.cover !== cover && !(u.fort || u.insideCrater)) {

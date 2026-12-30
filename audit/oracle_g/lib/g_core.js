@@ -15,6 +15,9 @@ function geo(map) {
     for (let d = 0; d < 6; d++) if (Math.abs(dx - DIR[d][0]) < 6 && Math.abs(dy - DIR[d][1]) < 6) { nb[a].push(b); dirs[a][d] = b; } }
   return (_geo[map] = { m, nb, dirs, dist: {} });
 }
+// coordenadas axiales exactas por BFS sobre los vecinos (E,SE,SW,W,NW,NE = (1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)); evita el ruido de píxeles al medir ángulos
+const AX = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+function axial(map) { const g = geo(map); if (g.ax) return g.ax; const ks = Object.keys(g.m), ax = {}; for (const s0 of ks) { if (ax[s0]) continue; ax[s0] = [0, 0]; const q = [s0]; for (let i = 0; i < q.length; i++) for (let d = 0; d < 6; d++) { const n = g.dirs[q[i]][d]; if (n && !ax[n]) { ax[n] = [ax[q[i]][0] + AX[d][0], ax[q[i]][1] + AX[d][1]]; q.push(n); } } } return (g.ax = ax); }
 function bfs(map, a) { const g = geo(map); if (g.dist[a]) return g.dist[a]; const d = { [a]: 0 }, q = [a]; for (let i = 0; i < q.length; i++) for (const n of g.nb[q[i]]) if (d[n] == null) { d[n] = d[q[i]] + 1; q.push(n); } return (g.dist[a] = d); }
 const dist = (map, a, b) => { const d = bfs(map, a)[b]; return d == null ? 99 : d; };
 // ---- terreno: datos de entrada (transcripción de mapa), nunca las tablas de reglas ----
@@ -80,4 +83,4 @@ const def = (u) => UNITS[u.key];
 const faceOf = (u) => (u.activated ? def(u).back : def(u).front);
 // Fuerte Montbarey (8.C): diez hexes leídos en la imagen de data/FF-29_Map-08.jpg (estructura gris sobre J15,J16,K15,K16,K17,L14,L15,L16,M15,M16)
 const FORT8 = new Set(['J15', 'J16', 'K15', 'K16', 'K17', 'L14', 'L15', 'L16', 'M15', 'M16']);
-module.exports = { FORT8, UNITS, geo, dist, ter, ekey, TYPE_COST, TYPE_COVER, ROAD_COST, EDGE_COST, EDGE_HIND, HIND, UPHILL, BCOLS, BARRAGE, GE_COLS, GE_MELEE, US_COLS, US_MELEE, HITS, hitKey, SIZES, stepSize, stepIdx, def, faceOf };
+module.exports = { axial, FORT8, UNITS, geo, dist, ter, ekey, TYPE_COST, TYPE_COVER, ROAD_COST, EDGE_COST, EDGE_HIND, HIND, UPHILL, BCOLS, BARRAGE, GE_COLS, GE_MELEE, US_COLS, US_MELEE, HITS, hitKey, SIZES, stepSize, stepIdx, def, faceOf };
