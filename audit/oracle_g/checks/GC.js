@@ -29,8 +29,8 @@ module.exports = {
     for (const e of events) if (e.e === 'cnc') { const was = prev.cmdRadius[e.side]; if (e.level !== Math.max(0, was - 1) || next.cmdRadius[e.side] !== e.level) ctx.viol('GC.21.12c-e', `C&C ${e.side}: ${was} -> ${e.level}/${next.cmdRadius[e.side]}`); else ctx.ok('GC.21.12c-e'); }
     for (const e of events) if (e.e === 'commandEliminated') { const m = next.markers[e.marker]; if (m && m.loc === 'map') ctx.viol('GC.21.12c-f', `Command ${e.marker} eliminado sigue en el mapa`); else ctx.ok('GC.21.12c-f'); }
     // 21.12b/d: instantánea al avanzar el turno y comparación al reseed (sin eventos opcionales)
-    if (events.some((e) => e.e === 'turn')) { const comb = events.some((e) => e.e === 'reseedRoll'); snap = JSON.parse(JSON.stringify({ markers: comb ? prev.markers : next.markers }));
-      if (comb) for (const e of events) { if (e.e === 'flipCommand' && snap.markers[e.marker]) snap.markers[e.marker].face = e.face; if (e.e === 'placeCommand' && snap.markers[e.marker]) { snap.markers[e.marker].loc = 'map'; snap.markers[e.marker].hex = e.hex; snap.markers[e.marker].face = 'mission'; } }
+    if (events.some((e) => e.e === 'turn')) { const comb = true; const ti = events.findIndex((e) => e.e === 'turn'); snap = JSON.parse(JSON.stringify({ markers: prev.markers }));
+      if (comb) for (const e of events.slice(0, ti)) { if (e.e === 'flipCommand' && snap.markers[e.marker]) snap.markers[e.marker].face = e.face; if (e.e === 'placeCommand' && snap.markers[e.marker]) { snap.markers[e.marker].loc = 'map'; snap.markers[e.marker].hex = e.hex; snap.markers[e.marker].face = 'mission'; } }
       evSeen = !!(prev.options && prev.options.events); }
     if (snap && events.some((e) => e.e === 'reseedRoll') && !evSeen && next.phase !== 'over') {
       for (const m of cmds({ markers: snap.markers })) {

@@ -25,6 +25,14 @@ function expectedCost(S, u, from, to, reverse) {
   if (th.craters) return { weak: 'craters', c };
   return { c, why };
 }
+const FORT8H = ['J15', 'J16', 'K15', 'K16', 'K17', 'L14', 'L15', 'L16', 'M15', 'M16'];
+function sc8Trench(S, u, from, to) {
+  if (S.scenario !== 8 || !u.fort || G.def(u).kind !== 'inf') return false;
+  const m = S.markers[u.fort]; if (!m || !/entrench|pillbox/i.test(m.type)) return false;
+  if (FORT8H.includes(from) || FORT8H.includes(to)) return false;
+  if (T.lvl(S, from) !== T.lvl(S, to)) return false;
+  return Object.values(S.markers).some((k) => k.hex === to && /entrench|pillbox/i.test(k.type));
+}
 module.exports = {
   id: 'GM',
   step(ctx, t) {
@@ -40,6 +48,10 @@ module.exports = {
         continue;
       }
       if (ex.weak) { ctx.ok('GM.35.1-weak:' + String(ex.weak).split(':')[0]); if (ex.c != null && e.cost < ex.c) ctx.viol('GM.35.1-lb', `${u.key} ${e.from}->${e.to}: coste ${e.cost} < mínimo ${ex.c} (${ex.weak})`); continue; }
+      if (sc8Trench(prev, u, e.from, e.to)) { // 8.D: de dentro de un Entrenchment/Pillbox a otro adyacente, máximo 1 PM
+        if (Math.abs(e.cost - Math.min(ex.c, 1)) < 1e-9) { ctx.ok('GM.8.D-a'); continue; }
+        if (Math.abs(e.cost - ex.c) < 1e-9) { ctx.ok('GM.8.D-a-WEAK'); continue; } // capacidad del destino / línea de cresta no verificable sin la imagen
+      }
       if (u.insideCrater && Math.abs(e.cost - (ex.c + 2)) < 1e-9) { ctx.ok('GM.42.42-c'); } else if (Math.abs(e.cost - ex.c) > 1e-9) ctx.viol('GM.35.1-b', `${u.key} ${G.def(u).back.mode} ${e.from}(${T.tl(prev, e.from).type})->${e.to}(${T.tl(prev, e.to).type}) coste ${e.cost} vs ${ex.c} [${(ex.why || []).join(',')}]${e.reverse ? ' reverse' : ''}`); else ctx.ok('GM.35.1-b');
       if (action.breach) { // 42.12 / 42.81: brecha = todos los PM (salvo 1 para el primer pivote)
         const ed = T.edgeType(prev, e.from, e.to); if (!['bocage', 'tankObstacle'].includes(ed)) ctx.viol('GM.42.12-a', `${u.key}: brecha sin bocage/obstáculo en ${e.from}|${e.to}`); else ctx.ok('GM.42.12-a');
