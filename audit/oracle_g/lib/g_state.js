@@ -25,6 +25,6 @@ function arcAngle(S, from, to, facing) {
   const L = Math.hypot(dx, dy) || 1; const c = (dx * FD[0] + dy * FD[1]) / L; return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
 }
 // Lectura G del diagrama 3.4 (decidida): frontal = cuña de 120º alineada con los ejes del hex (los hexes a +-60º exactos cuentan frontales); resto = flanco
-function zone(S, from, to, facing) { return arcAngle(S, from, to, facing) <= 65 ? 'front' : 'flank';
+function zone(S, from, to, facing) { return arcAngle(S, from, to, facing) <= 60.2 ? 'front' : 'flank';
 }
 module.exports = { zone, units, onMap, cmdStatus, CMD_COST, tl, lvl, edgeType, arcAngle };

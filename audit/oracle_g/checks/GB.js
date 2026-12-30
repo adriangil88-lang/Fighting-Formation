@@ -26,7 +26,7 @@ module.exports = {
       let col = -1, cover = null, u = null;
       if (e.piece === 'unit') {
         u = prev.units[e.unit]; if (!u) continue; col = M.barrageCol(u, G.faceOf(u));
-        const th = T.tl(prev, u.hex); cover = th ? G.TYPE_COVER[th.type] : 0; if (th && th.type === 'commTrench') cover = 6; if (u.column) cover = 0;
+        const th = T.tl(prev, u.hex); cover = th ? G.TYPE_COVER[th.type] : 0; if (th && th.type === 'commTrench') cover = 6; if (prev.scenario === 8 && G.FORT8.has(u.hex)) cover = 11; if (u.column) cover = 0;
       } else { const fm = prev.markers[e.marker]; if (!fm) continue; col = { wire: 0, mines: 0, entrenchments: 1, roadblock: 1, pillbox: 2, bunker: 3 }[fm.type]; if (col == null) continue; cover = 0; }
       if (col < 0) { ctx.ok('GB.26.T-nocol-WEAK'); continue; }
       const rows = rowName ? [rowName] : Object.keys(G.BARRAGE);

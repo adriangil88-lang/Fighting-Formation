@@ -2,11 +2,14 @@
 // G.M — Movimiento (24.2, 24.55, 35.1, 35.2, 35.22, 35.23, 31, 32.1): coste de entrada por terreno, subida, aristas, marcha atrás, PM.
 const G = require('../lib/g_core'), T = require('../lib/g_state');
 const NAMES = ['E', 'SE', 'SW', 'W', 'NW', 'NE'];
+// 9.B Bridgehead: 7 hexsides 'B' leídos en la imagen del mapa 9 (rodeados en /tmp/g_s9.png); con un Engineer en uno de sus hexes el arroyo cuenta como terreno abierto
+const B9 = new Set(['A4|A5', 'F4|F5', 'I5|I6', 'I6|J5', 'J5|J6', 'K6|K7', 'P10|P9']);
 function expectedCost(S, u, from, to, reverse) {
   const mode = G.def(u).back.mode, th = T.tl(S, to), fh = T.tl(S, from); if (!th || !fh) return null;
   const g = G.geo(S.map); const d = g.dirs[to].indexOf(from); const roadSide = d >= 0 && th.road && (th.roadSides || []).includes(NAMES[d]) && fh.road;
   let c, why = [];
-  let ed = T.edgeType(S, from, to); if (ed && S.breaches && S.breaches[G.ekey(from, to)]) { ed = null; why.push('breached'); }
+  let ed = T.edgeType(S, from, to); if (ed === 'stream' && S.scenario === 9 && B9.has(G.ekey(from, to)) && Object.values(S.units).some((x) => x.loc === 'map' && /Engineer/.test(x.key) && (x.hex === from || x.hex === to))) { ed = null; why.push('9.B'); }
+  if (ed && S.breaches && S.breaches[G.ekey(from, to)]) { ed = null; why.push('breached'); }
   if (roadSide) { c = G.ROAD_COST[mode]; why.push('road'); if (ed === 'tankObstacle') { const ec = G.EDGE_COST.tankObstacle[mode]; if (ec == null) return { imp: true, why: 'tankObstacle' }; c += ec; why.push('tankObstacle'); } else if (ed === 'wall') { c += G.EDGE_COST.wall[mode]; why.push('wall'); } }
   else {
     const tc = G.TYPE_COST[th.type]; if (!tc) return null; c = tc[mode];

@@ -35,7 +35,7 @@ module.exports = {
       if (def.kind !== 'inf') {
         const a0 = T.arcAngle(prev, e.from, e.target, u.facing);
         const fAfter = next.units[e.unit] ? next.units[e.unit].facing : u.facing;
-        if (a0 > 65) { // objetivo en flanco antes de disparar
+        if (a0 > 60.2) { // objetivo en flanco antes de disparar
           if (def.arc === 'loose') { // loose: -1D sin pivote (si pivota: -2D)
             if (fAfter !== u.facing) { pivoted = true; d -= 2; L.push('pivot'); } else { flankLoose = true; d -= 1; L.push('flankLoose'); }
           } else { // strict: debe pivotar
@@ -96,7 +96,7 @@ module.exports = {
         // cobertura base por terreno (24.3): sólo casos sin fortificación/columna/arista
         const th = T.tl(prev, u.hex); if (th && !u.fort && !u.column && !u.insideCrater && u.loc === 'map') {
           const base = G.TYPE_COVER[th.type]; const move = u.activated && prev.order && /Move|Assault/.test(prev.order.name || '');
-          let exps = [base]; if (t.sc === 8 && th.type === 'building') exps = [4, 8]; if (th.type === 'open') exps = [0, -1];
+          let exps = [base]; if (t.sc === 8 && th.type === 'building') exps = G.FORT8.has(u.hex) ? [8] : [4]; if (th.type === 'open') exps = [0, -1];
           if (th.type === 'open' && !move && e.cover === -1) ctx.viol('GF.24.6-a', `${u.key} cover -1 sin estar activada para Move/Assault`);
           else if (!exps.includes(e.cover)) {
             const ed = G.ter(prev.map).edges; const near = G.geo(prev.map).nb[u.hex].map((n) => ed[G.ekey(u.hex, n)]).filter(Boolean);

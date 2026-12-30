@@ -78,4 +78,6 @@ const stepSize = (base, delta) => { const i = SIZES.indexOf(base) + delta; retur
 const stepIdx = (base, delta) => SIZES.indexOf(base) + delta; // índice neto (<1 = fallo automático por 2d6 mínimo)
 const def = (u) => UNITS[u.key];
 const faceOf = (u) => (u.activated ? def(u).back : def(u).front);
-module.exports = { UNITS, geo, dist, ter, ekey, TYPE_COST, TYPE_COVER, ROAD_COST, EDGE_COST, EDGE_HIND, HIND, UPHILL, BCOLS, BARRAGE, GE_COLS, GE_MELEE, US_COLS, US_MELEE, HITS, hitKey, SIZES, stepSize, stepIdx, def, faceOf };
+// Fuerte Montbarey (8.C): diez hexes leídos en la imagen de data/FF-29_Map-08.jpg (estructura gris sobre J15,J16,K15,K16,K17,L14,L15,L16,M15,M16)
+const FORT8 = new Set(['J15', 'J16', 'K15', 'K16', 'K17', 'L14', 'L15', 'L16', 'M15', 'M16']);
+module.exports = { FORT8, UNITS, geo, dist, ter, ekey, TYPE_COST, TYPE_COVER, ROAD_COST, EDGE_COST, EDGE_HIND, HIND, UPHILL, BCOLS, BARRAGE, GE_COLS, GE_MELEE, US_COLS, US_MELEE, HITS, hitKey, SIZES, stepSize, stepIdx, def, faceOf };
