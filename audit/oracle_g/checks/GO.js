@@ -29,7 +29,7 @@ module.exports = {
       const lim = side === 'US' ? -20 : 20;
       const expInit = side === 'US' ? Math.max(prev.init - row, -20) : Math.min(prev.init + row, 20);
       const free5A = t.sc === 5 && side === 'US' && !Object.values(prev.units).some((u) => u.side === 'GE' && u.loc === 'map');
-      if (free5A) { if (next.init !== prev.init) ctx.viol('GO.sc5A-a', `5.A: el US no gasta iniciativa (${prev.init}->${next.init})`); else ctx.ok('GO.sc5A-a'); } else if (next.init !== expInit) ctx.viol('GO.20-a', `${side} fila ${row}: init ${prev.init} -> ${next.init} (esperado ${expInit})`); else ctx.ok('GO.20-a');
+      if (free5A) { if (next.init !== prev.init) ctx.viol('GO.sc5A-a', `5.A: el US no gasta iniciativa (${prev.init}->${next.init})`); else ctx.ok('GO.sc5A-a'); } else if (events.some((e) => e.e === 'initiative' && e.why === 'Command Confusion')) { if (next.init !== 0) ctx.viol('GO.50-cc', `Command Confusion: init ${next.init} != 0`); else ctx.ok('GO.50-cc'); } else if (next.init !== expInit) ctx.viol('GO.20-a', `${side} fila ${row}: init ${prev.init} -> ${next.init} (esperado ${expInit})`); else ctx.ok('GO.20-a');
       if (action.order === 'Battalion' || action.order === 'Regiment' || action.order === 'Division') {
         const n = events.filter((e) => e.e === 'draw' && e.side === side).reduce((a, e) => a + (e.n || 0), 0);
         const dk = SUPPORT[side][action.order];

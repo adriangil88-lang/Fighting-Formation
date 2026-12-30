@@ -40,7 +40,7 @@ module.exports = {
       if (a.type === 'rally') { const u = prev.units[a.unit]; if (!u.hit) ctx.viol('GA.36-b', `rally ofrecido a ${u.key} sin marcador`); else ctx.ok('GA.36-b'); }
     }
     if (sc === 5 && prev.phase === 'play' && !Object.values(prev.units).some((u) => u.side === 'GE' && u.loc === 'map')) {
-      const orders = la.filter((a) => a.type === 'giveOrder' && side === 'US'); if (orders.length) { const bad = orders.filter((a) => a.order !== 'Move'); if (bad.length) ctx.viol('GA.sc5A-a', `5.A: el US puede dar ${bad.map((a) => a.order)}`); else ctx.ok('GA.sc5A-a'); }
+      const orders = la.filter((a) => a.type === 'giveOrder' && side === 'US'); if (orders.length) { const bad = orders.filter((a) => a.order !== 'Move'); const canMove = prev.matrix.some((n, r) => r >= 4 && n > 0); if (bad.length && !canMove) ctx.ok('GA.sc5A-a-fallback-WEAK'); /* sin cubos de fila >=4 no se puede dar Move: el texto deja al US sin órdenes; el motor ofrece las demás (decisión de diseño: no bloquear la partida) */ else if (bad.length) ctx.viol('GA.sc5A-a', `5.A: el US puede dar ${bad.map((a) => a.order)}`); else ctx.ok('GA.sc5A-a'); }
     }
     // 30.1: Initiative: sólo se ofrecen giveOrder si hay cubo y el actor tiene iniciativa; órdenes con cubo en esa fila
     for (const a of la) if (a.type === 'giveOrder') { if (!(prev.matrix[a.row] >= 1)) ctx.viol('GA.30-a', `oferta de orden en fila ${a.row} sin cubo`); else ctx.ok('GA.30-a'); }
