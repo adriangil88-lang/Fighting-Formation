@@ -3,11 +3,12 @@
 const G = require('../lib/g_core'), T = require('../lib/g_state'), M = require('../lib/g_map');
 const ROW = { Fighter: 'Fighter', FighterBomber: 'FighterBomber', LightMortars: 'LightMortars', LightBattery: 'LightBattery', MortarBattery: 'MortarBattery', MediumBattery: 'MediumBattery', HeavyBattery: 'HeavyBattery', SuperHeavyBattery: 'SuperHeavyBattery' };
 const FORTCOL = { 'Mines/Wire': 0, 'Entrench/Roadblk': 1, Pillbox: 2, Bunker: 3 };
-let PL = null;
+let PL = null, ND = 0, NHI = 0;
 const LOSB = require('../lib/g_los');
 module.exports = {
   id: 'GB',
   init() { PL = null; },
+  finish(ctx) { if (ND >= 120) { if (NHI === 0) ctx.viol('GB.26.5-a', `ningún dado de barrage >10 en ${ND} dados: no es d20`); else ctx.ok('GB.26.5-a'); } },
   step(ctx, t) {
     const { prev, next, events } = t; if (t.mid) return;
     if (t.action && t.action.type === 'playAsset' && t.action.sr) { const sp = prev.markers[t.action.spotter]; const as = events.find((e) => e.e === 'asset'); PL = { preplot: !!t.action.preplot, type: as && as.type, side: as && as.side, spotterHex: sp ? sp.hex : (prev.units[t.action.spotter] || {}).hex, sr: t.action.sr }; }
@@ -49,7 +50,7 @@ module.exports = {
       if (u && cover != null && e.cover !== cover && !(u.fort || u.insideCrater)) {
         const nb = G.geo(prev.map).nb[u.hex].some((n) => T.edgeType(prev, u.hex, n)); if (!(nb && e.cover > cover) && !(e.cover === cover - 2 && /Battery|Mortar/.test(rowName || ''))) ctx.viol('GB.26.4a-a', `${u.key} en ${u.hex}: cover ${e.cover} vs ${cover}`); else ctx.ok('GB.26.4a-a-WEAK');
       } else if (u && cover != null) ctx.ok('GB.26.4a-a');
-      if (e.dice) { const sum = e.dice[0] + e.dice[1];
+      if (e.dice) { const sum = e.dice[0] + e.dice[1]; ND += 2; NHI += e.dice.filter((d) => d > 10).length;
         if (e.dice.some((d) => d < 1 || d > 20)) ctx.viol('GB.26.5-a', `2d20 fuera de rango ${e.dice}`); else ctx.ok('GB.26.5-a');
         if (e.hit !== (sum >= e.tn)) ctx.viol('GB.26.5-b', `${u ? u.key : e.marker}: ${sum} vs tn ${e.tn} => ${sum >= e.tn}, evento ${e.hit}`); else ctx.ok('GB.26.5-b'); }
       if (e.hit && u) { // consecuencia: fresca -> marcador; con marcador -> eliminada

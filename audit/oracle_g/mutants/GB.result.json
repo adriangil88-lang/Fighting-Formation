@@ -1,0 +1,122 @@
+[
+ {
+  "i": 0,
+  "name": "Barrage: aire/bosque −2 → −1",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.3-a"
+  ],
+  "expectOk": true,
+  "secs": 4,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Barrage impacta con == objetivo falla",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.5-b"
+  ],
+  "expectOk": true,
+  "secs": 4,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Barrage 2d20→2d10",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.5-a"
+  ],
+  "expectOk": true,
+  "secs": 19,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Accuracy: anillo 2 desplazado",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.2-b"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "Accuracy: anillo 1 desplazado",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.2-b"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "Accuracy: centro 19-20 → 20",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.2-b"
+  ],
+  "expectOk": true,
+  "secs": 3,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "Accuracy: bonus Pre-Plotted 12→6",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.2-d"
+  ],
+  "expectOk": true,
+  "secs": 2,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "Barrage: M4A → columna M5",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.3-a"
+  ],
+  "expectOk": true,
+  "secs": 16,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "Barrage: Panther → Tiger",
+  "status": "DETECTADO",
+  "by": [
+   "GB.26.3-a"
+  ],
+  "expectOk": true,
+  "secs": 3,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "Barrage: moral usa el mayor valor",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 19,
+  "equivalent": true,
+  "why": "Código muerto: sólo los blindados (que salen antes por nombre) tienen moral en array; las unidades con columna de moral tienen moral escalar."
+ },
+ {
+  "i": 10,
+  "name": "Humo barrage: 5→2",
+  "status": "DETECTADO",
+  "by": [
+   "GX.26.23-b"
+  ],
+  "expectOk": true,
+  "secs": 8,
+  "equivalent": false
+ }
+]

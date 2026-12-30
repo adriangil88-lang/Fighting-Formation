@@ -100,30 +100,32 @@
  {
   "name": "Barrage: M4A → columna M5",
   "file": "engine/fire.js",
-  "find": "if (/M4A/.test(k)) return 'M4';",
-  "replace": "if (/M4A/.test(k)) return 'M5';",
+  "find": "if (/M8_Armored/.test(k)) return 'M8';\n    if (/M10/.test(k)) return 'M10';\n    if (/M4A/.test(k)) return 'M4';",
+  "replace": "if (/M8_Armored/.test(k)) return 'M8';\n    if (/M10/.test(k)) return 'M10';\n    if (/M4A/.test(k)) return 'M5';",
   "expect": "GB.26.3",
-  "sc": "4,11,12,13",
+  "sc": "0,1,4,10,11,13",
   "lv": "random",
   "extra": [
    "--fuzz",
    "--prefer",
    "playAsset"
-  ]
+  ],
+  "seeds": "800,801,802,803,804,805"
  },
  {
   "name": "Barrage: Panther → Tiger",
   "file": "engine/fire.js",
-  "find": "if (/Panther/.test(k)) return 'Panther';",
-  "replace": "if (/Panther/.test(k)) return 'Tiger';",
+  "find": "if (/Jagdpanther/.test(k)) return 'Jagdpanther';\n    if (/Panther/.test(k)) return 'Panther';",
+  "replace": "if (/Jagdpanther/.test(k)) return 'Jagdpanther';\n    if (/Panther/.test(k)) return 'Tiger';",
   "expect": "GB.26.3",
-  "sc": "11,12,13",
+  "sc": "10",
   "lv": "random",
   "extra": [
    "--fuzz",
    "--prefer",
    "playAsset"
-  ]
+  ],
+  "seeds": "800,801,802,803,804,805,806,807"
  },
  {
   "name": "Barrage: moral usa el mayor valor",
@@ -137,7 +139,9 @@
    "--fuzz",
    "--prefer",
    "playAsset"
-  ]
+  ],
+  "equivalent": true,
+  "why": "Código muerto: sólo los blindados (que salen antes por nombre) tienen moral en array; las unidades con columna de moral tienen moral escalar."
  },
  {
   "name": "Humo barrage: 5→2",
