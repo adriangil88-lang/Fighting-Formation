@@ -32,11 +32,12 @@ const EDGE_HIND = { bocage: 5, wall: 4, stream: 0, tankObstacle: 2 };
 const HIND = { rough: 2, field: 3, building: 'obstacle', woods: 'obstacle', open: 0, commTrench: 0 };
 const UPHILL = { leg: 1, track: 3, wheel: 3 };
 // ---- tabla de barrage (FF-29_Barrage.jpg): fila = activo, columna = pieza afectada ----
+// NOTA G: la imagen (2019) da 25 para Light Mortars vs 11 Morale; el Playbook 2024 (42.91, ejemplo) da 24 y prevalece (más reciente).
 const BCOLS = ['Mines/Wire', 'Entrench/Roadblk', 'Pillbox', 'Bunker', '9 Morale', '10 Morale', '11 Morale', '12 Morale', '13 Morale', 'M8 Armored Car', 'M10 GMC', 'M4', 'M5', 'British tank', 'Nashorn / Marder', 'Pz III & Pz IV', 'StuG / JgdPz / Hetzer', 'Panther', 'Jagdpanther', 'Tiger / Jagdtiger'];
 const BARRAGE = {
   Fighter: [null, null, null, null, 13, 15, 18, 20, 23, 20, 23, 25, 29, 30, 14, 26, 29, 27, 30, 28],
   FighterBomber: [26, 31, 33, 35, 4, 6, 9, 12, 14, 11, 15, 17, 18, 23, 7, 17, 18, 19, 21, 21],
-  LightMortars: [null, null, null, null, 22, 23, 25, 27, 29, 26, 29, 33, 33, 36, 26, 33, 33, 33, 33, 36],
+  LightMortars: [null, null, null, null, 22, 23, 24, 27, 29, 26, 29, 33, 33, 36, 26, 33, 33, 33, 33, 36],
   LightBattery: [34, 35, 37, 39, 13, 15, 17, 20, 22, 23, 26, 30, 30, 33, 23, 30, 30, 30, 30, 33],
   MortarBattery: [32, 34, 36, 38, 11, 13, 15, 18, 21, 21, 24, 28, 28, 31, 21, 28, 28, 28, 28, 31],
   MediumBattery: [30, 33, 35, 37, 8, 9, 12, 15, 18, 18, 21, 25, 25, 28, 18, 25, 25, 25, 25, 28],
