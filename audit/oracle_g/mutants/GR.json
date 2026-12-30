@@ -112,7 +112,8 @@
    "--prefer",
    "assault,fire"
   ],
-  "seeds": "800,801,802"
+  "seeds": "800,801,802",
+  "directed": "directed/GD.js"
  },
  {
   "name": "Melé: tirador en columna sin −1D",
@@ -127,7 +128,8 @@
    "--prefer",
    "assault,fire"
   ],
-  "seeds": "800,801,802"
+  "seeds": "800,801,802",
+  "directed": "directed/GD.js"
  },
  {
   "name": "Melé: fortificado sin −1D",
@@ -172,7 +174,8 @@
    "--prefer",
    "assault,fire"
   ],
-  "seeds": "800,801,802"
+  "seeds": "800,801,802",
+  "directed": "directed/GD.js"
  },
  {
   "name": "Minas: hindrance 1",
@@ -202,6 +205,8 @@
    "--prefer",
    "move"
   ],
-  "seeds": "800,801,802"
+  "seeds": "800,801,802",
+  "equivalent": true,
+  "why": "Lectura ambigua (límite 43.3-fort): el texto no fija si al salir/entrar la unidad cuenta como dentro de la fortificación; G acepta ambos tamaños (GR.43.3-c-WEAK), por eso -1D de fortificado no es distinguible."
  }
 ]

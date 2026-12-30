@@ -80,19 +80,23 @@
  {
   "i": 7,
   "name": "Melé: objetivo en columna sin +1D",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 32,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 199,
   "equivalent": false
  },
  {
   "i": 8,
   "name": "Melé: tirador en columna sin −1D",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 31,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 187,
   "equivalent": false
  },
  {
@@ -120,10 +124,12 @@
  {
   "i": 11,
   "name": "Melé: hindrance sólo con humo ignorada (+1)",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 33,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 168,
   "equivalent": false
  },
  {
@@ -140,10 +146,11 @@
  {
   "i": 13,
   "name": "Minas: fortificado sin −1D",
-  "status": "SOBREVIVE",
+  "status": "EQUIVALENTE",
   "by": [],
   "expectOk": false,
   "secs": 26,
-  "equivalent": false
+  "equivalent": true,
+  "why": "Lectura ambigua (límite 43.3-fort): el texto no fija si al salir/entrar la unidad cuenta como dentro de la fortificación; G acepta ambos tamaños (GR.43.3-c-WEAK), por eso -1D de fortificado no es distinguible."
  }
 ]
