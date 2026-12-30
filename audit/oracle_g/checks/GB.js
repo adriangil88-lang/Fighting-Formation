@@ -7,10 +7,11 @@ module.exports = {
   id: 'GB',
   step(ctx, t) {
     const { prev, next, events } = t; if (t.mid) return;
-    const asset = events.find((e) => e.e === 'asset' || e.e === 'airSupport'); const rowName = asset && ROW[asset.type];
+    const asset = events.find((e) => e.e === 'asset' || e.e === 'airSupport'); let rowName = asset && ROW[asset.type]; if (t.action && t.action.mode === 'preRegistered') rowName = 'HeavyBattery'; // escenario 3.B: Fighter/FB se juegan como Heavy Battery
     const dirTo1 = (map) => { // dirección (0..5 imagen) hacia la fila de hexes "1": vecino con el mismo prefijo y número-1
       const g = G.geo(map); for (const k of Object.keys(g.m)) { const m = /^([A-Z]+)(\d+)$/.exec(k); if (!m || +m[2] < 2) continue; const n = m[1] + (m[2] - 1); const d = g.dirs[k].indexOf(n); if (d >= 0) return d; } return null; };
-    for (const e of events) if (e.e === 'accuracy') {
+    for (const e of events) if (e.e === 'accuracy' && e.roll == null) { if (t.action.mode !== 'preRegistered' || e.landed !== e.sr) ctx.viol('GB.3.B-a', `precisión sin tirada fuera de 3.B (${e.sr}->${e.landed})`); else ctx.ok('GB.3.B-a'); }
+    for (const e of events) if (e.e === 'accuracy' && e.roll != null) {
       const fin = Math.min(e.roll + e.bonus, 20);
       if (e.final !== fin && e.final !== Math.max(1, fin)) ctx.viol('GB.26.2-a', `final ${e.final} vs roll ${e.roll}+${e.bonus}`); else ctx.ok('GB.26.2-a');
       if (e.roll < 1 || e.roll > 20) ctx.viol('GB.26.2-c', `1d20 fuera de rango ${e.roll}`); else ctx.ok('GB.26.2-c');

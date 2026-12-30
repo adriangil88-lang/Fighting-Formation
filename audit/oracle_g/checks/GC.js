@@ -29,7 +29,7 @@ module.exports = {
     for (const e of events) if (e.e === 'cnc') { const was = prev.cmdRadius[e.side]; if (e.level !== Math.max(0, was - 1) || next.cmdRadius[e.side] !== e.level) ctx.viol('GC.21.12c-e', `C&C ${e.side}: ${was} -> ${e.level}/${next.cmdRadius[e.side]}`); else ctx.ok('GC.21.12c-e'); }
     for (const e of events) if (e.e === 'commandEliminated') { const m = next.markers[e.marker]; if (m && m.loc === 'map') ctx.viol('GC.21.12c-f', `Command ${e.marker} eliminado sigue en el mapa`); else ctx.ok('GC.21.12c-f'); }
     // 21.12b/d: instantánea al avanzar el turno y comparación al reseed (sin eventos opcionales)
-    if (events.some((e) => e.e === 'turn')) { snap = JSON.parse(JSON.stringify({ markers: prev.markers, smoke: Object.values(prev.markers).filter((m) => m.type === 'smoke') })); evSeen = !!(prev.options && prev.options.events); }
+    if (events.some((e) => e.e === 'turn')) { snap = JSON.parse(JSON.stringify({ markers: next.markers })); evSeen = !!(prev.options && prev.options.events); }
     if (snap && events.some((e) => e.e === 'reseedRoll') && !evSeen && next.phase !== 'over') {
       for (const m of cmds({ markers: snap.markers })) {
         const n = next.markers[m.id]; if (!n) continue;

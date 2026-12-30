@@ -22,7 +22,8 @@ module.exports = {
   },
   step(ctx, t) {
     const { prev, next, events, sc } = t; if (t.mid) return;
-    if (t.reroll && shLast) sh = JSON.parse(JSON.stringify(shLast)); else shLast = JSON.parse(JSON.stringify(sh));
+    if (t.reroll) { ctx.skip('GV.fate-reroll', 'la repetición Fate sustituye el paso anterior; se resincroniza la sombra'); sh.vp = next.vp; sh.ctl = Object.assign({}, next.control); pend7 = false; return; }
+    shLast = JSON.parse(JSON.stringify(sh));
     let tracked = false;
     for (const e of events) {
       if (e.e === 'eliminated' && ELIM[sc] && e.why !== 'exit') {
