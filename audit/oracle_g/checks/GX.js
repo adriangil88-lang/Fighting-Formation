@@ -13,7 +13,9 @@ module.exports = {
     if (ti >= 0 && next.phase !== 'over' && !events.some((e) => e.e === 'gameOver')) {
       const before = Object.values(prev.markers).filter(onMap); const moved = events.slice(0, ti).filter((e) => e.e === 'smokeMoved' || e.e === 'smokePlaced' || e.e === 'smoke');
       const sdEnd = events.some((e) => e.e === 'suddenDeath' && e.end);
+      const blown = new Set(events.filter((e) => e.e === 'smokeBlown').map((e) => e.marker));
       if (!sdEnd) for (const m of before) {
+        if (blown.has(m.id)) { ctx.ok('GX.50.BR-blown'); continue; }
         const n = next.markers[m.id];
         if (m.strength === 2) { if (n && onMap(n)) ctx.viol('GX.8.3-a', `Smoke agotado ${m.id} sigue en el mapa tras el fin de turno`); else ctx.ok('GX.8.3-a'); }
         else if (m.strength === 5) { if (!n || !onMap(n) || n.strength !== 2) ctx.viol('GX.8.3-b', `Smoke ${m.id} de fuerza completa no pasa a agotado (${n && n.strength})`); else ctx.ok('GX.8.3-b'); }

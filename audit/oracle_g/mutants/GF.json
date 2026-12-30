@@ -1,0 +1,264 @@
+[
+ {
+  "name": "assault sin −1D",
+  "file": "engine/combat.js",
+  "find": "if (o.assault) m -= 1;",
+  "replace": "if (o.assault) m -= 0;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "rango largo −2D",
+  "file": "engine/combat.js",
+  "find": "else if (o.range > o.printedRange) m -= 1;",
+  "replace": "else if (o.range > o.printedRange) m -= 2;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "extremo −1D",
+  "file": "engine/combat.js",
+  "find": "o.range > 2 * o.printedRange) m -= 2;",
+  "replace": "o.range > 2 * o.printedRange) m -= 1;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "extremo desde 2x (>=)",
+  "file": "engine/combat.js",
+  "find": "o.range > 2 * o.printedRange",
+  "replace": "o.range >= 2 * o.printedRange",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "largo desde 1x (>=)",
+  "file": "engine/combat.js",
+  "find": "else if (o.range > o.printedRange) m -= 1",
+  "replace": "else if (o.range >= o.printedRange) m -= 1",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "adyacente sin +1D",
+  "file": "engine/combat.js",
+  "find": "if (o.range === 1) m += 1;",
+  "replace": "if (o.range === 1) m += 0;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "pivote −1D",
+  "file": "engine/combat.js",
+  "find": "if (o.pivoted) m -= 2;",
+  "replace": "if (o.pivoted) m -= 1;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "flanco suelto sin −1D",
+  "file": "engine/combat.js",
+  "find": "if (o.flankLoose) m -= 1;",
+  "replace": "if (o.flankLoose) m -= 0;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "AP Op Fire sin −1D",
+  "file": "engine/combat.js",
+  "find": "if (o.apOpFire) m -= 1;",
+  "replace": "if (o.apOpFire) m -= 0;",
+  "expect": "GF.34.13"
+ },
+ {
+  "name": "rango máximo 4x",
+  "file": "engine/combat.js",
+  "find": "range <= 3 * printedRange",
+  "replace": "range <= 4 * printedRange",
+  "expect": "GF.34.12",
+  "equivalent": true,
+  "why": "rangeAllowed() de combat.js es código muerto: nadie lo llama (el rango lo decide H.rangeBand); el alcance 3x se verifica en GF.34.12 contra shotInfo"
+ },
+ {
+  "name": "fallo automático sólo idx<0",
+  "file": "engine/combat.js",
+  "find": "if (idx < 1) return 0;",
+  "replace": "if (idx < 0) return 0;",
+  "expect": "GF.34.13",
+  "sc": "3,4,8,11",
+  "seeds": "710,711,712,713,714,715,716,717",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "fire,assault,opFire"
+  ],
+  "equivalent": true,
+  "why": "mutante equivalente: dieSize devuelve 0 para idx<1 y DIE_LADDER[0]=0, de modo que cambiar el umbral a idx<0 da el mismo tamaño 0 para idx=0 e idéntico 0 para idx<0"
+ },
+ {
+  "name": "hindrance estricta (<)",
+  "file": "engine/combat.js",
+  "find": "if (r[0] <= hindrance || r[1] <= hindrance) return { miss: true, dice: r, total: 0 };",
+  "replace": "if (r[0] < hindrance || r[1] < hindrance) return { miss: true, dice: r, total: 0 };",
+  "expect": "GF.34.142"
+ },
+ {
+  "name": "hindrance sólo 1er dado",
+  "file": "engine/combat.js",
+  "find": "if (r[0] <= hindrance || r[1] <= hindrance) return { miss: true, dice: r, total: 0 };",
+  "replace": "if (r[0] <= hindrance) return { miss: true, dice: r, total: 0 };",
+  "expect": "GF.34.142"
+ },
+ {
+  "name": "AT sin FP",
+  "file": "engine/combat.js",
+  "find": "total: r[0] + r[1] + fp };\n}\n// Defensa",
+  "replace": "total: r[0] + r[1] };\n}\n// Defensa",
+  "expect": "GF.34.142"
+ },
+ {
+  "name": "DT sin cover",
+  "file": "engine/combat.js",
+  "find": "const dt = r[0] + r[1] + defense + cover;",
+  "replace": "const dt = r[0] + r[1] + defense;",
+  "expect": "GF.34.15"
+ },
+ {
+  "name": "empate impacta (dt<=at)",
+  "file": "engine/combat.js",
+  "find": "const isHit = (dt, at) => dt < at;",
+  "replace": "const isHit = (dt, at) => dt <= at;",
+  "expect": "GF.34.15"
+ },
+ {
+  "name": "defensa 2d12",
+  "file": "engine/combat.js",
+  "find": "const r = dice.roll2(10);\n  const dt",
+  "replace": "const r = dice.roll2(12);\n  const dt",
+  "expect": "GF.34.15"
+ },
+ {
+  "name": "spent sólo 1er dado",
+  "file": "engine/combat.js",
+  "find": "(dice[0] <= rof || dice[1] <= rof)",
+  "replace": "(dice[0] <= rof)",
+  "expect": "GF."
+ },
+ {
+  "name": "spent con ROF estricto",
+  "file": "engine/combat.js",
+  "find": "(dice[0] <= rof || dice[1] <= rof)",
+  "replace": "(dice[0] < rof || dice[1] < rof)",
+  "expect": "GF."
+ },
+ {
+  "name": "Return fire no gasta",
+  "file": "engine/fire.js",
+  "find": "if ((shot.mode === 'opfire' || shot.mode === 'return') && !shot.neverSpent && !atk.auto",
+  "replace": "if ((shot.mode === 'opfire') && !shot.neverSpent && !atk.auto",
+  "expect": "GF."
+ },
+ {
+  "name": "FP elevación ignorado",
+  "file": "engine/shots.js",
+  "find": "const fpElev = los.elevation.fpMod;",
+  "replace": "const fpElev = 0;",
+  "expect": "GF.24.56"
+ },
+ {
+  "name": "cover en abierto moviéndose 0",
+  "file": "engine/shots.js",
+  "find": "if (ctx.moving && best <= 0 && t.type === 'open' && !ctx.combinedArms) return -1;",
+  "replace": "if (ctx.moving && best <= 0 && t.type === 'open' && !ctx.combinedArms) return 0;",
+  "expect": "GF.",
+  "sc": "0,1,3,4,7,8",
+  "seeds": "600,601"
+ },
+ {
+  "name": "columna conserva cover",
+  "file": "engine/shots.js",
+  "find": "if (d.column && best > 0) best = 0;",
+  "replace": "",
+  "expect": "GF.",
+  "sc": "11,12,13",
+  "seeds": "600,601,602,603",
+  "lv": "random"
+ },
+ {
+  "name": "fort entrenchments cover 3→2 (código)",
+  "file": "engine/shots.js",
+  "find": "best = Math.max(best, ctx.barrage ? 6 : 3);",
+  "replace": "best = Math.max(best, ctx.barrage ? 6 : 2);",
+  "expect": "GF.",
+  "sc": "11,12,13,4,8",
+  "seeds": "700,701,702,703,704,705",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ],
+  "equivalent": true,
+  "why": "rama muerta: T.FORTS.entrenchments tiene cover:3 y entra por la primera rama; el 'else if entrenchments' de coverFor no se alcanza nunca (G lo verifica igualmente por GF.43-cover con la rama viva)"
+ },
+ {
+  "name": "defensa de flanco = frente",
+  "file": "engine/shots.js",
+  "find": "return z === 'flank' ? v[1] : v[0];",
+  "replace": "return v[0];",
+  "expect": "GF.34.15",
+  "sc": "11,12,13,4,8",
+  "seeds": "700,701,702,703,704,705",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ],
+  "directed": "directed/GD.js"
+ },
+ {
+  "name": "LMG sin +1 alcance",
+  "file": "engine/shots.js",
+  "find": "if (special === 'LMG') r += 1; // 44.4",
+  "replace": "",
+  "expect": "GF.34.12"
+ },
+ {
+  "name": "7.A sin rango 1",
+  "file": "engine/shots.js",
+  "find": "if (S.special.s7A && u.side === 'GE' && S.special.s7A !== 'done') r = 1;",
+  "replace": "",
+  "expect": "GF.",
+  "sc": "7",
+  "seeds": "600,601,602"
+ },
+ {
+  "name": "APCR +8→+7 (a)",
+  "file": "engine/shots.js",
+  "find": "if (special === 'APCR') fp += 9 - range;",
+  "replace": "if (special === 'APCR') fp += 8 - range;",
+  "expect": "GF.",
+  "equivalent": false,
+  "sc": "11,12,13,4,8",
+  "seeds": "700,701,702,703,704,705",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ],
+  "directed": "directed/GD.js"
+ },
+ {
+  "name": "HEAT +8→+7",
+  "file": "engine/shots.js",
+  "find": "if (special === 'HEAT') fp += 8; ",
+  "replace": "if (special === 'HEAT') fp += 7; ",
+  "expect": "GF.",
+  "sc": "2,6,10,11",
+  "seeds": "700,701,702,703,704,705",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "special"
+  ],
+  "directed": "directed/GD.js"
+ },
+ {
+  "name": "control del runner (mutante nulo)",
+  "file": "engine/rules.js",
+  "find": "cost: 0",
+  "replace": "cost: 0",
+  "equivalent": true,
+  "why": "mutante nulo de control del runner"
+ }
+]

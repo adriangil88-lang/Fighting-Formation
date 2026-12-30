@@ -1,0 +1,326 @@
+[
+ {
+  "i": 0,
+  "name": "assault sin −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 33,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "rango largo −2D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 34,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "extremo −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 34,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "extremo desde 2x (>=)",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 37,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "largo desde 1x (>=)",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 40,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "adyacente sin +1D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 35,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "pivote −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 40,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "flanco suelto sin −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 37,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "AP Op Fire sin −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 34,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "rango máximo 4x",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 23,
+  "equivalent": true,
+  "why": "rangeAllowed() de combat.js es código muerto: nadie lo llama (el rango lo decide H.rangeBand); el alcance 3x se verifica en GF.34.12 contra shotInfo"
+ },
+ {
+  "i": 10,
+  "name": "fallo automático sólo idx<0",
+  "status": "SOBREVIVE",
+  "by": [],
+  "expectOk": false,
+  "secs": 53,
+  "equivalent": false
+ },
+ {
+  "i": 11,
+  "name": "hindrance estricta (<)",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.142-a"
+  ],
+  "expectOk": true,
+  "secs": 31,
+  "equivalent": false
+ },
+ {
+  "i": 12,
+  "name": "hindrance sólo 1er dado",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.142-a"
+  ],
+  "expectOk": true,
+  "secs": 30,
+  "equivalent": false
+ },
+ {
+  "i": 13,
+  "name": "AT sin FP",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.142-b"
+  ],
+  "expectOk": true,
+  "secs": 35,
+  "equivalent": false
+ },
+ {
+  "i": 14,
+  "name": "DT sin cover",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.15-a"
+  ],
+  "expectOk": true,
+  "secs": 30,
+  "equivalent": false
+ },
+ {
+  "i": 15,
+  "name": "empate impacta (dt<=at)",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.15-c"
+  ],
+  "expectOk": true,
+  "secs": 29,
+  "equivalent": false
+ },
+ {
+  "i": 16,
+  "name": "defensa 2d12",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.15-d"
+  ],
+  "expectOk": true,
+  "secs": 34,
+  "equivalent": false
+ },
+ {
+  "i": 17,
+  "name": "spent sólo 1er dado",
+  "status": "DETECTADO",
+  "by": [
+   "GF.35.63-a",
+   "GF.34.33-a"
+  ],
+  "expectOk": true,
+  "secs": 30,
+  "equivalent": false
+ },
+ {
+  "i": 18,
+  "name": "spent con ROF estricto",
+  "status": "DETECTADO",
+  "by": [
+   "GF.35.63-a",
+   "GF.34.33-a"
+  ],
+  "expectOk": true,
+  "secs": 33,
+  "equivalent": false
+ },
+ {
+  "i": 19,
+  "name": "Return fire no gasta",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.33-a"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 20,
+  "name": "FP elevación ignorado",
+  "status": "DETECTADO",
+  "by": [
+   "GF.24.56-a"
+  ],
+  "expectOk": true,
+  "secs": 29,
+  "equivalent": false
+ },
+ {
+  "i": 21,
+  "name": "cover en abierto moviéndose 0",
+  "status": "DETECTADO",
+  "by": [
+   "GF.24.3-a"
+  ],
+  "expectOk": true,
+  "secs": 4,
+  "equivalent": false
+ },
+ {
+  "i": 22,
+  "name": "columna conserva cover",
+  "status": "DETECTADO",
+  "by": [
+   "GF.24.102-a"
+  ],
+  "expectOk": true,
+  "secs": 4,
+  "equivalent": false
+ },
+ {
+  "i": 23,
+  "name": "fort entrenchments cover 3→2 (código)",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 49,
+  "equivalent": true,
+  "why": "rama muerta: T.FORTS.entrenchments tiene cover:3 y entra por la primera rama; el 'else if entrenchments' de coverFor no se alcanza nunca (G lo verifica igualmente por GF.43-cover con la rama viva)"
+ },
+ {
+  "i": 24,
+  "name": "defensa de flanco = frente",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 65,
+  "equivalent": false
+ },
+ {
+  "i": 25,
+  "name": "LMG sin +1 alcance",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.13-a"
+  ],
+  "expectOk": false,
+  "secs": 28,
+  "equivalent": false
+ },
+ {
+  "i": 26,
+  "name": "7.A sin rango 1",
+  "status": "DETECTADO",
+  "by": [
+   "GF.34.12-b",
+   "GF.34.13-a"
+  ],
+  "expectOk": true,
+  "secs": 3,
+  "equivalent": false
+ },
+ {
+  "i": 27,
+  "name": "APCR +8→+7 (a)",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 66,
+  "equivalent": false
+ },
+ {
+  "i": 28,
+  "name": "HEAT +8→+7",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 66,
+  "equivalent": false
+ },
+ {
+  "i": 29,
+  "name": "Op Fire sin gasto de iniciativa (35.61)",
+  "status": "NO-APLICA",
+  "note": "find no encontrado"
+ }
+]

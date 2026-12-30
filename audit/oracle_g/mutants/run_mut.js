@@ -27,7 +27,7 @@ list.forEach((m, i) => {
     const rd = cp.spawnSync('node', [MR + '/audit/oracle_g/' + m.directed].concat(m.extra || []), { cwd: MR, encoding: 'utf8', timeout: TMO }); fs.writeFileSync(file, orig);
     const dd = rd.status !== 0 && rd.status !== null; const st2 = dd ? 'DETECTADO' : m.equivalent ? 'EQUIVALENTE' : 'SOBREVIVE';
     res.push({ i, name: m.name, status: st2, by: dd ? [m.directed] : [], expectOk: true, secs: Math.round((Date.now() - t0) / 1000), equivalent: !!m.equivalent, why: m.why }); console.log(i, st2, m.name, Math.round((Date.now() - t0) / 1000) + 's'); return; }
-  const r = cp.spawnSync('node', [MR + '/audit/oracle_g/harness_g.js', '--sc', m.sc || '0,1,3,4,7,8', '--seeds', m.seeds || '600,601', '--lv', m.lv || 'mix', '--checks', m.checks || blk, '--quiet', '--json', MR + '/out.json'].concat(m.extra || []), { cwd: MR, encoding: 'utf8', timeout: TMO });
+  const r = cp.spawnSync('node', [MR + '/audit/oracle_g/harness_g.js', '--sc', m.sc || '0,1,3,4,7,8', '--seeds', m.seeds || '600,601', '--lv', m.lv || 'mix', '--checks', m.checks || blk, '--quiet', '--bail', '--json', MR + '/out.json'].concat(m.extra || []), { cwd: MR, encoding: 'utf8', timeout: TMO });
   fs.writeFileSync(file, orig);
   let det = [], crash = false;
   try { const j = JSON.parse(fs.readFileSync(MR + '/out.json', 'utf8')); det = Object.keys(j.V).filter((k) => k !== 'G.HARNESS'); crash = !!j.V['G.HARNESS']; } catch (e) { crash = true; }

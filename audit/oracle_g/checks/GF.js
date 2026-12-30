@@ -43,7 +43,7 @@ module.exports = {
           }
         }
       }
-      const idx = G.stepIdx(10, d);
+      const idx = G.stepIdx(10, d); if (idx < 0) ctx.ok('GF.34.13-deep'); else if (idx < 1) ctx.ok('GF.34.13-auto');
       const expSize = idx < 1 ? 0 : G.SIZES[Math.min(idx, 5)];
       if (e.size == null || e.size === 0) { if (expSize !== 0) ctx.viol('GF.34.13-a', `${lbl}: sin dados pero esperado 2d${expSize} (${L})`); else ctx.ok('GF.34.13-a'); }
       else if (e.size !== expSize) ctx.viol('GF.34.13-a', `${lbl}: 2d${e.size} vs esperado 2d${expSize} [${L.join(',')}] fp=${p.fp} R=${p.rng} rng=${rng}`); else ctx.ok('GF.34.13-a');
@@ -55,7 +55,7 @@ module.exports = {
         if (e.hindrance > bd.hi) ctx.viol('GF.23.3-hi', `${lbl}: hindrance ${e.hindrance} > cota superior ${bd.hi} (${e.from}->${e.target})`); else ctx.ok('GF.23.3-hi');
         if (e.hindrance < bd.lo) ctx.viol('GF.23.3-lo', `${lbl}: hindrance ${e.hindrance} < cota inferior ${bd.lo} (${e.from}->${e.target})`); else ctx.ok('GF.23.3-lo');
       }
-      for (const h of [e.from, e.target]) for (const m of Object.values(prev.markers)) if (m.type === 'smoke' && (m.loc == null || m.loc === 'map') && m.hex === h) {
+      if (!noMiss) for (const h of [e.from, e.target]) for (const m of Object.values(prev.markers)) if (m.type === 'smoke' && (m.loc == null || m.loc === 'map') && m.hex === h) {
         const st = m.strength || m.str || m.face; const val = typeof st === 'number' ? st : (st === 'full' ? 5 : st === 'depleted' ? 2 : null);
         if (val != null && e.hindrance < val) ctx.viol('GF.23.33-a', `${lbl}: humo ${val} en ${h} pero hindrance ${e.hindrance}`); else if (val != null) ctx.ok('GF.23.33-a');
       }
@@ -69,6 +69,12 @@ module.exports = {
           const dl = T.lvl(prev, e.target) - T.lvl(prev, e.from); const elev = dl > 0 ? -2 : dl < 0 ? 2 : 0;
           const exp = e.fp + e.dice[0] + e.dice[1];
           if (e.at !== exp) ctx.viol('GF.34.142-b', `${lbl}: AT ${e.at} vs fp+dados ${exp}`); else ctx.ok('GF.34.142-b');
+          if (e.special === 'APCR' || e.special === 'HEAT') { // 44.1 / 44.3: APCR +8..+1 según alcance (1..8); HEAT +8 (siempre AP)
+            const bonus = e.special === 'APCR' ? 9 - e.range : 8; const exS = p.fp + bonus + elev;
+            if (e.special === 'APCR' && (e.range < 1 || e.range > 8)) ctx.viol('GF.44.1-b', `${lbl}: APCR a alcance ${e.range}`);
+            if (e.fp !== exS) ctx.viol('GF.44.1-a', `${lbl}: ${e.special} fp ${e.fp} vs ${p.fp}+${bonus}${elev ? (elev > 0 ? '+' : '') + elev : ''} (alcance ${e.range})`); else ctx.ok('GF.44.1-a');
+            if (e.ammo !== 'AP') ctx.viol('GF.44.1-c', `${lbl}: ${e.special} con munición ${e.ammo}`); else ctx.ok('GF.44.1-c');
+          }
           if (!e.special) { // FP efectivo = impreso +-2 por altura (los especiales APCR/HEAT/cohete modifican más)
             const exF = p.fp + elev; if (e.fp !== exF && !(prev.options && 0)) ctx.viol('GF.24.56-a', `${lbl}: fp ${e.fp} vs ${p.fp}${elev >= 0 ? '+' : ''}${elev} (niveles ${T.lvl(prev, e.from)}->${T.lvl(prev, e.target)})`); else ctx.ok('GF.24.56-a');
           }
@@ -96,12 +102,21 @@ module.exports = {
         if (lastFire.ammo === 'HE') { if (face.morale == null) ctx.viol('GF.34.15-e', `HE vs unidad sin moral ${u.key}`); else if (!mo.includes(e.defense)) ctx.viol('GF.34.15-f', `${u.key} def ${e.defense} vs moral ${mo}`); else ctx.ok('GF.34.15-f'); }
         else if (lastFire.ammo === 'AP') {
           if (!face.armor) ctx.viol('GF.34.15-e', `AP vs sin blindaje ${u.key}`);
-          else { const ar = face.armor; const ok = e.defense === ar[0] || e.defense === ar[1] || e.defense === ar[ar.length - 1]; if (!ok) ctx.viol('GF.34.15-g', `${u.key} def ${e.defense} vs armor ${ar}`); else ctx.ok('GF.34.15-g'); }
+          else { const ar = face.armor; const z = lastFire && u.facing != null && ar.length > 1 && G.def(u).kind === 'veh' && lastFire.from !== u.hex ? T.zone(prev, u.hex, lastFire.from, u.facing) : null; const okz = z == null || (ar.length === 2 ? e.defense === (z === 'flank' ? ar[1] : ar[0]) : true); if (!okz) ctx.viol('GF.34.15-z', `${u.key}: defensa ${e.defense} vs ${z === 'flank' ? 'flanco' : 'frente'} de ${ar} (ataque desde ${lastFire.from}, facing ${u.facing})`); else if (z) ctx.ok('GF.34.15-z');
+            const ok = e.defense === ar[0] || e.defense === ar[1] || e.defense === ar[ar.length - 1]; if (!ok) ctx.viol('GF.34.15-g', `${u.key} def ${e.defense} vs armor ${ar}`); else ctx.ok('GF.34.15-g'); }
         }
         // cobertura base por terreno (24.3): sólo casos sin fortificación/columna/arista
+        const th0 = T.tl(prev, u.hex);
+        if (th0 && u.column && !u.insideCrater && u.loc === 'map') { if (e.cover > 0) ctx.viol('GF.24.102-a', `${u.key} En Columna con cover ${e.cover} (24.102: el cover positivo se anula)`); else ctx.ok('GF.24.102-a'); }
+        if (th0 && u.fort && !u.column && u.loc === 'map' && prev.markers[u.fort] && lastFire && lastFire.from !== u.hex) { // 43: cobertura alternativa de la fortificación (no acumulable con la del terreno)
+          const mk = prev.markers[u.fort]; const FC = { entrenchments: [3, 3], pillbox: [5, 8], bunker: [8, 11] }[mk.type];
+          if (FC) { let fc = FC[0]; if ((mk.type === 'bunker' || mk.type === 'pillbox') && T.zone(prev, u.hex, lastFire.from, mk.facing || 0) === 'flank') fc = FC[1];
+            const tc = G.TYPE_COVER[th0.type]; const want = Math.max(tc, fc); const ed = G.ter(prev.map).edges; const near = G.geo(prev.map).nb[u.hex].map((n) => ed[G.ekey(u.hex, n)]).filter(Boolean).length;
+            if (e.cover === want || (near && e.cover > want)) ctx.ok('GF.43-cover'); else ctx.viol('GF.43-cover', `${u.key} en ${mk.type} cover ${e.cover} vs ${want} (terreno ${tc}, fort ${fc}, ataque desde ${lastFire.from})`); }
+        }
         const th = T.tl(prev, u.hex); if (th && !u.fort && !u.column && !u.insideCrater && u.loc === 'map') {
           const base = G.TYPE_COVER[th.type]; const move = u.activated && prev.order && /Move|Assault/.test(prev.order.name || '');
-          let exps = [base]; if (t.sc === 8 && th.type === 'building') exps = G.FORT8.has(u.hex) ? [8] : [4]; if (th.type === 'open') exps = [0, -1];
+          let exps = [base]; if (t.sc === 8 && th.type === 'building') exps = G.FORT8.has(u.hex) ? [8] : [4]; if (th.type === 'open') exps = move ? (u.combinedArms ? [-1, 0] : [-1]) : [0];
           if (th.type === 'open' && !move && e.cover === -1) ctx.viol('GF.24.6-a', `${u.key} cover -1 sin estar activada para Move/Assault`);
           else if (!exps.includes(e.cover)) {
             const ed = G.ter(prev.map).edges; const near = G.geo(prev.map).nb[u.hex].map((n) => ed[G.ekey(u.hex, n)]).filter(Boolean);
