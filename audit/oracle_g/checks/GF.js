@@ -1,6 +1,6 @@
 'use strict';
 // G.F — Fuego directo (reglamento 34.1, 34.3, 35.6, 23.3, 24.3, 24.56, 3.25) re-escrito desde el texto.
-const G = require('../lib/g_core'), T = require('../lib/g_state');
+const LOS = require('../lib/g_los'); const G = require('../lib/g_core'), T = require('../lib/g_state');
 const ID = 'GF';
 function printed(u, ammo, special, s7A) { const f = G.faceOf(u); const a = ammo === 'AP' ? f.ap : f.he; return a ? { fp: a[0], rng: (s7A && u.side === 'GE' ? 1 : a[1]) + (special === 'LMG' ? 1 : 0) } : null; }
 let st = { geOrderDone: false };
@@ -50,7 +50,12 @@ module.exports = {
       // 34.141 hindrance: >=1, >= humo en origen/destino
       const noMissShot = e.hindrance === 0 && [1, 5, 12].includes(t.sc); const noMiss = e.hindrance === 0 && [1, 5, 12].includes(t.sc); // escenarios 1.B (88), 5 (JagdPz IV) y 12: 'cannot miss due to hindrance'
       if (noMiss) ctx.ok('GF.sc-nomiss-hind'); else if (e.hindrance < 1) ctx.viol('GF.34.141-a', `${lbl}: hindrance ${e.hindrance}`); else ctx.ok('GF.34.141-a');
-      for (const h of [e.from, e.target]) for (const m of Object.values(prev.markers)) if (m.type === 'smoke' && m.loc === 'map' && m.hex === h) {
+      if (!noMiss && e.hindrance >= 1 && e.from && e.target && e.from !== e.target) { // 23.3: cotas geométricas del hindrance (cuerda entre centros)
+        const bd = LOS.bounds(prev, e.from, e.target);
+        if (e.hindrance > bd.hi) ctx.viol('GF.23.3-hi', `${lbl}: hindrance ${e.hindrance} > cota superior ${bd.hi} (${e.from}->${e.target})`); else ctx.ok('GF.23.3-hi');
+        if (e.hindrance < bd.lo) ctx.viol('GF.23.3-lo', `${lbl}: hindrance ${e.hindrance} < cota inferior ${bd.lo} (${e.from}->${e.target})`); else ctx.ok('GF.23.3-lo');
+      }
+      for (const h of [e.from, e.target]) for (const m of Object.values(prev.markers)) if (m.type === 'smoke' && (m.loc == null || m.loc === 'map') && m.hex === h) {
         const st = m.strength || m.str || m.face; const val = typeof st === 'number' ? st : (st === 'full' ? 5 : st === 'depleted' ? 2 : null);
         if (val != null && e.hindrance < val) ctx.viol('GF.23.33-a', `${lbl}: humo ${val} en ${h} pero hindrance ${e.hindrance}`); else if (val != null) ctx.ok('GF.23.33-a');
       }

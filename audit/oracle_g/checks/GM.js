@@ -61,6 +61,20 @@ module.exports = {
           }
         }
       }
+      if (prev.scenario === 12 && G.def(u).kind === 'veh') { // 12.C: Tigers
+        const tg = (x) => /Tiger/.test(x.key); const here = T.onMap(prev, e.to).filter((x) => x.id !== u.id && G.def(x).kind === 'veh');
+        if (tg(u) && here.some(tg)) ctx.viol('GM.12.C-a', `Tiger entra en ${e.to} con otro Tiger`); else if (tg(u)) ctx.ok('GM.12.C-a');
+        if (tg(u) && here.some((x) => x.column)) ctx.viol('GM.12.C-b', `Tiger entra en ${e.to} con un vehículo En Columna`); else if (tg(u)) ctx.ok('GM.12.C-b');
+        if (!tg(u) && here.some((x) => tg(x) && x.column)) ctx.viol('GM.12.C-c', `${u.key} entra en ${e.to} con un Tiger En Columna`); else if (!tg(u)) ctx.ok('GM.12.C-c');
+        if (tg(u)) { // Bog Check al cruzar cualquier hexside que no cruce también una carretera gris (mejorada): la imagen no distingue por texto -> estricto sólo si no hay carretera en ese lado
+          const sd = (a, b) => { const g = G.geo(prev.map); return g.dirs[a].indexOf(b); };
+          const th = G.ter(prev.map).hexes, d1 = sd(e.from, e.to), d2 = sd(e.to, e.from);
+          const road = th[e.from].road && th[e.to].road && (th[e.from].roadSides || []).includes(NAMES[d1]) && (th[e.to].roadSides || []).includes(NAMES[d2]);
+          const bog = events.some((x) => x.e === 'bog' && x.unit === e.unit && x.kind === 'bocage');
+          if (!road) { if (!bog) ctx.viol('GM.12.C-d', `Tiger cruza ${e.from}|${e.to} fuera de carretera sin Bog Check`); else ctx.ok('GM.12.C-d'); }
+          else ctx.ok('GM.12.C-d-WEAK'); // carretera: gris o no gris sólo se distingue en el dibujo (límite D.X-s12-paved)
+        }
+      }
       if (ex.imp) { // hex impasable: sólo si el vehículo va en carretera/en columna (24.10)
         if (!u.column && !(e.cost >= 0 && G.def(u).back.mode === 'leg')) ctx.viol('GM.24.2-imp', `${u.key} ${G.def(u).back.mode} entra en ${e.to} impasable ${ex.why || ''}`); else ctx.ok('GM.24.2-imp-WEAK');
         continue;

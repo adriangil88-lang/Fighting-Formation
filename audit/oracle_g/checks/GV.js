@@ -59,7 +59,7 @@ module.exports = {
     // fin de partida
     const go = events.find((e) => e.e === 'gameOver');
     if (go) {
-      const fate = prev.fate; const sgn = next.vp > 0 ? 'US' : next.vp < 0 ? 'GE' : null; let exp = null;
+      const fate = next.fate; const sgn = next.vp > 0 ? 'US' : next.vp < 0 ? 'GE' : null; let exp = null;
       const cnt = (s) => Object.values(next.control).filter((v) => v === s).length, N = Object.keys(next.control).length;
       if ([3, 4, 5, 6, 7, 10, 11, 13].includes(sc)) exp = sgn || fate;
       if (sc === 1) exp = cnt('US') === 5 ? 'US' : 'GE';

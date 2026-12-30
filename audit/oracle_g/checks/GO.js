@@ -44,6 +44,22 @@ module.exports = {
       if (t.sc === 5 && u.side === 'US' && e.cost === 0 && !Object.values(prev.units).some((x) => x.side === 'GE' && x.loc === 'map')) { ctx.ok('GO.sc5A-b'); continue; }
       if (e.cost !== exp && !(prev.order && prev.order.stage === 'prep' && e.cost === 0 && prev.order.name === 'Rally')) ctx.viol('GO.30.1-a', `${u.key}: coste ${e.cost} vs ${exp} (${T.cmdStatus(prev, u)})`); else ctx.ok('GO.30.1-a');
     }
+    // 13.F: tirada de refuerzos 2d10; < turno => puede elegir recibirlos todos (el alemán tira y decide primero)
+    { const rr = events.filter((e) => e.e === 'reinfRoll');
+      for (const e of rr) {
+        if (prev.scenario !== 13) { ctx.viol('GO.13.F-x', `reinfRoll fuera del escenario 13`); continue; }
+        const d = e.roll; if (!Array.isArray(d) || d.length !== 2 || d.some((x) => x < 1 || x > 10)) ctx.viol('GO.13.F-a', `2d10 ${JSON.stringify(d)}`); else ctx.ok('GO.13.F-a');
+        if (e.total !== d[0] + d[1]) ctx.viol('GO.13.F-b', `total ${e.total} vs ${d}`); else ctx.ok('GO.13.F-b');
+        const turnNow = e.turn; if (e.ok !== (e.total < turnNow)) ctx.viol('GO.13.F-c', `ok ${e.ok} con total ${e.total} turno ${turnNow}`); else ctx.ok('GO.13.F-c');
+        const pend = next.pending && next.pending.type === 'reinfElect' && next.pending.side === e.side;
+        if (e.ok !== !!pend && !events.some((x) => x.e === 'reinfElect')) ctx.viol('GO.13.F-d', `ok ${e.ok} y elección pendiente ${!!pend}`); else ctx.ok('GO.13.F-d');
+      }
+      if (rr.length === 2 && rr[0].side !== 'GE') ctx.viol('GO.13.F-e', 'el alemán tira primero'); else if (rr.length === 2) ctx.ok('GO.13.F-e');
+      if (action.type === 'reinfElect') {
+        const side = prev.pending && prev.pending.side; const fut = (st2) => Object.values(st2.units).filter((u) => u.side === side && u.reinf && u.loc === 'future').length;
+        if (action.take && fut(next) !== 0 && !next.pending) ctx.viol('GO.13.F-f', `aceptó refuerzos y quedan ${fut(next)} sin llegar`); else if (action.take) ctx.ok('GO.13.F-f');
+        if (!action.take && fut(next) !== fut(prev)) ctx.viol('GO.13.F-g', 'rechazó y cambian los refuerzos'); else if (!action.take) ctx.ok('GO.13.F-g');
+      } }
     // 21.12 fin de turno (máquina de estados: el procedimiento tiene ventanas — evento, Sniper, regroup, refuerzos, reseed)
     const sum = (m) => m.slice(1).reduce((a, b) => a + b, 0);
     if (action.type === 'giveOrder' && sum(prev.matrix) === 0) ctx.viol('GO.21.12-b', 'orden dada con la Matrix vacía');

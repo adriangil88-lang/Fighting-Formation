@@ -1,0 +1,41 @@
+'use strict';
+// G.X — Humo (8, 21.12b, 26.23) y cartas de asset (10, 38). Escrito desde el texto.
+const G = require('../lib/g_core'), T = require('../lib/g_state');
+const onMap = (m) => m.type === 'smoke' && (m.loc == null || m.loc === 'map');
+let st = {};
+module.exports = {
+  id: 'GX',
+  init() { st = {}; },
+  step(ctx, t) {
+    const { prev, next, events, action } = t; if (t.mid || t.reroll) return;
+    // 8.3 / 21.12b: al final de cada turno se retiran los Smoke agotados (2) y los de fuerza completa (5) pasan a agotados
+    const ti = events.findIndex((e) => e.e === 'turn');
+    if (ti >= 0 && next.phase !== 'over' && !events.some((e) => e.e === 'gameOver')) {
+      const before = Object.values(prev.markers).filter(onMap); const moved = events.slice(0, ti).filter((e) => e.e === 'smokeMoved' || e.e === 'smokePlaced' || e.e === 'smoke');
+      const sdEnd = events.some((e) => e.e === 'suddenDeath' && e.end);
+      if (!sdEnd) for (const m of before) {
+        const n = next.markers[m.id];
+        if (m.strength === 2) { if (n && onMap(n)) ctx.viol('GX.8.3-a', `Smoke agotado ${m.id} sigue en el mapa tras el fin de turno`); else ctx.ok('GX.8.3-a'); }
+        else if (m.strength === 5) { if (!n || !onMap(n) || n.strength !== 2) ctx.viol('GX.8.3-b', `Smoke ${m.id} de fuerza completa no pasa a agotado (${n && n.strength})`); else ctx.ok('GX.8.3-b'); }
+      }
+      void moved;
+    }
+    // 26.23 barrage de humo: marcador de fuerza completa (5) en el hex del SR (donde cae) y en los seis adyacentes; WP (US) usa el lado 2 y ataca (el ataque no se comprueba)
+    { const acc = events.find((e) => e.e === 'accuracy'); if (acc) st.acc = acc;
+      if (next.pending && next.pending.type === 'smokePlace' && next.pending.fixed && !(prev.pending && prev.pending.type === 'smokePlace')) {
+        const c = st.acc && (st.acc.landed || st.acc.sr); const g = G.geo(next.map);
+        if (c) { const want = new Set([c, ...g.nb[c]]); const got = new Set(next.pending.fixed);
+          if (want.size !== got.size || [...want].some((h) => !got.has(h))) ctx.viol('GX.26.23-a', `humo previsto en ${[...got]} vs SR+6 vecinos de ${c}`); else ctx.ok('GX.26.23-a'); }
+      }
+      if (action.type === 'smokePlace' && prev.pending && prev.pending.fixed) {
+        if (!prev.pending.fixed.includes(action.hex)) ctx.viol('GX.26.23-d', `humo en ${action.hex} fuera de los siete hexes`); else ctx.ok('GX.26.23-d');
+        const sm = events.find((e) => e.e === 'smoke' && e.hex === action.hex); const want = action.wp ? 2 : 5;
+        if (sm && sm.strength !== want) ctx.viol('GX.26.23-b', `humo ${sm.strength} vs ${want} (wp ${!!action.wp})`); else if (sm) ctx.ok('GX.26.23-b');
+      } }
+    // 10/38: toda carta jugada sale de la mano y no vuelve a ella en el mismo paso (excepto robos)
+    if (action.type === 'playAsset' || action.type === 'playReaction') {
+      const side = events.find((e) => e.e === 'asset' || e.e === 'airSupport'); const sd = side && side.side;
+      if (sd && action.card != null) { if (next.hands[sd].includes(action.card) && !events.some((e) => e.e === 'draw' && (e.cards || []).includes(action.card))) ctx.viol('GX.10-a', `carta ${action.card} sigue en la mano tras jugarla`); else ctx.ok('GX.10-a'); }
+    }
+  },
+};
