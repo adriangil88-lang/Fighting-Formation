@@ -15,7 +15,7 @@ module.exports = {
       if (e.target !== H.r) ctx.viol('GR.36-b', `${u.key} ${u.hit}: rally ${e.target} vs ${H.r}`); else ctx.ok('GR.36-b');
       if (e.red !== H.red) ctx.viol('GR.36-c', `${u.key} ${u.hit}: rojo ${e.red} vs ${H.red}`); else ctx.ok('GR.36-c');
       const inMelee = T.onMap(prev, u.hex).some((x) => x.side !== u.side && !x.hidden);
-      const th = T.tl(prev, u.hex); let cov = th ? G.TYPE_COVER[th.type] : 0; if (u.fort) cov = Math.max(cov, 3); if (u.column) cov = 0; if (u.insideCrater) cov = Math.max(cov, 1);
+      const th = T.tl(prev, u.hex); let cov = th ? G.TYPE_COVER[th.type] : 0; if (u.fort) cov = Math.max(cov, 3); if (u.column) cov = 0; /* Inside Crater (42.42): el texto sólo da 'sin LOS/inmune a fuego directo', ningún valor de cobertura: no cuenta como cobertura >= 1 para el Rally (lectura literal) */
       const cmd = Object.values(prev.markers).some((m) => m.type === 'command' && m.side === u.side && m.loc === 'map' && m.hex === u.hex);
       const idx = 3 + (cov >= 1 ? 1 : 0) + (cmd ? 1 : 0) - (inMelee ? 2 : 0);
       const exp = idx < 1 ? 0 : G.SIZES[Math.min(idx, 5)];
