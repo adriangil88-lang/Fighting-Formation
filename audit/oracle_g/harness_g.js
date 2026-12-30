@@ -39,6 +39,8 @@ function scramble(S, seed) {
     if (C.isLong(u)) u.facing = Math.floor(fr() * 6);
     if (C.isVeh(u)) C.settleColumn(S, u);
     if (!u.hit && fr() < 0.2) { try { C.hitUnit(S, u.id, fr, [], {}); } catch (e) { /* */ } } }
+  { const us = C.unitList(S).filter((u) => u.loc === 'map' && u.hex && !u.hidden && u.side === 'US'); // melés: parte de los alemanes se coloca en el hex de un US
+    for (const u of C.unitList(S)) if (u.loc === 'map' && u.hex && !u.hidden && u.side === 'GE' && us.length && fr() < 0.3) { const v = us[Math.floor(fr() * us.length)]; u.hex = v.hex; u.column = false; if (C.isVeh(u)) C.settleColumn(S, u); } }
   for (const u of C.unitList(S)) { if (u.loc !== 'map' || !u.hex || u.hidden || u.hit && fr() < 0.5 || !(C.isInf(u) || C.isGun(u)) || fr() > 0.2) continue;
     const t = ['bunker', 'pillbox', 'entrenchments'][Math.floor(fr() * 3)]; const id = C.newId(S, 'm'); S.markers[id] = { id, type: t, side: u.side, hex: u.hex, facing: Math.floor(fr() * 6), loc: 'map' }; u.fort = id; }
   for (let i = 0; i < 3; i++) { const h = around(fr() < 0.5 ? F1 : F2, 3); const id = C.newId(S, 'm'); S.markers[id] = { id, type: 'smoke', hex: h, strength: fr() < 0.5 ? 5 : 2 }; }
@@ -59,6 +61,7 @@ outer: for (const sc of scs) for (const seed of seeds) {
       cur.tag = `s${sc} seed${seed} ${lvUS}/${lvGE}${evOn ? ' +ev' : ''} paso${n}`;
       const rr = a.type === 'fateReroll' && lastPrev; // Fate re-roll: el resultado sustituye al de la última acción -> base = estado previo a ella
       const t = { prev: rr ? lastPrev : prev, action: rr ? lastAct : a, rawPrev: prev, rawAction: a, reroll: !!rr, next: r.state, events: r.events, side, n, sc, seed, evOn, mid: !!(r.state.pending && r.state.pending.type === 'flakPick') };
+      if (process.env.DBG_STEP && +process.env.DBG_STEP === n) { console.log('DBG acción', JSON.stringify(a)); for (const e of r.events) console.log('DBG ev', JSON.stringify(e)); const ids = new Set(r.events.map((e) => e.unit).filter(Boolean)); for (const id of ids) console.log('DBG prev', JSON.stringify(prev.units[id]), '\nDBG next', JSON.stringify(r.state.units[id])); }
       for (const x of mods) if (x.m.step) x.m.step(ctx, t);
       if (a.type !== 'fateReroll') { lastPrev = prev; lastAct = a; }
       S = r.state; n++; steps++;

@@ -45,12 +45,16 @@ module.exports = {
         const missH = lo <= e.hindrance; const exM = missH || (e.dice[0] + e.dice[1]) < e.tn;
         if (e.sum != null && e.sum !== e.dice[0] + e.dice[1]) ctx.viol('GR.34.232-a', `suma ${e.sum} vs ${e.dice}`); else ctx.ok('GR.34.232-a');
         if (exM !== e.miss && e.tn != null) ctx.viol('GR.34.232-b', `${a.key} vs ${b.key}: dados ${e.dice}/h${e.hindrance}/tn${e.tn} => miss ${exM}, evento ${e.miss}`); else ctx.ok('GR.34.232-b');
-        if (e.hindrance < 1) ctx.viol('GR.34.231-a', `hindrance ${e.hindrance}`); else ctx.ok('GR.34.231-a');
+        const hexp = Math.max(1, ...smoke.map((m) => m.strength || 0)); // 34.231: el terreno se ignora, el Smoke no; por defecto 1
+        if (e.hindrance !== hexp) ctx.viol('GR.34.231-a', `hindrance ${e.hindrance} vs ${hexp} (humo ${smoke.map((m) => m.strength)})`); else ctx.ok('GR.34.231-a');
       }
     }
     for (const e of events) if (e.e === 'mines') {
       const b = prev.units[e.unit]; if (!b) continue; const tn = M.mineTN(b.key);
       if (tn === null) ctx.ok('GR.43.3-nodata-WEAK'); else if (tn !== e.tn) ctx.viol('GR.43.3-a', `minas vs ${b.key}: tn ${e.tn} vs ${tn}`); else ctx.ok('GR.43.3-a');
+      { const sz = (x, xs) => { let d = 0; if (xs.column && G.def(xs).kind === 'veh') d++; const f = xs.fort ? (x.markers[xs.fort]) : null; if (f && f.hex === e.hex && ['entrenchments', 'pillbox', 'bunker'].includes(f.type)) d--; const i = G.stepIdx(10, d); return i < 1 ? 0 : G.SIZES[Math.min(i, 5)]; };
+        const ok1 = [sz(prev, b)]; const nb = next.units[e.unit]; if (nb) ok1.push(sz(next, nb)); { const nf = Object.assign({}, b, { fort: null }); ok1.push(sz(prev, nf)); } /* el texto no fija si al entrar/salir la unidad cuenta como dentro de la fortificación del hex de las Minas (límite 43.3-fort): se aceptan ambas lecturas, la columna (+1D) sí es estricta */
+        if (!ok1.includes(e.size || 0)) ctx.viol('GR.43.3-c', `minas vs ${b.key}: 2d${e.size} vs ${ok1} (+1D columna, -1D fortificado)`); else ctx.ok('GR.43.3-c'); }
       if (e.dice) { const sum = e.dice[0] + e.dice[1]; if (e.hit !== (sum >= e.tn)) ctx.viol('GR.43.3-b', `dados ${e.dice} tn ${e.tn} hit ${e.hit}`); else ctx.ok('GR.43.3-b'); }
     }
   },

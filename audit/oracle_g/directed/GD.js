@@ -82,8 +82,20 @@ for (const [sc, hs] of [[4, ['B4', 'B5']], [11, ['H12', 'H13']]]) {
   for (const h of Object.keys(t.hexes)) { if (t.hexes[h].type !== 'building' || n >= 12) continue; const nb = g.nb[h].find((x) => t.hexes[x].type === 'open' && !t.hexes[x].road); if (!nb) continue; n++;
     for (const fc of [0, 1, 2, 3, 4, 5]) { mvTried++; const { S, us } = stage(sc, 150 + mvTried, 'US', [{ key: 'US_M4A3_PL', hex: h, facing: 0, column: true }, { key: 'US_M4A3', hex: nb, facing: fc }]);
       D.drive(S, moveTo([us[1]], h, 'Move'), { sc, seed: 150 + mvTried, max: 14, tag: `GD columna ${nb}->${h} f${fc}` }); } } }
+// ---- melé construida (34.2): columna del objetivo / del tirador, y Minas al SALIR de una fortificación ----
+{ const sc = 12; const S0 = R.createState(sc, { seed: 1 }); const t = G.ter(S0.map); let n = 0; const bl = Object.keys(t.hexes).filter((h) => t.hexes[h].type === 'building');
+  for (const h of bl) { if (n >= 8) break; n++;
+    for (const [aKey, aSide, bKey, bFace, label] of [['GE_Rifle_PL', 'GE', 'US_M4A3', 0, 'objetivo en columna'], ['US_M4A3', 'US', 'GE_Rifle', 0, 'tirador en columna'], ['GE_Rifle', 'GE', 'US_M4A3_PL', 0, 'pelotón en columna'], ['US_Rifle_PL', 'US', 'GE_Rifle', null, 'pelotón vs escuadra']]) {
+      mvTried++; const other = aSide === 'US' ? 'GE' : 'US'; const { S, us } = stage(sc, 200 + mvTried, aSide, [{ key: aKey, hex: h, facing: 0 }], (S0b) => { const v = C.spawnUnit(S0b, bKey, other, h, { facing: bFace, loc: 'map' }); if (C.isVeh(v)) C.settleColumn(S0b, v); S0b.matrix[2] = 3; S0b.init = aSide === 'US' ? 8 : -8; });
+      const pol = (st, side, la) => { const mt = la.find((a) => a.type === 'meleeTarget'); if (mt) return mt; if (side !== aSide) return la.find((a) => /pass/i.test(a.type)) || null; const ours = us[0];
+        const f = la.find((a) => a.type === 'melee' && !a.special && a.unit === ours.id); if (f) return f; const ac = la.find((a) => a.type === 'activate' && a.unit === ours.id); if (ac) return ac;
+        const go = la.find((a) => a.type === 'giveOrder' && a.order === 'Fire'); if (go) return go; return la.find((a) => a.type === 'meleeTarget' || a.type === 'begin' || a.type === 'endOrder') || null; };
+      D.drive(S, pol, { sc, seed: 200 + mvTried, max: 14, tag: `GD melé ${label} ${h}` }); } } }
+{ const sc = 4; for (const [a, b] of [['B4', 'B5'], ['C3', 'C4']]) for (const fk of ['entrenchments', 'pillbox', 'bunker']) { mvTried++;
+    const { S, us } = stage(sc, 260 + mvTried, 'US', [{ key: 'US_Rifle', hex: a, facing: null }], (S0b, u2) => { let id = C.newId(S0b, 'm'); S0b.markers[id] = { id, type: 'mines', hex: a, side: 'GE', loc: 'map' }; id = C.newId(S0b, 'm'); S0b.markers[id] = { id, type: fk, hex: a, side: 'US', facing: 0, loc: 'map' }; u2[0].fort = id; });
+    D.drive(S, moveTo(us, b, 'Move'), { sc, seed: 260 + mvTried, max: 14, tag: `GD minas salida de ${fk} ${a}->${b}` }); } }
 const n = D.report();
-const need = { 'GF.44.1-a': 5, 'GF.34.15-z': 10, 'GM.35.1-b': 20, 'GM.24.102-a': 5, 'GM.42.12-a': 1 }; let miss = 0;
+const need = { 'GF.44.1-a': 5, 'GF.34.15-z': 10, 'GM.35.1-b': 20, 'GM.24.102-a': 5, 'GM.42.12-a': 1, 'GR.34.22-a': 4, 'GR.43.3-c': 2 }; let miss = 0;
 for (const [k, v] of Object.entries(need)) { const c = D.checked[k] || 0; if (c < v) { console.log(`✗ GD.cobertura ${k}: sólo ${c} comprobaciones (<${v}): el duelo no llegó a producirse`); miss++; } }
 console.log(`G.D duelos: ${tried} estados, ${Object.keys(D.checked).length} IDs comprobados, HEAT/APCR ${D.checked['GF.44.1-a'] || 0}, flanco ${D.checked['GF.34.15-z'] || 0}, violaciones ${n}, movimientos construidos ${mvTried}`);
 process.exit(n || miss ? 1 : 0);

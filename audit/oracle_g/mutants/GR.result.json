@@ -1,0 +1,149 @@
+[
+ {
+  "i": 0,
+  "name": "Rally en melé −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GR.36-d"
+  ],
+  "expectOk": true,
+  "secs": 6,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Rally sin +1D por cobertura",
+  "status": "DETECTADO",
+  "by": [
+   "GR.36-d"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Rally sin +1D por Command",
+  "status": "DETECTADO",
+  "by": [
+   "GR.36-d"
+  ],
+  "expectOk": true,
+  "secs": 15,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Rally éxito estricto (>)",
+  "status": "DETECTADO",
+  "by": [
+   "GR.36-e",
+   "GR.36-f"
+  ],
+  "expectOk": true,
+  "secs": 4,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "Rally rojo no elimina",
+  "status": "DETECTADO",
+  "by": [
+   "GR.36-g"
+  ],
+  "expectOk": true,
+  "secs": 2,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "Rally no retira el marcador",
+  "status": "DETECTADO",
+  "by": [
+   "GR.36-f"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "Melé: pelotón sin +1D",
+  "status": "DETECTADO",
+  "by": [
+   "GR.34.22-a"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "Melé: objetivo en columna sin +1D",
+  "status": "SOBREVIVE",
+  "by": [],
+  "expectOk": false,
+  "secs": 32,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "Melé: tirador en columna sin −1D",
+  "status": "SOBREVIVE",
+  "by": [],
+  "expectOk": false,
+  "secs": 31,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "Melé: fortificado sin −1D",
+  "status": "DETECTADO",
+  "by": [
+   "GR.34.22-a"
+  ],
+  "expectOk": true,
+  "secs": 13,
+  "equivalent": false
+ },
+ {
+  "i": 10,
+  "name": "Melé: impacta con suma == objetivo falla",
+  "status": "DETECTADO",
+  "by": [
+   "GR.34.232-b"
+  ],
+  "expectOk": true,
+  "secs": 13,
+  "equivalent": false
+ },
+ {
+  "i": 11,
+  "name": "Melé: hindrance sólo con humo ignorada (+1)",
+  "status": "SOBREVIVE",
+  "by": [],
+  "expectOk": false,
+  "secs": 33,
+  "equivalent": false
+ },
+ {
+  "i": 12,
+  "name": "Minas: hindrance 1",
+  "status": "DETECTADO",
+  "by": [
+   "GR.43.3-b"
+  ],
+  "expectOk": true,
+  "secs": 14,
+  "equivalent": false
+ },
+ {
+  "i": 13,
+  "name": "Minas: fortificado sin −1D",
+  "status": "SOBREVIVE",
+  "by": [],
+  "expectOk": false,
+  "secs": 26,
+  "equivalent": false
+ }
+]
