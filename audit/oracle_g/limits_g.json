@@ -1,0 +1,1546 @@
+[
+ {
+  "id": "1.12-b",
+  "bloque": "R1",
+  "regla": "Order Matrix: el cubo da la orden de su caja o cualquiera situada por debajo (1.12); posición de cada orden en la Matrix de EE.UU. y de Alemania",
+  "tipo_previo": "fuente-imagen",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (fuente-imagen); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "3.3-c",
+  "bloque": "R1",
+  "regla": "\"Squads and platoons act identically for all game purposes except as noted in the following two rules\" (3.31, 3.32)",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "afirmación global de diseño sin regla concreta que comparar"
+ },
+ {
+  "id": "4.2-f",
+  "bloque": "R1",
+  "regla": "\"A player may, at any time, place any number of available Command\" — momentos residuales sin ventana de acción",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "momentos residuales sin ventana de acción: colocar Command \"en cualquier momento\" no tiene efecto distinto a colocarlo en el siguiente momento disponible"
+ },
+ {
+  "id": "5.2-f",
+  "bloque": "R1",
+  "regla": "Identidad, símbolos F/M, números de rally (negro/rojo) y recuentos de los 78 hit markers",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GR.36-b",
+   "GR.36-c",
+   "GA.5.2-F",
+   "GA.5.2-M"
+  ],
+  "motivo_G": "tabla de caras (rally negro/rojo, F/M) leída por G de las imágenes HitMarkers y verificada en cada rally/oferta; los recuentos por cara siguen sin texto (ver 60.23-a)"
+ },
+ {
+  "id": "6.3-d",
+  "bloque": "R1",
+  "regla": "\"A Sighting marker can be revealed by its owner at any time\" — contextos residuales",
+  "tipo_previo": "mecanica-nueva",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (mecanica-nueva); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "9.1-g",
+  "bloque": "R1",
+  "regla": "9.1: se puede cancelar \"the last single die or dice roll that was made\" (sólo la última), antes de implementar sus resultados",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GV.fate-reroll"
+  ],
+  "motivo_G": "el arnés G rehace la comprobación de cada Fate re-roll contra el estado base de la acción repetida (sólo la última tirada); que sea sólo \"the last single die/dice roll\" es lectura"
+ },
+ {
+  "id": "10-b",
+  "bloque": "R1",
+  "regla": "Cartas con dos habilidades (dos órdenes, dos reacciones u orden+reacción): sólo una por jugada; tipo ORDEN/REACCIÓN de cada carta",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: carta con dos habilidades, sólo una por jugada"
+ },
+ {
+  "id": "10-e",
+  "bloque": "R1",
+  "regla": "Varias reacciones ante la misma situación; efectos acumulativos",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: varias reacciones ante la misma situación"
+ },
+ {
+  "id": "21.3-j",
+  "bloque": "R2",
+  "regla": "Condiciones de victoria exactas de los escenarios 8 (infantería US fresca en uno de los diez hexes Fort sin unidad alemana) y 12 (unidad US fresca en un hex de ",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: condiciones de victoria exactas del escenario 8 (infantería fresca en el fuerte)"
+ },
+ {
+  "id": "23.1-i",
+  "bloque": "R2",
+  "regla": "El 'arte físico' del terreno (23.1: 'physical depiction of a terrain obstacle or hindrance') decide si la cuerda lo toca",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GF.23.3-hi",
+   "GF.23.3-lo"
+  ],
+  "motivo_G": "G calcula cotas inferior/superior del hindrance con la cuerda entre centros; el \"dibujo físico\" exacto sólo está en la imagen"
+ },
+ {
+  "id": "23.1-d",
+  "bloque": "R2",
+  "regla": "Una comprobación de LOS puede hacerla en cualquier momento cualquiera de los dos jugadores",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "LOS \"en cualquier momento\" por cualquiera de los jugadores: herramienta de interfaz, sin efecto de estado"
+ },
+ {
+  "id": "24.1-c",
+  "bloque": "R3",
+  "regla": "Jerarquía de tipos: si un hex contiene dos o más Terrain Types, manda el más alto de la Chart (Building > Comm. Trench > Crater > Woods > Rough > Field > Open)",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable (qué Terrain Type domina un hex mixto)"
+ },
+ {
+  "id": "24.1-f",
+  "bloque": "R3",
+  "regla": "El Terrain Type de un hex lo define el tipo más alto presente aunque no domine el hex ni comparta el punto central",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable"
+ },
+ {
+  "id": "24.5-c",
+  "bloque": "R3",
+  "regla": "El nivel de un hex con varios niveles es el del punto central",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable (nivel de un hex con varios niveles = punto central)"
+ },
+ {
+  "id": "24.511-a",
+  "bloque": "R3",
+  "regla": "Un hex con más de un nivel es un hex 'Crest'; su nivel es el del punto central",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable (hex Crest)"
+ },
+ {
+  "id": "24.511-b",
+  "bloque": "R3",
+  "regla": "En cada hex Crest, el borde físico de cada colina o depresión es una Crest Line",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable (Crest Line)"
+ },
+ {
+  "id": "24.512-a",
+  "bloque": "R3",
+  "regla": "Sólo se puede trazar LOS al hex Crest inicial de cada nivel por encima del sighter",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable (LOS al hex Crest inicial)"
+ },
+ {
+  "id": "24.512-b",
+  "bloque": "R3",
+  "regla": "LOS a un hex de nivel inferior sólo si no pasa por una Crest Line de igual o mayor altura en un hex intermedio",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "solo existe en el dibujo del mapa/ficha (arte); el texto no lo define y no hay dato estructurado fiable (LOS a nivel inferior y Crest Line)"
+ },
+ {
+  "id": "24.52-c",
+  "bloque": "R3",
+  "regla": "La LOS sólo se bloquea si 'toca claramente' parte de la representación física del obstáculo",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GF.23.3-hi",
+   "GF.23.3-lo"
+  ],
+  "motivo_G": "cotas geométricas del hindrance; \"toca claramente\" depende del arte"
+ },
+ {
+  "id": "24.8-e",
+  "bloque": "R3",
+  "regla": "LOS por carretera: clara si va 'directamente por el dibujo de la carretera'; si no, vale el terreno del hex",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GF.23.3-hi",
+   "GF.23.3-lo"
+  ],
+  "motivo_G": "cotas geométricas; LOS por carretera depende del dibujo de la carretera"
+ },
+ {
+  "id": "24.9-f-s8",
+  "bloque": "R3",
+  "regla": "Escenario 8.C: los diez hexes del Fuerte son edificios 'con el cover de un Bunker' (8; 11 vs barrage)",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GF.34.15-d",
+   "GB.26.3-a",
+   "GM.8.D-a"
+  ],
+  "motivo_G": "los diez hexes del fuerte se superpusieron sobre la imagen del mapa 8 y coinciden con la región del fuerte; cobertura 8 (11 vs barrage) comprobada en disparo y barrage"
+ },
+ {
+  "id": "26.2-f",
+  "bloque": "R4",
+  "regla": "Accuracy Grid: tirada modificada < 1 (escenario 8.B Observer Difficulty resta el hindrance de la tirada de precisión de la artillería alemana)",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "resultado modificado < 1 en la rejilla de precisión: el texto no lo define (G acepta 1 o max(1,final), documentado)"
+ },
+ {
+  "id": "26.T-c",
+  "bloque": "R4",
+  "regla": "Barrage Table: Light Mortars contra '11 Morale': la imagen del módulo (copyright 2019, borrador 'GMTxxxx') dice 25; el Playbook 2024 (42.91, ejemplo del air bur",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GB.26.3-a"
+  ],
+  "motivo_G": "Light Mortars vs Morale 11 = 24 por el ejemplo del Playbook 42.91 (el módulo 2019 imprime 25; prevalece el texto más reciente)"
+ },
+ {
+  "id": "26.T-d",
+  "bloque": "R4",
+  "regla": "Barrage Table: columnas '9..13 Morale' y de blindados por nombre; piezas sin columna impresa: GE Conscripts (moral 8 < 9) y SdKfz 124 Wespe (no figura en la tab",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GB.26.3-a",
+   "GB.26.T-nocol-WEAK"
+  ],
+  "motivo_G": "todas las filas/columnas impresas se comparan con la tabla transcrita de la imagen; piezas sin columna impresa quedan en -WEAK"
+ },
+ {
+  "id": "26.1-b-AirSupport",
+  "bloque": "R4",
+  "regla": "26.1 spotter: 'unless the asset or special action specifies otherwise' (Air Support/Piper Cub 41.22: sin spotter en el mapa; aviación propia; Light Mortars: uni",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "26.1-c-impasable",
+  "bloque": "R4",
+  "regla": "26.1: 'The SR can be placed into a hex normally impassable to units'",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "30-d-SniperGE",
+  "bloque": "R4",
+  "regla": "Order Matrix (imagen del Track Display): la casilla 'Sniper' alemana dice 'then perform an Advance, Assault, Move, Fire or Asset order' (sin Rally); el reglamen",
+  "tipo_previo": "fuente-imagen",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (fuente-imagen); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "34.1-f",
+  "bloque": "R5",
+  "regla": "34.1: 'one shot at any hex within both its range and LOS'",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GF.34.12-a",
+   "GF.34.12-b"
+  ],
+  "motivo_G": "rango <= 3x impreso verificado; \"uno y sólo un disparo por unidad\" verificado por GF.sc-nospent/ROF; la LOS completa se acota (GF.23.3)"
+ },
+ {
+  "id": "34.121-e",
+  "bloque": "R5",
+  "regla": "34.121: cuántos hexsides puede girar el pivote de targeting",
+  "tipo_previo": "mecanica-nueva",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (mecanica-nueva); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "34.13-n",
+  "bloque": "R5",
+  "regla": "34.13: 'each game's Playbook may include additional modifiers'",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "modificadores adicionales de cada Playbook: G aplica los que el Playbook imprime; no hay catálogo cerrado"
+ },
+ {
+  "id": "34.16-f",
+  "bloque": "R5",
+  "regla": "34.16: 'draw a hit marker at random from the draw cup'",
+  "tipo_previo": "estadistico",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (estadistico); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "34.T-jagdpanther",
+  "bloque": "R5",
+  "regla": "Melee Tables (US Table): columna Jagdpanther",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GL.34.T-jagdpanther-moot"
+  ],
+  "motivo_G": "no existe ninguna unidad Jagdpanther en units.json (GL lo comprueba): la columna no se usa"
+ },
+ {
+  "id": "34.T-Mack",
+  "bloque": "R5",
+  "regla": "Melee Tables: US Mack Truck sin fila/columna propia",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "el Mack Truck no tiene fila ni columna propia en la Melee Table (GR.34.T-nodata-WEAK)"
+ },
+ {
+  "id": "34.T-AAJeep",
+  "bloque": "R5",
+  "regla": "Melee Tables: US AA Jeep sin fila/columna propia",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "el AA Jeep no tiene fila ni columna propia (GR.34.T-nodata-WEAK)"
+ },
+ {
+  "id": "34.T-Recon",
+  "bloque": "R5",
+  "regla": "Melee Tables: US Recon sin fila/columna propia",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "Recon sin fila/columna propia (GR.34.T-nodata-WEAK)"
+ },
+ {
+  "id": "34.T-GEVeteran",
+  "bloque": "R5",
+  "regla": "Melee Tables: GE Veteran sin fila/columna propia",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "GE Veteran sin fila/columna propia (GR.34.T-nodata-WEAK)"
+ },
+ {
+  "id": "34.T-Wespe",
+  "bloque": "R5",
+  "regla": "Melee Tables: GE SdKfz 124 Wespe sin fila/columna propia",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "Wespe sin fila/columna propia (GR.34.T-nodata-WEAK)"
+ },
+ {
+  "id": "35.3-d",
+  "bloque": "R6",
+  "regla": "Combined Arms (35.3): \"up to one friendly infantry squad ... may claim an alternate cover of 0\" — cuál de las escuadras (o pelotón) elegibles lo reclama cuando ",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: elección de qué escuadra/pelotón reclama cobertura 0 con Combined Arms"
+ },
+ {
+  "id": "36-j",
+  "bloque": "R6",
+  "regla": "Número de rally (círculo de la esquina) y color (negro/rojo) de cada una de las 15 caras de hit marker",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GR.36-b",
+   "GR.36-c",
+   "GA.36-b"
+  ],
+  "motivo_G": "número de rally y color de las caras leídos de las imágenes y comprobados en cada intento de rally"
+ },
+ {
+  "id": "37-b3",
+  "bloque": "R6",
+  "regla": "Posición de la orden Sniper en la Order Matrix de cada bando (y, por tanto, cuáles son \"las órdenes por debajo\")",
+  "tipo_previo": "fuente-imagen",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (fuente-imagen); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "38-e",
+  "bloque": "R6",
+  "regla": "Posición de Battalion/Regiment/Division (órdenes de Support) en la Order Matrix de cada bando",
+  "tipo_previo": "fuente-imagen",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (fuente-imagen); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "41.31-c",
+  "bloque": "P1",
+  "regla": "Design Notes 41.31: para el jugador de EE.UU. es más fácil y más rentable adquirir cartas de asset",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "nota de diseño (no es regla)"
+ },
+ {
+  "id": "41.31-d",
+  "bloque": "P1",
+  "regla": "Design Notes 41.31: posición de las órdenes en la Order Matrix de EE.UU. distinta de la alemana (Assault US más caro que Move/Advance; Move US algo más caro que",
+  "tipo_previo": "fuente-imagen",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (fuente-imagen); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "41.31-e",
+  "bloque": "P1",
+  "regla": "Design Notes 41.31: infantería de EE.UU. con moral algo menor en su cara activada y/o mayor sin activar, y mayor potencia de fuego que la alemana comparable",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "nota de diseño (no es regla)"
+ },
+ {
+  "id": "42.11-g",
+  "bloque": "P1",
+  "regla": "Bog Check de bocage cuando la oruga cruza el hexside A LO LARGO de una carretera (42.1 sólo exceptúa el coste de las ruedas 'except along a road')",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: Bog Check a lo largo de carretera cruzando bocage"
+ },
+ {
+  "id": "42.42-g",
+  "bloque": "P1",
+  "regla": "Una unidad Inside Crater sólo es inmune a fuego DIRECTO ('unaffected by all direct fire attacks'): barrage, melé y WP/Mines la afectan",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GM.42.42-c",
+   "GR.36-d"
+  ],
+  "motivo_G": "coste de entrar/salir del cráter y rally sin cobertura comprobados; la inmunidad sólo a fuego directo es lectura"
+ },
+ {
+  "id": "43.3-l",
+  "bloque": "P2",
+  "regla": "Mines: si el pelotón que entra en un hex minado es eliminado por las Mines de su hex de origen, sus dos escuadras ocupan el hex de entrada: ¿las ataca también e",
+  "tipo_previo": "lectura-decidida-exacta",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (lectura-decidida-exacta); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "43.6-e",
+  "bloque": "P2",
+  "regla": "Roadblock (infantería/cañón) y Wire (oruga) duplican el coste de movimiento: ¿se duplica sólo el coste del hex o también los extras de hexside/nivel?",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: Roadblock/Wire duplican el coste"
+ },
+ {
+  "id": "45-e",
+  "bloque": "P3",
+  "regla": "Correspondencia id de carta (1-54) <-> título del activo (Let's Go, Bazooka, Command & Control, Counterbattery...)",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "correspondencia id de carta <-> título: sólo está en las imágenes de las cartas"
+ },
+ {
+  "id": "45-f",
+  "bloque": "P3",
+  "regla": "Reacciones sin condición de momento propia (Bazooka, Panzerfaust, RPzB): \"at any time so long as the condition or prerequisite listed on the card is met\" (10.b)",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "45.1-f",
+  "bloque": "P3",
+  "regla": "\"the US player selects any one infantry unit with a hit marker on it\": ¿también infantería enemiga?",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "45.2-h",
+  "bloque": "P3",
+  "regla": "Bazooka/Panzerfaust/RPzB opción AP: \"Make an AP direct fire attack ... at a range of 1 or 2 hexes\" — ¿cualquier hex en alcance o sólo con blindados enemigos?",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "45.8-e",
+  "bloque": "P3",
+  "regla": "Heavy Battery: \"Smoke—Some Heavy Battery assets give that player the option of performing a smoke barrage\": ¿cuáles de las cuatro cartas?",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GX.26.23-a",
+   "GX.26.23-b",
+   "GX.26.23-d"
+  ],
+  "motivo_G": "siete hexes de humo y fuerza comprobados; \"algunas cartas permiten humo\" depende de la carta"
+ },
+ {
+  "id": "45.11-e",
+  "bloque": "P3",
+  "regla": "Medium Battery: \"Smoke—Some Medium Battery assets give the player the option of performing a smoke barrage\": ¿cuáles de las seis cartas?",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GX.26.23-a",
+   "GX.26.23-b",
+   "GX.26.23-d"
+  ],
+  "motivo_G": "igual que 45.8-e"
+ },
+ {
+  "id": "45.12-e",
+  "bloque": "P3",
+  "regla": "Mortar Battery: \"Smoke—Some Mortar Battery assets give the player the option of performing a smoke barrage\": ¿cuáles de las seis cartas?",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GX.26.23-a",
+   "GX.26.23-b",
+   "GX.26.23-d"
+  ],
+  "motivo_G": "igual que 45.8-e"
+ },
+ {
+  "id": "50.2-c",
+  "bloque": "P4",
+  "regla": "El chit se roba \"blindly\" y \"at random\" de la copa",
+  "tipo_previo": "estadistico",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (estadistico); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "50.BR-d",
+  "bloque": "P4",
+  "regla": "Humo que sale del mapa con Breeze",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: humo que sale del mapa con Breeze"
+ },
+ {
+  "id": "50.WM-e",
+  "bloque": "P4",
+  "regla": "Weapon Malfunction sobre una unidad que no es pelotón y es eliminada",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "50.AM-a",
+  "bloque": "P4",
+  "regla": "Dash/Snap Shot sobre una unidad con Hero",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "50.AM-b",
+  "bloque": "P4",
+  "regla": "Orden en línea de Dash/Snap Shot: desplegar/reunir/abandonar",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "50.AM-c",
+  "bloque": "P4",
+  "regla": "Hero/Weapon Malfunction y el coste de Return Fire/Op Fire",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "50.AM-d",
+  "bloque": "P4",
+  "regla": "Weapon Malfunction sobre una unidad enemiga oculta",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "IX-b",
+  "bloque": "P4",
+  "regla": "Referencias \"13\" y \"60.52\" del índice del Playbook",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "referencias del índice del Playbook sin texto"
+ },
+ {
+  "id": "60.23-a",
+  "bloque": "S1",
+  "regla": "\"place all 80 hit markers into an opaque container\" (60.23)",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "80 marcadores (60.23) frente a 78 en el módulo: sin dato adicional; la copa no se agota en ninguna partida de G (ver GL.60.23-cup)"
+ },
+ {
+  "id": "60.35-c",
+  "bloque": "S1",
+  "regla": "\"roll 1d10 and place it in the box matching the result\" (cubos R, 60.35)",
+  "tipo_previo": "estadistico",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (estadistico); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "60.38-d",
+  "bloque": "S1",
+  "regla": "\"shuffle together all remaining assets ... draw pile\" (60.38): barajado",
+  "tipo_previo": "estadistico",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (estadistico); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "sc0-sr-j2",
+  "bloque": "S1",
+  "regla": "\"Make sure the vehicles set up with defined front arcs\" (escenario 0)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "60.5-e2",
+  "bloque": "S1",
+  "regla": "\"Infantry and gun units may set up inside allotted Bunkers, Pillboxes and Entrenchments, within stacking limits\" (60.5): carácter optativo",
+  "tipo_previo": "mecanica-nueva",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (mecanica-nueva); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "sc1-B-a2",
+  "bloque": "S1",
+  "regla": "\"At any time during a US Assault or Move order, the German player may place the 8.8cm PaK 43 ...\" (escenario 1.B): momentos de colocación",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GF.sc-nomiss-hind",
+   "GF.sc-nospent"
+  ],
+  "motivo_G": "los disparos especiales del 8,8 comprobados (hindrance 0, no gasta); el \"en cualquier momento\" de colocación es lectura"
+ },
+ {
+  "id": "sc2-B-d2",
+  "bloque": "S1",
+  "regla": "\"The German player must begin the game by conducting three Asset orders in a row\" (escenario 2.B): \"in a row\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GO.30-a"
+  ],
+  "motivo_G": "tres Asset seguidas del alemán: G comprueba orden y propietario; \"begin the game\" es lectura"
+ },
+ {
+  "id": "sc4-dep-b2",
+  "bloque": "S2",
+  "regla": "Escenario 4 Deployment: \"any green map edge hexes labeled US Entry A\" (franja verde del mapa 4)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc4"
+  ],
+  "motivo_G": "zona de colocación (no borde) escrita desde el texto; contraste exacto con lo ofrecido"
+ },
+ {
+  "id": "sc4-B-d2",
+  "bloque": "S2",
+  "regla": "Escenario 4.B: \"relocate the unit up to 2 hexes away from its current position, but no closer to any on-map US unit\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: reubicar \"up to 2 hexes\" (camino vs línea recta)"
+ },
+ {
+  "id": "sc5-A-a2",
+  "bloque": "S2",
+  "regla": "Escenario 5.A: \"the US player can only perform Move orders\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GA.sc5A-a",
+   "GO.sc5A-a"
+  ],
+  "motivo_G": "sólo Move mientras no haya alemanes; excepción documentada: sin cubos de fila >=4 el motor ofrece las demás (GA.sc5A-a-fallback-WEAK)"
+ },
+ {
+  "id": "sc5-A-d",
+  "bloque": "S2",
+  "regla": "Escenario 5.A: \"As long as no German unit is on the map\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GA.sc5A-a",
+   "GO.sc5A-b"
+  ],
+  "motivo_G": "condición \"no German unit on the map\" evaluada sobre el estado"
+ },
+ {
+  "id": "sc5-B-a2",
+  "bloque": "S2",
+  "regla": "Escenario 5.B: \"At any time after the first MP of the game has been spent, the German player may place ...\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc5-B-g",
+  "bloque": "S2",
+  "regla": "Escenario 5.B: \"any hex within LOS of a US unit if that LOS crosses a Bocage hexside of the placement hex\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "LOS que roza un vértice o va a lo largo de un hexside: ambigua por geometría"
+ },
+ {
+  "id": "sc5-C-a2",
+  "bloque": "S2",
+  "regla": "Escenario 5.C: \"cannot play an asset for an artillery or smoke barrage during turn 9\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc7-dep-c2",
+  "bloque": "S2",
+  "regla": "Escenario 7 Deployment: \"7th Company—Any building or communication trench hexes east of the F7-H3 antitank ditch\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc7"
+  ],
+  "motivo_G": "listas explícitas de hexes de las demás compañías verificadas; la de la 7ª compañía depende del F7-trazo y queda parcial"
+ },
+ {
+  "id": "sc7-B-t",
+  "bloque": "S2",
+  "regla": "Escenario 7.B: \"Once per game, at any time, the US player may discard a Command and Control asset ...\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc7-C-t",
+  "bloque": "S2",
+  "regla": "Escenario 7.C: \"Once per game, at any time, the US player may discard a Command and Control asset to place the Comm Trench marker ...\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc7-D-a2",
+  "bloque": "S2",
+  "regla": "Escenario 7.D: \"If a US Rifle unit (only) enters an objective hex\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GV.7.D-a"
+  ],
+  "motivo_G": "un Rifle US que entra en un objetivo fija su control US para siempre (lock7)"
+ },
+ {
+  "id": "sc8-B-a2",
+  "bloque": "S3",
+  "regla": "Escenario 8.B Observer Difficulty: \"German artillery and smoke barrages must subtract the hindrance (between the Command marker and the Sighting marker) from th",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GB.8.B-a"
+  ],
+  "motivo_G": "bonus de precisión alemán = base - hindrance (spotter -> SR) dentro de [lo,hi] calculado por G"
+ },
+ {
+  "id": "sc8-C-c2",
+  "bloque": "S3",
+  "regla": "Escenario 8.C: \"Fort hexes are buildings in every respect except that they have the cover of a Bunker [43.12]\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GF.34.15-d",
+   "GB.26.3-a"
+  ],
+  "motivo_G": "cobertura de búnker 8 (11 vs barrage) en los diez hexes del fuerte"
+ },
+ {
+  "id": "sc8-E-c",
+  "bloque": "S3",
+  "regla": "Escenario 8.E: \"the German player rolls the dice twice, selecting one result to use and ignoring the other\"",
+  "tipo_previo": "mecanica-nueva",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (mecanica-nueva); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "sc9-dep-a2",
+  "bloque": "S3",
+  "regla": "Escenario 9 Deployment: \"183rd and attached units—Any hexes except hex row 12\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc9"
+  ],
+  "motivo_G": "todo hex salvo la fila 12"
+ },
+ {
+  "id": "sc11-dep-lone2",
+  "bloque": "S3",
+  "regla": "Escenario 11 Forces: \"Lone Tank — Pz IV H: R21\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc11"
+  ],
+  "motivo_G": "Pz IV H en R21"
+ },
+ {
+  "id": "sc11-dep-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment, Note: \"Each unit in the US forces list maps to a marked entry area along the west map edge\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "áreas de entrada de cada unidad US marcadas en el mapa (arte)"
+ },
+ {
+  "id": "sc11-reinf-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment: \"2 / 3 / 5 / 7 US Forces\" (números en círculo)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "números en círculo del texto de refuerzos: sin dato"
+ },
+ {
+  "id": "sc11-B-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11.B: \"Only one such Op Fire per activity involving US MP expenditure is allowed\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc11-B-t",
+  "bloque": "S3",
+  "regla": "Escenario 11.B: \"initiative is spent as normal\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc11-C-a2",
+  "bloque": "S3",
+  "regla": "Escenario 11.C: \"If a US artillery or smoke barrage uses a spotter occupying either the Castle (I14) or the Church (K14), add 12 to the accuracy roll\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc12-vc-c",
+  "bloque": "S4",
+  "regla": "Escenario 12 Victory: \"the German player wins if there are no fresh US units in any building hex containing an improved road\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc12-dep-a2",
+  "bloque": "S4",
+  "regla": "Escenario 12 Deployment: \"on or north / on or south of the Aldenhoven–Jülich road\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc12"
+  ],
+  "motivo_G": "norte/sur de la carretera: sólo por imagen; G verifica el conjunto no-borde y los Tigers"
+ },
+ {
+  "id": "sc12-dep-h",
+  "bloque": "S4",
+  "regla": "Escenario 12 Deployment: \"Remaining US Forces—Any hexes not along a map edge\" (marcadores Sighting/Entrenchment)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc12"
+  ],
+  "motivo_G": "\"any hexes not along a map edge\""
+ },
+ {
+  "id": "sc12-B-a2",
+  "bloque": "S4",
+  "regla": "Escenario 12.B: \"At any time during a German Assault or Move order, the US player may place a set-aside 57mm AT Gun\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc12-C-b2",
+  "bloque": "S4",
+  "regla": "Escenario 12.C: \"A Tiger may never enter a hex occupied by another vehicle In Column, and vice versa\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GM.12.C-a",
+   "GM.12.C-b",
+   "GM.12.C-c"
+  ],
+  "motivo_G": "apilamiento de Tigers y vehículos En Columna"
+ },
+ {
+  "id": "sc12-C-c2",
+  "bloque": "S4",
+  "regla": "Escenario 12.C: \"it must conduct a Bog Check as if it were a bocage hexside [42.11]\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GM.12.C-d",
+   "GM.12.C-d-WEAK"
+  ],
+  "motivo_G": "Bog Check al cruzar fuera de carretera estricto; en carretera sólo se distingue gris/no gris en la imagen"
+ },
+ {
+  "id": "sc12-place",
+  "bloque": "S4",
+  "regla": "Escenario 12 Deployment: zonas de colocación de la infantería",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc12"
+  ],
+  "motivo_G": "colocación de infantería: subconjunto"
+ },
+ {
+  "id": "sc13-place",
+  "bloque": "S4",
+  "regla": "Escenario 13 Deployment: zonas de colocación de la infantería",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc13"
+  ],
+  "motivo_G": "colocación de infantería: subconjunto"
+ },
+ {
+  "id": "sc13-dep-c2",
+  "bloque": "S4",
+  "regla": "Escenario 13 Deployment: \"in any hexes not within two hexes of a map edge\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc13"
+  ],
+  "motivo_G": "\"not within two hexes of a map edge\""
+ },
+ {
+  "id": "sc13-dep-secret",
+  "bloque": "S4",
+  "regla": "Escenario 13 Deployment: \"then secretly selects the units entering at start ...\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "selección secreta: es información oculta, sin efecto sobre el estado visible"
+ },
+ {
+  "id": "sc13-D-a2",
+  "bloque": "S4",
+  "regla": "Escenario 13.D US Deployment: \"Separate the entire force into two groups\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc13-E-a2",
+  "bloque": "S4",
+  "regla": "Escenario 13.E German Deployment: \"Separate the entire force into two groups\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc13-F-a2",
+  "bloque": "S4",
+  "regla": "Escenario 13.F: \"a random 2d10 die roll\"",
+  "tipo_previo": "estadistico",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (estadistico); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "sc13-F-f",
+  "bloque": "S4",
+  "regla": "Escenario 13.F: \"If the result is less than the game turn\"",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GO.13.F-a",
+   "GO.13.F-b",
+   "GO.13.F-c",
+   "GO.13.F-d",
+   "GO.13.F-e",
+   "GO.13.F-f",
+   "GO.13.F-g"
+  ],
+  "motivo_G": "2d10 < turno: tirada, orden (alemán primero), elección y llegada"
+ },
+ {
+  "id": "D.U-eng-WEAK",
+  "bloque": "D",
+  "regla": "Engineer: moral del dorso",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "moral del dorso del Engineer: ficha no legible"
+ },
+ {
+  "id": "D.U-m5a1-WEAK",
+  "bloque": "D",
+  "regla": "US_M5A1_PL dorso: imagen del vmod errónea",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "imagen del módulo errónea para el dorso del M5A1_PL"
+ },
+ {
+  "id": "D.U-arc-none-WEAK",
+  "bloque": "D",
+  "regla": "Arco de fuego de AA Jeep y Mack Truck",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "arco de fuego de AA Jeep y Mack Truck: sin dato"
+ },
+ {
+  "id": "D.U-m5-3in-WEAK",
+  "bloque": "D",
+  "regla": "M5 3-inch Gun_PL: incremento HE +2 frente / +3 dorso",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "incremento HE del M5 3-inch: ficha ambigua"
+ },
+ {
+  "id": "D.H-78-WEAK",
+  "bloque": "D",
+  "regla": "Copa de hit markers: 78 (vmod buildFile.xml) vs 80 (escenarios 60.23)",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "78 vs 80 marcadores (ver 60.23-a)"
+ },
+ {
+  "id": "D.X-entry4-WEAK",
+  "bloque": "D",
+  "regla": "extra.json entry 4: hex P1",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "entry 4 hex P1: dato de mapa"
+ },
+ {
+  "id": "D.X-s12-paved-WEAK",
+  "bloque": "D",
+  "regla": "extra.json: lados pavimentados del escenario 12",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "lados pavimentados del escenario 12: sólo en la imagen"
+ },
+ {
+  "id": "D.X-s12-aj-WEAK",
+  "bloque": "D",
+  "regla": "extra.json ajPath (35 hexes) vs imagen (31)",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ajPath 35 vs 31 hexes: sólo en la imagen"
+ },
+ {
+  "id": "D.T-doubt-WEAK",
+  "bloque": "D",
+  "regla": "Terreno: Q1 mapa 11 (vagones), C5 mapa 8 (torre de agua), arbustos mapa 8 (N16/K13/I14), niveles G6 mapa 5 y L2 mapa 6 tapados por arte, intrusiones marginales ",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "dudas de terreno de dibujo (Q1 mapa 11, C5/arbustos mapa 8)"
+ },
+ {
+  "id": "b.9.1-g",
+  "bloque": "R1b",
+  "regla": "9.1: se puede cancelar 'the last single die or dice roll that was made' (sólo la última), antes de implementar sus resultados",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GV.fate-reroll"
+  ],
+  "motivo_G": "igual que 9.1-g"
+ },
+ {
+  "id": "b.26.2-f",
+  "bloque": "R1b",
+  "regla": "26.2 Accuracy Grid: tirada de precisión modificada < 1 (escenario 8.B resta el hindrance a la artillería alemana)",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "igual que 26.2-f"
+ },
+ {
+  "id": "b.34.T-jagdpanther",
+  "bloque": "R1b",
+  "regla": "Melee Tables: columna Jagdpanther frente a infantería/cañón US, y filas/columnas Pz III, Tiger II y Jagdpanther sin contador en units.json",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GL.34.T-jagdpanther-moot"
+  ],
+  "motivo_G": "igual: ninguna unidad la usa"
+ },
+ {
+  "id": "b.35-f2",
+  "bloque": "R1b",
+  "regla": "35 Move: 'the movement of one unit must be completed before another activated unit can begin moving' / 'activated units that begin their movement in the same he",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: un movimiento debe completarse antes de empezar otro"
+ },
+ {
+  "id": "b.UI",
+  "bloque": "R1b",
+  "regla": "Interfaz web (web/src/app.js, names.js): ventanas y herramientas de las reglas 23.1-d, 35.3-d, 41.21",
+  "tipo_previo": "irreductible-navegador",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "interfaz web (navegador): fuera del alcance del oráculo de reglas"
+ },
+ {
+  "id": "43.21-c",
+  "bloque": "P2",
+  "regla": "Reserves y Entrenchments: ¿la unidad de Reservas aparece dentro de las Entrenchments de su hex?",
+  "tipo_previo": "mecanica-nueva",
+  "estado_previo": "convertida",
+  "estado_G": "previa",
+  "checks_G": [],
+  "motivo_G": "cerrada en la ronda anterior (mecanica-nueva); G no la reataca salvo que aparezca en otro límite"
+ },
+ {
+  "id": "60.5-a",
+  "bloque": "S1",
+  "regla": "Escenarios 0-3, 60.5: \"Players now set up their initial forces within the parameters given in this box\" (zonas de colocación de la infantería)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc1",
+   "GP.sc2",
+   "GP.sc3"
+  ],
+  "motivo_G": "zonas de los escenarios 0-3: patrones escritos desde el texto; el resto en -WEAK de subconjunto"
+ },
+ {
+  "id": "sc4-place",
+  "bloque": "S2",
+  "regla": "Escenario 4 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc4"
+  ],
+  "motivo_G": "no borde"
+ },
+ {
+  "id": "sc5-place",
+  "bloque": "S2",
+  "regla": "Escenario 5 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc5"
+  ],
+  "motivo_G": "subconjunto"
+ },
+ {
+  "id": "sc6-place",
+  "bloque": "S2",
+  "regla": "Escenario 6 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc6"
+  ],
+  "motivo_G": "no borde"
+ },
+ {
+  "id": "sc7-place",
+  "bloque": "S2",
+  "regla": "Escenario 7 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc7"
+  ],
+  "motivo_G": "listas explícitas"
+ },
+ {
+  "id": "sc8-place",
+  "bloque": "S3",
+  "regla": "Escenario 8 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "parcial",
+  "checks_G": [
+   "GP.sc8"
+  ],
+  "motivo_G": "subconjunto"
+ },
+ {
+  "id": "sc9-place",
+  "bloque": "S3",
+  "regla": "Escenario 9 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc9"
+  ],
+  "motivo_G": "todo salvo fila 12"
+ },
+ {
+  "id": "sc10-place",
+  "bloque": "S3",
+  "regla": "Escenario 10 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc10"
+  ],
+  "motivo_G": "letras A-B / D-R"
+ },
+ {
+  "id": "sc11-place",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment: zonas de colocación de la infantería (superconjunto de ofertas)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GP.sc11"
+  ],
+  "motivo_G": "R21"
+ },
+ {
+  "id": "sc11-dep-note",
+  "bloque": "S3",
+  "regla": "Escenario 11 Deployment, Note: \"Each unit in the US forces list maps to a marked entry area along the west map edge\" (cláusula sc11-dep-note)",
+  "tipo_previo": "cobertura-observada",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "igual que sc11-dep-a2: áreas de entrada marcadas en el mapa (arte)"
+ },
+ {
+  "id": "sc11-B-f",
+  "bloque": "S3",
+  "regla": "Escenario 11.B Fields of Fire: \"This capability is in addition to any Op Fire declared by an on-map German unit\"",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "50.IMG-events",
+  "bloque": "P4",
+  "regla": "Eventos (Playbook 50): las imágenes de los chits de evento (iconos de 84 px) no contienen texto; el efecto de cada evento sólo se puede contrastar con el texto ",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "iconos de 84 px sin texto: efectos tomados del Playbook 50"
+ },
+ {
+  "id": "60.23-cup-empty",
+  "bloque": "S1",
+  "regla": "Copa de hit markers agotada (60.23 / 34.16-f): el reglamento no dice qué ocurre si no quedan marcadores en la copa",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "copa agotada: el reglamento no dice qué ocurre; G cuenta cuántas partidas la agotan (GL.60.23-cup)"
+ },
+ {
+  "id": "3.31-countermix",
+  "bloque": "R1",
+  "regla": "Límite físico de fichas (countermix) en 3.31/30.21: «up to three squads»; el módulo no da recuento de fichas",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "límite físico de fichas: el módulo no da recuentos"
+ },
+ {
+  "id": "sc9-vc-d",
+  "bloque": "S3",
+  "regla": "Escenario 9 Victoria: «north of the stream» en hexes con arroyo en sus bordes",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: norte del arroyo"
+ },
+ {
+  "id": "sc11-B-distH0",
+  "bloque": "S3",
+  "regla": "Escenario 11.B: «within 10 hexes of the Röttgen Farm (H0)» — cómo se mide la distancia a H0 (hex H0 con varios hexes)",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: distancia a H0"
+ },
+ {
+  "id": "sc10-13-exit-nonfresh",
+  "bloque": "R2",
+  "regla": "Escenarios 10 y 13: salida del mapa de unidades US NO frescas (22.2 exige que las condiciones de victoria «permitan» la salida; el libro sólo puntúa a las fresc",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "sc13-GE-exit",
+  "bloque": "S4",
+  "regla": "Escenario 13.C: «German exit area» sin VP asociados",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "2-compass",
+  "bloque": "R1",
+  "regla": "Orientación de la brújula de cada mapa (2-b): mapas con N a la derecha de la imagen",
+  "tipo_previo": "irreductible-arte",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "orientación de la brújula por mapa: sólo la imagen la da; G usa los ejes de la imagen (E,SE,SW,W,NW,NE)"
+ },
+ {
+  "id": "26.1-sr-enum",
+  "bloque": "R4",
+  "regla": "Spotting Round: `legalActions` enumera sólo un subconjunto heurístico de SR (hexes enemigos en LOS) mientras `apply` acepta cualquier hex con LOS",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "legalActions enumera sólo un subconjunto de hexes SR: lo ofrecido se verifica (rango/LOS) pero el conjunto completo es heurístico"
+ },
+ {
+  "id": "30.22-crater",
+  "bloque": "R4",
+  "regla": "30.22: el pelotón mustereado queda «dentro del cráter» sólo si las tres escuadras lo estaban",
+  "tipo_previo": "lectura-decidida",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe"
+ },
+ {
+  "id": "24.10-b",
+  "bloque": "R3",
+  "regla": "24.10: «Some games may have terrain always impassable to vehicles (marsh)»: el vehículo sólo entra/sale por carretera y En Columna",
+  "tipo_previo": "irreductible-fuente",
+  "estado_previo": "irreductible",
+  "estado_G": "limite",
+  "checks_G": [],
+  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: terreno siempre impasable para vehículos"
+ }
+]

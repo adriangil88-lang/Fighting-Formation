@@ -23,6 +23,10 @@ function allowed(sc, f, S) {
     case 10: { const c = (x) => x.charCodeAt(0); if (f === 0 || f === 1) return { set: new Set(A.filter((h) => let_(h) >= 'A' && let_(h) <= 'B')) }; if (f === 3) return { set: new Set(A.filter((h) => let_(h) >= 'D' && let_(h) <= 'R')) }; return null; }
     case 11: if (f === 10) return E('R21'); return null;
     case 12: if (f === 7) return E('O23', 'O24', 'P24'); if (f >= 5 && f <= 6) return { set: new Set(NE) }; if (f >= 1 && f <= 4) return { sub: new Set(NE) }; return null;
+    case 5: if (f === 2) return { sub: new Set(A.filter((h) => edge(map, h))) }; return null; // US I Bn: "green map edge hexes labeled US Entry A/B"
+    case 13: { const E0 = A.filter((h) => edge(map, h)); const ed = (h) => Math.min(...E0.map((e) => G.dist(map, e, h)));
+      if (f >= 7) return { set: new Set(A.filter((h) => ed(h) >= 3)) }; // GE: "any hexes not within two hexes of a map edge"
+      return { sub: new Set(E0) }; } // US: a lo largo del área de entrada (dos bordes junto a la esquina elegida)
     case 8: if (f <= 4) return { sub: new Set(NE) }; if (f === 6 || f === 7) return { sub: new Set(NE) }; return null;
     default: return null;
   }
