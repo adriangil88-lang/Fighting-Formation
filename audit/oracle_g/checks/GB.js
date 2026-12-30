@@ -3,15 +3,27 @@
 const G = require('../lib/g_core'), T = require('../lib/g_state'), M = require('../lib/g_map');
 const ROW = { Fighter: 'Fighter', FighterBomber: 'FighterBomber', LightMortars: 'LightMortars', LightBattery: 'LightBattery', MortarBattery: 'MortarBattery', MediumBattery: 'MediumBattery', HeavyBattery: 'HeavyBattery', SuperHeavyBattery: 'SuperHeavyBattery' };
 const FORTCOL = { 'Mines/Wire': 0, 'Entrench/Roadblk': 1, Pillbox: 2, Bunker: 3 };
+let PL = null;
+const LOSB = require('../lib/g_los');
 module.exports = {
   id: 'GB',
+  init() { PL = null; },
   step(ctx, t) {
     const { prev, next, events } = t; if (t.mid) return;
+    if (t.action && t.action.type === 'playAsset' && t.action.sr) { const sp = prev.markers[t.action.spotter]; const as = events.find((e) => e.e === 'asset'); PL = { preplot: !!t.action.preplot, type: as && as.type, side: as && as.side, spotterHex: sp ? sp.hex : (prev.units[t.action.spotter] || {}).hex, sr: t.action.sr }; }
     const asset = events.find((e) => e.e === 'asset' || e.e === 'airSupport'); let rowName = asset && ROW[asset.type]; const preReg = (t.action && t.action.mode === 'preRegistered') || (prev.pending && prev.pending.play && prev.pending.play.mode === 'preRegistered'); if (preReg) rowName = 'HeavyBattery'; // escenario 3.B: Fighter/FB se juegan como Heavy Battery
     const dirTo1 = (map) => { // dirección (0..5 imagen) hacia la fila de hexes "1": vecino con el mismo prefijo y número-1
       const g = G.geo(map); for (const k of Object.keys(g.m)) { const m = /^([A-Z]+)(\d+)$/.exec(k); if (!m || +m[2] < 2) continue; const n = m[1] + (m[2] - 1); const d = g.dirs[k].indexOf(n); if (d >= 0) return d; } return null; };
     for (const e of events) if (e.e === 'accuracy' && e.roll == null) { if (!preReg || e.landed !== e.sr) ctx.viol('GB.3.B-a', `precisión sin tirada fuera de 3.B (${e.sr}->${e.landed})`); else ctx.ok('GB.3.B-a'); }
     for (const e of events) if (e.e === 'accuracy' && e.roll != null) {
+      if (PL) { // 26.22 / 45.x: +6 por defecto, +12 con Pre-Plotted Fire (se entrega el Fate) y +12 fijo con Light Mortars; 8.B: el alemán resta la hindrance Command->SR
+        const air = PL.type === 'Fighter' || PL.type === 'FighterBomber'; /* las cartas de aviación no tienen Pre-Plotted ni '+6 por defecto' (45.6/45.7) */
+        const base = air ? 0 : (PL.type === 'LightMortars' || PL.preplot ? 12 : 6);
+        if (t.sc === 8 && PL.side === 'GE' && PL.spotterHex && PL.sr && PL.spotterHex !== PL.sr) { const b = LOSB.bounds(prev, PL.spotterHex, PL.sr); if (e.bonus > base - b.lo || e.bonus < base - b.hi) ctx.viol('GB.8.B-a', `bonus ${e.bonus} fuera de [${base - b.hi}, ${base - b.lo}] (base ${base}, hindrance ${b.lo}..${b.hi}, ${PL.spotterHex}->${PL.sr})`); else ctx.ok('GB.8.B-a'); }
+        else if (t.sc === 8 && PL.side === 'GE') ctx.ok('GB.8.B-a-WEAK');
+        else if (e.bonus !== base) ctx.viol('GB.26.2-d', `bonus ${e.bonus} vs ${base} (${PL.type}, preplot ${PL.preplot})`); else ctx.ok('GB.26.2-d');
+        if (PL.preplot && PL.type !== 'LightMortars' && !events.some((x) => x.e === 'fate') && !(t.action && t.action.type !== 'playAsset')) ctx.viol('GB.26.22-a', 'pre-plotted sin entregar el Fate'); else if (PL.preplot) ctx.ok('GB.26.22-a');
+      }
       const fin = Math.min(e.roll + e.bonus, 20);
       if (e.final !== fin && e.final !== Math.max(1, fin)) ctx.viol('GB.26.2-a', `final ${e.final} vs roll ${e.roll}+${e.bonus}`); else ctx.ok('GB.26.2-a');
       if (e.roll < 1 || e.roll > 20) ctx.viol('GB.26.2-c', `1d20 fuera de rango ${e.roll}`); else ctx.ok('GB.26.2-c');
