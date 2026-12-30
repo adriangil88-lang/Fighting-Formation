@@ -7,10 +7,11 @@ const MATRIX = { US: { 10: 'Division', 9: 'Sniper', 8: 'Regiment', 7: 'Assault',
 const SUPPORT = { US: { Division: 4, Regiment: 3, Battalion: 2 }, GE: { Division: 3, Regiment: 2, Battalion: 1 } };
 const holder = (S) => (S.init > 0 ? 'US' : S.init < 0 ? 'GE' : S.fate);
 const rowsOf = (side, order) => Object.keys(MATRIX[side]).map(Number).filter((r) => MATRIX[side][r] === order);
-let st = { needTurn: false, rolls: [] };
+let st = { needTurn: false, rolls: [] }, NR = 0, N10 = 0;
 module.exports = {
   MATRIX, SUPPORT,
   id: 'GO',
+  finish(ctx) { if (NR >= 300) { if (N10 === 0) ctx.viol('GO.21.12-f', `ningún 10 en ${NR} tiradas de reseed: no es d10`); else ctx.ok('GO.21.12-f'); } },
   init() { st = { needTurn: false, rolls: [] }; },
   step(ctx, t) {
     const { prev, next, events, action } = t; if (t.mid || t.reroll) return;
@@ -78,10 +79,11 @@ module.exports = {
       if (sd.total !== sd.roll[0] + sd.roll[1]) ctx.viol('GO.21.22-c', `total ${sd.total} vs ${sd.roll}`); else ctx.ok('GO.21.22-c');
       if (sd.roll.some((r) => r < 1 || r > 10)) ctx.viol('GO.21.22-f', `dados ${sd.roll}`);
       if (sd.end !== (sd.total < sd.turn)) ctx.viol('GO.21.22-d', `end ${sd.end} total ${sd.total} turno ${sd.turn}`); else ctx.ok('GO.21.22-d');
+      if (sd.end !== (next.phase === 'over')) ctx.viol('GO.21.22-g', `SD end=${sd.end} (total ${sd.total} turno ${sd.turn}) pero fase ${next.phase}`); else ctx.ok('GO.21.22-g');
       if (sd.turn !== st.newTurn) ctx.viol('GO.21.22-e', `turno SD ${sd.turn} vs ${st.newTurn}`);
       if (sd.end && next.phase !== 'over' && !events.some((e) => e.e === 'fate')) st.sdEndPending = true; else if (sd.end) ctx.ok('GO.21.3-a');
     }
-    for (const e of events) if (e.e === 'reseedRoll') st.rolls.push(e.roll[0]);
+    for (const e of events) if (e.e === 'reseedRoll') { st.rolls.push(e.roll[0]); NR++; if (e.roll[0] === 10) N10++; }
     if (st.rolls.length >= 10 && sum(next.matrix) > 0) {
       const rolls = st.rolls.slice(-10); const exp = new Array(11).fill(0); for (const r of rolls) exp[r]++;
       if (rolls.some((r) => r < 1 || r > 10)) ctx.viol('GO.21.12-f', `tirada fuera de 1..10 ${rolls}`);

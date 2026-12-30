@@ -1,0 +1,111 @@
+[
+ {
+  "i": 0,
+  "name": "SD: r<turn → r<=turn",
+  "status": "DETECTADO",
+  "by": [
+   "GO.21.22-g"
+  ],
+  "expectOk": true,
+  "secs": 24,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "SD: turn>=sd → >",
+  "status": "DETECTADO",
+  "by": [
+   "GO.21.22-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Reseed: 10 cubos → 9",
+  "status": "DETECTADO",
+  "by": [
+   "GO.21.12-f"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Reseed: d10 → d9",
+  "status": "DETECTADO",
+  "by": [
+   "GO.21.12-f"
+  ],
+  "expectOk": true,
+  "secs": 47,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "Humo: no se retira el de fuerza 2",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "Humo: 5 no baja a 2",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-b"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "13.F: ok r<turn → r<=turn",
+  "status": "DETECTADO",
+  "by": [
+   "GO.13.F-d"
+  ],
+  "expectOk": true,
+  "secs": 29,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "Regroup: marcador pending no vuelve a available",
+  "status": "DETECTADO",
+  "by": [
+   "GC.21.12d-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "Regroup: tactical no pasa a pending",
+  "status": "DETECTADO",
+  "by": [
+   "GC.21.12d-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "Turno máx 40 → 39",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 6,
+  "equivalent": true,
+  "why": "Inalcanzable: la Sudden Death (r<turno con 2d10) termina siempre la partida como máximo en el turno 21 (<=20 → 2d10 máx 20 < 21), así que turn>40 nunca ocurre."
+ }
+]

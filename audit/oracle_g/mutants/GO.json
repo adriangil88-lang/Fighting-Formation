@@ -1,0 +1,128 @@
+[
+ {
+  "name": "SD: r<turn → r<=turn",
+  "file": "engine/rules.js",
+  "find": "end: r < S.turn });\n          if (r < S.turn)",
+  "replace": "end: r < S.turn });\n          if (r <= S.turn)",
+  "expect": "GO.21",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902,903,904,905",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "SD: turn>=sd → >",
+  "file": "engine/rules.js",
+  "find": "if (S.turn >= S.suddenDeath) {",
+  "replace": "if (S.turn > S.suddenDeath) {",
+  "expect": "GO.21",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Reseed: 10 cubos → 9",
+  "file": "engine/rules.js",
+  "find": "for (let i = 0; i < 10; i++) { const v = C.dieRoll(rng, 10); S.matrix[v]++;",
+  "replace": "for (let i = 0; i < 9; i++) { const v = C.dieRoll(rng, 10); S.matrix[v]++;",
+  "expect": "GO.21",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Reseed: d10 → d9",
+  "file": "engine/rules.js",
+  "find": "const v = C.dieRoll(rng, 10); S.matrix[v]++;",
+  "replace": "const v = C.dieRoll(rng, 9); S.matrix[v]++;",
+  "expect": "GO.21",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Humo: no se retira el de fuerza 2",
+  "file": "engine/rules.js",
+  "find": "if (m.strength === 2) delete S.markers[m.id]; else m.strength = 2;",
+  "replace": "if (m.strength === 2) m.strength = 2; else m.strength = 2;",
+  "expect": "GX.8.3",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Humo: 5 no baja a 2",
+  "file": "engine/rules.js",
+  "find": "if (m.strength === 2) delete S.markers[m.id]; else m.strength = 2;",
+  "replace": "if (m.strength === 2) delete S.markers[m.id]; else m.strength = 5;",
+  "expect": "GX.8.3",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "13.F: ok r<turn → r<=turn",
+  "file": "engine/rules.js",
+  "find": "ok: r < S.turn });\n            if (r < S.turn) { S.pending = { type: 'reinfElect'",
+  "replace": "ok: r < S.turn });\n            if (r <= S.turn) { S.pending = { type: 'reinfElect'",
+  "expect": "GO.13.F",
+  "sc": "10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902,903,904,905",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Regroup: marcador pending no vuelve a available",
+  "file": "engine/rules.js",
+  "find": "m.loc = 'available'; m.face = 'mission'; }\n          for (const m of C.commandMarkers(S, side, 'map'))",
+  "replace": "m.loc = 'pending'; m.face = 'mission'; }\n          for (const m of C.commandMarkers(S, side, 'map'))",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Regroup: tactical no pasa a pending",
+  "file": "engine/rules.js",
+  "find": "if (m.face === 'tactical') { m.loc = 'pending'; m.hex = null; } else m.face = 'tactical';",
+  "replace": "if (m.face === 'tactical') { m.loc = 'available'; m.hex = null; } else m.face = 'tactical';",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900,901,902",
+  "checks": "GO,GX,GC,GV"
+ },
+ {
+  "name": "Turno máx 40 → 39",
+  "file": "engine/rules.js",
+  "find": "if (S.turn > 40)",
+  "replace": "if (S.turn > 39)",
+  "expect": "GV",
+  "sc": "0,1,2,3",
+  "lv": "random",
+  "extra": [],
+  "seeds": "900",
+  "checks": "GO,GX,GC,GV",
+  "equivalent": true,
+  "why": "Inalcanzable: la Sudden Death (r<turno con 2d10) termina siempre la partida como máximo en el turno 21 (<=20 → 2d10 máx 20 < 21), así que turn>40 nunca ocurre."
+ }
+]
