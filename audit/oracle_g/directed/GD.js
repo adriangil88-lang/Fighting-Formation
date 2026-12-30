@@ -2,7 +2,7 @@
 // G.D — Duelos construidos: estados fabricados (unidad atacante + objetivo a distancia/orientación elegidas) jugados con una política guionizada
 // y juzgados por los mismos módulos G que las campañas. Ataca acciones raras que el azar casi nunca produce: HEAT, APCR, LMG, flanco de vehículo, columna.
 const D = require('../lib/g_drive'); const { R, C } = D;
-const G = require('../lib/g_core');
+const G = require('../lib/g_core'); const ROOT_U = '../lib/g_units_ok';
 let found = {}, tried = 0;
 function setup(sc, seed, A, aKey, aSide, aFace, B, bKey, bFace) {
   const S = D.playable(sc, seed);
@@ -38,8 +38,52 @@ duel('HEAT', 11, 'US_M4A3_105', 'US', 'GE_Pz_IV_H', { special: 'HEAT', ammo: 'AP
 duel('APCR', 11, 'US_M10_GMC', 'US', 'GE_Pz_IV_H', { special: 'APCR', ammo: 'AP', target: 'GE_Pz_IV_H', chk: 'GF.44.1-a' }, [1, 2, 3, 5, 7, 8], 200);
 duel('flanco', 11, 'GE_Pz_IV_H', 'GE', 'US_M4A3', { ammo: 'AP', target: 'US_M4A3', chk: 'GF.34.15-z' }, [2, 3, 4], 300);
 duel('LMG', 11, 'US_Rifle', 'US', 'GE_Rifle', { special: 'LMG', ammo: 'HE', target: 'GE_Rifle', chk: 'GF.34.12-a' }, [3, 4, 5], 400);
+// ---- movimiento construido: carretera que cruza arroyo/bocage, Wire/Roadblock, brecha de bocage, apilamiento En Columna ----
+const NAMES = ['E', 'SE', 'SW', 'W', 'NW', 'NE'];
+function stage(sc, seed, side, specs, tweak) {
+  const S = D.playable(sc, seed); const us = [];
+  for (const x of C.unitList(S)) if (x.loc === 'map') { C.removeHitMarker(S, x); delete S.units[x.id]; } // tablero despejado: el movimiento construido no choca con unidades del escenario
+  for (const m of Object.values(S.markers)) if (m.hex && ['smoke', 'mines', 'wire', 'roadblock', 'sighting'].includes(m.type)) delete S.markers[m.id];
+  for (const sp of specs) { const u = C.spawnUnit(S, sp.key, side, sp.hex, { facing: sp.facing == null ? (sp.key.match(/Rifle|Crew|MG|Engineer/) ? null : 0) : sp.facing, loc: 'map' }); if (C.isVeh(u)) C.settleColumn(S, u); if (sp.column) u.column = true; us.push(u); }
+  S.phase = 'play'; S.placement = null; S.pending = null; S.order = null; S.turnEnd = null; S.matrix = new Array(11).fill(0); S.matrix[4] = 3; S.matrix[5] = 3; S.init = side === 'US' ? 8 : -8; S.fate = side === 'US' ? 'GE' : 'US';
+  if (tweak) tweak(S, us); return { S, us };
+}
+function moveTo(units, to, order, opts) {
+  return (st, side, la) => {
+    if (side !== units[0].side) return la.find((a) => /pass/i.test(a.type)) || null;
+    const mv = la.find((a) => a.type === 'move' && a.to === to && units.some((u) => a.units.includes(u.id)) && (!opts || !opts.breach || a.breach));
+    if (mv) return mv; const ac = la.find((a) => a.type === 'activate' && units.some((u) => u.id === a.unit)); if (ac) return ac;
+    const go = la.find((a) => a.type === 'giveOrder' && a.order === order); if (go) return go;
+    return la.find((a) => a.type === 'begin' || a.type === 'endOrder') || null; };
+}
+let mvTried = 0;
+// carretera que cruza arroyo / bocage (24.8: "except along a road"): leg y oruga/rueda
+for (const [sc, a, b] of [[4, 'B4', 'B5'], [9, 'M7', 'M8'], [7, 'G11', 'H11'], [7, 'R10', 'R9']]) {
+  const g = G.geo(R.createState(sc, { seed: 1 }).map); const d = g.dirs[a].indexOf(b);
+  for (const [key, order] of [['US_Rifle', 'Move'], ['GE_Rifle', 'Move'], ['US_M4A3', 'Move'], ['US_Jeep', 'Move']]) {
+    const side = key.startsWith('US') ? 'US' : 'GE'; if (!require(ROOT_U).UNITS_OK(key)) continue;
+    for (const fc of (/Rifle/.test(key) ? [null] : [0, 1, 2, 3, 4, 5])) { mvTried++;
+      const { S, us } = stage(sc, 50 + mvTried, side, [{ key, hex: a, facing: fc }]);
+      D.drive(S, moveTo(us, b, order), { sc, seed: 50 + mvTried, max: 14, tag: `GD carretera sc${sc} ${a}->${b} ${key} f${fc}` }); } } }
+// Wire (leg) y Roadblock (oruga): sólo Advance; con Move no debe ofrecerse y no hay movimiento
+for (const [sc, hs] of [[4, ['B4', 'B5']], [11, ['H12', 'H13']]]) {
+  const [a, b] = hs; if (!G.geo(R.createState(sc, { seed: 1 }).map).m[a] || !G.geo(R.createState(sc, { seed: 1 }).map).m[b]) continue;
+  for (const [key, mk, order] of [['US_Rifle', 'wire', 'Move'], ['US_Rifle', 'wire', 'Advance'], ['US_M4A3', 'roadblock', 'Move'], ['US_M4A3', 'roadblock', 'Advance'], ['US_M4A3', 'wire', 'Move'], ['US_Rifle', 'roadblock', 'Move']]) {
+    for (const fc of (/Rifle/.test(key) ? [null] : [0, 1, 2, 3, 4, 5])) { mvTried++;
+      const { S, us } = stage(sc, 90 + mvTried, 'US', [{ key, hex: a, facing: fc }], (S0) => { const id = C.newId(S0, 'm'); S0.markers[id] = { id, type: mk, hex: b, side: 'GE', loc: 'map' }; if (order === 'Advance') S0.matrix[5] = 3; });
+      D.drive(S, moveTo(us, b, order), { sc, seed: 90 + mvTried, max: 14, tag: `GD ${mk} sc${sc} ${a}->${b} ${key} ${order}` }); } } }
+// brecha de bocage (42.12): oruga cruza un hexside de bocage gastando TODOS los MP
+{ const sc = 4; const S0 = R.createState(sc, { seed: 1 }); const t = G.ter(S0.map), g = G.geo(S0.map); let n = 0;
+  for (const k of Object.keys(t.edges)) { if (t.edges[k] !== 'bocage' || n >= 6) continue; const [a, b] = k.split('|'); if (g.dirs[a].indexOf(b) < 0) continue; n++;
+    for (const fc of [0, 1, 2, 3, 4, 5]) { mvTried++; const { S, us } = stage(sc, 120 + mvTried, 'US', [{ key: 'US_M4A3', hex: a, facing: fc }]);
+      D.drive(S, moveTo(us, b, 'Move', { breach: true }), { sc, seed: 120 + mvTried, max: 14, tag: `GD brecha ${a}|${b} f${fc}` }); } } }
+// apilamiento En Columna (24.102): pelotón (3) + escuadra (1) hacia un edificio
+{ const sc = 12; const S0 = R.createState(sc, { seed: 1 }); const t = G.ter(S0.map), g = G.geo(S0.map); let n = 0;
+  for (const h of Object.keys(t.hexes)) { if (t.hexes[h].type !== 'building' || n >= 12) continue; const nb = g.nb[h].find((x) => t.hexes[x].type === 'open' && !t.hexes[x].road); if (!nb) continue; n++;
+    for (const fc of [0, 1, 2, 3, 4, 5]) { mvTried++; const { S, us } = stage(sc, 150 + mvTried, 'US', [{ key: 'US_M4A3_PL', hex: h, facing: 0, column: true }, { key: 'US_M4A3', hex: nb, facing: fc }]);
+      D.drive(S, moveTo([us[1]], h, 'Move'), { sc, seed: 150 + mvTried, max: 14, tag: `GD columna ${nb}->${h} f${fc}` }); } } }
 const n = D.report();
-const need = { 'GF.44.1-a': 5, 'GF.34.15-z': 10 }; let miss = 0;
+const need = { 'GF.44.1-a': 5, 'GF.34.15-z': 10, 'GM.35.1-b': 20, 'GM.24.102-a': 5, 'GM.42.12-a': 1 }; let miss = 0;
 for (const [k, v] of Object.entries(need)) { const c = D.checked[k] || 0; if (c < v) { console.log(`✗ GD.cobertura ${k}: sólo ${c} comprobaciones (<${v}): el duelo no llegó a producirse`); miss++; } }
-console.log(`G.D duelos: ${tried} estados, ${Object.keys(D.checked).length} IDs comprobados, HEAT/APCR ${D.checked['GF.44.1-a'] || 0}, flanco ${D.checked['GF.34.15-z'] || 0}, violaciones ${n}`);
+console.log(`G.D duelos: ${tried} estados, ${Object.keys(D.checked).length} IDs comprobados, HEAT/APCR ${D.checked['GF.44.1-a'] || 0}, flanco ${D.checked['GF.34.15-z'] || 0}, violaciones ${n}, movimientos construidos ${mvTried}`);
 process.exit(n || miss ? 1 : 0);

@@ -111,11 +111,12 @@
  {
   "i": 10,
   "name": "fallo automático sólo idx<0",
-  "status": "SOBREVIVE",
+  "status": "EQUIVALENTE",
   "by": [],
   "expectOk": false,
-  "secs": 53,
-  "equivalent": false
+  "secs": 54,
+  "equivalent": true,
+  "why": "mutante equivalente: dieSize devuelve 0 para idx<1 y DIE_LADDER[0]=0, de modo que cambiar el umbral a idx<0 da el mismo tamaño 0 para idx=0 e idéntico 0 para idx<0"
  },
  {
   "i": 11,
@@ -319,8 +320,13 @@
  },
  {
   "i": 29,
-  "name": "Op Fire sin gasto de iniciativa (35.61)",
-  "status": "NO-APLICA",
-  "note": "find no encontrado"
+  "name": "Op/Return Fire cuesta lo mismo que activar +1",
+  "status": "DETECTADO",
+  "by": [
+   "GF.35.62-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
  }
 ]

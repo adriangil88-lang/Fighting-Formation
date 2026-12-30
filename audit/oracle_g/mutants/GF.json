@@ -254,11 +254,10 @@
   "directed": "directed/GD.js"
  },
  {
-  "name": "control del runner (mutante nulo)",
-  "file": "engine/rules.js",
-  "find": "cost: 0",
-  "replace": "cost: 0",
-  "equivalent": true,
-  "why": "mutante nulo de control del runner"
+  "name": "Op/Return Fire cuesta lo mismo que activar +1",
+  "file": "engine/core.js",
+  "find": "const reactionCost = (S, u) => CMD_COST[cmdStatus(S, u)];",
+  "replace": "const reactionCost = (S, u) => CMD_COST[cmdStatus(S, u)] + 1;",
+  "expect": "GF.35.62"
  }
 ]

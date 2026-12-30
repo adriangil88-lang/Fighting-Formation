@@ -1,0 +1,178 @@
+[
+ {
+  "i": 0,
+  "name": "marcha atrás x2 en vez de x3",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35.1-b"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "salir de cráter +1",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35.1-b"
+  ],
+  "expectOk": true,
+  "secs": 8,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "carga En Columna > 4",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 140,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "trinchera conectada cuesta 2",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35.1-b"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "subida ignorada para oruga",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35.1-b"
+  ],
+  "expectOk": true,
+  "secs": 5,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "carretera sin excepción de arroyo",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 128,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "carretera sin excepción de bocage",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 134,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "Roadblock no duplica (leg)",
+  "status": "DETECTADO",
+  "by": [
+   "GM.43.5-x2"
+  ],
+  "expectOk": true,
+  "secs": 20,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "Wire duplica en vez de sólo Advance (leg)",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 124,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "Assault con MP completos",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35-a"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 10,
+  "name": "Move con la mitad de MP",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 11,
+  "name": "brecha no gasta todos los MP",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 122,
+  "equivalent": false
+ },
+ {
+  "i": 12,
+  "name": "se permite mover sin MP suficientes",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35.1-c",
+   "GM.35.1-d"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 13,
+  "name": "vehículos largos sin restricción de arco",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 52,
+  "equivalent": true,
+  "why": "redundante con stepInfo: stepInfo devuelve bad('arc') para vehículos largos fuera de eje (salvo Advance), de modo que quitar el filtro de stepOptions no cambia el conjunto de movimientos legales"
+ },
+ {
+  "i": 14,
+  "name": "infantería entra en melé durante Move",
+  "status": "DETECTADO",
+  "by": [
+   "GA.35.4-a"
+  ],
+  "expectOk": true,
+  "secs": 9,
+  "equivalent": false
+ },
+ {
+  "i": 15,
+  "name": "stream leg 3→2 vía rules (coste de entrada)",
+  "status": "DETECTADO",
+  "by": [
+   "GM.35.1-b"
+  ],
+  "expectOk": true,
+  "secs": 7,
+  "equivalent": false
+ }
+]

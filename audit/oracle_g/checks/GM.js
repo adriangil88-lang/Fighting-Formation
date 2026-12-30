@@ -9,19 +9,26 @@ function expectedCost(S, u, from, to, reverse) {
   const g = G.geo(S.map); const d = g.dirs[to].indexOf(from); const roadSide = d >= 0 && th.road && (th.roadSides || []).includes(NAMES[d]) && fh.road;
   let c, why = [];
   let ed = T.edgeType(S, from, to); if (ed === 'stream' && S.scenario === 9 && B9.has(G.ekey(from, to)) && Object.values(S.units).some((x) => x.loc === 'map' && /Engineer/.test(x.key) && (x.hex === from || x.hex === to))) { ed = null; why.push('9.B'); }
-  if (ed && S.breaches && S.breaches[G.ekey(from, to)]) { ed = null; why.push('breached'); }
+  if (S.breaches && S.breaches[G.ekey(from, to)] === 'trench') { ed = 'trench'; why.push('7.C trench marker'); }
+  else if (ed && S.breaches && S.breaches[G.ekey(from, to)]) { ed = null; why.push('breached'); }
+  // 42.31: un leg unit que cruza un hexside con trinchera paga sólo 1 MP e ignora Mines/Roadblock/Wire y el resto del terreno de ese hexside
+  if (ed === 'trench' && mode === 'leg') { let c1 = 1; const dl1 = (th.level || 0) - (fh.level || 0); if (dl1 > 0) c1 += dl1 * G.UPHILL.leg; return { c: reverse ? c1 * 3 : c1, why: ['42.31'], trenchEdge: true }; }
   if (roadSide) { c = G.ROAD_COST[mode]; why.push('road'); if (ed === 'tankObstacle') { const ec = G.EDGE_COST.tankObstacle[mode]; if (ec == null) return { imp: true, why: 'tankObstacle' }; c += ec; why.push('tankObstacle'); } else if (ed === 'wall') { c += G.EDGE_COST.wall[mode]; why.push('wall'); } }
   else {
     const tc = G.TYPE_COST[th.type]; if (!tc) return null; c = tc[mode];
     if ((th.type === 'building' || th.type === 'woods') && mode !== 'leg') { if (th.centerOnArtwork) c = roadSide ? G.ROAD_COST[mode] : null; else c = mode === 'track' ? 2 : 3; }
-    if (th.type === 'commTrench' && fh.type === 'commTrench' && mode === 'leg') return { weak: 'trench' };
     if (c == null) return { imp: true };
     if (ed) { const ec = G.EDGE_COST[ed]; if (!ec) return { weak: 'edge:' + ed }; if (ec[mode] == null) return { imp: true, why: 'edge' }; c += ec[mode]; why.push(ed); }
   }
   const dl = (th.level || 0) - (fh.level || 0); if (dl > 0) { c += dl * G.UPHILL[mode]; why.push('up' + dl); }
   if (reverse) c *= 3;
   const mk = Object.values(S.markers).filter((m) => (m.loc == null || m.loc === 'map') && m.hex === to && ['wire', 'roadblock', 'obstacleBreach'].includes(m.type));
-  if (mk.length) return { weak: 'marker:' + mk.map((m) => m.type) };
+  if (mk.length) { // 43.5 Roadblock: leg x2 (track sólo Advance, wheel imposible); 43.6 Wire: track x2 (leg sólo Advance, wheel imposible). Lectura (43.6-e): se duplica el coste de entrada del hex solo, o con hexside y subida
+    const kinds = new Set(mk.map((m) => m.type)); const dbl = (kinds.has('roadblock') && mode === 'leg') || (kinds.has('wire') && mode === 'track');
+    if (dbl && !kinds.has('obstacleBreach')) { const cb = reverse ? c / 3 : c; const up = dl > 0 ? dl * G.UPHILL[mode] : 0; const t0 = roadSide ? G.ROAD_COST[mode] : G.TYPE_COST[th.type][mode]; const alts = [2 * t0 + (cb - t0), 2 * cb, 2 * (cb - up) + up];
+      return { cAny: alts.map((x) => (reverse ? x * 3 : x)), why: ['x2'], c: alts[0] * (reverse ? 3 : 1) }; }
+    return { weak: 'marker:' + [...kinds] }; }
+  if (th.craters && th.type === 'open' && !roadSide) { const CR = { leg: 1, track: 2, wheel: 3 }[mode]; let c2 = CR; if (ed) { const ec2 = G.EDGE_COST[ed]; if (ec2 && ec2[mode] != null) c2 += ec2[mode]; else return { weak: 'craters-edge', c }; } if (dl > 0) c2 += dl * G.UPHILL[mode]; if (reverse) c2 *= 3; return { c: c2, why: ['craters'] }; }
   if (th.craters) return { weak: 'craters', c };
   return { c, why };
 }
@@ -39,10 +46,21 @@ module.exports = {
   id: 'GM',
   step(ctx, t) {
     const { prev, next, events, action } = t; if (t.mid || t.reroll) return;
+    // 24.102: máximo 3 (pelotón = 3, escuadra = 1) vehículos En Columna por hex
+    { const ld = {}; for (const x of Object.values(next.units)) if (x.loc === 'map' && x.column && x.hex) ld[x.hex] = (ld[x.hex] || 0) + (/_PL$/.test(x.key) ? 3 : 1);
+      for (const h of Object.keys(ld)) { if (ld[h] > 3) ctx.viol('GM.24.102-a', `${h}: carga En Columna ${ld[h]} > 3`); else ctx.ok('GM.24.102-a'); } }
     const run = {};
     for (const e of events) if (e.e === 'move') {
       const u = prev.units[e.unit]; if (!u) continue;
       const mv = G.dist(prev.map, e.from, e.to); if (mv !== 1) { ctx.viol('GM.35.1-a', `${u.key}: ${e.from}->${e.to} no son adyacentes (dist ${mv})`); continue; } ctx.ok('GM.35.1-a');
+      { // 43.5 / 43.6: Roadblock (oruga sólo Advance, rueda imposible) y Wire (leg sólo Advance, rueda imposible), al entrar O salir del hex
+        const md = G.def(u).back.mode; const mkAt = (h) => Object.values(prev.markers).filter((m) => (m.loc == null || m.loc === 'map') && m.hex === h && (m.type === 'wire' || m.type === 'roadblock')).map((m) => m.type);
+        const kinds = new Set([...mkAt(e.to), ...mkAt(e.from)]); const connTr = T.edgeType(prev, e.from, e.to) === 'trench' && md === 'leg'; // 42.31: la trinchera conectada ignora Mines/Roadblock/Wire
+        if (!connTr) {
+          if (md === 'wheel' && kinds.size) ctx.viol('GM.43.5-b', `${u.key} (rueda) entra/sale de un hex con ${[...kinds]} (imposible)`); else if (md === 'wheel') ctx.ok('GM.43.5-b');
+          const advOnly = (md === 'leg' && kinds.has('wire')) || (md === 'track' && kinds.has('roadblock'));
+          if (advOnly && !/Advance/.test(prev.order.name || '')) ctx.viol('GM.43.6-a', `${u.key} (${md}) con ${[...kinds]} en ${e.from}->${e.to} fuera de una orden Advance (${prev.order.name})`); else if (advOnly) ctx.ok('GM.43.6-a');
+        } }
       const ex = expectedCost(prev, u, e.from, e.to, e.reverse);
       if (!ex) continue;
       if (prev.scenario === 8 && G.def(u).kind === 'veh' && MF8.has(e.to)) { // 8.F: minefield AV
@@ -79,6 +97,7 @@ module.exports = {
         if (!u.column && !(e.cost >= 0 && G.def(u).back.mode === 'leg')) ctx.viol('GM.24.2-imp', `${u.key} ${G.def(u).back.mode} entra en ${e.to} impasable ${ex.why || ''}`); else ctx.ok('GM.24.2-imp-WEAK');
         continue;
       }
+      if (ex.cAny) { if (ex.cAny.some((x) => Math.abs(x - e.cost) < 1e-9) || (u.insideCrater && ex.cAny.some((x) => Math.abs(x + 2 - e.cost) < 1e-9))) ctx.ok('GM.43.5-x2'); else ctx.viol('GM.43.5-x2', `${u.key} ${e.from}->${e.to}: coste ${e.cost} no es ninguna de las lecturas del doble ${ex.cAny}`); continue; }
       if (ex.weak) { ctx.ok('GM.35.1-weak:' + String(ex.weak).split(':')[0]); if (ex.c != null && e.cost < ex.c) ctx.viol('GM.35.1-lb', `${u.key} ${e.from}->${e.to}: coste ${e.cost} < mínimo ${ex.c} (${ex.weak})`); continue; }
       if (sc8Trench(prev, u, e.from, e.to)) { // 8.D: de dentro de un Entrenchment/Pillbox a otro adyacente, máximo 1 PM
         if (Math.abs(e.cost - Math.min(ex.c, 1)) < 1e-9) { ctx.ok('GM.8.D-a'); continue; }

@@ -1,0 +1,194 @@
+[
+ {
+  "name": "Rally en melé −1D",
+  "file": "engine/rules.js",
+  "find": "if (C.inMelee(S, u)) mod -= 2;",
+  "replace": "if (C.inMelee(S, u)) mod -= 1;",
+  "expect": "GR.36-d",
+  "sc": "0,1,3,4,8,11,12",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "rally"
+  ]
+ },
+ {
+  "name": "Rally sin +1D por cobertura",
+  "file": "engine/rules.js",
+  "find": "if (coverOfUnit(S, u) >= 1) mod += 1;",
+  "replace": "",
+  "expect": "GR.36-d",
+  "sc": "0,1,3,4,8,11,12",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "rally"
+  ]
+ },
+ {
+  "name": "Rally sin +1D por Command",
+  "file": "engine/rules.js",
+  "find": "if (C.commandMarkers(S, u.side, 'map').some((m) => m.hex === u.hex)) mod += 1;",
+  "replace": "",
+  "expect": "GR.36-d",
+  "sc": "0,1,3,4,8,11,12",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "rally"
+  ]
+ },
+ {
+  "name": "Rally éxito estricto (>)",
+  "file": "engine/rules.js",
+  "find": "ok = roll[0] + roll[1] >= hf.rally;",
+  "replace": "ok = roll[0] + roll[1] > hf.rally;",
+  "expect": "GR.36",
+  "sc": "0,1,3,4,8,11,12",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "rally"
+  ]
+ },
+ {
+  "name": "Rally rojo no elimina",
+  "file": "engine/rules.js",
+  "find": "else if (hf.red) C.eliminateUnit(S, u.id, log, { byAttack: true, why: 'rally failed' });",
+  "replace": "",
+  "expect": "GR.36",
+  "sc": "0,1,3,4,8,11,12",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "rally"
+  ]
+ },
+ {
+  "name": "Rally no retira el marcador",
+  "file": "engine/rules.js",
+  "find": "if (ok) C.removeHitMarker(S, u);",
+  "replace": "if (ok) { }",
+  "expect": "GR.36",
+  "sc": "0,1,3,4,8,11,12",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "rally"
+  ]
+ },
+ {
+  "name": "Melé: pelotón sin +1D",
+  "file": "engine/combat.js",
+  "find": "if (o.firerPlatoon) m += 1;",
+  "replace": "if (o.firerPlatoon) m += 0;",
+  "expect": "GR.34.2",
+  "sc": "0,1,4,8,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "assault,fire"
+  ]
+ },
+ {
+  "name": "Melé: objetivo en columna sin +1D",
+  "file": "engine/combat.js",
+  "find": "if (o.targetInColumn) m += 1;",
+  "replace": "if (o.targetInColumn) m += 0;",
+  "expect": "GR.34.2",
+  "sc": "11,12,13,4",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "assault,fire"
+  ]
+ },
+ {
+  "name": "Melé: tirador en columna sin −1D",
+  "file": "engine/combat.js",
+  "find": "if (o.firerInColumn) m -= 1;",
+  "replace": "if (o.firerInColumn) m -= 0;",
+  "expect": "GR.34.2",
+  "sc": "11,12,13,4",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "assault,fire"
+  ]
+ },
+ {
+  "name": "Melé: fortificado sin −1D",
+  "file": "engine/combat.js",
+  "find": "if (o.targetFortified) m -= 1;",
+  "replace": "if (o.targetFortified) m -= 0;",
+  "expect": "GR.34.2",
+  "sc": "8,9,10",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "assault,fire"
+  ]
+ },
+ {
+  "name": "Melé: impacta con suma == objetivo falla",
+  "file": "engine/combat.js",
+  "find": "return { miss: sum < target, dice: r, sum };",
+  "replace": "return { miss: sum <= target, dice: r, sum };",
+  "expect": "GR.34.2",
+  "sc": "0,1,4,8,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "assault,fire"
+  ]
+ },
+ {
+  "name": "Melé: hindrance sólo con humo ignorada (+1)",
+  "file": "engine/fire.js",
+  "find": "const hind = Math.max(1, C.smokeMap(S)[u.hex] || 0);",
+  "replace": "const hind = Math.max(2, C.smokeMap(S)[u.hex] || 0);",
+  "expect": "GR.34.2",
+  "sc": "0,1,4,8,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "assault,fire"
+  ]
+ },
+ {
+  "name": "Minas: hindrance 1",
+  "file": "engine/fire.js",
+  "find": "const r = CB.meleeRoll(d, size, 0, tn);                           // hindrance 0",
+  "replace": "const r = CB.meleeRoll(d, size, 1, tn);                           // hindrance 0",
+  "expect": "GR.43.3",
+  "sc": "2,4,6,10,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ]
+ },
+ {
+  "name": "Minas: fortificado sin −1D",
+  "file": "engine/fire.js",
+  "find": "targetFortified: !!(fort && C.FORT_TYPES.includes(fort.type)) }));\n  if (size === 0) return { hit: false };",
+  "replace": "targetFortified: false }));\n  if (size === 0) return { hit: false };",
+  "expect": "GR.43.3",
+  "sc": "2,4,6,10,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ]
+ }
+]

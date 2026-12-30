@@ -1,0 +1,157 @@
+[
+ {
+  "name": "Barrage: aire/bosque −2 → −1",
+  "file": "engine/combat.js",
+  "find": "if (opts.woodsArtillery) t -= 2; // 4b",
+  "replace": "if (opts.woodsArtillery) t -= 1; // 4b",
+  "expect": "GB.26.3",
+  "sc": "3,4,7,8,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Barrage impacta con == objetivo falla",
+  "file": "engine/combat.js",
+  "find": "hit: r[0] + r[1] >= target };",
+  "replace": "hit: r[0] + r[1] > target };",
+  "expect": "GB.26.",
+  "sc": "3,4,7,8,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Barrage 2d20→2d10",
+  "file": "engine/combat.js",
+  "find": "const barrageHit = (dice, target) => { const r = dice.roll2(20);",
+  "replace": "const barrageHit = (dice, target) => { const r = dice.roll2(10);",
+  "expect": "GB.26.",
+  "sc": "3,4,7,8,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Accuracy: anillo 2 desplazado",
+  "file": "engine/tables.js",
+  "find": "else if (r>=7) ACCURACY[r]={dist:2,dir:r-7};",
+  "replace": "else if (r>=7) ACCURACY[r]={dist:2,dir:(r-6)%6};",
+  "expect": "GB.26.2-b",
+  "sc": "3,4,7,8,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Accuracy: anillo 1 desplazado",
+  "file": "engine/tables.js",
+  "find": "ACCURACY[r]={dist:1,dir:r-13};",
+  "replace": "ACCURACY[r]={dist:1,dir:(r-12)%6};",
+  "expect": "GB.26.2-b",
+  "sc": "3,4,7,8,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Accuracy: centro 19-20 → 20",
+  "file": "engine/tables.js",
+  "find": "if (r>=19) ACCURACY[r]={dist:0,dir:0};",
+  "replace": "if (r>=20) ACCURACY[r]={dist:0,dir:0};",
+  "expect": "GB.26.2-b",
+  "sc": "3,4,7,8,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Accuracy: bonus Pre-Plotted 12→6",
+  "file": "engine/rules.js",
+  "find": "req.accBonus = c.accuracyFate || 12;",
+  "replace": "req.accBonus = 6;",
+  "expect": "GB.26.2-d",
+  "sc": "1,3,4,8,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Barrage: M4A → columna M5",
+  "file": "engine/fire.js",
+  "find": "if (/M4A/.test(k)) return 'M4';",
+  "replace": "if (/M4A/.test(k)) return 'M5';",
+  "expect": "GB.26.3",
+  "sc": "4,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Barrage: Panther → Tiger",
+  "file": "engine/fire.js",
+  "find": "if (/Panther/.test(k)) return 'Panther';",
+  "replace": "if (/Panther/.test(k)) return 'Tiger';",
+  "expect": "GB.26.3",
+  "sc": "11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Barrage: moral usa el mayor valor",
+  "file": "engine/fire.js",
+  "find": "Array.isArray(f.morale) ? f.morale[f.morale.length - 1] : f.morale;",
+  "replace": "Array.isArray(f.morale) ? f.morale[0] : f.morale;",
+  "expect": "GB.26.3",
+  "sc": "4,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ]
+ },
+ {
+  "name": "Humo barrage: 5→2",
+  "file": "engine/fire.js",
+  "find": "addSmoke(S, hex, 5, log); return null;",
+  "replace": "addSmoke(S, hex, 2, log); return null;",
+  "expect": "GX.26.23",
+  "sc": "3,4,10,11",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ],
+  "checks": "GX"
+ }
+]
