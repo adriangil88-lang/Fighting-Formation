@@ -1,0 +1,166 @@
+[
+ {
+  "name": "Cubo no se consume",
+  "file": "engine/rules.js",
+  "find": "S.matrix[a.row]--; S.used++;",
+  "replace": "S.used++;",
+  "expect": "GO.30",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Coste orden = row-1",
+  "file": "engine/rules.js",
+  "find": "const cost = freeMove(S, side) ? 0 : a.row;",
+  "replace": "const cost = freeMove(S, side) ? 0 : a.row - 1;",
+  "expect": "GO.30",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Iniciativa clamp 20→19",
+  "file": "engine/core.js",
+  "find": "S.init = Math.max(-20, Math.min(20, S.init));",
+  "replace": "S.init = Math.max(-20, Math.min(19, S.init));",
+  "expect": "GO",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV",
+  "directed": "directed/GD.js"
+ },
+ {
+  "name": "pay: signo invertido",
+  "file": "engine/core.js",
+  "find": "S.init += side === 'US' ? -cost : cost;",
+  "replace": "S.init += side === 'US' ? cost : -cost;",
+  "expect": "GO",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "canPay: -20 → -19",
+  "file": "engine/core.js",
+  "find": "side === 'US' ? S.init - cost >= -20 : S.init + cost <= 20",
+  "replace": "side === 'US' ? S.init - cost >= -19 : S.init + cost <= 20",
+  "expect": "GO",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV",
+  "directed": "directed/GD.js"
+ },
+ {
+  "name": "CMD_COST tactical 1→0",
+  "file": "engine/core.js",
+  "find": "tactical: 1, none: 2",
+  "replace": "tactical: 0, none: 2",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "CMD_COST none 2→1",
+  "file": "engine/core.js",
+  "find": "tactical: 1, none: 2",
+  "replace": "tactical: 1, none: 1",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Malfunction +2 → +1",
+  "file": "engine/core.js",
+  "find": "(u.malfunction ? 2 : 0)",
+  "replace": "(u.malfunction ? 1 : 0)",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--events"
+  ],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Hero 0 → cmd",
+  "file": "engine/core.js",
+  "find": "(u.hero ? 0 : CMD_COST[cmdStatus(S, u)])",
+  "replace": "(CMD_COST[cmdStatus(S, u)])",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--events"
+  ],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Reacción cobra malfunction",
+  "file": "engine/core.js",
+  "find": "const reactionCost = (S, u) => CMD_COST[cmdStatus(S, u)];",
+  "replace": "const reactionCost = (S, u) => CMD_COST[cmdStatus(S, u)] + (u.malfunction ? 2 : 0);",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--events"
+  ],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Captura de Command: exige sin amigos",
+  "file": "engine/core.js",
+  "find": "&& !here.some((u) => u.side === c.side)) { delete S.markers[c.id];",
+  "replace": "&& true) { delete S.markers[c.id];",
+  "expect": "GC",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Soporte Division US 4→3",
+  "file": "engine/tables.js",
+  "find": "US: { Division: 4, Regiment: 3, Battalion: 2 }",
+  "replace": "US: { Division: 3, Regiment: 3, Battalion: 2 }",
+  "expect": "GO",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ },
+ {
+  "name": "Sniper: sniper no se registra",
+  "file": "engine/rules.js",
+  "find": "S.sniper = side; S.order.name = a.then;",
+  "replace": "S.order.name = a.then;",
+  "expect": "GO",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "910,911",
+  "checks": "GO,GC,GX,GV"
+ }
+]

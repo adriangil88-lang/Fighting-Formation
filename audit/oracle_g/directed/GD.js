@@ -94,8 +94,27 @@ for (const [sc, hs] of [[4, ['B4', 'B5']], [11, ['H12', 'H13']]]) {
 { const sc = 4; for (const [a, b] of [['B4', 'B5'], ['C3', 'C4']]) for (const fk of ['entrenchments', 'pillbox', 'bunker']) { mvTried++;
     const { S, us } = stage(sc, 260 + mvTried, 'US', [{ key: 'US_Rifle', hex: a, facing: null }], (S0b, u2) => { let id = C.newId(S0b, 'm'); S0b.markers[id] = { id, type: 'mines', hex: a, side: 'GE', loc: 'map' }; id = C.newId(S0b, 'm'); S0b.markers[id] = { id, type: fk, hex: a, side: 'US', facing: 0, loc: 'map' }; u2[0].fort = id; });
     D.drive(S, moveTo(us, b, 'Move'), { sc, seed: 260 + mvTried, max: 14, tag: `GD minas salida de ${fk} ${a}->${b}` }); } }
+
+// ---- límite de iniciativa (30.1): no se puede gastar más allá del "20" del rival; el caso frontera (quedar EN 20) sí es legal ----
+let badInit = 0;
+{ let bad = 0, edge = 0; const edgeSide = {}; const sc = 12;
+  for (const side of ['US', 'GE']) for (const cmdCost of [1, 2]) for (const seed of [11, 12, 13]) {
+    const S = D.playable(sc, seed); S.phase = 'play'; S.placement = null; S.pending = null; S.turnEnd = null;
+    S.matrix = new Array(11).fill(0); S.matrix[4] = 1; S.order = { side, row: 4, name: 'Move', via: null, stage: 'prep', activated: [], autoEnd: false };
+    S.init = side === 'US' ? -(20 - cmdCost) : (20 - cmdCost); // tras pagar cmdCost queda exactamente en el límite
+    const own = C.unitList(S).filter((u) => u.side === side && u.loc === 'map' && !u.hit && (!C.isVeh(u) || true));
+    for (const delta of [0, 1]) { const S2 = JSON.parse(JSON.stringify(S)); S2.init += side === 'US' ? -delta : delta; // delta=1: pasaría del límite
+      const la = R.legalActions(S2, side).filter((a) => a.type === 'activate');
+      for (const a of la) { const u = S2.units[a.unit]; const c = C.activationCost(S2, u); const after = side === 'US' ? S2.init - c : S2.init + c;
+        if (Math.abs(after) > 20) { bad++; console.log('✗ GD.30.1-limite: se ofrece activar con coste', c, 'init', S2.init, side); } }
+      if (delta === 0) { const ac = la.find((a) => C.activationCost(S2, S2.units[a.unit]) === cmdCost); if (ac) { const S3 = JSON.parse(JSON.stringify(S2)); const S4 = R.apply(S3, ac, C.makeRng(1), {}).state; if (Math.abs(S4.init) !== 20) { bad++; console.log('✗ GD.30.1-limite: tras pagar hasta el límite init', S4.init); } }
+        const hit = la.some((a) => C.activationCost(S2, S2.units[a.unit]) === cmdCost); if (hit) { edge++; edgeSide[side] = (edgeSide[side] || 0) + 1; } } }
+  }
+  for (const sd of ['US', 'GE']) if (!edgeSide[sd]) { bad++; console.log('✗ GD.30.1-limite: lado', sd, 'sin caso frontera ofrecido'); }
+  if (!edge) { bad++; console.log('✗ GD.30.1-limite: ningún caso frontera (quedar EN 20) ofrecido'); }
+  if (bad) { badInit = bad; } else console.log('GD.30.1-limite ok, casos frontera', edge); }
 const n = D.report();
 const need = { 'GF.44.1-a': 5, 'GF.34.15-z': 10, 'GM.35.1-b': 20, 'GM.24.102-a': 5, 'GM.42.12-a': 1, 'GR.34.22-a': 4, 'GR.43.3-c': 2 }; let miss = 0;
 for (const [k, v] of Object.entries(need)) { const c = D.checked[k] || 0; if (c < v) { console.log(`✗ GD.cobertura ${k}: sólo ${c} comprobaciones (<${v}): el duelo no llegó a producirse`); miss++; } }
 console.log(`G.D duelos: ${tried} estados, ${Object.keys(D.checked).length} IDs comprobados, HEAT/APCR ${D.checked['GF.44.1-a'] || 0}, flanco ${D.checked['GF.34.15-z'] || 0}, violaciones ${n}, movimientos construidos ${mvTried}`);
-process.exit(n || miss ? 1 : 0);
+process.exit(n || miss || badInit ? 1 : 0);

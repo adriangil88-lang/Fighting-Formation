@@ -18,6 +18,7 @@ module.exports = {
         if (blown.has(m.id)) { ctx.ok('GX.50.BR-blown'); continue; }
         const n = next.markers[m.id];
         if (m.strength === 2) { if (n && onMap(n)) ctx.viol('GX.8.3-a', `Smoke agotado ${m.id} sigue en el mapa tras el fin de turno`); else ctx.ok('GX.8.3-a'); }
+        else if (m.strength === 5 && events.slice(0, ti).some((e) => e.e === 'smokeDepleted' && e.hex === m.hex)) { if (n && onMap(n)) ctx.viol('GX.8.3-a', `Smoke ${m.id} agotado (45.15) en el mismo paso y sigue tras el fin de turno`); else ctx.ok('GX.8.3-a'); }
         else if (m.strength === 5) { if (!n || !onMap(n) || n.strength !== 2) ctx.viol('GX.8.3-b', `Smoke ${m.id} de fuerza completa no pasa a agotado (${n && n.strength})`); else ctx.ok('GX.8.3-b'); }
       }
       void moved;

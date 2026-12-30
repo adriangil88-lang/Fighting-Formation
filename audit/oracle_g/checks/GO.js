@@ -19,6 +19,7 @@ module.exports = {
       const side = R_toAct(prev);
       const h = holder(prev);
       if (side !== h) ctx.viol('GO.30-a', `da la orden ${side} pero la iniciativa es de ${h} (init ${prev.init}, fate ${prev.fate})`); else ctx.ok('GO.30-a');
+      if (action.order === 'Sniper') { if (next.sniper !== side) ctx.viol('GO.21.12c-a', `orden Sniper de ${side} y next.sniper=${next.sniper}`); else ctx.ok('GO.21.12c-a'); }
       const row = action.row; if (!(prev.matrix[row] >= 1)) ctx.viol('GO.30-b', `cubo inexistente en fila ${row}`); else ctx.ok('GO.30-b');
       if (events.some((e) => e.e === 'reseedRoll')) ctx.ok('GO.30-c-reseed'); // la matriz se resiembra en el mismo paso (se comprueba en GO.21.12)
       else if (next.matrix[row] !== prev.matrix[row] - 1) ctx.viol('GO.30-c', `fila ${row}: ${prev.matrix[row]} -> ${next.matrix[row]}`); else ctx.ok('GO.30-c');

@@ -1,0 +1,145 @@
+[
+ {
+  "i": 0,
+  "name": "Cubo no se consume",
+  "status": "DETECTADO",
+  "by": [
+   "GO.30-c"
+  ],
+  "expectOk": true,
+  "secs": 2,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Coste orden = row-1",
+  "status": "DETECTADO",
+  "by": [
+   "GO.20-a"
+  ],
+  "expectOk": false,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Iniciativa clamp 20→19",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 191,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "pay: signo invertido",
+  "status": "DETECTADO",
+  "by": [
+   "GO.20-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "canPay: -20 → -19",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 199,
+  "equivalent": false
+ },
+ {
+  "i": 5,
+  "name": "CMD_COST tactical 1→0",
+  "status": "DETECTADO",
+  "by": [
+   "GO.30.1-a"
+  ],
+  "expectOk": false,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 6,
+  "name": "CMD_COST none 2→1",
+  "status": "DETECTADO",
+  "by": [
+   "GO.30.1-a"
+  ],
+  "expectOk": false,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 7,
+  "name": "Malfunction +2 → +1",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-b"
+  ],
+  "expectOk": false,
+  "secs": 25,
+  "equivalent": false
+ },
+ {
+  "i": 8,
+  "name": "Hero 0 → cmd",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-b"
+  ],
+  "expectOk": false,
+  "secs": 25,
+  "equivalent": false
+ },
+ {
+  "i": 9,
+  "name": "Reacción cobra malfunction",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-b"
+  ],
+  "expectOk": false,
+  "secs": 25,
+  "equivalent": false
+ },
+ {
+  "i": 10,
+  "name": "Captura de Command: exige sin amigos",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-b"
+  ],
+  "expectOk": false,
+  "secs": 26,
+  "equivalent": false
+ },
+ {
+  "i": 11,
+  "name": "Soporte Division US 4→3",
+  "status": "DETECTADO",
+  "by": [
+   "GO.38-a"
+  ],
+  "expectOk": true,
+  "secs": 9,
+  "equivalent": false
+ },
+ {
+  "i": 12,
+  "name": "Sniper: sniper no se registra",
+  "status": "DETECTADO",
+  "by": [
+   "GO.21.12c-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ }
+]
