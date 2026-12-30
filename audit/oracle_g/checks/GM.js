@@ -25,6 +25,8 @@ function expectedCost(S, u, from, to, reverse) {
   if (th.craters) return { weak: 'craters', c };
   return { c, why };
 }
+// 8.F: hexes dentro de la línea roja discontinua; leídos del dibujo de map08 (superpuesto el listado sobre la imagen y comprobado a ojo)
+const MF8 = new Set('A4 A5 A6 A7 B3 B4 B5 B6 C4 C5 C6 C7 D3 D4 D5 D6 E4 E5 E6 E7 F3 F4 F5 F6 G4 G5 G6 G7 H3 H4 H5 H6 I4 I5 I6 I7 J4 J5 J6 J7 K5 K6 K7 K8 L5 L6 L7 L8 M6 M7 M8 M9 N6 N7 N8 N9 O7 O8 O9 O10 P7 P8 P9 P10 Q8 Q9 Q10 Q11 R8 R9 R10 R11'.split(' '));
 const FORT8H = ['J15', 'J16', 'K15', 'K16', 'K17', 'L14', 'L15', 'L16', 'M15', 'M16'];
 function sc8Trench(S, u, from, to) {
   if (S.scenario !== 8 || !u.fort || G.def(u).kind !== 'inf') return false;
@@ -43,6 +45,22 @@ module.exports = {
       const mv = G.dist(prev.map, e.from, e.to); if (mv !== 1) { ctx.viol('GM.35.1-a', `${u.key}: ${e.from}->${e.to} no son adyacentes (dist ${mv})`); continue; } ctx.ok('GM.35.1-a');
       const ex = expectedCost(prev, u, e.from, e.to, e.reverse);
       if (!ex) continue;
+      if (prev.scenario === 8 && G.def(u).kind === 'veh' && MF8.has(e.to)) { // 8.F: minefield AV
+        const av = events.find((x) => x.e === 'avMinefield' && x.unit === e.unit && x.hex === e.to);
+        if (!av) ctx.viol('GM.8.F-a', `${u.key} entra en ${e.to} (campo AV) sin ataque ni exención`);
+        else {
+          ctx.ok('GM.8.F-a');
+          if (av.exempt) { if (!(action.double && u.side === 'US')) ctx.viol('GM.8.F-b', 'exento sin Combined Arms + doble coste US'); else { ctx.ok('GM.8.F-b'); if (ex.c != null) ex.c *= 2; } }
+          else {
+            const sum = (d) => d.reduce((a, b) => a + b, 0); const ar = G.faceOf(u).armor;
+            if (av.at !== sum(av.dice) + 20 || av.dice.length !== 2) ctx.viol('GM.8.F-c', `AT ${av.at} vs 20+${av.dice}`); else ctx.ok('GM.8.F-c');
+            if (!ar || !(av.defense === (ar[1] != null ? ar[1] : ar[0]) || av.defense === ar[ar.length - 1])) ctx.viol('GM.8.F-d', `defensa ${av.defense} vs blindaje ${ar}`); else ctx.ok('GM.8.F-d');
+            if (av.dt !== sum(av.ddice) + av.defense) ctx.viol('GM.8.F-e', `DT ${av.dt} vs ${av.ddice}+${av.defense} (sin cobertura)`); else ctx.ok('GM.8.F-e');
+            if (av.hit !== (av.dt < av.at)) ctx.viol('GM.8.F-f', `hit ${av.hit} con dt ${av.dt} at ${av.at}`); else ctx.ok('GM.8.F-f');
+            if (av.hit && !events.some((x) => (x.e === 'hit' || x.e === 'eliminated') && x.unit === e.unit)) ctx.viol('GM.8.F-g', 'impacto sin consecuencia'); else if (av.hit) ctx.ok('GM.8.F-g');
+          }
+        }
+      }
       if (ex.imp) { // hex impasable: sólo si el vehículo va en carretera/en columna (24.10)
         if (!u.column && !(e.cost >= 0 && G.def(u).back.mode === 'leg')) ctx.viol('GM.24.2-imp', `${u.key} ${G.def(u).back.mode} entra en ${e.to} impasable ${ex.why || ''}`); else ctx.ok('GM.24.2-imp-WEAK');
         continue;
