@@ -27,8 +27,8 @@
     deployPlatoon: 'Dividir pelotón', setupDeploy: 'Dividir pelotón (despliegue inicial)', muster: 'Juntar pelotón', abandon: 'Abandonar vehículo', enterFort: 'Entrar en la fortificación', leaveFort: 'Salir de la fortificación', smokeGrenades: 'Granadas de humo', placeCommand: 'Colocar mando',
     playAsset: 'Jugar carta', airBarrage: 'Ataque aéreo', sniperTarget: 'Objetivo del francotirador', sniperResponse: 'Respuesta al francotirador',
     returnFire: 'Fuego de respuesta', opFire: 'Fuego de oportunidad', chooseMeleeTarget: 'Elegir defensor de la melé', meleeTarget: 'Elegir defensor de la melé',
-    counterbattery: 'Contrabatería', airSecond: 'Segunda pasada', letsGo: '¡Vamos!', playReaction: 'Jugar reacción', deploy: 'Desplegar', placeMarker: 'Colocar marcador',
-    placeBreach: 'Colocar brecha', fateReroll: 'Repetir tirada (Destino)', splitForce: 'Dividir fuerzas', hide: 'Ocultar unidad', placeConcealed: 'Colocar unidad oculta', skipPlacement: 'Saltar despliegue', giveOrder: 'Dar orden',
+    counterbattery: 'Contrabatería', airImpact: 'Elegir hex de impacto aéreo', airSecond: 'Segunda pasada', letsGo: '¡Vamos!', playReaction: 'Jugar reacción', deploy: 'Desplegar', placeMarker: 'Colocar marcador',
+    placeBreach: 'Colocar brecha', fateReroll: 'Repetir tirada (Destino)', splitForce: 'Dividir fuerzas', hide: 'Ocultar unidad', placeConcealed: 'Colocar unidad oculta', skipPlacement: 'Saltar despliegue', flakPick: 'Usar esta tirada del FlaKvierling', fortDone: 'Terminar de meter unidades en fortificaciones', giveOrder: 'Dar orden',
     begin: 'Comenzar orden', endOrder: 'Terminar orden', passReaction: 'Pasar',
     chooseAxis: 'Elegir eje de avance', hideFort: 'Ocultar fortificación', placeMines: 'Colocar minas', reinfElect: 'Refuerzos', eventChoice: 'Evento', cunningMove: 'Plan astuto (mover un cubo)',
     elusiveDiscard: 'Descartar batería (unidad escurridiza)', elusivePass: 'No usar la regla', elusiveMove: 'Mover unidad escurridiza', fieldsOfFire: 'Campos de fuego',
@@ -58,7 +58,7 @@
     'Weapon Malfunction': ['Fallo del arma', 'Por 1 de iniciativa, una unidad enemiga sufre un fallo del arma (activarla cuesta 2 más).'],
   };
   const evName = (n) => (EVENT[n] ? EVENT[n][0] : n);
-  const PRIMARY = { begin: 1, endOrder: 1, passReaction: 1, skipPlacement: 1, smokeDone: 1, elusivePass: 1 };
+  const PRIMARY = { fortDone: 1, begin: 1, endOrder: 1, passReaction: 1, skipPlacement: 1, smokeDone: 1, elusivePass: 1 };
 
   const units = () => global.FFEngine.require('./units.json');
   const hits = () => global.FFEngine.require('./hits.js');
@@ -97,6 +97,9 @@
     switch (field) {
       case 'ammo': return v === 'AP' ? 'Perforante (AP)' : v === 'HE' ? 'Explosiva (HE)' : String(v);
       case 'pivot': return v === true ? 'Girando para apuntar' : v === false || v === 0 ? 'Sin girar' : v === 1 ? 'Girar 60° a la derecha' : v === -1 ? 'Girar 60° a la izquierda' : String(v);
+      case 'pf': return v == null ? 'Giro mínimo (por defecto)' : `Girar para quedar mirando ${DIR_ARROW[v]} ${DIRS[v]}`;
+      case 'flakUse': return v ? '2.ª tirada' : '1.ª tirada';
+      case 'use': return v ? 'Usar la 2.ª tirada' : 'Usar la 1.ª tirada';
       case 'facing': return v == null ? 'Sin cambiar' : `Orientación ${DIR_ARROW[v]} ${DIRS[v]}`;
       case 'order': return ORDER[v] || v;
       case 'then': return v ? 'y luego ' + (ORDER[v] || v) : 'sin orden posterior';
@@ -104,10 +107,11 @@
       case 'card': return cardType(v) + ' (#' + v + ')';
       case 'unit': return S && S.units[v] ? unitName(S.units[v], true) + (S.units[v].hex ? ' en ' + S.units[v].hex : '') : String(v);
       case 'units': return Array.isArray(v) ? v.map((id) => (S && S.units[id] ? unitName(S.units[id], true) : id)).join(' + ') : String(v);
+      case 'ca': return Array.isArray(v) && v.length ? 'Reclama cobertura 0: ' + v.map((id) => (S && S.units[id] ? unitName(S.units[id], true) : id)).join(' + ') : 'Ninguna';
       case 'carry': return Array.isArray(v) && v.length ? 'Llevando marcador de mando' : 'Sin llevar nada';
       case 'breach': return v ? 'Abriendo brecha en el seto' : 'Movimiento normal';
       case 'smoke': return v ? 'Con humo' : 'Sin humo';
-      case 'wp': return v ? 'Fósforo blanco (WP)' : 'Humo / HE normal';
+      case 'wp': return v ? 'Fósforo blanco (WP): humo «2» + ataque' : 'Humo «5» / proyectil normal';
       case 'preplot': return v ? 'Preplanificado' : 'En el momento';
       case 'mode': return ({ barrage: 'Bombardeo', airStrike: 'Ataque aéreo', preRegistered: 'Fuego preregistrado', airFlip: 'Cambiar apoyo aéreo', flipCommand: 'Dar la vuelta a un marcador de mando', demolish: 'Demoler' })[v] || String(v);
       case 'choice': return v === 'eliminate' ? 'Eliminar la unidad' : v === 'lowerCnC' ? 'Reducir Mando y Control' : String(v);
@@ -116,6 +120,7 @@
       case 'melee': return v ? 'Melé: atacar al enemigo del mismo hex' : 'Disparo a distancia';
       case 'id': return S && S.units[v] ? unitName(S.units[v], true) + (S.units[v].hex ? ' en ' + S.units[v].hex : '') : S && S.markers[v] ? (MARKER[S.markers[v].type] || S.markers[v].type) + (S.markers[v].hex ? ' en ' + S.markers[v].hex : '') : String(v);
       case 'rocket': return v == null ? 'Sin cohete adicional' : 'Descartar ' + cardType(v) + ' (+1D, HE)';
+      case 'rocketX': return v == null ? 'Sin más cohetes' : 'y además ' + v.map((c) => cardType(c)).join(', ') + ' (+1D cada una)';
       case 'flameTarget': return v == null ? 'Objetivo automático' : S && S.units[v] ? unitName(S.units[v], true) + (S.units[v].hex ? ' en ' + S.units[v].hex : '') : String(v);
       case 'marker': return S && S.markers[v] ? (MARKER[S.markers[v].type] || S.markers[v].type) + (S.markers[v].hex ? ' en ' + S.markers[v].hex : '') : String(v);
       case 'spotter': return S && S.markers[v] ? 'Observador en ' + (S.markers[v].hex || '?') : String(v);
@@ -145,8 +150,8 @@
     }
   }
   function fieldTitle(field) {
-    return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
-      carry: 'Marcador de mando', breach: 'Tipo de movimiento', smoke: 'Humo', wp: 'Proyectil', preplot: 'Momento', mode: 'Modo', choice: 'Elección', special: 'Disparo especial',
+    return ({ group: 'Tirada', of: 'Tipo de tirada', noFort: 'Fortificación', ammo: 'Munición', pivot: 'Giro', pf: 'Orientación final del giro de puntería (34.121)', use: 'Tirada elegida (8.E)', id: 'Pieza', discard: 'Carta descartada', melee: 'Tipo de ataque', rocketX: 'Cohetes adicionales (cada uno +1D)', rocket: 'Cohete (+1D)', flameTarget: 'Objetivo del lanzallamas', side: 'Bando', facing: 'Orientación', order: 'Orden', then: 'Orden posterior', row: 'Fila de la matriz', card: 'Carta', unit: 'Unidad', units: 'Unidades',
+      carry: 'Marcador de mando', ca: 'Infantería que reclama cobertura 0 (35.3)', breach: 'Tipo de movimiento', smoke: 'Humo', wp: 'Proyectil', preplot: 'Momento', mode: 'Modo', choice: 'Elección', special: 'Disparo especial',
       marker: 'Marcador', spotter: 'Observador', edge: 'Arista', enter: 'Cráter', fateReturn: 'Destino', reinforce: 'Refuerzos', target: 'Objetivo', to: 'Destino', hex: 'Hex', sr: 'Hex de referencia',
       double: 'Movimiento doble', fort: 'Fortificación', corner: 'Esquina', take: 'Refuerzos', reserve: 'Unidad de reserva', key: 'Unidad', plusD: 'Bonificación', cmd: 'Mando', from: 'Origen', a: 'Primer hex', b: 'Segundo hex', cancel: 'Cancelar', skip: 'Decisión', buy: 'Pago' })[field] || field;
   }
@@ -195,6 +200,10 @@
       case 'placeMarker': return { t: `Marcador ${MARKER[e.type] || e.type} colocado en ${e.hex}.` };
       case 'reveal': return { t: `Avistamiento en ${e.hex} revelado: ${e.content}.` };
       case 'placementDone': return { t: 'Despliegue terminado.' };
+      case 'flakRolls': return { t: `FlaKvierling (8.E): dos tiradas ${(e.rolls || []).map((r, i) => (i + 1) + '.ª [' + r.dice.join('+') + '] ' + (r.miss ? 'falla' : 'acierta con ' + r.total) + (r.spent ? ' (Spent)' : '')).join(' / ')}; el jugador alemán elige cuál usa.`, cls: 'roll' };
+      case 'flakPick': return { t: `El jugador alemán usa la ${e.use ? '2.ª' : '1.ª'} tirada del FlaKvierling.`, side: 'GE' };
+      case 'fortStage': return { t: `${sd(e.side)} decide qué unidades entran en las fortificaciones de su hex (60.5).`, side: e.side };
+      case 'fortDone': return { t: `${sd(e.side)} no mete más unidades en fortificaciones.`, side: e.side };
       case 'fate': return { t: `El Destino pasa a ${sd(e.to)}${e.why ? ' (' + e.why + ')' : ''}.`, side: e.to };
       case 'barrageRoll': return { t: `Bombardeo sobre ${e.unit ? U(e.unit) : (e.marker && S && S.markers[e.marker] ? MARKER[S.markers[e.marker].type] || 'un marcador' : e.piece === 'fort' ? 'una fortificación' : 'un avistamiento') + (e.hex ? ' en ' + e.hex : '')}: tirada ${dice(e.dice)} vs ${e.tn} → ${e.hit ? 'IMPACTO' : 'sin efecto'}.`, cls: 'roll' };
       case 'hit': return { t: `${U(e.unit)} recibe marcador: ${hitName(e.marker, isVehKey(e.key))}.`, side: sideOfUnit(S, e.unit), cls: 'hit' };
@@ -207,6 +216,7 @@
       case 'letsGo': return { t: `¡Vamos! ${U(e.unit)} recupera la moral.`, side: 'US' };
       case 'commandEliminated': return { t: `Marcador de mando de ${sd(e.side)} eliminado.`, side: e.side };
       case 'barrageOffMap': return { t: 'El bombardeo cae fuera del mapa.' };
+      case 'airImpact': return { t: `Empate aéreo (26.6): ${sd(e.side)} elige el hex de impacto ${e.hex}.`, side: e.side };
       case 'counterbattery': return { t: `Contrabatería de ${sd(e.by)}: bombardeo cancelado.`, side: e.by };
       case 'rally': return { t: `${U(e.unit)} intenta reagruparse: ${dice(e.roll)} (objetivo ${e.target}) → ${e.ok ? 'se reagrupa' : e.red ? 'ELIMINADA' : 'fracasa'}.`, side: sideOfUnit(S, e.unit), cls: 'roll' };
       case 'mines': return { t: `Minas en ${e.hex} contra ${U(e.unit)}: ${dice(e.dice)} vs ${e.tn} → ${e.hit ? 'IMPACTO' : 'sin efecto'}.`, cls: 'roll' };
@@ -218,6 +228,8 @@
       case 'split': return { t: `${sd(e.side)} reparte sus fuerzas (${(e.reinforce || []).length} como refuerzo).`, side: e.side };
       case 'breach': return { t: `Brecha abierta (${EDGE[e.type] || e.type}) en ${e.edge}.` };
       case 'event': return { t: `EVENTO: ${evName(e.name)}.`, cls: 'order' };
+      case 'eventChit': return { t: `${evName(e.ev)}: ${U(e.unit)} recibe el marcador${e.ev === 'Hero' ? ' de héroe (se activa por 0 de iniciativa)' : e.ev === 'Weapon Malfunction' ? ' de fallo de arma (su próxima activación cuesta +2 de iniciativa)' : ''}.`, side: sideOfUnit(S, e.unit), cls: 'order' };
+      case 'eventMedic': return { t: `Médico: ${U(e.unit)} retira su marcador de impacto${e.hit ? ' (' + e.hit + ')' : ''}.`, side: sideOfUnit(S, e.unit) };
       case 'axis': return { t: `Eje de avance de EE. UU.: esquina ${e.corner}.` };
       case 'fateReroll': return { t: `${sd(e.side)} usa el Destino y repite la tirada (${e.of || ''}).`, side: e.side, cls: 'roll' };
       case 'fateGiven': return { t: `${sd(e.side)} recibe el Destino${e.why ? ' (' + (EVENT[e.why] ? EVENT[e.why][0] : e.why) + ')' : ''}.`, side: e.side };
@@ -256,7 +268,7 @@
       case 'melee': return { t: e.miss ? `Melé: el objetivo de ${U(e.unit)} ya no está.` : `Melé: ${U(e.unit)} contra ${U(e.target)} (tirada objetivo ${e.tn}).`, side: sideOfUnit(S, e.unit), cls: 'roll' };
       case 'avMinefield': return { t: e.exempt ? `${U(e.unit)} cruza el campo de minas sin riesgo.` : `Campo de minas en ${e.hex} contra ${U(e.unit)}: ${e.hit ? 'IMPACTO' : 'sin efecto'}.`, side: sideOfUnit(S, e.unit), cls: 'roll' };
       case 'reinforce': return { t: `${sd(e.side)} recibe sus refuerzos.`, side: e.side };
-      case 'rocketBonus': return { t: `${U(e.unit)} descarta ${cardType(e.card)} para añadir +1D al ataque con cohete (HE).`, side: sideOfUnit(S, e.unit) };
+      case 'rocketBonus': return { t: `${U(e.unit)} descarta ${cardType(e.card)} para añadir +1D al ataque con cohete (HE; los +1D de varias cartas se acumulan).`, side: sideOfUnit(S, e.unit) };
       case 'fireInvalid': return { t: `${U(e.unit)}: disparo no válido${e.why ? ' (' + e.why + ')' : ''}.`, side: sideOfUnit(S, e.unit) };
       case 'barrageInvalid': return { t: 'Bombardeo no válido (sin hex de referencia en el mapa).' };
       case 'trenchline': return { t: `${U(e.unit)} rompe el fuego de oportunidad desde la trinchera.`, side: sideOfUnit(S, e.unit) };
@@ -1928,6 +1940,9 @@
         G.lastViewer = side; curtain(side); return;
       }
       G.lastViewer = side; refresh();
+      // 60.5: «pueden» entrar en fuertes: aviso con OK antes de pedir la elección (el motor ya no mete a nadie solo)
+      if (st.phase === 'placement' && st.placement && st.placement.stage === 'fort') { const fk = 'fort' + st.turn + st.placement.why + side + st.placement.fi; if (G.fortNote !== fk) { G.fortNote = fk;
+        modal({ title: 'Fortificaciones del despliegue (60.5)', body: h('div', h('p', 'Tus unidades de infantería y cañones que comparten hex con un búnker, casamata o trinchera (Entrenchments) con sitio pueden entrar en ella (1 pelotón o 3 escuadras).'), h('p', 'Elige qué unidades entran con «Entrar en la fortificación»; cuando termines pulsa «Terminar de meter unidades en fortificaciones». Entrar no cuesta nada, pero las unidades que se quedan fuera no reciben el beneficio de la fortificación (43.11).')), buttons: [{ label: 'OK', cls: 'pri' }] }); } }
       if (st.phase === 'split' && !ui.wiz) { const L = legal(); if (L.length) startWizard(L, 'División de fuerzas'); }
       return;
     }
@@ -2091,12 +2106,12 @@
     if (field === 'edge') return typeof v === 'string' && hexExists(v.split('|')[0]) ? v.split('|')[0] : null;
     return null;
   }
-  const PRIO = ['unit', 'units', 'hex', 'to', 'target', 'sr', 'spotter', 'marker', 'fort', 'card', 'mode', 'order', 'row', 'then', 'choice', 'edge', 'facing', 'pivot', 'ammo', 'special', 'wp', 'smoke', 'preplot', 'carry', 'breach', 'double', 'enter', 'fateReturn'];
+  const PRIO = ['unit', 'units', 'hex', 'to', 'target', 'sr', 'spotter', 'marker', 'fort', 'card', 'mode', 'order', 'row', 'then', 'choice', 'edge', 'facing', 'pivot', 'ammo', 'special', 'wp', 'smoke', 'preplot', 'ca', 'carry', 'breach', 'double', 'enter', 'fateReturn'];
   // orden de preguntas del asistente cuando el defecto no es natural
   const FIELD_ORDER = {
     playAsset: ['card', 'mode', 'marker', 'unit', 'spotter', 'sr', 'smoke', 'wp', 'preplot', 'fateReturn'], airBarrage: ['spotter', 'sr'],
     eventChoice: ['reserve', 'unit', 'order', 'hex', 'facing'], cunningMove: ['from', 'to'], cutWire: ['marker', 'card'], commTrench: ['a', 'b', 'card'],
-    move: ['units', 'to', 'double', 'pivot', 'breach', 'carry'], deploy: ['unit', 'hex', 'facing'], placeBreach: ['marker', 'edge'], hideFort: ['fort', 'marker'], hide: ['unit', 'marker'],
+    move: ['units', 'to', 'ca', 'double', 'pivot', 'breach', 'carry'], deploy: ['unit', 'hex', 'facing'], placeBreach: ['marker', 'edge'], hideFort: ['fort', 'marker'], hide: ['unit', 'marker'],
   };
   function diffFields(cands) {
     if (cands.length < 2) return [];
@@ -2295,8 +2310,22 @@
     return { hl, rings };
   }
 
+  // ---- 23.1: herramienta de LOS — "a LOS check may be made at any time by either player": consulta pura entre dos hexes cualesquiera (no gasta orden ni Initiative)
+  function losToolClick(p) {
+    if (!p || !p.hex) { toast('Toca un hex del mapa (o vuelve a pulsar «Comprobar LOS» para cancelar).'); return; }
+    if (!ui.los.from) { ui.los.from = p.hex; toast('Primer hex: ' + p.hex + '. Toca el segundo hex.'); return; }
+    const from = ui.los.from, to = p.hex; ui.los = null;
+    const r = R.losCheck(S(), from, to); if (!r) { toast('Hex no válido.'); return; }
+    const E_ = r.elevation || {};
+    modal({ title: 'Línea de visión ' + from + ' → ' + to, body: h('div', h('p', { style: { fontWeight: '600' } }, r.los ? '✔ Hay línea de visión (LOS).' : '✘ La LOS está bloqueada.'),
+      h('dl.kv', h('dt', 'Distancia'), h('dd', r.distance + ' hex' + (r.distance === 1 ? '' : 'es')), h('dt', 'Hindrance'), h('dd', r.los ? String(r.hindrance) : '—'), h('dt', 'Motivo'), h('dd', r.reason || '—'),
+        h('dt', 'Niveles'), h('dd', 'origen ' + (E_.from || 0) + ' · destino ' + (E_.to || 0)), r.blockedAt ? h('dt', 'Bloquea en') : null, r.blockedAt ? h('dd', String(r.blockedAt)) : null),
+      h('p.muted', 'Consulta informativa (23.1): sólo cuenta el terreno y el Smoke; las unidades no estorban. No gasta orden ni Initiative.')), buttons: [{ label: 'Cerrar', cls: 'ghost' }] });
+  }
+  function toggleLosTool() { if (ui.los) { ui.los = null; toast('Comprobación de LOS cancelada.'); } else { ui.los = { from: null }; toast('Comprobar LOS: toca el primer hex y después el segundo.'); } }
   function onBoardClick(p) {
     if (!G.cfg) return;
+    if (ui.los) { losToolClick(p); return; }
     const st = S(), side = toAct();
     const w = ui.wiz;
     if (w && w.step) { // paso de selección en el mapa
@@ -2550,14 +2579,15 @@
     let msg = '';
     const p = st.pending, o = st.order;
     if (st.phase === 'split') msg = st.split && st.split.kind === 'axis' ? 'Elige la esquina del mapa que será la zona de entrada de EE. UU. (eje de avance).' : 'División de fuerzas (escenario 13): reparte los grupos entre «en el mapa» y «refuerzos» y asigna el mando.';
-    else if (st.phase === 'placement') msg = 'Despliegue: selecciona una pieza y colócala en un hex resaltado.';
+    else if (st.phase === 'placement') msg = st.placement && st.placement.stage === 'fort' ? 'Fortificaciones (60.5): elige qué unidades entran en la fortificación de su hex y pulsa «Terminar» cuando acabes.' : 'Despliegue: selecciona una pieza y colócala en un hex resaltado.';
     else if (p) {
       msg = ({ returnFire: 'Fuego de respuesta: puedes disparar con una unidad o pasar.', opFire: 'Fuego de oportunidad: elige una unidad que dispare contra la unidad que se mueve, o pasa.', meleeTarget: 'Melé: elige qué unidad defiende.', counterbattery: 'Contrabatería: puedes jugar una carta para cancelar el bombardeo.',
-        airSecond: 'Segunda pasada aérea: elige otro objetivo o pasa.', letsGo: '¡Vamos!: puedes recuperar una unidad con impacto.', sniperTarget: 'Francotirador: elige el marcador de mando enemigo al que disparar.', sniperResponse: 'Francotirador: elige la consecuencia.',
+        flakPick: 'FlaKvierling (8.E): se han hecho dos tiradas; elige cuál usar y se ignora la otra.',
+        airSecond: 'Segunda pasada aérea: elige otro objetivo o pasa.', airImpact: 'Ataque aéreo: hexes ocupados equidistantes del impacto; elige cuál sufre el ataque (26.6).', letsGo: '¡Vamos!: puedes recuperar una unidad con impacto.', sniperTarget: 'Francotirador: elige el marcador de mando enemigo al que disparar.', sniperResponse: 'Francotirador: elige la consecuencia.',
         reinfElect: 'Refuerzos: has superado la tirada de 2d10 (' + (p.total != null ? 'menor que ' + p.total : 'menor que el turno') + '); puedes recibir ahora todos tus refuerzos o esperar.',
         cunningPlan: 'Plan astuto: puedes mover un cubo de la matriz de una fila a otra, o dejarlo como está.',
         elusiveTD: 'Unidad escurridiza (4.B): puedes descartar una carta de batería para cancelar el disparo y mover el cañón.', elusiveMove: 'Unidad escurridiza: elige el hex al que se desplaza (o quédate).',
-        smokePlace: 'Granadas de humo: coloca los marcadores en hexes resaltados (' + (p.left != null ? p.left + ' por colocar' : '') + ') y termina cuando quieras.', placeMines: 'Minas: elige el hex donde colocar el marcador de minas (puede ser el mismo u otro adyacente).',
+        smokePlace: p.fixed ? 'Barrage de humo (41.21): toca cada hex resaltado (' + (p.left != null ? p.left + ' por resolver' : '') + ') y elige humo «5» o fósforo blanco «2» + ataque; hay que resolverlos todos.' : 'Granadas de humo: coloca los marcadores en hexes resaltados (' + (p.left != null ? p.left + ' por colocar' : '') + ') y termina cuando quieras.', placeMines: 'Minas: elige el hex donde colocar el marcador de minas (puede ser el mismo u otro adyacente).',
         event: 'Evento «' + FFN.evName(p.ev) + '»: ' + ((FFN.EVENT[p.ev] || [])[1] || '') })[p.type] || ('Reacción: ' + p.type);
     } else if (o) {
       msg = o.stage === 'prep'
@@ -2912,9 +2942,9 @@
   function openMore() {
     const objDlg = () => { const st = S(), sc = C.loadScenario(st.scenario), objs = C.objectives(st); const ctl = { US: 0, GE: 0, none: 0 }; objs.forEach((l) => { ctl[(st.control && st.control[l]) || 'none']++; });
       modal({ title: sc.title, body: h('div', h('div.muted', sc.location + ' · ' + sc.date), h('dl.kv', { style: { marginTop: '8px' } }, h('dt', 'Turno'), h('dd', String(st.turn)), h('dt', 'Muerte súbita'), h('dd', 'a partir del turno ' + st.suddenDeath), h('dt', 'Objetivos'), h('dd', `EE. UU. ${ctl.US} · sin dueño ${ctl.none} · Alemania ${ctl.GE}`)), h('p', (sc.victory && sc.victory.text) || '')), buttons: [{ label: 'Cerrar', cls: 'pri' }] }); };
-    const rows = [['b-obj', '🎯', 'Objetivos del escenario'], ['b-faq', '❓', 'FAQ de la acción en curso'], ['b-rules', '📖', 'Consultar las reglas'], ['b-tut', '🎓', 'Tutoriales'], ['b-save', '💾', 'Guardar / cargar partida'], ['b-set', '⚙', 'Ajustes'], ['b-menu', '☰', 'Menú principal']];
+    const rows = [['b-obj', '🎯', 'Objetivos del escenario'], ['b-los', '👁', 'Comprobar línea de visión (LOS)'], ['b-faq', '❓', 'FAQ de la acción en curso'], ['b-rules', '📖', 'Consultar las reglas'], ['b-tut', '🎓', 'Tutoriales'], ['b-save', '💾', 'Guardar / cargar partida'], ['b-set', '⚙', 'Ajustes'], ['b-menu', '☰', 'Menú principal']];
     let m; const close = () => { const sc = $$('.scrim', $('#modal-root')).pop(); sc && sc.click(); };
-    const body = h('div.choices', rows.map(([id, ic, t]) => h('button', { onclick: () => { close(); setTimeout(() => (id === 'b-obj' ? objDlg() : $('#' + id).click()), 60); } }, h('span', { style: { width: '26px', textAlign: 'center' } }, ic), t)));
+    const body = h('div.choices', rows.map(([id, ic, t]) => h('button', { onclick: () => { close(); setTimeout(() => (id === 'b-obj' ? objDlg() : id === 'b-los' ? toggleLosTool() : $('#' + id).click()), 60); } }, h('span', { style: { width: '26px', textAlign: 'center' } }, ic), t)));
     modal({ title: 'Más opciones', body, buttons: [{ label: 'Cerrar', cls: 'ghost' }] });
   }
   function init() {

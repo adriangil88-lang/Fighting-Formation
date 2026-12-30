@@ -307,7 +307,7 @@
 
   // ------------------------------------------------------------------ contexto de decisión para los priors (barato, sin apply)
   const TACTICAL = new Set(['move', 'advance', 'fire', 'opFire', 'returnFire', 'melee', 'rally', 'playAsset', 'airBarrage', 'exit', 'sniperTarget', 'sniperResponse', 'insideCrater', 'counterbattery', 'letsGo', 'smokeGrenades', 'playReaction', 'fateReroll']);
-  const DETERMINISTIC_STRUCT = new Set(['activate', 'begin', 'endOrder', 'doneUnit', 'deployPlatoon', 'muster', 'placeCommand', 'passReaction', 'pivot', 'abandon', 'enterFort', 'leaveFort', 'deploy', 'hide', 'placeMarker', 'placeConcealed', 'skipPlacement']);
+  const DETERMINISTIC_STRUCT = new Set(['activate', 'begin', 'endOrder', 'doneUnit', 'deployPlatoon', 'muster', 'placeCommand', 'passReaction', 'pivot', 'abandon', 'flakPick', 'enterFort', 'fortDone', 'leaveFort', 'deploy', 'hide', 'placeMarker', 'placeConcealed', 'skipPlacement']);
   function actorUnit(S, a) { return S.units[a.unit || (a.units && a.units[0])] || null; }
 
   /** amenaza esperada sobre un hex por enemigos visibles (distancia, LOS estática, cobertura) */
@@ -480,6 +480,9 @@
         break;
       }
       case 'muster': { const u = S.units[a.units && a.units[0]]; if (S.scenario === 7 && side === 'US' && u && /^US_Rifle/.test(u.key) && pc.goal.list.length) s -= 4; else if (S.vpOn) s += 0.5 * P.wSplitVP; break; }
+      case 'flakPick': { // 8.E: elige la tirada del FlaKvierling que mejor resultado da (acierta > falla, mayor total, sin Spent)
+        const rs = S.pending && S.pending.rolls; if (!rs) break; const sc = (r) => (r.miss ? 0 : 100 + r.total) - (r.spent ? 1 : 0); s += 4 * (sc(rs[a.use]) - sc(rs[1 - a.use])) / 100; break; }
+      case 'fortDone': s -= 3; break;   // 60.5: entrar en los fuertes del despliegue es casi siempre mejor que no hacerlo (la opción sigue siendo del jugador)
       case 'enterFort': s += P.wFortEnter; break;   // 43.11: cobertura gratis (el movimiento posterior ya saca de la fortificación)
       case 'leaveFort': s -= 2.5 + P.wFortStay; break;   // casi nunca útil; mover/avanzar ya sale solo
       case 'giveOrder': {
@@ -766,7 +769,7 @@
   const CARD_KEEP = { SmokeGrenades: 0.6, LetsGo: 0.5, Counterbattery: 1.2, Demolitions: 0.8, CommandControl: 1.4, Bazooka: 1.3, RPzB: 1.3, Panzerfaust: 1.3, LightMortars: 2, LightBattery: 2.4, MortarBattery: 2.6, MediumBattery: 3, HeavyBattery: 3.4, SuperHeavyBattery: 3.6, Fighter: 3, FighterBomber: 3.2 };
   function fixDiscard(S, side, a) {
     if (!a || !(a.type === 'fire' || a.type === 'opFire' || a.type === 'returnFire') || a.melee || (!a.special && a.rocket == null) || a.fateReturn) return a;
-    const hand = (S.hands[side] || []).filter((id) => id !== a.rocket); if (!hand.length) return a;
+    const used = [a.rocket].concat(a.rocketX || []); const hand = (S.hands[side] || []).filter((id) => !used.includes(id)); if (!hand.length) return a;
     if (a.discard != null && hand.includes(a.discard)) return a;
     const A_ = A().ASSETS; let best = hand[0], bv = 1e9;
     for (const id of hand) { const v = CARD_KEEP[A_[id] && A_[id].type] != null ? CARD_KEEP[A_[id].type] : 2; if (v < bv) { bv = v; best = id; } }
