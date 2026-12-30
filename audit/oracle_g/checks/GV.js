@@ -7,7 +7,7 @@ const OBJ = { 3: { side: 'US', v: 8 }, 4: { side: 'US', v: 8 }, 5: { side: 'US',
 const INIT_VP = { 11: -12, 13: -14 }; // 'VP Marker: 12 (German)' / '14 (German)'
 const INIT_CTRL = { 0: { A2: 'US', R4: 'GE' }, 6: 'US', 2: 'US', 1: 'GE', 3: 'GE', 4: 'GE', 5: 'GE', 7: 'GE', 11: 'GE', 13: 'GE' };
 const kindOf = (k) => G.UNITS[k].kind === 'veh' ? 'veh' : G.UNITS[k].kind === 'gun' ? 'gun' : 'inf';
-let sh = null, shLast = null, pend7 = false, lock7 = {};
+let prePend7 = false, sh = null, shLast = null, pend7 = false, lock7 = {};
 const action7 = (t) => t.action.type;
 module.exports = {
   id: 'GV',
@@ -22,9 +22,10 @@ module.exports = {
   },
   step(ctx, t) {
     const { prev, next, events, sc } = t; if (t.mid) return;
-    if (t.reroll) { ctx.skip('GV.fate-reroll', 'la repetición Fate sustituye el paso anterior; se resincroniza la sombra'); sh.vp = next.vp; sh.ctl = Object.assign({}, next.control); pend7 = sc === 7 && events.some((e) => e.e === 'turn') && !events.some((e) => e.e === 'vp' && /objective turn/.test(e.why || '')); return; }
+    if (t.reroll) { ctx.skip('GV.fate-reroll', 'la repetición Fate sustituye el paso anterior; se resincroniza la sombra'); sh.vp = next.vp; sh.ctl = Object.assign({}, next.control); pend7 = sc === 7 && (prePend7 || events.some((e) => e.e === 'turn')) && !events.some((e) => e.e === 'vp' && /objective turn/.test(e.why || '')); return; }
     shLast = JSON.parse(JSON.stringify(sh));
     let tracked = false;
+    prePend7 = pend7;
     for (const e of events) {
       if (e.e === 'eliminated' && ELIM[sc] && e.why !== 'exit') {
         const r = ELIM[sc]; const u = prev.units[e.unit]; if (!u) continue; const gainer = u.side === 'US' ? 'GE' : 'US';
