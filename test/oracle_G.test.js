@@ -20,6 +20,13 @@ const R = require('../engine/rules'), C = require('../engine/core'), AI = requir
   for (const [sc, want] of [[5, 0], [4, 2]]) { const S = R.createState(sc, { seed: 1 }); S.vpOn = true; S.vp = 0; const g = C.spawnUnit(S, 'US_M1_57mm_AT_Gun', 'US', null, {}); V.onEliminated(S, g, []);
     assert.strictEqual(S.vp, want ? -want : 0, `sc${sc}: cañón US eliminado debe dar ${want} VP a GE, vp=${S.vp}`); } }
 
+// (1c) escenario 9: los puntos "al norte del arroyo" cuentan vehículos e infantería; un cañón no es ninguno de los dos (como en las eliminaciones: gun 0)
+{ const V = require('../engine/victory'); const Z = require('../engine/zones'); const S = R.createState(9, { seed: 1 }); const north = [...Z.northOfStream(C.getMap(S))][0];
+  for (const x of C.unitList(S)) if (x.loc === 'map') delete S.units[x.id];
+  C.spawnUnit(S, 'US_M1_57mm_AT_Gun', 'US', north, { facing: 0, loc: 'map' }); S.vp = 0; S.fate = 'GE';
+  assert.strictEqual(V.finalOutcome(S).winner, 'GE', 'un cañón US al norte no da VP (net 0 => Fate)');
+  C.spawnUnit(S, 'US_Rifle', 'US', north === 'A1' ? 'A2' : north, { loc: 'map' }); }
+
 // (2) oráculo G en una muestra
 const h = spawnSync('node', [path.join(__dirname, '../audit/oracle_g/harness_g.js'), '--sc', '4,7,8', '--seeds', '264,211,221', '--lv', 'mix', '--quiet'], { encoding: 'utf8' });
 assert.strictEqual(h.status, 0, h.stdout + h.stderr);

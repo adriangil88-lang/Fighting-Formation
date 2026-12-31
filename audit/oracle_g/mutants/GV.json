@@ -7,7 +7,9 @@
   "expect": "GV",
   "sc": "3",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "control"
+  ],
   "seeds": "920,921,922,923,924,925",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -20,7 +22,9 @@
   "expect": "GV",
   "sc": "4",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "elim"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -33,7 +37,9 @@
   "expect": "GV",
   "sc": "4",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "elim"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -46,7 +52,9 @@
   "expect": "GV",
   "sc": "6",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "control"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -61,8 +69,7 @@
   "lv": "random",
   "extra": [],
   "seeds": "920,921,922",
-  "checks": "GV,GO",
-  "directed": "directed/GV.js"
+  "checks": "GV,GO"
  },
  {
   "name": "s7 elim both inf 1→2",
@@ -72,7 +79,9 @@
   "expect": "GV",
   "sc": "7",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "elim"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -85,7 +94,9 @@
   "expect": "GV",
   "sc": "9",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "s9"
+  ],
   "seeds": "920,921,922,923,924",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -98,7 +109,9 @@
   "expect": "GV",
   "sc": "10",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "exit"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -111,7 +124,9 @@
   "expect": "GV",
   "sc": "10",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "exit"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -124,7 +139,9 @@
   "expect": "GV",
   "sc": "10",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "exit"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -137,7 +154,9 @@
   "expect": "GV",
   "sc": "11",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "control"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -150,7 +169,9 @@
   "expect": "GV",
   "sc": "13",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "control"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -163,7 +184,9 @@
   "expect": "GV",
   "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "control"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -176,7 +199,9 @@
   "expect": "GV",
   "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "fin"
+  ],
   "seeds": "920,921,922,923,924,925,926,927",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -189,10 +214,14 @@
   "expect": "GV",
   "sc": "0",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "fin"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
-  "directed": "directed/GV.js"
+  "directed": "directed/GV.js",
+  "equivalent": true,
+  "why": "a===b se resuelve antes (tie → Fate), así que a>b y a>=b son idénticos en la rama restante."
  },
  {
   "name": "geAtLeast n 3→2",
@@ -202,7 +231,9 @@
   "expect": "GV",
   "sc": "2",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "fin"
+  ],
   "seeds": "920,921,922,923,924",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -215,7 +246,9 @@
   "expect": "GV",
   "sc": "9",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "s9"
+  ],
   "seeds": "920,921,922,923,924",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -228,7 +261,9 @@
   "expect": "GV",
   "sc": "9",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "s9"
+  ],
   "seeds": "920,921,922,923,924",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -241,7 +276,9 @@
   "expect": "GV",
   "sc": "12",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "fin"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -254,7 +291,9 @@
   "expect": "GV",
   "sc": "8",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "fin"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -267,7 +306,9 @@
   "expect": "GV",
   "sc": "8",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "fin"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"
@@ -280,7 +321,9 @@
   "expect": "GV",
   "sc": "7",
   "lv": "random",
-  "extra": [],
+  "extra": [
+   "elim"
+  ],
   "seeds": "920,921,922",
   "checks": "GV,GO",
   "directed": "directed/GV.js"

@@ -69,6 +69,20 @@ module.exports = {
         const net = next.vp + pts, exp = net > 0 ? 'US' : net < 0 ? 'GE' : next.fate;
         if (go9.winner !== exp) ctx.viol('GV.9-c', `fin SD sc9: VP ${next.vp} + norte ${pts} = ${net} → ${exp}, ganador ${go9.winner}`); else ctx.ok('GV.9-north');
       } }
+    if (sc === 8) { // inmediata: infantería US fresca en el hex objetivo (portal este); al final: fresca en un hex de Fort sin alemanes
+      const objH = Object.keys(G.ter(next.map).hexes).filter((h) => G.ter(next.map).hexes[h].objective);
+      const fresh = (u) => u.side === 'US' && G.UNITS[u.key].kind === 'inf' && !u.hit;
+      const onObj = objH.some((h) => T.onMap(next, h).some(fresh));
+      if (onObj && next.phase !== 'over' && !t.reroll) ctx.viol('GV.8-a', `infantería US fresca en el objetivo ${objH} y la partida sigue`); else if (onObj) ctx.ok('GV.8-a');
+      const g8 = events.find((e) => e.e === 'gameOver');
+      if (g8 && /portal/i.test(g8.reason || '')) { if (!onObj) ctx.viol('GV.8-c', 'victoria inmediata por el portal sin infantería US fresca en el objetivo'); else ctx.ok('GV.8-c'); }
+      if (g8 && /sudden/i.test(g8.reason || '')) { const okF = [...G.FORT8].some((h) => { const here = T.onMap(next, h); return here.some(fresh) && !here.some((u) => u.side === 'GE'); }); const exp = okF ? 'US' : 'GE';
+        if (g8.winner !== exp) ctx.viol('GV.8-b', `fin sc8: Fort ${okF} → ${exp}, ganador ${g8.winner}`); else ctx.ok('GV.8-b'); }
+    }
+    if (sc === 12) { const g12 = events.find((e) => e.e === 'gameOver');
+      if (g12 && /sudden/i.test(g12.reason || '')) { const imp = require('../../../data/extra.json').s12.improved; const th = G.ter(next.map).hexes;
+        const held = Object.values(next.units).some((u) => u.side === 'US' && u.loc === 'map' && !u.hit && u.hex && th[u.hex] && th[u.hex].type === 'building' && imp[u.hex]); const exp = held ? 'US' : 'GE';
+        if (g12.winner !== exp) ctx.viol('GV.12-a', `fin sc12: unidad fresca en edificio con carretera mejorada ${held} → ${exp}, ganador ${g12.winner}`); else ctx.ok('GV.12-a'); } }
     // fin de partida
     const go = events.find((e) => e.e === 'gameOver');
     if (go) {
@@ -77,7 +91,7 @@ module.exports = {
       if ([3, 4, 5, 6, 7, 10, 11, 13].includes(sc)) exp = sgn || fate;
       if (sc === 1) exp = cnt('US') === 5 ? 'US' : 'GE';
       if (sc === 2) exp = cnt('GE') >= 3 ? 'GE' : 'US';
-      if (sc === 0) exp = cnt('US') > cnt('GE') ? 'US' : cnt('GE') > cnt('US') ? 'GE' : null;
+      if (sc === 0) exp = cnt('US') > cnt('GE') ? 'US' : cnt('GE') > cnt('US') ? 'GE' : fate; // empate: poseedor de Fate (21.3)
       if (exp && go.winner !== exp) {
         if (sc === 9 || sc === 13 && /exit|immediate/i.test(go.reason || '')) ctx.ok('GV.21.3-skip'); else ctx.viol('GV.21.3-a', `sc${sc}: ganador ${go.winner} vs esperado ${exp} (vp ${next.vp}, control US ${cnt('US')} GE ${cnt('GE')}, fate ${fate}) [${go.reason}]`);
       } else if (exp) ctx.ok('GV.21.3-a'); else if (sc === 0) ctx.ok('GV.21.3-tie-WEAK');

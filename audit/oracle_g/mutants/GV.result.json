@@ -2,37 +2,45 @@
  {
   "i": 0,
   "name": "s3 objVP US 8→7",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 4,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 25,
   "equivalent": false
  },
  {
   "i": 1,
   "name": "s4 elim veh 3→2",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 3,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 59,
   "equivalent": false
  },
  {
   "i": 2,
   "name": "s4 elim gun 2→1",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 3,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 65,
   "equivalent": false
  },
  {
   "i": 3,
   "name": "s6 objVP GE 6→5",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 31,
   "equivalent": false
  },
  {
@@ -52,154 +60,185 @@
   "name": "s7 elim both inf 1→2",
   "status": "DETECTADO",
   "by": [
-   "GV.22.1-a"
+   "directed/GV.js"
   ],
   "expectOk": true,
-  "secs": 1,
+  "secs": 89,
   "equivalent": false
  },
  {
   "i": 6,
   "name": "s9 geWinAt 33→34",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 0,
   "equivalent": false
  },
  {
   "i": 7,
   "name": "s10 exit pl 3→2",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 22,
   "equivalent": false
  },
  {
   "i": 8,
   "name": "s10 exit sq 1→0",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 21,
   "equivalent": false
  },
  {
   "i": 9,
   "name": "s10 exit freshOnly off",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 21,
   "equivalent": false
  },
  {
   "i": 10,
   "name": "s11 objVP US 3→4",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 5,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 36,
   "equivalent": false
  },
  {
   "i": 11,
   "name": "s13 objVP US 7→6",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 3,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 34,
   "equivalent": false
  },
  {
   "i": 12,
   "name": "Pérdida de objetivo no resta",
-  "status": "SOLO-CRASH",
-  "by": [],
-  "expectOk": false,
-  "secs": 25,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 22,
   "equivalent": false
  },
  {
   "i": 13,
   "name": "Empate: gana US en vez de Fate",
-  "status": "SOLO-CRASH",
-  "by": [],
-  "expectOk": false,
-  "secs": 25,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 5,
   "equivalent": false
  },
  {
   "i": 14,
   "name": "most: a>b → a>=b",
-  "status": "SOBREVIVE",
+  "status": "EQUIVALENTE",
   "by": [],
-  "expectOk": false,
-  "secs": 0,
-  "equivalent": false
+  "expectOk": true,
+  "secs": 10,
+  "equivalent": true,
+  "why": "a===b se resuelve antes (tie → Fate), así que a>b y a>=b son idénticos en la rama restante."
  },
  {
   "i": 15,
   "name": "geAtLeast n 3→2",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 19,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 28,
   "equivalent": false
  },
  {
   "i": 16,
   "name": "endNorthOfStream veh platoon 9→8",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 4,
   "equivalent": false
  },
  {
   "i": 17,
   "name": "endNorthOfStream inf pl 3→2",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 2,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 4,
   "equivalent": false
  },
  {
   "i": 18,
   "name": "s12 fresh no requerido",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 9,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 60,
   "equivalent": false
  },
  {
   "i": 19,
   "name": "s8 fort: fresca no requerida",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 8,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 39,
   "equivalent": false
  },
  {
   "i": 20,
   "name": "s8 portal L16 no exige fresca",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 8,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 52,
   "equivalent": false
  },
  {
   "i": 21,
   "name": "Sin VP por elim de unidad propia: gain===side",
-  "status": "SOBREVIVE",
-  "by": [],
-  "expectOk": false,
-  "secs": 1,
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 11,
   "equivalent": false
  }
 ]

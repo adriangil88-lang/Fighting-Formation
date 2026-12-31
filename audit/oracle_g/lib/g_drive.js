@@ -19,6 +19,7 @@ function drive(S, pol, opts) {
     const t = { prev: S, action: a, rawPrev: S, rawAction: a, reroll: false, next: r.state, events: r.events, side, n, sc, seed, evOn: false, mid: !!(r.state.pending && r.state.pending.type === 'flakPick') };
     for (const m of MODS) if (m.step) m.step(ctx, t);
     S = r.state; n++;
+    if (process.env.G_BAIL && Object.keys(V).length) { console.log('G_BAIL: violación, salgo'); process.exit(1); }
   }
   return { S, n };
 }

@@ -131,7 +131,7 @@ function finalOutcome(S) {
   let net = S.vp;
   if (c.endNorthOfStream) {
     const north = Z.northOfStream(C.getMap(S)); let pts = 0;
-    for (const u of C.unitList(S)) if (u.side === 'US' && C.onMap(u) && north.has(u.hex)) pts += C.isVeh(u) ? (C.isPlatoon(u) ? 9 : 3) : (C.isPlatoon(u) ? 3 : 1);
+    for (const u of C.unitList(S)) if (u.side === 'US' && C.onMap(u) && north.has(u.hex) && kindOf(u) !== 'gun') pts += C.isVeh(u) ? (C.isPlatoon(u) ? 9 : 3) : (C.isPlatoon(u) ? 3 : 1);
     net += pts;
   }
   if (net === 0) return tie('VP 0');
