@@ -1,0 +1,28 @@
+[
+ {
+  "name": "Cup: remove no devuelve el marcador",
+  "file": "engine/core.js",
+  "find": "function removeHitMarker(S, u) { if (u.hit) { HIT.returnKind(S.cup, u.hit); u.hit = null; } }",
+  "replace": "function removeHitMarker(S, u) { if (u.hit) { u.hit = null; } }",
+  "expect": "GL.60.23",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz"
+  ],
+  "seeds": "940,941",
+  "checks": "GL,GR"
+ },
+ {
+  "name": "Cup: inmovilización no devuelve",
+  "file": "engine/rules.js",
+  "find": "if (imm) { if (u.hit) C.HIT.returnKind(S.cup, u.hit); u.hit = k; }",
+  "replace": "if (imm) { u.hit = k; }",
+  "expect": "GL.60.23",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [],
+  "seeds": "940,941",
+  "checks": "GL,GR"
+ }
+]

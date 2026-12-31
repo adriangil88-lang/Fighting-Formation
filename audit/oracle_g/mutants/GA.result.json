@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "name": "Rally ofrece unidades frescas",
+  "status": "DETECTADO",
+  "by": [
+   "GA.36-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Fire: permite sin ap/he",
+  "status": "DETECTADO",
+  "by": [
+   "GA.30.1-b"
+  ],
+  "expectOk": true,
+  "secs": 23,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Move: speed 0 puede mover",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GD.js"
+  ],
+  "expectOk": true,
+  "secs": 173,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Activa unidad ya activada",
+  "status": "DETECTADO",
+  "by": [
+   "GA.30.1-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 4,
+  "name": "Activa unidad con done",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 44,
+  "equivalent": true,
+  "why": "u.done sólo se pone en unidades ya activadas en la orden (u.activated=true) y se limpia al terminar la orden; la guarda u.activated ya las excluye."
+ }
+]

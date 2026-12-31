@@ -36,6 +36,10 @@ module.exports = {
               if (th && !road && th.type === 'commTrench') ctx.viol('GA.24.2-a', `${u.key} puede entrar en commTrench ${a.to}`); else if (th) ctx.ok('GA.24.2-a'); }
           } }
       }
+      if (a.type === 'activate') { const u = prev.units[a.unit], d = G.def(u);
+        if (u.activated || u.done || u.loc !== 'map') ctx.viol('GA.30.1-a', `se ofrece activar ${u.key} ya activada/hecha/fuera del mapa`); else ctx.ok('GA.30.1-a');
+        if (nm === 'Fire' && !(d.front.ap || d.front.he || d.back.ap || d.back.he)) ctx.viol('GA.30.1-b', `Fire ofrece activar ${u.key} sin armas`); else if (nm === 'Fire') ctx.ok('GA.30.1-b');
+        if ((nm === 'Move' || nm === 'Assault') && !(d.back.speed > 0)) ctx.viol('GA.30.1-c', `${nm} ofrece activar ${u.key} de velocidad ${d.back.speed}`); else if (nm === 'Move' || nm === 'Assault') ctx.ok('GA.30.1-c'); }
       if (a.type === 'activate' && nm === 'Rally') { const u = prev.units[a.unit]; if (!u.hit) ctx.viol('GA.36-a', `Rally ofrece activar ${u.key} fresca`); else ctx.ok('GA.36-a'); }
       if (a.type === 'rally') { const u = prev.units[a.unit]; if (!u.hit) ctx.viol('GA.36-b', `rally ofrecido a ${u.key} sin marcador`); else ctx.ok('GA.36-b'); }
     }

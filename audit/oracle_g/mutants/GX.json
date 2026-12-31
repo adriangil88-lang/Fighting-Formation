@@ -46,5 +46,20 @@
   ],
   "seeds": "930,931",
   "checks": "GX,GF"
+ },
+ {
+  "name": "Carta jugada no sale de la mano",
+  "file": "engine/rules.js",
+  "find": "S.hands[side].splice(k, 1); S.discards[side].unshift(id);",
+  "replace": "S.discards[side].unshift(id);",
+  "expect": "GX.10",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--prefer",
+   "playAsset"
+  ],
+  "seeds": "940,941",
+  "checks": "GX"
  }
 ]

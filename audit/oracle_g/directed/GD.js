@@ -96,6 +96,10 @@ for (const [sc, hs] of [[4, ['B4', 'B5']], [11, ['H12', 'H13']]]) {
     D.drive(S, moveTo(us, b, 'Move'), { sc, seed: 260 + mvTried, max: 14, tag: `GD minas salida de ${fk} ${a}->${b}` }); } }
 
 // ---- límite de iniciativa (30.1): no se puede gastar más allá del "20" del rival; el caso frontera (quedar EN 20) sí es legal ----
+// ---- unidades de velocidad 0 (obús 155 mm): no se ofrecen para Move/Assault (GA.30.1-c) ----
+for (const order of ['Move', 'Assault']) for (const sc of [4, 11]) for (const key of ['US_M1_155mm_Howitzer', 'US_M1_155mm_Howitzer_PL']) { mvTried++;
+  const { S, us } = stage(sc, 300 + mvTried, 'US', [{ key, hex: Object.keys(G.geo(R.createState(sc, { seed: 1 }).map).m)[40], facing: 0 }]);
+  D.drive(S, (st, side, la) => { if (side !== 'US') return la.find((a) => /pass/i.test(a.type)) || null; return la.find((a) => a.type === 'giveOrder' && a.order === order) || la.find((a) => a.type === 'begin' || a.type === 'endOrder') || null; }, { sc, seed: 300 + mvTried, max: 6, tag: `GD velocidad0 ${order} ${key}` }); }
 let badInit = 0;
 { let bad = 0, edge = 0; const edgeSide = {}; const sc = 12;
   for (const side of ['US', 'GE']) for (const cmdCost of [1, 2]) for (const seed of [11, 12, 13]) {
