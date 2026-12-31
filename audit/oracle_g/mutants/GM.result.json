@@ -29,7 +29,7 @@
    "directed/GD.js"
   ],
   "expectOk": true,
-  "secs": 140,
+  "secs": 125,
   "equivalent": false
  },
  {
@@ -62,7 +62,7 @@
    "directed/GD.js"
   ],
   "expectOk": true,
-  "secs": 128,
+  "secs": 69,
   "equivalent": false
  },
  {
@@ -73,7 +73,7 @@
    "directed/GD.js"
   ],
   "expectOk": true,
-  "secs": 134,
+  "secs": 75,
   "equivalent": false
  },
  {
@@ -95,7 +95,7 @@
    "directed/GD.js"
   ],
   "expectOk": true,
-  "secs": 124,
+  "secs": 72,
   "equivalent": false
  },
  {
@@ -128,7 +128,7 @@
    "directed/GD.js"
   ],
   "expectOk": true,
-  "secs": 122,
+  "secs": 89,
   "equivalent": false
  },
  {

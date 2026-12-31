@@ -92,9 +92,13 @@
   "regla": "Condiciones de victoria exactas de los escenarios 8 (infantería US fresca en uno de los diez hexes Fort sin unidad alemana) y 12 (unidad US fresca en un hex de ",
   "tipo_previo": "lectura-decidida",
   "estado_previo": "irreductible",
-  "estado_G": "limite",
-  "checks_G": [],
-  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: condiciones de victoria exactas del escenario 8 (infantería fresca en el fuerte)"
+  "estado_G": "cerrada",
+  "checks_G": [
+   "GV.8-a",
+   "GV.8-b",
+   "GV.8-c"
+  ],
+  "motivo_G": "escenario 8: victoria inmediata (infantería US fresca en el objetivo) y final (fresca en uno de los diez hexes de Fort sin alemanes), construido con estados fabricados (directed/GV.js fin)"
  },
  {
   "id": "23.1-i",
@@ -1469,9 +1473,13 @@
   "regla": "Escenario 9 Victoria: «north of the stream» en hexes con arroyo en sus bordes",
   "tipo_previo": "lectura-decidida",
   "estado_previo": "irreductible",
-  "estado_G": "limite",
-  "checks_G": [],
-  "motivo_G": "ambigüedad del texto resuelta por filosofía de diseño; G fija su propia lectura (ver motivo) y la campaña confirma que el motor coincide, pero no hay texto que la pruebe: norte del arroyo"
+  "estado_G": "parcial",
+  "checks_G": [
+   "GV.9-a",
+   "GV.9-imm",
+   "GV.9-north"
+  ],
+  "motivo_G": "G reescribe el flood-fill desde A1 sin cruzar aristas stream y puntúa 9/3/3/1 (cañón 0: texto sólo cita vehículo/infantería; ERROR REAL corregido en el motor); que el norte sea el lado de A1 es lectura de la brújula (2-compass)"
  },
  {
   "id": "sc11-B-distH0",
