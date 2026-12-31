@@ -140,7 +140,7 @@ ok('victoria: VP de eliminación, objetivos y salida por escenario (cajas Victor
   const elim = (i) => CFG[i].elim; const o = (i) => CFG[i].objVP;
   assert.deepStrictEqual(elim(3), { gain: 'GE', veh: 0, gun: 0, inf: 1 }); assert.deepStrictEqual(o(3), { US: 8 });
   assert.deepStrictEqual(elim(4), { gain: 'GE', veh: 3, gun: 2, inf: 1 }); assert.deepStrictEqual(o(4), { US: 8 });
-  assert.deepStrictEqual(elim(5), { gain: 'GE', veh: 3, gun: 2, inf: 1 }); assert.deepStrictEqual(o(5), { US: 8 });
+  assert.deepStrictEqual(elim(5), { gain: 'GE', veh: 3, gun: 0, inf: 1 }); assert.deepStrictEqual(o(5), { US: 8 });
   assert.deepStrictEqual(elim(6), { gain: 'US', veh: 3, gun: 2, inf: 1 }); assert.deepStrictEqual(o(6), { GE: 6 });
   assert.deepStrictEqual(elim(7), { gain: 'both', veh: 1, gun: 1, inf: 1 }); assert.strictEqual(CFG[7].perTurnObj, 1);
   assert.deepStrictEqual(elim(9), { gain: 'GE', veh: 3, gun: 0, inf: 1 }); assert.strictEqual(CFG[9].geWinAt, 33); assert.strictEqual(CFG[9].endNorthOfStream, true);

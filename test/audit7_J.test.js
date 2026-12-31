@@ -328,7 +328,7 @@ for (const [n, per, who] of [[3, 8, 'US'], [4, 8, 'US'], [5, 8, 'US'], [6, 6, 'G
     void e;
   });
 }
-const ELIM = { 3: ['GE', 0, 0, 1], 4: ['GE', 3, 2, 1], 5: ['GE', 3, 2, 1], 6: ['US', 3, 2, 1], 7: ['both', 1, 1, 1], 9: ['GE', 3, 0, 1], 10: ['GE', 3, 2, 1], 11: ['GE', 3, 0, 1], 13: ['GE', 3, 2, 1] };
+const ELIM = { 3: ['GE', 0, 0, 1], 4: ['GE', 3, 2, 1], 5: ['GE', 3, 0, 1], 6: ['US', 3, 2, 1], 7: ['both', 1, 1, 1], 9: ['GE', 3, 0, 1], 10: ['GE', 3, 2, 1], 11: ['GE', 3, 0, 1], 13: ['GE', 3, 2, 1] };
 const VEH = { US: 'US_M4A3_PL', GE: 'GE_Stug_III_PL' }, GUN = { US: 'US_M1_57mm_AT_Gun_PL', GE: 'GE_7.5cm_PaK40_PL' }, INF = { US: 'US_Rifle_PL', GE: 'GE_Rifle_PL' };
 for (const [ns, [gain, v, g, i]] of Object.entries(ELIM)) {
   const n = +ns; ok(n, 'Elimination VP: ' + (gain === 'both' ? 'each side gains 1 VP for each eliminated opposing unit' : gain + ' gana ' + v + ' por vehículo, ' + g + ' por cañón, ' + i + ' por infantería') + ' (22.1)', () => {
