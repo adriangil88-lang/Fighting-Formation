@@ -2556,6 +2556,11 @@ function genMove(S, side, out, name) {
       if (okU.size < 2) continue;
       for (const g of subsets) {
         if (!g.every((x) => okU.has(x.id))) continue;
+        { // 24.102: el límite de apilamiento En Columna (3) cuenta a TODO el grupo que entra junto, no sólo a cada unidad por separado
+          let load = C.columnLoad(S, n.label), over = false;
+          for (const x of g) { const i = MV.stepInfo(S, x, n.label, name); if (i.ok && i.column) { load += C.isPlatoon(x) ? 3 : 1; if (load > 3) over = true; } }
+          if (over) continue;
+        }
         const pivots = g.some((x) => C.isLong(x)) ? [0, 1, -1] : [0];
         const cas = caChoices(g);   // 35.3-d: el jugador elige qué escuadra(s)/pelotón reclaman la cobertura 0 cuando hay más elegibles que cupo
         for (const p of pivots) for (const carry of carryOpts) {
@@ -4230,7 +4235,7 @@ const CFG = {
   2: { kind: 'objectives', mode: 'geAtLeast', n: 3 },
   3: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 0, gun: 0, inf: 1 } },
   4: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 2, inf: 1 } },
-  5: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 2, inf: 1 } },
+  5: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 0, inf: 1 } },
   6: { vp: true, objVP: { GE: 6 }, elim: { gain: 'US', veh: 3, gun: 2, inf: 1 } },
   7: { vp: true, perTurnObj: 1, elim: { gain: 'both', veh: 1, gun: 1, inf: 1 } },
   8: { kind: 'fort' },
@@ -4345,7 +4350,7 @@ function finalOutcome(S) {
   let net = S.vp;
   if (c.endNorthOfStream) {
     const north = Z.northOfStream(C.getMap(S)); let pts = 0;
-    for (const u of C.unitList(S)) if (u.side === 'US' && C.onMap(u) && north.has(u.hex)) pts += C.isVeh(u) ? (C.isPlatoon(u) ? 9 : 3) : (C.isPlatoon(u) ? 3 : 1);
+    for (const u of C.unitList(S)) if (u.side === 'US' && C.onMap(u) && north.has(u.hex) && kindOf(u) !== 'gun') pts += C.isVeh(u) ? (C.isPlatoon(u) ? 9 : 3) : (C.isPlatoon(u) ? 3 : 1);
     net += pts;
   }
   if (net === 0) return tie('VP 0');
