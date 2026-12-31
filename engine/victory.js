@@ -16,7 +16,7 @@ const CFG = {
   2: { kind: 'objectives', mode: 'geAtLeast', n: 3 },
   3: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 0, gun: 0, inf: 1 } },
   4: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 2, inf: 1 } },
-  5: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 2, inf: 1 } },
+  5: { vp: true, objVP: { US: 8 }, elim: { gain: 'GE', veh: 3, gun: 0, inf: 1 } },
   6: { vp: true, objVP: { GE: 6 }, elim: { gain: 'US', veh: 3, gun: 2, inf: 1 } },
   7: { vp: true, perTurnObj: 1, elim: { gain: 'both', veh: 1, gun: 1, inf: 1 } },
   8: { kind: 'fort' },

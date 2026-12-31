@@ -15,6 +15,11 @@ const R = require('../engine/rules'), C = require('../engine/core'), AI = requir
   // y el movimiento individual del pelotón sigue ofrecido
   assert(R.legalActions(S, R.toAct(S)).some((a) => a.type === 'move' && a.units.length === 1 && a.units[0] === 'u58' && a.to === 'P4'), 'el pelotón solo sigue pudiendo entrar'); }
 
+// (1b) escenario 5: "3 VPs per vehicle and 1 VP per infantry" -> un cañón US eliminado NO da VP al alemán (sí en el 4: 2 VP)
+{ const V = require('../engine/victory');
+  for (const [sc, want] of [[5, 0], [4, 2]]) { const S = R.createState(sc, { seed: 1 }); S.vpOn = true; S.vp = 0; const g = C.spawnUnit(S, 'US_M1_57mm_AT_Gun', 'US', null, {}); V.onEliminated(S, g, []);
+    assert.strictEqual(S.vp, want ? -want : 0, `sc${sc}: cañón US eliminado debe dar ${want} VP a GE, vp=${S.vp}`); } }
+
 // (2) oráculo G en una muestra
 const h = spawnSync('node', [path.join(__dirname, '../audit/oracle_g/harness_g.js'), '--sc', '4,7,8', '--seeds', '264,211,221', '--lv', 'mix', '--quiet'], { encoding: 'utf8' });
 assert.strictEqual(h.status, 0, h.stdout + h.stderr);

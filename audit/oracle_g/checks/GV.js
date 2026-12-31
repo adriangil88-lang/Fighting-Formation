@@ -13,9 +13,11 @@ module.exports = {
   id: 'GV',
   init(ctx, S, info) {
     sh = { vp: S.vp, ctl: Object.assign({}, S.control) }; shLast = null; pend7 = false; lock7 = {};
+    if (info.fresh !== false) {
     if (INIT_VP[info.sc] != null && S.vp !== INIT_VP[info.sc]) ctx.viol('GV.60.34-a', `VP inicial ${S.vp} vs ${INIT_VP[info.sc]}`); else if (INIT_VP[info.sc] != null || S.vp === 0) ctx.ok('GV.60.34-a');
     const ic = INIT_CTRL[info.sc]; if (ic) { const vals = Object.values(S.control); const want = typeof ic === 'string' ? Object.keys(S.control).map(() => ic) : Object.values(ic);
       if (vals.length !== want.length || vals.some((v, i) => v !== want[i])) ctx.viol('GV.60.22-a', `control inicial ${JSON.stringify(S.control)}`); else ctx.ok('GV.60.22-a'); }
+    }
     // nº de objetivos en el terreno (hexes con contorno rojo) vs texto: 0:7 (2 inicial + 5), 1:5, 2:5, 3:5, 4:5, 5:5, 6:4, 7:6, 11:6, 13:7
     const want = { 0: 7, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 4, 7: 6, 11: 6, 13: 7 }[info.sc];
     if (want) { const th = G.ter(S.map).hexes; const n = Object.keys(th).filter((h) => th[h].objective).length; if (n !== want && !(info.sc === 8)) ctx.viol('GV.22.3-a', `objetivos en mapa ${n} vs texto ${want}`); else ctx.ok('GV.22.3-a'); }
@@ -29,9 +31,9 @@ module.exports = {
     for (const e of events) {
       if (e.e === 'eliminated' && ELIM[sc] && e.why !== 'exit') {
         const r = ELIM[sc]; const u = prev.units[e.unit]; if (!u) continue; const gainer = u.side === 'US' ? 'GE' : 'US';
-        if (r.side !== 'both' && r.side !== gainer) continue; const n = r[kindOf(u.key)]; sh.vp += gainer === 'US' ? n : -n; tracked = true;
+        if (r.side !== 'both' && r.side !== gainer) continue; const n = r[kindOf(u.key)]; sh.vp += gainer === 'US' ? n : -n; tracked = true; ctx.ok('GV.elim-' + kindOf(u.key));
       }
-      if (e.e === 'exit' && (sc === 10 || sc === 13)) { const u = prev.units[e.unit]; if (u && u.side === 'US' && !u.hit) { sh.vp += G.UNITS[u.key].size === 'platoon' ? 3 : 1; tracked = true; } }
+      if (e.e === 'exit' && (sc === 10 || sc === 13)) { const u = prev.units[e.unit]; if (u && u.side === 'US' && !u.hit) { sh.vp += G.UNITS[u.key].size === 'platoon' ? 3 : 1; tracked = true; ctx.ok('GV.exit-' + sc); } }
       if (e.e === 'control') {
         const o = OBJ[sc]; const old = sh.ctl[e.hex] == null ? null : sh.ctl[e.hex]; sh.ctl[e.hex] = e.side;
         if (o) { const sgn = o.side === 'US' ? 1 : -1; if (e.side === o.side && old !== o.side) sh.vp += sgn * o.v; else if (old === o.side && e.side !== o.side) sh.vp -= sgn * o.v; tracked = true; }
@@ -56,6 +58,17 @@ module.exports = {
       else if (sides.size === 1) { const s = [...sides][0]; if (next.control[h] !== s) ctx.viol('GV.22.3-c', `${h}: ocupado en solitario por ${s} y control ${next.control[h]}`); else ctx.ok('GV.22.3-c'); }
     }
     if (ELIM[sc] || OBJ[sc] || sc === 10 || sc === 7) { if (next.vp !== sh.vp && !(sc === 7 && pend7)) { ctx.viol('GV.22.1-a', `vp ${next.vp} vs sombra ${sh.vp}`); sh.vp = next.vp; } else if (tracked || true) ctx.ok('GV.22.1-a'); }
+    if (sc === 9) { // 33 VP inmediatos (sc9) y puntos al norte del arroyo al final
+      const geVP = -next.vp; if (geVP >= 33 && next.phase !== 'over' && !t.reroll) ctx.viol('GV.9-a', `GE con ${geVP} VP y la partida sigue`); else ctx.ok('GV.9-a');
+      const go9 = events.find((e) => e.e === 'gameOver');
+      if (go9 && /33/.test(go9.reason || '')) { if (geVP >= 33 && go9.winner === 'GE') ctx.ok('GV.9-imm'); else ctx.viol('GV.9-b', `fin por 33 con VP GE ${geVP} y ganador ${go9.winner}`); }
+      else if (go9 && /sudden/i.test(go9.reason || '')) {
+        const g = G.geo(next.map), te = G.ter(next.map).edges; const seen = new Set(['A1']), q = ['A1'];
+        for (let i = 0; i < q.length; i++) for (const nbh of g.nb[q[i]]) { if (seen.has(nbh)) continue; const e1 = te[q[i] + '|' + nbh] || te[nbh + '|' + q[i]]; if (e1 === 'stream') continue; seen.add(nbh); q.push(nbh); }
+        let pts = 0; for (const h of seen) for (const u of T.onMap(next, h)) if (u.side === 'US') { const d = G.UNITS[u.key], pl = d.size === 'platoon'; pts += d.kind === 'veh' ? (pl ? 9 : 3) : d.kind === 'gun' ? 0 : (pl ? 3 : 1); }
+        const net = next.vp + pts, exp = net > 0 ? 'US' : net < 0 ? 'GE' : next.fate;
+        if (go9.winner !== exp) ctx.viol('GV.9-c', `fin SD sc9: VP ${next.vp} + norte ${pts} = ${net} → ${exp}, ganador ${go9.winner}`); else ctx.ok('GV.9-north');
+      } }
     // fin de partida
     const go = events.find((e) => e.e === 'gameOver');
     if (go) {

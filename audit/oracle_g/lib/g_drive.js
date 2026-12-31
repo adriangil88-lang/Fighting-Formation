@@ -11,7 +11,7 @@ const MODS = fs.readdirSync(dir).filter((f) => f.endsWith('.js') && !/^GL\.js$/.
 /** S: estado ya preparado. pol(S, side, la) -> acción | null (null = política aleatoria). opts: {sc, seed, max, tag} */
 function drive(S, pol, opts) {
   tag = opts.tag || 'dir'; const sc = S.scenario, seed = opts.seed || 1; const rng = C.makeRng(seed * 31 + 7), rA = C.makeRng(seed * 71 + 3); let n = 0;
-  for (const m of MODS) if (m.init) m.init(ctx, S, { sc, seed, evOn: false });
+  for (const m of MODS) if (m.init) m.init(ctx, S, { sc, seed, evOn: false, fresh: opts.fresh });
   while (S.phase !== 'over' && n < (opts.max || 200) && !(opts.stop && opts.stop(S))) {
     const side = R.toAct(S); const la = R.legalActions(S, side).filter((a) => a.type !== 'fateReroll'); if (!la.length) break;
     const a = pol(S, side, la) || la[Math.floor(rng() * la.length)];
