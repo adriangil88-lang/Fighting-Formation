@@ -1,0 +1,22 @@
+[
+ {
+  "i": 0,
+  "name": "Cup: remove no devuelve el marcador",
+  "status": "DETECTADO",
+  "by": [
+   "GL.60.23-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Cup: inmovilización no devuelve",
+  "status": "SOBREVIVE",
+  "by": [],
+  "expectOk": false,
+  "secs": 33,
+  "equivalent": false
+ }
+]

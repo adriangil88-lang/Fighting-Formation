@@ -1,0 +1,24 @@
+[
+ {
+  "i": 0,
+  "name": "Zona: esquina radio 6→5",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Zona: borde pierde un hex",
+  "status": "DETECTADO",
+  "by": [
+   "directed/GV.js"
+  ],
+  "expectOk": true,
+  "secs": 1,
+  "equivalent": false
+ }
+]

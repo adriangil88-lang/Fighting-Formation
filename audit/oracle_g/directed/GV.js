@@ -45,6 +45,16 @@ if (want('exit')) for (const sc of [10, 13]) {
     D.drive(S, pol, { fresh: false, sc, seed: 7, max: 12, tag: `GV exit sc${sc} ${key} ${h} ${hit}` });
   }
 }
+// ---- 3b. zona de salida exacta (22.2; 10: borde sur; 13.B: esquina opuesta + hexes de borde a ≤6): oferta de 'exit' sii el hex pertenece al área ----
+if (want('exitarea')) for (const [sc, axes] of [[10, [null]], [13, ['A1', 'R1', 'A25', 'R24']]]) for (const ax of axes) {
+  const S = D.playable(sc, 9); clear(S); prep(S, 'US'); if (ax) S.axis = ax; const g = G.geo(S.map), hs = Object.keys(g.m);
+  let expSet; if (sc === 10) { const maxy = Math.max(...hs.map((h) => g.m[h].y)); expSet = new Set(hs.filter((h) => g.nb[h].length < 6 && g.m[h].y > maxy - 70)); }
+  else { const corner = { A1: 'R24', R24: 'A1', R1: 'A25', A25: 'R1' }[ax]; expSet = new Set(hs.filter((h) => h === corner || (g.nb[h].length < 6 && G.dist(S.map, corner, h) <= 6))); }
+  let on = 0, off = 0;
+  for (const h of hs) { const u = place(S, 'US_Rifle', 'US', h); u.activated = true; S.order = { side: 'US', row: 5, name: 'Advance', via: null, stage: 'act', activated: [u.id], autoEnd: false };
+    const offered = R.legalActions(S, 'US').some((a) => a.type === 'exit' && a.unit === u.id); delete S.units[u.id]; S.order = null;
+    if (offered !== expSet.has(h)) { bad++; console.log(`✗ GV.22.2-area sc${sc} ${ax || ''} ${h}: exit ofrecido=${offered}, esperado=${expSet.has(h)}`); } else if (offered) on++; else off++; D.ctx.ok('GV.22.2-area'); }
+  if (!on) { bad++; console.log('✗ GV.22.2-area: ninguna salida ofrecida', sc, ax); } else console.log(`GV.22.2-area sc${sc} ${ax || ''}: ${on} salidas, ${off} no`); }
 // ---- 4. fin por Sudden Death: VP/controles fabricados y tirada que acaba la partida (turno forzado a 20 → 2d10<20 casi siempre) ----
 if (want('fin')) for (const sc of [3, 4, 5, 6, 7, 10, 11, 13, 0, 1, 2, 8, 12]) for (let seed = 1; seed <= (sc === 8 || sc === 12 ? 24 : 12); seed++) {
   const S = D.playable(sc, 40 + seed);

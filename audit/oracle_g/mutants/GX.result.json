@@ -31,5 +31,16 @@
   "expectOk": true,
   "secs": 0,
   "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Carta jugada no sale de la mano",
+  "status": "DETECTADO",
+  "by": [
+   "GX.10-a"
+  ],
+  "expectOk": true,
+  "secs": 3,
+  "equivalent": false
  }
 ]

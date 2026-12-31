@@ -1,0 +1,24 @@
+[
+ {
+  "name": "Zona: esquina radio 6→5",
+  "file": "engine/zones.js",
+  "find": "function cornerArea(map, corner, radius) { return new Set(edgeHexes(map).filter((l) => map.distance(l, corner) <= radius)); }",
+  "replace": "function cornerArea(map, corner, radius) { return new Set(edgeHexes(map).filter((l) => map.distance(l, corner) < radius)); }",
+  "expect": "GV",
+  "directed": "directed/GV.js",
+  "extra": [
+   "exitarea"
+  ]
+ },
+ {
+  "name": "Zona: borde pierde un hex",
+  "file": "engine/zones.js",
+  "find": "const edgeHexes = (map) => [...geo(map).edge.any];",
+  "replace": "const edgeHexes = (map) => [...geo(map).edge.any].slice(1);",
+  "expect": "GV",
+  "directed": "directed/GV.js",
+  "extra": [
+   "exitarea"
+  ]
+ }
+]

@@ -19,10 +19,14 @@
   "find": "if (imm) { if (u.hit) C.HIT.returnKind(S.cup, u.hit); u.hit = k; }",
   "replace": "if (imm) { u.hit = k; }",
   "expect": "GL.60.23",
-  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "sc": "4,7,9,10,11,13",
   "lv": "random",
-  "extra": [],
-  "seeds": "940,941",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "move"
+  ],
+  "seeds": "940,941,942,943,944,945",
   "checks": "GL,GR"
  }
 ]
