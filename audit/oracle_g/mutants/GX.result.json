@@ -1,0 +1,35 @@
+[
+ {
+  "i": 0,
+  "name": "Humo: refuerzo no sustituye al débil",
+  "status": "DETECTADO",
+  "by": [
+   "GX.26.23-e"
+  ],
+  "expectOk": true,
+  "secs": 16,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Humo: refuerzo sustituye al fuerte",
+  "status": "DETECTADO",
+  "by": [
+   "GX.8.3-c"
+  ],
+  "expectOk": true,
+  "secs": 21,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Smoke Grenades: no se debilitan",
+  "status": "DETECTADO",
+  "by": [
+   "GX.45.15-a"
+  ],
+  "expectOk": true,
+  "secs": 0,
+  "equivalent": false
+ }
+]

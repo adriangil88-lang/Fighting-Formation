@@ -1,0 +1,50 @@
+[
+ {
+  "name": "Humo: refuerzo no sustituye al débil",
+  "file": "engine/fire.js",
+  "find": "if (strength > cur.strength) { cur.strength = strength;",
+  "replace": "if (false) { cur.strength = strength;",
+  "expect": "GX",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ],
+  "seeds": "930,931",
+  "checks": "GX,GB,GF"
+ },
+ {
+  "name": "Humo: refuerzo sustituye al fuerte",
+  "file": "engine/fire.js",
+  "find": "if (strength > cur.strength) { cur.strength = strength;",
+  "replace": "if (strength !== cur.strength) { cur.strength = strength;",
+  "expect": "GX",
+  "sc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "playAsset"
+  ],
+  "seeds": "930,931",
+  "checks": "GX,GB,GF"
+ },
+ {
+  "name": "Smoke Grenades: no se debilitan",
+  "file": "engine/rules.js",
+  "find": "if (mk && mk.strength === 5) { mk.strength = 2; log.push({ e: 'smokeDepleted'",
+  "replace": "if (mk && mk.strength === 99) { mk.strength = 2; log.push({ e: 'smokeDepleted'",
+  "expect": "GX",
+  "sc": "0,1,3,4,5,6,7,9,10,11,13",
+  "lv": "random",
+  "extra": [
+   "--fuzz",
+   "--prefer",
+   "special"
+  ],
+  "seeds": "930,931",
+  "checks": "GX,GF"
+ }
+]

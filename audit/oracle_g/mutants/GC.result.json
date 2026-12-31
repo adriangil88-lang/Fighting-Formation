@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "name": "Mando: Mission no manda sobre Tactical",
+  "status": "DETECTADO",
+  "by": [
+   "GO.30.1-a"
+  ],
+  "expectOk": false,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 1,
+  "name": "Mando: radio +1",
+  "status": "DETECTADO",
+  "by": [
+   "GO.30.1-a"
+  ],
+  "expectOk": false,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 2,
+  "name": "Mando: radio -1",
+  "status": "DETECTADO",
+  "by": [
+   "GO.30.1-a"
+  ],
+  "expectOk": false,
+  "secs": 0,
+  "equivalent": false
+ },
+ {
+  "i": 3,
+  "name": "Mando: unidad sin hex no es 'none'",
+  "status": "EQUIVALENTE",
+  "by": [],
+  "expectOk": false,
+  "secs": 36,
+  "equivalent": true,
+  "why": "Sólo activan/reaccionan unidades en el mapa (tienen hex); con hex nulo cmdStatus no se evalúa."
+ },
+ {
+  "i": 4,
+  "name": "CnC: radio no baja",
+  "status": "DETECTADO",
+  "by": [
+   "GC.21.12c-e"
+  ],
+  "expectOk": false,
+  "secs": 1,
+  "equivalent": false
+ }
+]
