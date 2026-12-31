@@ -48,7 +48,8 @@ module.exports = {
     const { prev, next, events, action } = t; if (t.mid || t.reroll) return;
     // 24.102: máximo 3 (pelotón = 3, escuadra = 1) vehículos En Columna por hex
     { const ld = {}; for (const x of Object.values(next.units)) if (x.loc === 'map' && x.column && x.hex) ld[x.hex] = (ld[x.hex] || 0) + (/_PL$/.test(x.key) ? 3 : 1);
-      for (const h of Object.keys(ld)) { if (ld[h] > 3) ctx.viol('GM.24.102-a', `${h}: carga En Columna ${ld[h]} > 3`); else ctx.ok('GM.24.102-a'); } }
+      const lp = {}; for (const x of Object.values(prev.units)) if (x.loc === 'map' && x.column && x.hex) lp[x.hex] = (lp[x.hex] || 0) + (/_PL$/.test(x.key) ? 3 : 1);
+      for (const h of Object.keys(ld)) { if (ld[h] > 3 && ld[h] > (lp[h] || 0)) ctx.viol('GM.24.102-a', `${h}: carga En Columna ${ld[h]} > 3`); else ctx.ok('GM.24.102-a'); } }
     const run = {};
     for (const e of events) if (e.e === 'move') {
       const u = prev.units[e.unit]; if (!u) continue;

@@ -111,7 +111,7 @@ module.exports = {
         if (th0 && u.fort && !u.column && u.loc === 'map' && prev.markers[u.fort] && lastFire && lastFire.from !== u.hex) { // 43: cobertura alternativa de la fortificación (no acumulable con la del terreno)
           const mk = prev.markers[u.fort]; const FC = { entrenchments: [3, 3], pillbox: [5, 8], bunker: [8, 11] }[mk.type];
           if (FC) { let fc = FC[0]; if ((mk.type === 'bunker' || mk.type === 'pillbox') && T.zone(prev, u.hex, lastFire.from, mk.facing || 0) === 'flank') fc = FC[1];
-            const tc = G.TYPE_COVER[th0.type]; const want = Math.max(tc, fc); const ed = G.ter(prev.map).edges; const near = G.geo(prev.map).nb[u.hex].map((n) => ed[G.ekey(u.hex, n)]).filter(Boolean).length;
+            let tc = G.TYPE_COVER[th0.type]; if (prev.scenario === 8 && G.FORT8.has(u.hex)) tc = 8; /* 8.C: hex de Fort = edificio con cover de Bunker (8) */ const want = Math.max(tc, fc); const ed = G.ter(prev.map).edges; const near = G.geo(prev.map).nb[u.hex].map((n) => ed[G.ekey(u.hex, n)]).filter(Boolean).length;
             if (e.cover === want || (near && e.cover > want)) ctx.ok('GF.43-cover'); else ctx.viol('GF.43-cover', `${u.key} en ${mk.type} cover ${e.cover} vs ${want} (terreno ${tc}, fort ${fc}, ataque desde ${lastFire.from})`); }
         }
         const th = T.tl(prev, u.hex); if (th && !u.fort && !u.column && !u.insideCrater && u.loc === 'map') {
